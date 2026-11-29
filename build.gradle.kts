@@ -1,6 +1,11 @@
 // 루트 빌드: 모든 Java 서브프로젝트 공통 규약 (00-IMPL Step 1의 convention plugin을 루트 subprojects 블록으로 단순화)
 plugins {
     base
+    // Kotlin 전환(2026-11-29): 모든 Java 서브프로젝트에 Kotlin JVM · spring(all-open) · jpa(no-arg) 를 붙인다.
+    // Java 와 Kotlin 은 한 모듈 안에서 같이 컴파일된다(Kotlin 이 먼저, Java 가 Kotlin 클래스를 본다).
+    kotlin("jvm") version "2.4.21" apply false
+    kotlin("plugin.spring") version "2.4.21" apply false
+    kotlin("plugin.jpa") version "2.4.21" apply false
 }
 
 val libs = the<org.gradle.accessors.dm.LibrariesForLibs>()
@@ -29,7 +34,26 @@ subprojects {
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
             }
         }
+        apply(plugin = "org.jetbrains.kotlin.jvm")
+        apply(plugin = "org.jetbrains.kotlin.plugin.spring")
+        apply(plugin = "org.jetbrains.kotlin.plugin.jpa")
+        extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
+            compilerOptions {
+                jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
+                javaParameters.set(true)              // = javac -parameters (Spring 바인딩 · SpEL #이름)
+                allWarningsAsErrors.set(true)         // = javac -Werror
+                freeCompilerArgs.addAll("-Xjsr305=strict")
+            }
+        }
+        extensions.configure<org.jetbrains.kotlin.allopen.gradle.AllOpenExtension> {
+            annotation("jakarta.persistence.Entity")
+            annotation("jakarta.persistence.MappedSuperclass")
+            annotation("jakarta.persistence.Embeddable")
+        }
         dependencies {
+            "implementation"("org.jetbrains.kotlin:kotlin-reflect")
+            "implementation"("com.fasterxml.jackson.module:jackson-module-kotlin")
+            "testImplementation"("org.jetbrains.kotlin:kotlin-test-junit5")
             "implementation"(platform(libs.spring.boot.bom))
             "implementation"(platform(libs.modulith.bom))
             "testImplementation"(platform(libs.spring.boot.bom))

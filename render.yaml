@@ -1,0 +1,19 @@
+# Render Blueprint — atom-erp 데모(합성 데이터 · basic auth). 운영 배포 아님: deploy/render/Dockerfile 머리말 참고.
+services:
+  - type: web
+    name: atom-erp-demo
+    runtime: docker
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    branch: feat/kotlin-flutter
+    plan: standard          # 2 GB — Spring Boot 모듈 13개 + 내장 PostgreSQL 이 512 MB(free · starter)에 들어가지 않는다
+    region: singapore
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: DEMO_USER
+        value: atom
+      - key: DEMO_PASSWORD
+        sync: false         # Render 화면에서 직접 입력(12자 이상)
+      - key: JAVA_OPTS
+        value: -Xmx1200m -XX:+UseSerialGC

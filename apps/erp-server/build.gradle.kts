@@ -58,7 +58,7 @@ tasks.named<Test>("test") {
     }
 }
 
-// 웹 개발 · E2E 용 로컬 백엔드: 내장 PostgreSQL + local-noauth + 합성 시드 (src/test/java/com/atomeng/devserver).
+// 웹 개발 · E2E 용 로컬 백엔드: 내장 PostgreSQL + local-noauth + 합성 시드 (src/test/kotlin/com/atomeng/devserver).
 // 실행: ./gradlew :apps:erp-server:devServer  → http://127.0.0.1:8081 (ATOM_DEV_PORT 로 변경). 운영 금지.
 tasks.register<JavaExec>("devServer") {
     group = "application"

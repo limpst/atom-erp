@@ -382,9 +382,9 @@
 
 | # | 내용 | 관련 파일 | 누가 정하나 |
 |---|---|---|---|
-| 1 | 도면 타일을 FAC 가 만들지 FLD 가 만들지 겹친다 (02_FAC P4-8 · 05_FLD P4-2) | 02_FAC · 05_FLD | 사용자 |
-| 2 | CST 청구 · 수금 Step 번호가 README §4-18(Step 12·13)과 Notion 08-IMPL(청구 Step 8 · 수금 Step 10)이 다르다. 프롬프트는 Notion 번호를 쓴다 | 08_CST | 사용자 |
-| 3 | 짝 점수 · aging 구간이 Notion(0.55/0.30/0.15 Jaro-Winkler · 30/60/90/120+)과 구현(50/30/20 bigram Dice · A~E)이 다르다 | 08_CST P3 | 사용자 |
+| 1 | 도면 타일을 FAC 가 만들지 FLD 가 만들지 겹쳤다 → **FAC 가 만든다** (11-29 결정, 05_FLD P4-2 고침) | 02_FAC · 05_FLD | 결정됨 |
+| 2 | CST 청구 · 수금 Step 번호가 README 와 Notion 에서 달랐다 → **Notion 번호(청구 Step 8 · 수금 Step 10)로 통일** (11-29 결정, README §4-18 고침) | 08_CST | 결정됨 |
+| 3 | 짝 점수 · aging 구간이 Notion 과 구현에서 달랐다 → **구현(50/30/20 bigram Dice · A~E) 유지, Notion 08 B7.3 · FR-CST-014 고침(옛 값 나란히 남김)** (11-29 결정). 현장 자료로 정밀도를 잴 때 다시 본다 | 08_CST P3 | 결정됨 |
 | 4 | 보안 정책 결정 수가 32 · 36 · 39 로 문서마다 다르다. CORE P3 는 SECURITY_REVIEW §2 표에서 직접 세고 다르면 멈춘다 | 00_CORE | Claude 가 세고 사용자 확인 |
 | 5 | FAC 점검 주기 근거가 "시행령 별표 3" 과 "별표 1" 로 엇갈린다 | 02_FAC §4 | 사람이 법제처 원문 확인 |
 | 6 | 선금(advance payment)은 Notion 08 설계에 없다. 현장 확인 전에는 만들지 않는다 | 08_CST P1 | 현장 확인 |

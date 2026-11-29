@@ -29,7 +29,7 @@
 | 구역 잠금 | 사유 한 번에(DRAFT · 충돌 · 미결 AI · 거부 사진) 422 · 모든 구역 잠금 → `fld.survey.completed` 1회 · 해제 사유 | "미확인 이전 결함" 검사(Step 12) |
 | AI · 음성 | `ai:analyze` → AipJobApi · 내부 콜백 · 2배 차이 `discrepancy` 1회 · 결정 op · 음성 메모 | AIP 비동기 큐 구독 · 온디바이스 프리뷰 · STT(Step 14) |
 | 이전 회차 | — | Hungarian 매칭 · 승계 상태 · 중복 병합(Step 12) |
-| 패키지 · 도면 | — | 패키지 manifest · 청크 · 도면 타일러(Step 4) |
+| 패키지 · 도면 | — | 패키지 manifest · 청크 · FAC 도면 타일 읽기(Step 4, 타일은 FAC 가 만든다) |
 | 증거 모드 | core 체인 재사용 · 사진 · 회차 검증 API | 입회자 서명 · TSA 일일 앵커 · 독립 검증기(Step 15) |
 | 앱 | 없음 (`mobile/` 없음 — 이 PC 에 Flutter SDK 없음) | Drift · SQLCipher · HLC · SyncEngine · 충돌 UI · tus 업로더(Step 5~11 앱 쪽) |
 | 시험 | TC-FLD-002 · 003 · 004 · 005 · 006 · 011 · 013 · 014 · 015 + `FldContractTest` | TC-FLD-001 · 007 · 008 · 009 · 010 · 012 |
@@ -229,7 +229,7 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
   TC-FLD-002 · 003 · 004 · 005 · 006 · 011 · 013 · 014 · 015 통과.
 ```
 
-#### P4-2. Step 4 — 패키지 manifest · 청크 · 도면 타일러 (다음)
+#### P4-2. Step 4 — 패키지 manifest · 청크 · FAC 도면 타일 읽기 (다음)
 
 ```text
 [공통 머리말 — docs/PROMPT_BIBLE.md §5-0]
@@ -242,9 +242,9 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
 - GET .../package/chunks/{name} 은 Range · If-None-Match(304) 지원. ?sheets= 로 일부 도면만.
 - 이전 결함 청크에는 직전 회차 VERIFIED 결함만 넣는다(05-IMPL 함정).
 - 장비 스냅샷은 유효기간(24h)을 manifest 에 적는다. 앱은 만료된 스냅샷으로 판정하지 않고 서버 재검증을 기다린다.
-- 도면 원본 · 버전 · 타일 작업은 FAC 계획(docs/prompt_bible/02_FAC.md P4-8 · P4-13: `fac.drawing.version-published` ·
-  offline-manifest)과 겹친다. 05-IMPL 은 FLD 타일러(drawing.sheet.published 구독)를 적었다. 먼저 어느 모듈이 타일을 만들지
-  docs/FLD_DESIGN.md 에 하나로 정한다(사용자 결정). 정하기 전에는 FLD 는 fac::api 로 manifest · 타일을 읽는 포트만 만든다.
+- 도면 타일은 FAC 가 만든다(2026-11-29 사용자 결정). 도면 원본 · 버전 · 타일 작업은 02_FAC.md P4-8 · P4-13 이 맡는다.
+  FLD 는 `fac.drawing.version-published` 를 구독하고 fac::api 로 manifest · 타일을 읽어 회차 패키지에 담기만 한다.
+  05-IMPL 의 FLD 타일러(drawing.sheet.published 구독) 안은 쓰지 않는다. docs/FLD_DESIGN.md 에 이 결정과 날짜를 적는다.
 - 타일 도구(GDAL 등)는 기술 스파이크(05-IMPL Step 1) 결과가 있을 때만 쓴다. 없으면 포트와 가짜 타일러만.
 - FLD 가 fac::api 를 새로 부르면 allowedDependencies 는 그대로(fac::api 이미 있음), ModularityTests 로 확인한다.
 만들 것: PackageBuilder · 마이그레이션(package 기록) · API 2개 · 도면 읽기 포트 · TC-FLD-009.

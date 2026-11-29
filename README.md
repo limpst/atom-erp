@@ -575,7 +575,7 @@ dev 서버 · 시드(`DevSeedRound3`, **API 로만**):
 - dev 시드 `DevSeedRound4`(API 로만): 겸직 사용자 `겸직임원`(SALES+EXEC) · `겸직책임`(PM+ENG+EXEC), 나라장터 WireMock 공고 5건(정정 · 취소 포함) · 공고 연결 기회, 겸직임원 작성 8% 할인 승인 대기 견적 2건, 직무 분리 연습 프로젝트(겸직책임 RESP) · 타임시트, 계약 2건째(PRJ-2026-0004 DRAFT 예산), 감리일지 늦은 동기화 정정 대기. DEM-03b 시드: 정참여의 본인 정정 요청(PENDING) 1건.
 - 화면 · E2E 는 `apps/erp-web/README.md` 를 보세요.
 
-## 4-18. CST 청구 · 수금 · 통장 대사 (08 Step 12·13 첫 단계, 2026-11-06 — `docs/CST_BILLING_COLLECTION_DESIGN.md`)
+## 4-18. CST 청구 · 수금 · 통장 대사 (08 Step 8 · 10 첫 단계, 2026-11-06 — `docs/CST_BILLING_COLLECTION_DESIGN.md`)
 
 | 항목 | 구현 |
 |---|---|

@@ -26,7 +26,7 @@
 | 통장 | `BankStatementParser`(CSV UTF-8/BOM/CP949 · XLSX · 머리글 자동 · 잔액 검증) · `V0057` bank_line · `BankLineClassifier` 25규칙(대체만 자동 확정) | **거래처 묶음 · 병합(bank_line → BP)** |
 | 병합 | 브랜치 `feat/cst-billing-collection` · Gradle 966 · Vitest 113 실패 0(PROMPT_BIBLE §2) | master 병합(사용자) |
 
-번호 차이: README §4-18 제목은 "08 Step 12·13" 이다. Notion 08-IMPL 에서 청구는 Step 8, 수금은 Step 10 이고, Step 12 는 월 마감 · Step 13 은 수익성 MV 다. 이 문서는 Notion 번호를 쓰고, README 제목 정정은 사람이 정한다.
+번호: Notion 08-IMPL 번호를 쓴다(2026-11-29 사용자 결정). 청구는 Step 8, 수금은 Step 10, Step 12 는 월 마감 · Step 13 은 수익성 MV 다. README §4-18 제목도 같은 날 Step 8 · 10 으로 고쳤다.
 
 ## 3. 용어 정리
 

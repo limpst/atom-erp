@@ -40,7 +40,7 @@ class ReconciliationService(private val jdbc: CstJdbc, private val om: ObjectMap
                 m["work_type"] as String?), m["hours"] as BigDecimal)
         }.toList()
         val r = MandayReconciler.reconcile(hrq, cst)
-        if (e.totalMandays != null && e.totalMandays.compareTo(r.hrqTotal) != 0) {
+        if (e.totalMandays.compareTo(r.hrqTotal) != 0) {
             log.warn("hrq.manday.closed totalMandays({}) 와 행 합계({}) 불일치 ym={}", e.totalMandays, r.hrqTotal, ym)
         }
         val detail = LinkedHashMap<String, Any?>()

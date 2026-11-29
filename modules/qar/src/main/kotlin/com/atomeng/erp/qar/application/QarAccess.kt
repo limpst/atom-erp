@@ -34,8 +34,8 @@ class QarAccess(
         val allowed = when (scope) {
             PermissionScope.PROJECT -> {
                 val r: ProjectScopeResolver? = scopes.getIfAvailable()
-                r != null && p.employeeId != null &&
-                    r.isMember(p.employeeId, projectId, LocalDate.now(clock.withZone(SEOUL)))
+                val eid = p.employeeId
+                r != null && eid != null && projectId != null && r.isMember(eid, projectId, LocalDate.now(clock.withZone(SEOUL)))
             }
             PermissionScope.CLIENT -> false
             else -> true

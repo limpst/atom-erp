@@ -52,7 +52,7 @@ class LaborPostingService(
     @Transactional(propagation = Propagation.MANDATORY)
     fun onCorrected(e: HrqEvents.TimesheetCorrected): CorrectionOutcome {
         val key = correctionKey(e)
-        if (e.idempotencyKey != null && e.idempotencyKey != key) {
+        if (e.idempotencyKey != key) {
             log.warn("hrq.timesheet.corrected idempotencyKey 불일치(payload={}, 계산={}) — 계산값 사용", e.idempotencyKey, key)
         }
         val original = jdbc.findPosted("TIMESHEET", e.previousEntryId).orElseThrow {
@@ -65,7 +65,7 @@ class LaborPostingService(
             return CorrectionOutcome.DUPLICATE
         }
         val originalHours = original.hours
-        if (e.previousHours != null && originalHours != null && originalHours.compareTo(e.previousHours) != 0) {
+        if (originalHours != null && originalHours.compareTo(e.previousHours) != 0) {
             log.warn("정정 previousHours({}) 와 원장 시간({}) 불일치 — 원장 값으로 역분개 key={}", e.previousHours,
                 originalHours, key)
         }

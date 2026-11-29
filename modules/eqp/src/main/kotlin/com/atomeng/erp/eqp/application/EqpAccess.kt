@@ -42,18 +42,20 @@ class EqpAccess(
 
     /** [requireProject] 와 같은 판정을 예외 없이 */
     fun allowed(p: AtomPrincipal, permission: String?, projectId: UUID?): Boolean {
-        val scope = registry.scopeFor(p.roles(), permission).orElse(null) ?: return false
+        // permission 이 null 이면 Java 판도 등록표에 없어 empty 였다 — 같은 결과
+        val scope = permission?.let { registry.scopeFor(p.roles, it).orElse(null) } ?: return false
         return when (scope) {
             PermissionScope.ALL -> true
-            PermissionScope.PROJECT -> projectId != null && p.employeeId() != null && member(p.employeeId(), projectId)
+            PermissionScope.PROJECT -> projectId != null && p.employeeId != null && member(p.employeeId, projectId)
             else -> false
         }
     }
 
     fun member(employeeId: UUID?, projectId: UUID?): Boolean {
         val r = scopes.getIfAvailable()
-        return r != null && r.isMember(employeeId, projectId, LocalDate.now(clock.withZone(EquipmentService.SEOUL)))
+        // null id 는 Java 판에서 SQL 행 없음 → false 였다 — 같은 결과
+        return r != null && employeeId != null && projectId != null && r.isMember(employeeId, projectId, LocalDate.now(clock.withZone(EquipmentService.SEOUL)))
     }
 
-    fun hasRole(role: Role?): Boolean = principal().map { p -> p.has(role) }.orElse(false)
+    fun hasRole(role: Role?): Boolean = role != null && principal().map { p -> p.has(role) }.orElse(false)
 }

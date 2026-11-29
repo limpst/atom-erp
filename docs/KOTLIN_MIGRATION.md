@@ -6,9 +6,11 @@
 - 원칙: 동작은 바꾸지 않는다. 언어만 바꾼다. 시험 수와 결과가 전환 전과 같아야 한다.
 
 ## 현황
-- 루트 `build.gradle.kts` 에 Kotlin 2.4.21 (`jvm` · `plugin.spring` · `plugin.jpa`) 를 모든 Java 서브프로젝트에 붙였다.
-- 한 모듈 안에서 Java 와 Kotlin 이 같이 컴파일된다. 그래서 모듈별로 나눠서 바꿀 수 있다.
-- 첫 모듈 `common-audit` 를 바꿨다. Java 모듈(hrq 등)이 그대로 컴파일된다.
+- 2026-11-29 전환 끝. main · test 의 Java 는 모두 Kotlin 이다. 남은 `.java` 는 Spring Modulith `package-info.java` 뿐이다.
+- 전체 Gradle 시험: **966개 · skip 5 · 실패 0**. 전환 전(2026-11-21)과 같다. suite 118개의 이름 · 수도 모두 같다. 기록 `docs/KOTLIN_TEST_PARITY_20261129.txt`.
+- 모듈 묶음 8개를 병렬로 바꾼 뒤 merge 했다. merge 때 고친 것은 대부분 모듈 사이 nullability 차이다(아래 규칙 10).
+- 화면: Flutter `apps/erp_flutter` (web + Android). React `apps/erp-web` 은 Flutter 가 같은 범위를 갖출 때까지 남겨 둔다.
+- 배포: `render.yaml` + `deploy/render/` (데모 · 합성 데이터 · basic auth).
 
 ## 용어 정리
 | 용어 | 쉬운 뜻 | 어떻게 읽나 |
@@ -45,7 +47,12 @@
 6. 경고 = 오류 (`allWarningsAsErrors`, javac `-Werror` 와 같음). 경고를 끄려면 그 줄에만 `@Suppress("…")` 를 붙이고 이유를 주석으로.
 7. 시험: JUnit 5 그대로. 메서드 이름 · `@DisplayName` · `@ParameterizedTest` 소스를 그대로 옮긴다. Mockito 는 그대로(`org.mockito.kotlin` 추가 금지 — 의존 늘리지 않음). `any()` 가 null 을 돌려 Kotlin non-null 인자에서 NPE 가 나면 작은 helper(`fun <T> anyK(): T = Mockito.any<T>() as T` 류)를 시험 파일 안에 둔다.
 8. 금지: SQL 마이그레이션(`db/`) · `migration-baseline.txt` · 골든 파일 수정. 시험 삭제 · `@Disabled` 추가. 새 기능 추가.
-9. 빌드는 `~/atom-erp-kt/kgradle.sh <인자>` 로만 돌린다(동시 2개 · 5G 상한). `./gradlew` 직접 호출 금지.
+9. record 의 compact constructor 가 값을 고치면 `@JvmRecord` 로 옮길 수 없다. 그때는 일반 class + `@get:JvmName` 접근자로 이름을 같게 둔다(Properties 류).
+10. 모듈 사이 API 는 Java 판에서 null 이 올 수 있던 인자 · 필드를 nullable 로 둔다. 예: `ProjectScopeResolver.isMember(UUID?, UUID?, LocalDate?)` — null 이면 Java 판처럼 SQL 행 없음 → false. 소비하는 쪽은 Java 판이 바로 역참조하던 곳만 `!!`.
+11. Java `String.trim()` · `strip()` · `isBlank()` 는 Kotlin 기본 함수와 결과가 다르다(NBSP 등). 모듈마다 `JavaText.kt` 도우미를 쓴다.
+12. KDoc 안의 `/**` (예: 경로 `/api/v1/x/**`)는 중첩 주석으로 읽혀 컴파일 오류가 난다.
+13. `@JvmRecord data class` 의 `toString` 은 `X(a=…)` 이다(Java record 는 `X[a=…]`). 문자열에 기대는 곳은 직접 맞춘다.
+14. 빌드는 `~/atom-erp-kt/kgradle.sh <인자>` 로만 돌린다(동시 2개 · 5G 상한). `./gradlew` 직접 호출 금지.
 
 ## 근거 — 확인 방법
 - 모듈 시험: `~/atom-erp-kt/kgradle.sh :modules:<m>:test` → 전환 전 수와 같은지 `build/test-results` 로 센다.

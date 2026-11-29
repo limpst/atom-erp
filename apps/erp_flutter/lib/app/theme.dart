@@ -1,0 +1,38 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'storage.dart';
+
+const _seed = Color(0xFF1F5FAD);
+
+ThemeData buildTheme(Brightness b) {
+  final scheme = ColorScheme.fromSeed(seedColor: _seed, brightness: b);
+  return ThemeData(
+    colorScheme: scheme,
+    useMaterial3: true,
+    visualDensity: VisualDensity.compact,
+    scaffoldBackgroundColor: b == Brightness.light ? const Color(0xFFF6F7F9) : const Color(0xFF14161A),
+    inputDecorationTheme: const InputDecorationTheme(border: OutlineInputBorder()),
+    cardTheme: const CardThemeData(margin: EdgeInsets.zero),
+    dataTableTheme: DataTableThemeData(headingRowColor: WidgetStatePropertyAll(scheme.surfaceContainerHighest)),
+  );
+}
+
+/// light / dark 전환(사용자 기기에 기억)
+class ThemeController extends ChangeNotifier {
+  ThemeController(this.store);
+  final KeyValueStore store;
+  static const key = 'atom-erp.theme';
+  ThemeMode mode = ThemeMode.light;
+
+  Future<void> load() async {
+    final v = await store.read(key);
+    mode = v == 'dark' ? ThemeMode.dark : ThemeMode.light;
+    notifyListeners();
+  }
+
+  Future<void> toggle() async {
+    mode = mode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    notifyListeners();
+    await store.write(key, mode == ThemeMode.dark ? 'dark' : 'light');
+  }
+}

@@ -8,3 +8,7 @@ build/
 .env
 .env.*
 *.log
+
+# Flutter 클라이언트(apps/erp_flutter) 빌드 산출물
+apps/erp_flutter/build/
+apps/erp_flutter/.dart_tool/

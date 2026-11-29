@@ -1,0 +1,497 @@
+package com.atomeng.erp.fld.application
+
+import com.atomeng.common.core.UuidV7
+import com.atomeng.common.core.actor.CurrentActor
+import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.util.Hashing
+import com.atomeng.common.events.OutboxPublisher
+import com.atomeng.erp.fac.api.FacQueryApi
+import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
+import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc.Round
+import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc.Zone
+import com.atomeng.erp.fld.api.FldEvents
+import com.atomeng.erp.fld.domain.DefectState
+import com.atomeng.erp.fld.domain.Hlc
+import com.atomeng.erp.fld.domain.StoredEvent
+import com.atomeng.erp.fld.isBlankJava
+import com.atomeng.erp.fld.trimJava
+import com.fasterxml.jackson.databind.JsonNode
+import java.nio.charset.StandardCharsets
+import java.sql.Date
+import java.sql.Timestamp
+import java.time.Clock
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.UUID
+import org.springframework.dao.DuplicateKeyException
+import org.springframework.stereotype.Service
+import org.springframework.transaction.annotation.Transactional
+
+/**
+ * 조사 회차 · 구역 배정 · 구역 잠금/해제(FR-FLD-019, BR-FLD-009) · 결함 조회 · 이력/시점 재현(FR-FLD-020) · 프로젝션 재구축
+ * (NFR-FLD-07, TC-FLD-013) · `fld.survey.completed`(모든 구역 잠금 시 1회).
+ */
+@Service
+class SurveyService(
+    private val fld: FldJdbc,
+    private val access: FldAccess,
+    private val fac: FacQueryApi,
+    private val outbox: OutboxPublisher,
+    private val actor: CurrentActor,
+    private val clock: Clock,
+) {
+
+    @JvmRecord
+    data class CreateRound(
+        val projectId: UUID?, val buildingId: UUID?, val roundNo: Int?, val surveyType: String?, val evidenceMode: Boolean?,
+        val startedOn: LocalDate?,
+    )
+
+    @JvmRecord
+    data class CreateZone(val zoneName: String?, val floorNodeId: UUID?, val sheetId: UUID?, val zoneGeomNorm: JsonNode?, val assigneeId: UUID?)
+
+    // ------------------------------------------------------------------ 회차 · 구역
+
+    @Transactional
+    fun createRound(c: CreateRound): Map<String, Any?> {
+        access.requireProject("fld:round:create", c.projectId)
+        if (c.surveyType == null || !SURVEY_TYPES.contains(c.surveyType)) {
+            throw DomainException(FldErrors.INVALID, "surveyType 은 $SURVEY_TYPES 중 하나")
+        }
+        val building = fac.building(c.buildingId)
+            .orElseThrow { DomainException(FldErrors.INVALID, "알 수 없는 시설물(fac.building): " + c.buildingId) }
+        if ("MERGED" == building.status) {
+            throw DomainException(FldErrors.INVALID, "병합된 시설물입니다 — 정본 " + building.mergedIntoId)
+        }
+        val roundNo: Int = c.roundNo ?: fld.jdbc().queryForObject(
+            "SELECT coalesce(max(round_no), 0) + 1 FROM fld.survey_round WHERE project_id = ?", Int::class.javaObjectType,
+            c.projectId)!!
+        val id = UuidV7.next()
+        try {
+            fld.jdbc().update(
+                """
+                INSERT INTO fld.survey_round(id, project_id, building_id, round_no, survey_type, evidence_mode,
+                                             started_on, created_at, created_by)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """.trimIndent(), id, c.projectId, c.buildingId, roundNo, c.surveyType,
+                true == c.evidenceMode, if (c.startedOn == null) null else Date.valueOf(c.startedOn),
+                Timestamp.from(clock.instant()), actor.actorIdOrSystem(),
+            )
+        } catch (e: DuplicateKeyException) {
+            throw DomainException(FldErrors.ROUND_EXISTS, "같은 프로젝트에 회차 번호 $roundNo 가 이미 있습니다")
+        }
+        return roundView(id)
+    }
+
+    @Transactional
+    fun addZone(roundId: UUID, z: CreateZone): Map<String, Any?> {
+        val r = fld.round(roundId)
+        access.requireProject("fld:zone:assign", r.projectId)
+        if (z.zoneName == null || z.zoneName.isBlankJava() || z.assigneeId == null) {
+            throw DomainException(FldErrors.INVALID, "zoneName · assigneeId 필수")
+        }
+        if (z.floorNodeId != null) {
+            val node = fac.locationNode(z.floorNodeId)
+            if (node.isEmpty || node.get().buildingId != r.buildingId || node.get().deleted) {
+                throw DomainException(FldErrors.INVALID, "회차 건물의 위치 노드가 아닙니다: " + z.floorNodeId)
+            }
+        }
+        if ("COMPLETED" == r.status) {
+            throw DomainException(FldErrors.IMMUTABLE, "완료된 회차에는 구역을 추가할 수 없습니다")
+        }
+        val id = UuidV7.next()
+        try {
+            fld.jdbc().update(
+                """
+                INSERT INTO fld.zone_assignment(id, round_id, zone_name, floor_node_id, sheet_id, zone_geom_norm,
+                                                assignee_id)
+                VALUES (?, ?, ?, ?, ?, ?::jsonb, ?)
+                """.trimIndent(), id, roundId, z.zoneName.trimJava(), z.floorNodeId, z.sheetId,
+                if (z.zoneGeomNorm == null) null else fld.json(z.zoneGeomNorm), z.assigneeId,
+            )
+        } catch (e: DuplicateKeyException) {
+            throw DomainException(FldErrors.INVALID, "같은 회차에 같은 구역 이름이 있습니다: " + z.zoneName)
+        }
+        return zoneView(fld.zone(id))
+    }
+
+    fun round(roundId: UUID): Map<String, Any?> {
+        val r = fld.round(roundId)
+        access.requireProject("fld:round:read", r.projectId)
+        return roundView(roundId)
+    }
+
+    /** 웹 관리 화면: 프로젝트의 회차 목록(최신 회차 먼저) — 단건과 같은 범위 검사 */
+    @Transactional(readOnly = true)
+    fun rounds(projectId: UUID): List<Map<String, Any?>> {
+        access.requireProject("fld:round:read", projectId)
+        return fld.jdbc().queryForList("SELECT id FROM fld.survey_round WHERE project_id = ? ORDER BY round_no DESC",
+            UUID::class.java, projectId).map { roundView(it) }
+    }
+
+    /** 웹 관리 화면: 회차 사진의 검증 상태(기기 해시 · 서버 해시 · 거부 사유) */
+    @Transactional(readOnly = true)
+    fun photos(roundId: UUID): List<Map<String, Any?>> {
+        val r = fld.round(roundId)
+        access.requireProject("fld:round:read", r.projectId)
+        return fld.jdbc().queryForList(
+            """
+            SELECT p.id, p.defect_id, d.code AS defect_code, p.kind, p.upload_state, p.device_sha256,
+                   p.server_sha256, p.attachment_id, p.reject_reason, p.reject_count, p.size_bytes, p.taken_at,
+                   p.verified_at, p.invalidated, p.created_at
+              FROM fld.photo p LEFT JOIN fld.defect_current d ON d.id = p.defect_id
+             WHERE p.round_id = ? ORDER BY p.created_at, p.id
+            """.trimIndent(), roundId,
+        ).map { row ->
+            val m = LinkedHashMap<String, Any?>()
+            m["photoId"] = row["id"]
+            m["defectId"] = row["defect_id"]
+            m["defectCode"] = row["defect_code"]
+            m["kind"] = row["kind"]
+            m["uploadState"] = row["upload_state"]
+            m["deviceSha256"] = row["device_sha256"]
+            m["serverSha256"] = row["server_sha256"]
+            m["attachmentId"] = row["attachment_id"]
+            m["rejectReason"] = row["reject_reason"]
+            m["rejectCount"] = row["reject_count"]
+            m["sizeBytes"] = row["size_bytes"]
+            m["takenAt"] = str(row["taken_at"])
+            m["verifiedAt"] = str(row["verified_at"])
+            m["invalidated"] = row["invalidated"]
+            m
+        }
+    }
+
+    private fun roundView(id: UUID?): Map<String, Any?> {
+        val r = fld.round(id)
+        val m = LinkedHashMap<String, Any?>()
+        m["id"] = r.id
+        m["projectId"] = r.projectId
+        m["buildingId"] = r.buildingId
+        m["roundNo"] = r.roundNo
+        m["surveyType"] = r.surveyType
+        m["evidenceMode"] = r.evidenceMode
+        m["status"] = r.status
+        m["completedAt"] = r.completedAt
+        m["lastSeq"] = fld.maxSeq(id)
+        m["zones"] = fld.zones(id).map { zoneView(it) }
+        return m
+    }
+
+    private fun zoneView(z: Zone): MutableMap<String, Any?> {
+        val m = LinkedHashMap<String, Any?>()
+        m["id"] = z.id
+        m["roundId"] = z.roundId
+        m["zoneName"] = z.name
+        m["assigneeId"] = z.assigneeId
+        m["floorNodeId"] = z.floorNodeId
+        m["status"] = z.status
+        m["defectCount"] = fld.jdbc().queryForObject(
+            "SELECT count(*) FROM fld.defect_current WHERE zone_id = ? AND status <> 'REMOVED'", Int::class.javaObjectType, z.id)
+        return m
+    }
+
+    // ------------------------------------------------------------------ 구역 잠금 (FR-FLD-019, TC-FLD-011)
+
+    /** GET /zones/{id}/lock-check — 회차 프로젝트 범위 확인 후 잠금 검증 사유(SEC-2026-10-19: 범위 검사 누락 수정) */
+    @Transactional(readOnly = true)
+    fun lockCheck(zoneId: UUID): List<Map<String, Any?>> {
+        val z = fld.zone(zoneId)
+        access.requireProject("fld:zone:lock", fld.round(z.roundId).projectId)
+        return lockIssues(zoneId)
+    }
+
+    /** 잠금 검증 사유(모두 모아 한 번에): 필수값 누락(DRAFT) · 미해결 충돌 · 미결 AI 제안 · 사진 미검증(REJECTED) */
+    fun lockIssues(zoneId: UUID?): List<Map<String, Any?>> {
+        val issues = ArrayList<Map<String, Any?>>()
+        fld.jdbc().queryForList(
+            """
+            SELECT id, code, type_code FROM fld.defect_current WHERE zone_id = ? AND status = 'DRAFT' ORDER BY code
+            """.trimIndent(),
+            zoneId,
+        ).forEach { d ->
+            issues.add(issue("REQUIRED_MISSING", d["id"], d["code"] as String?,
+                "필수 측정값 누락(FR-FLD-005) — 유형 " + d["type_code"]))
+        }
+        fld.jdbc().queryForList(
+            """
+            SELECT c.id, c.defect_id, c.field, d.code FROM fld.sync_conflict c
+              LEFT JOIN fld.defect_current d ON d.id = c.defect_id
+             WHERE c.zone_id = ? AND c.status = 'OPEN' ORDER BY c.created_at
+            """.trimIndent(), zoneId,
+        ).forEach { c ->
+            val i = issue("OPEN_CONFLICT", c["defect_id"], c["code"] as String?,
+                "미해결 동기화 충돌(FR-FLD-016): " + c["field"])
+            i["conflictId"] = c["id"]
+            issues.add(i)
+        }
+        fld.jdbc().queryForList(
+            """
+            SELECT id, code FROM fld.defect_current WHERE zone_id = ? AND status = 'AI_SUGGESTED' ORDER BY code
+            """.trimIndent(),
+            zoneId,
+        ).forEach { d ->
+            issues.add(issue("AI_SUGGESTION_PENDING", d["id"], d["code"] as String?, "AI 제안 미결정(BR-FLD-004)"))
+        }
+        fld.jdbc().queryForList(
+            """
+            SELECT p.id, d.id AS defect_id, d.code FROM fld.photo p JOIN fld.defect_current d ON d.id = p.defect_id
+             WHERE d.zone_id = ? AND d.status <> 'REMOVED' AND p.upload_state = 'REJECTED' ORDER BY d.code
+            """.trimIndent(), zoneId,
+        ).forEach { p ->
+            val i = issue("PHOTO_REJECTED", p["defect_id"], p["code"] as String?,
+                "해시 불일치로 거부된 사진 재업로드 필요(BR-FLD-002)")
+            i["photoId"] = p["id"]
+            issues.add(i)
+        }
+        return issues
+    }
+
+    @Transactional
+    fun lock(zoneId: UUID): Map<String, Any?> {
+        val z = lockedRow(zoneId)
+        val r = fld.round(z.roundId)
+        access.requireProject("fld:zone:lock", r.projectId)
+        if (z.locked()) {
+            return zoneView(z)   // 멱등
+        }
+        fld.jdbc().queryForObject("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", Any::class.java,
+            "fld.round:" + r.id)
+        val issues = lockIssues(zoneId)
+        if (!issues.isEmpty()) {
+            throw DomainException(FldErrors.ZONE_NOT_READY, "구역 잠금 조건 미충족 " + issues.size + "건")
+                .with("reason", "FLD_ZONE_NOT_READY").with("issues", issues)
+        }
+        val now = clock.instant()
+        val me: UUID = actor.actorIdOrSystem()
+        fld.jdbc().update("UPDATE fld.zone_assignment SET status = 'LOCKED', locked_at = ?, locked_by = ?, " +
+            "version = version + 1 WHERE id = ?", Timestamp.from(now), me, zoneId)
+        fld.jdbc().update("INSERT INTO fld.zone_lock_audit(id, zone_id, action, actor_id, at) VALUES (?, ?, 'LOCK', ?, ?)",
+            UuidV7.next(), zoneId, me, Timestamp.from(now))
+        val verified = systemEvents(r, z, "DefectVerified", null, me, now)
+        outbox.publish(FldEvents.ZoneLocked(zoneId, r.id, r.projectId, z.name, verified))
+        completeIfAllLocked(r, now)
+        return zoneView(fld.zone(zoneId))
+    }
+
+    @Transactional
+    fun unlock(zoneId: UUID, reason: String?): Map<String, Any?> {
+        val z = lockedRow(zoneId)
+        val r = fld.round(z.roundId)
+        access.requireProject("fld:zone:lock", r.projectId)
+        if (reason == null || reason.trimJava().length < 5) {
+            throw DomainException(FldErrors.INVALID, "잠금 해제 사유(5자 이상) 필수(BR-FLD-009)")
+        }
+        if (!z.locked()) {
+            throw DomainException(FldErrors.INVALID, "잠긴 구역이 아닙니다")
+        }
+        val now = clock.instant()
+        val me: UUID = actor.actorIdOrSystem()
+        fld.jdbc().update("UPDATE fld.zone_assignment SET status = 'IN_PROGRESS', locked_at = NULL, locked_by = NULL, " +
+            "version = version + 1 WHERE id = ?", zoneId)
+        fld.jdbc().update("INSERT INTO fld.zone_lock_audit(id, zone_id, action, reason, actor_id, at) " +
+            "VALUES (?, ?, 'UNLOCK', ?, ?, ?)", UuidV7.next(), zoneId, reason.trimJava(), me, Timestamp.from(now))
+        systemEvents(r, z, "DefectUnverified", reason.trimJava(), me, now)
+        return zoneView(fld.zone(zoneId))
+    }
+
+    private fun lockedRow(zoneId: UUID): Zone {
+        fld.one("구역", "SELECT id FROM fld.zone_assignment WHERE id = ? FOR UPDATE", zoneId)
+        return fld.zone(zoneId)
+    }
+
+    /** 구역 결함(삭제 제외) 전체에 서버 이벤트(검수 · 검수 해제) — 결정적 opId(구역 · 결함 · 잠금 시각) */
+    private fun systemEvents(r: Round, z: Zone, type: String, reason: String?, me: UUID, now: Instant): Int {
+        val defects: List<UUID> = fld.jdbc().queryForList(
+            "SELECT id FROM fld.defect_current WHERE zone_id = ? AND status <> 'REMOVED' ORDER BY code", UUID::class.java,
+            z.id)
+        for (d in defects) {
+            val s = DefectState.replay(d, fld.events(d))
+            val floor = s.fieldHlc("verified")
+            val hlc: Hlc = if (floor == null || Hlc.compare(floor, Hlc(now.toEpochMilli(), 0, SyncService.SERVER_NODE).pack()) < 0)
+                Hlc(now.toEpochMilli(), 0, SyncService.SERVER_NODE)
+            else Hlc.parse(floor).successor(now.toEpochMilli(), SyncService.SERVER_NODE)
+            val payload = fld.om().createObjectNode().put("zoneId", z.id.toString())
+            if (reason != null) {
+                payload.put("reason", reason)
+            }
+            val opId = UUID.nameUUIDFromBytes((type + ":" + d + ":" + now.toEpochMilli() + ":" + s.version())
+                .toByteArray(StandardCharsets.UTF_8))
+            val seq = fld.appendEvent(opId, d, r.id, z.id, type, payload, hlc.pack(), SyncService.SERVER_DEVICE, me,
+                false, now)
+            s.apply(StoredEvent(seq, opId, d, r.id, z.id, type, payload, hlc.pack(), SyncService.SERVER_DEVICE,
+                me, false, now))
+            fld.upsertProjection(s)
+        }
+        if (!defects.isEmpty()) {
+            outbox.publish(FldEvents.DefectChanged(r.id, r.projectId, defects, -1, fld.maxSeq(r.id),
+                defects.size))
+        }
+        return defects.size
+    }
+
+    /** 모든 구역이 잠기면 회차 완료 + fld.survey.completed 1회(completed_at 이 NULL 일 때만 — 해제 · 재잠금에도 다시 안 냄) */
+    private fun completeIfAllLocked(r: Round, now: Instant) {
+        val open: Int? = fld.jdbc().queryForObject(
+            "SELECT count(*) FROM fld.zone_assignment WHERE round_id = ? AND status <> 'LOCKED'", Int::class.javaObjectType, r.id)
+        if (open == null || open > 0) {
+            return
+        }
+        val updated = fld.jdbc().update(
+            """
+            UPDATE fld.survey_round SET status = 'COMPLETED', completed_at = ?, ended_on = ?, version = version + 1
+             WHERE id = ? AND completed_at IS NULL
+            """.trimIndent(), Timestamp.from(now),
+            Date.valueOf(LocalDate.ofInstant(now, SEOUL)), r.id,
+        )
+        if (updated == 1) {
+            val zones = fld.zones(r.id).size
+            val defects: Int? = fld.jdbc().queryForObject(
+                "SELECT count(*) FROM fld.defect_current WHERE round_id = ? AND status <> 'REMOVED'", Int::class.javaObjectType,
+                r.id)
+            outbox.publish(FldEvents.SurveyCompleted(r.id, r.projectId, r.buildingId, r.roundNo,
+                r.surveyType, zones, defects ?: 0, fld.maxSeq(r.id),
+                LocalDate.ofInstant(now, SEOUL)))
+        }
+    }
+
+    // ------------------------------------------------------------------ 결함 조회 · 이력
+
+    fun defects(roundId: UUID, zoneId: UUID?): List<Map<String, Any?>> {
+        val r = fld.round(roundId)
+        access.requireProject("fld:defect:read", r.projectId)
+        return fld.jdbc().queryForList(
+            """
+            SELECT id FROM fld.defect_current WHERE round_id = ? AND (?::uuid IS NULL OR zone_id = ?) ORDER BY code
+            """.trimIndent(),
+            UUID::class.java, roundId, zoneId, zoneId,
+        ).map { defectView(it) }
+    }
+
+    fun defect(defectId: UUID): Map<String, Any?> {
+        val row = fld.defectRow(defectId)
+            .orElseThrow { DomainException(FldErrors.NOT_FOUND, "결함 없음: $defectId") }
+        access.requireProject("fld:defect:read", fld.round(row["round_id"] as UUID?).projectId)
+        return defectView(defectId)
+    }
+
+    internal fun defectView(id: UUID?): Map<String, Any?> {
+        val d = fld.defectRow(id).orElseThrow()
+        val m = LinkedHashMap<String, Any?>()
+        m["id"] = d["id"]
+        m["roundId"] = d["round_id"]
+        m["zoneId"] = d["zone_id"]
+        m["code"] = d["code"]
+        m["typeCode"] = d["type_code"]
+        m["subtypeCode"] = d["subtype_code"]
+        m["locationNodeId"] = d["location_node_id"]
+        m["geomNorm"] = fld.tree(d["geom_norm"].toString())
+        m["attrs"] = fld.tree(d["attrs"].toString())
+        m["measureMeta"] = fld.tree(d["measure_meta"].toString())
+        m["fieldHlc"] = fld.tree(d["field_hlc"].toString())
+        m["versionVector"] = fld.tree(d["version_vector"].toString())
+        m["photos"] = fld.tree(d["photos"].toString())
+        m["voiceMemos"] = fld.tree(d["voice_memos"].toString())
+        m["aiPending"] = d["ai_pending"]
+        m["status"] = d["status"]
+        m["removedReason"] = d["removed_reason"]
+        m["version"] = d["version"]
+        m["lastSeq"] = d["last_seq"]
+        m["updatedAt"] = FldJdbc.inst(d["updated_at"])
+        m["provisionalMeasurements"] = fld.jdbc().queryForList(
+            """
+            SELECT id, item, value, unit, method, equipment_id AS "equipmentId", calibration_reason AS "reason"
+              FROM fld.measurement WHERE defect_id = ? AND provisional ORDER BY seq
+            """.trimIndent(), id,
+        )
+        return m
+    }
+
+    /** FR-FLD-020: 이벤트 이력 + asOf(서버 수신 시각) 기준 상태 재현 */
+    fun history(defectId: UUID, asOf: Instant?): Map<String, Any?> {
+        val all = fld.events(defectId)
+        if (all.isEmpty()) {
+            throw DomainException(FldErrors.NOT_FOUND, "결함 없음: $defectId")
+        }
+        access.requireProject("fld:defect:read", fld.round(all[0].roundId).projectId)
+        val events = if (asOf == null) all else fld.eventsAsOf(defectId, asOf)
+        val s = DefectState.replay(defectId, events)
+        val m = LinkedHashMap<String, Any?>()
+        m["defectId"] = defectId
+        m["asOf"] = asOf
+        m["events"] = events.map { SyncService.eventView(it) }
+        val state = LinkedHashMap<String, Any?>()
+        state["exists"] = s.created()
+        if (s.created()) {
+            state["code"] = s.code()
+            state["typeCode"] = s.typeCode()
+            state["attrs"] = s.attrs()
+            state["geomNorm"] = s.geomNorm()
+            state["locationNodeId"] = s.locationNodeId()
+            state["photos"] = s.attachedPhotos()
+            state["status"] = s.status()
+            state["version"] = s.version()
+        }
+        m["state"] = state
+        return m
+    }
+
+    // ------------------------------------------------------------------ 재구축 (NFR-FLD-07, TC-FLD-013)
+
+    /** 회차 프로젝션 덤프 해시(정렬 · 내용 열만) — 재구축 전후 비교 */
+    fun projectionHash(roundId: UUID): String {
+        val rows: List<String> = fld.jdbc().queryForList(
+            """
+            SELECT concat_ws('|', id, zone_id, code, location_node_id, sheet_id, sheet_version, type_code, subtype_code,
+                             geom_norm::text, attrs::text, measure_meta::text, field_hlc::text, version_vector::text,
+                             photos::text, voice_memos::text, ai_pending, status, removed_reason, version, last_seq,
+                             created_by, created_device, updated_at)
+              FROM fld.defect_current WHERE round_id = ? ORDER BY id
+            """.trimIndent(), String::class.java, roundId,
+        )
+        return Hashing.sha256Hex(rows.joinToString("\n"))
+    }
+
+    @Transactional
+    fun rebuild(roundId: UUID): Map<String, Any?> {
+        val r = fld.round(roundId)
+        fld.jdbc().queryForObject("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", Any::class.java,
+            "fld.round:" + r.id)
+        val before = projectionHash(roundId)
+        val deleted = fld.jdbc().update("DELETE FROM fld.defect_current WHERE round_id = ?", roundId)
+        val byDefect = LinkedHashMap<UUID?, MutableList<StoredEvent>>()
+        for (e in fld.roundEvents(roundId)) {
+            byDefect.computeIfAbsent(e.defectId) { ArrayList() }.add(e)
+        }
+        byDefect.forEach { (id, ev) -> fld.upsertProjection(DefectState.replay(id, ev)) }
+        val m = LinkedHashMap<String, Any?>()
+        m["roundId"] = roundId
+        m["deleted"] = deleted
+        m["rebuilt"] = byDefect.size
+        m["events"] = byDefect.values.sumOf { it.size }
+        m["hashBefore"] = before
+        m["hashAfter"] = projectionHash(roundId)
+        return m
+    }
+
+    companion object {
+        private val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
+
+        @JvmField
+        internal val SURVEY_TYPES: Set<String> = setOf("REGULAR", "PRECISE_INSPECTION", "PRECISE_DIAGNOSIS", "ADJACENT_PRE",
+            "ADJACENT_POST", "DEMOLITION")
+
+        private fun str(ts: Any?): String? =
+            if (ts is Timestamp) ts.toInstant().toString() else ts?.toString()
+
+        private fun issue(kind: String, defectId: Any?, code: String?, message: String): MutableMap<String, Any?> {
+            val m = LinkedHashMap<String, Any?>()
+            m["kind"] = kind
+            m["defectId"] = defectId
+            m["defectCode"] = code
+            m["message"] = message
+            return m
+        }
+    }
+}

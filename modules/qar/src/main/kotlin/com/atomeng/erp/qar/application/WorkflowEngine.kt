@@ -154,7 +154,7 @@ class WorkflowEngine(
                 return cached
             }
             // Java 와 같이 orElse 인자(info())는 먼저 평가된다
-            val loaded: RevisionInfo = sup.rpt().currentRevision(QarJdbc.uuid(review, "report_id")).orElse(info())
+            val loaded: RevisionInfo = sup.currentRevision(QarJdbc.uuid(review, "report_id")).orElse(info())
             currentCache = loaded
             return loaded
         }
@@ -267,8 +267,9 @@ class WorkflowEngine(
             }
             Guard.REVISION_CHANGED -> {
                 val cur = c.current()
-                val changed = !cur.revisionId.equals(QarJdbc.uuid(c.round, "revision_id")) ||
-                    !cur.contentHash.equals(QarJdbc.str(c.round, "content_hash"))
+                // Java 판 cur.revisionId().equals(..) · cur.contentHash().equals(..) — null 이면 NPE. 같은 동작으로 !!
+                val changed = !cur.revisionId!!.equals(QarJdbc.uuid(c.round, "revision_id")) ||
+                    !cur.contentHash!!.equals(QarJdbc.str(c.round, "content_hash"))
                 if (changed) {
                     Optional.empty()
                 } else {

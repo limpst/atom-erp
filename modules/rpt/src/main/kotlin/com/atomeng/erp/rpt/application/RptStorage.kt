@@ -30,7 +30,7 @@ class RptStorage(private val storage: ObjectStorage) {
 
     fun get(bucket: String, key: String?): ByteArray {
         try {
-            storage.get(bucket, key).use { input -> return input.readAllBytes() }
+            storage.get(bucket, key!!).use { input -> return input.readAllBytes() }
         } catch (e: IOException) {
             throw UncheckedIOException(e)
         }

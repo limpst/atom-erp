@@ -73,7 +73,7 @@ class AnchorResolver private constructor() {
             }
             val quote = old["quote"].toString()
             if (same != null) {
-                val text: String = same.text
+                val text: String = same.text!!   // Java 판 same.text().indexOf(..) 역참조 — null 이면 같은 NPE
                 val i = text.indexOf(quote)
                 if (i >= 0) {
                     val moved = i != intOf(old["start"])
@@ -89,7 +89,7 @@ class AnchorResolver private constructor() {
                     continue
                 }
                 for (b in s.blocks) {
-                    val i = b.text.indexOf(quote)
+                    val i = b.text!!.indexOf(quote)   // Java 판도 역참조(NPE 같음)
                     if (i >= 0) {
                         return Remap(Status.REMAPPED, at(base, b, i, i + quote.length))
                     }
@@ -111,7 +111,7 @@ class AnchorResolver private constructor() {
             a["sectionKey"] = b.sectionKey
             a["start"] = start
             a["end"] = end
-            a["quote"] = b.text.substring(start, end)
+            a["quote"] = b.text!!.substring(start, end)   // Java 판도 역참조(NPE 같음)
             return a
         }
 

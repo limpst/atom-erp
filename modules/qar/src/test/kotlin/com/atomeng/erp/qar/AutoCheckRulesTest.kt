@@ -163,8 +163,10 @@ internal class AutoCheckRulesTest {
             Fixtures.block(UUID.randomUUID(), "ch8.ai", 1, "PARAGRAPH", "AI 가 쓴 문장", false, "AI", listOf())))
         secs.add(ai)
         val drawingsWrong = listOf(RptRevisionQuery.DrawingSheet("B01", "1F", 3))
-        val bad = RevisionContent(RptRevisionQuery.RevisionInfo(c.revision.revisionId,
-            c.revision.reportId, c.revision.projectId, c.revision.facilityId, "RT_PRC", 1, "IN_REVIEW", 1,
+        // Java 판 c.revision().revisionId() 역참조 — revision 이 null 이면 같은 NPE
+        val rev = c.revision!!
+        val bad = RevisionContent(RptRevisionQuery.RevisionInfo(rev.revisionId,
+            rev.reportId, rev.projectId, rev.facilityId, "RT_PRC", 1, "IN_REVIEW", 1,
             "c".repeat(64), "p".repeat(64), true, AS_OF.plusDays(3)), c.facilityName, secs, c.grade,
             c.memberGroups, c.defects, drawingsWrong)
         rs = run(bad, ExternalEvidence.NONE)

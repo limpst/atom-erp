@@ -151,8 +151,9 @@ class AutoCheckRules private constructor() {
                 return out
             }
             val t = table.get()
-            val cols: List<String> = t.columns
-            if (cols.size < 7 || !cols[5].contains("(m)") || !(cols[6].contains("(m²)") || cols[6].contains("(㎡)"))) {
+            // rpt Block.columns 원소는 nullable. Java 판 cols.get(i).contains(..) 는 null 이면 NPE → 같은 자리에서 !!
+            val cols: List<String?> = t.columns
+            if (cols.size < 7 || !cols[5]!!.contains("(m)") || !(cols[6]!!.contains("(m²)") || cols[6]!!.contains("(㎡)"))) {
                 out.add(Finding.of(ctx.blockAnchor(t), null, "길이(m) · 면적(m²)", cols.joinToString(","),
                     "물량표 단위 열이 일관되지 않습니다"))
             }
@@ -244,9 +245,11 @@ class AutoCheckRules private constructor() {
                     "최종 등급이 확정되지 않았습니다"))
                 return out
             }
-            if (!g.finalGrade.equals(g.computedGrade)) {
+            // Java 판 g.finalGrade().equals(..) — null 이면 NPE(규칙 오류) → 같은 동작으로 !!
+            if (!g.finalGrade!!.equals(g.computedGrade)) {
                 val min = params.integer("minReasonChars", 100)
-                val reason = if (g.overrideReason == null) "" else g.overrideReason.jstrip()
+                val overrideReason = g.overrideReason   // 다른 모듈 property 라 smart cast 불가 → 지역 변수(같은 판정)
+                val reason = if (overrideReason == null) "" else overrideReason.jstrip()
                 if (reason.codePointCount(0, reason.length) < min || g.overrideEvidence.isEmpty()) {
                     out.add(Finding.of(anchor, mapOf("kind" to "grade", "field" to "overrideReason"),
                         "사유 " + min + "자 이상 + 근거 결함 1건 이상", reason.length.toString() + "자 · 근거 " +
@@ -272,10 +275,12 @@ class AutoCheckRules private constructor() {
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val h = ctx.evidence.gradeHistory ?: return listOf(Finding.unconnected("FAC 등급 이력"))
             val g: Grade? = ctx.content.grade
-            if (g == null || g.finalGrade == null || h.previousGrade == null) {
+            // finalGrade 는 다른 모듈 property 라 smart cast 불가 → 지역 변수로 같은 null 판정
+            val finalGrade = g?.finalGrade
+            if (g == null || finalGrade == null || h.previousGrade == null) {
                 return listOf()
             }
-            if (g.finalGrade < h.previousGrade && h.repairsSince == 0) {
+            if (finalGrade < h.previousGrade && h.repairsSince == 0) {
                 return listOf(Finding.of(ctx.sectionAnchor("ch6.condition"), mapOf("kind" to "fac",
                     "field" to "gradeHistory"), "보수보강 이력 1건 이상", "0건",
                     "직전 회차(%s, %s) 대비 등급이 %s 로 개선되었으나 보수보강 이력이 없습니다".format(h.previousGrade,
@@ -319,7 +324,8 @@ class AutoCheckRules private constructor() {
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val photos: List<Photo> = ctx.evidence.photos ?: return listOf(Finding.unconnected("FLD 사진 EXIF"))
             val out = ArrayList<Finding>()
-            val insp: LocalDate = ctx.content.revision.inspectionDate
+            // Java 판 ctx.content().revision().inspectionDate() 를 바로 역참조 — null 이면 같은 NPE
+            val insp: LocalDate = ctx.content.revision!!.inspectionDate!!
             val from = insp.minusDays(params.integer("maxSurveyDays", 90).toLong())
             val bySha = LinkedHashMap<String, MutableSet<String?>>()
             for (ph in photos) {
@@ -389,7 +395,7 @@ class AutoCheckRules private constructor() {
             val out = ArrayList<Finding>()
             for (key in params.strings("requiredSections")) {
                 val s = ctx.section(key)
-                if (s.isEmpty || s.get().blocks.all { b -> b.text == null || b.text.jblank() }) {
+                if (s.isEmpty || s.get().blocks.all { b -> b.text.let { t -> t == null || t.jblank() } }) {
                     out.add(Finding.of(ctx.sectionAnchor(key), mapOf("kind" to "manifest", "section" to key), "필수 섹션",
                         if (s.isEmpty) "없음" else "비어 있음", "필수 목차가 없거나 비어 있습니다: " + key))
                 }
@@ -506,7 +512,8 @@ class AutoCheckRules private constructor() {
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val out = ArrayList<Finding>()
-            val insp: LocalDate = ctx.content.revision.inspectionDate
+            // Java 판 ctx.content().revision().inspectionDate() 를 바로 역참조 — null 이면 같은 NPE
+            val insp: LocalDate = ctx.content.revision!!.inspectionDate!!
             if (insp.isAfter(ctx.asOf)) {
                 out.add(Finding.of(ctx.sectionAnchor("ch1.overview"), mapOf("kind" to "report", "field" to "inspectionDate"),
                     "점검일 ≤ 제출일(" + ctx.asOf + ")", insp.toString(), "점검일이 보고서 제출일보다 늦습니다"))

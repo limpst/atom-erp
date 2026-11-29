@@ -21,11 +21,11 @@ class DevAipWorker : AipWorkerPort {
         return online
     }
 
-    override fun post(path: String, body: JsonNode, timeout: Duration): AipWorkerPort.Response {
+    override fun post(path: String, body: JsonNode?, timeout: Duration): AipWorkerPort.Response {
         if (!online || !SERVED.contains(path)) {
             throw AipDisabledException("DISABLED: dev 워커 대역 — $path")
         }
-        return AipWorkerPort.Response(200, AipSamples.reply(path, body), 7)
+        return AipWorkerPort.Response(200, AipSamples.reply(path, body!!), 7)   // 워커 요청 본문은 항상 있다(Java 판도 역참조)
     }
 
     /** ErpServerApplication 에 함께 등록하는 설정 — 기본 워커 bean 보다 우선(@Primary) */

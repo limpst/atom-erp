@@ -34,7 +34,7 @@ class AnchorService(private val sup: ReviewSupport) {
         if (ifNoneMatch != null && (ifNoneMatch == etag || ifNoneMatch == "W/$etag")) {
             return Result(etag, true, null)
         }
-        val set: Optional<AnchorSet> = sup.rpt().anchors(revisionId)
+        val set: Optional<AnchorSet> = sup.anchors(revisionId)
         val body = LinkedHashMap<String, Any?>()
         body["roundId"] = roundId
         body["revisionId"] = revisionId

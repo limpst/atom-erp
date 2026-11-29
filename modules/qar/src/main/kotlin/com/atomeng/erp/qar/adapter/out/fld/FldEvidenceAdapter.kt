@@ -21,7 +21,9 @@ class FldEvidenceAdapter(private val fld: FldSurveyQuery) : QarEvidencePort {
     override fun evidence(q: Query): ExternalEvidence {
         val photos: List<Photo>? = if (q.projectId == null) null else fld.latestRound(q.projectId, q.facilityId)
             .map<List<Photo>> { r ->
-                fld.verifiedPhotos(r.roundId)
+                // Java 판은 roundId 가 null 이면 verifiedPhotos(null) → SQL 행 없음 → 빈 목록. 같은 결과로 분기
+                val roundId = r.roundId
+                (if (roundId == null) listOf() else fld.verifiedPhotos(roundId))
                     .filter { p -> p.defectCode != null }
                     .map { p -> Photo(p.photoId.toString(), p.defectCode, p.takenOn, p.sha256) }
             }

@@ -6,6 +6,7 @@ import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.qar.adapter.out.persistence.QarJdbc
 import com.atomeng.erp.qar.domain.QarCodes
 import com.atomeng.erp.rpt.api.RptRevisionQuery
+import com.atomeng.erp.rpt.api.RptRevisionQuery.AnchorSet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionContent
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionInfo
 import java.time.Clock
@@ -13,6 +14,7 @@ import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.temporal.ChronoUnit
+import java.util.Optional
 import java.util.UUID
 import org.springframework.stereotype.Component
 import org.springframework.transaction.PlatformTransactionManager
@@ -72,18 +74,32 @@ class ReviewSupport(
     fun reviewOfRound(round: Map<String, Any?>, permission: String): Map<String, Any?> =
         reviewFor(QarJdbc.uuid(round, "review_id"), permission, false)
 
-    fun revision(revisionId: UUID?): RevisionInfo = rpt.revision(revisionId).orElseThrow {
-        DomainException(QarCodes.NOT_FOUND, "RPT 리비전 없음: $revisionId")
-    }
+    // rpt API(Kotlin)는 id 를 non-null 로 받는다. Java 판은 null id 를 그대로 넘겼고 rpt 는 SQL "= NULL" → 행 없음
+    // (Optional.empty · 빈 목록)이었다. 아래 도우미가 그 결과를 그대로 재현한다.
 
-    fun content(revisionId: UUID?): RevisionContent = rpt.content(revisionId).orElseThrow {
-        DomainException(QarCodes.NOT_FOUND, "RPT 리비전 없음: $revisionId")
-    }
+    fun revision(revisionId: UUID?): RevisionInfo =
+        (if (revisionId == null) Optional.empty() else rpt.revision(revisionId)).orElseThrow {
+            DomainException(QarCodes.NOT_FOUND, "RPT 리비전 없음: $revisionId")
+        }
 
-    /** 이 라운드 대상 리비전의 섹션 편집 이력자(자동 생성 실행자 포함) — BR-QAR-002 SoD */
-    fun sectionEditors(revisionId: UUID?): List<UUID> =
-        rpt.sectionEditors(revisionId).stream().flatMap { s -> s.editors.stream() }
-            .map { it.editorId }.distinct().toList()
+    fun content(revisionId: UUID?): RevisionContent =
+        (if (revisionId == null) Optional.empty() else rpt.content(revisionId)).orElseThrow {
+            DomainException(QarCodes.NOT_FOUND, "RPT 리비전 없음: $revisionId")
+        }
+
+    fun anchors(revisionId: UUID?): Optional<AnchorSet> =
+        if (revisionId == null) Optional.empty() else rpt.anchors(revisionId)
+
+    fun currentRevision(reportId: UUID?): Optional<RevisionInfo> =
+        if (reportId == null) Optional.empty() else rpt.currentRevision(reportId)
+
+    /**
+     * 이 라운드 대상 리비전의 섹션 편집 이력자(자동 생성 실행자 포함) — BR-QAR-002 SoD.
+     * rpt Editor.editorId 가 nullable 이라 원소도 nullable(Java 판 List<UUID> 도 null 원소를 그대로 담았다).
+     */
+    fun sectionEditors(revisionId: UUID?): List<UUID?> =
+        (if (revisionId == null) listOf() else rpt.sectionEditors(revisionId)).stream()
+            .flatMap { s -> s.editors.stream() }.map { it.editorId }.distinct().toList()
 
     /**
      * actor 가 이 보고서 작성에 참여한 역할(없으면 null) — 보안 검토 2026-10-19 QAR-01 · QAR-04b.
@@ -104,7 +120,8 @@ class ReviewSupport(
         if (sectionEditors(revisionId).contains(actor)) {
             return "SECTION_EDITOR"
         }
-        val who: RptRevisionQuery.Authorship? = rpt.authorship(revisionId).orElse(null)
+        val who: RptRevisionQuery.Authorship? =
+            (if (revisionId == null) Optional.empty() else rpt.authorship(revisionId)).orElse(null)
         if (who != null) {
             if (actor == who.reportCreatedBy || actor == who.revisionCreatedBy) {
                 return "AUTHOR"

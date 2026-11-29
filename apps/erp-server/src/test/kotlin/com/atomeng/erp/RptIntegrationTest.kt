@@ -407,7 +407,7 @@ class RptIntegrationTest : IntegrationTestBase() {
             assertThat(a.rects[0].w).isEqualByComparingTo("170")
         }
         val keys: MutableList<String> = ArrayList()
-        set.anchors.forEach { a -> keys.add(a.sectionKey) }
+        set.anchors.forEach { a -> keys.add(a.sectionKey!!) }
         assertThat(keys).startsWith("ch1.overview").contains("ch5.drawings").endsWith("ch7.opinion")
         val api = flow.call(get("/api/v1/rpt/revisions/" + rev + "/anchors"), pm, "PM", 200)
         assertThat(api.get("sha256").asText()).isEqualTo(set.sha256)

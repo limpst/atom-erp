@@ -58,7 +58,7 @@ class AutoCheckService(
                 INSERT INTO qar.autocheck_run(id, round_id, rule_set_id, rule_version, as_of, content_hash, blocking_count,
                                               warning_count, info_count, duration_ms, ran_by)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), runId, round["id"], set.id, set.version,
-            QarJdbc.d(asOf), content.revision.contentHash, counts[Severity.BLOCKING],
+            QarJdbc.d(asOf), content.revision!!.contentHash, counts[Severity.BLOCKING],   // Java 판도 revision() 역참조(NPE 같음)
             counts[Severity.WARNING], counts[Severity.INFO],
             ((System.nanoTime() - t0) / 1_000_000).toInt(), by)
         val nonInfo = HashMap<String, Int>()
@@ -80,9 +80,11 @@ class AutoCheckService(
     }
 
     internal fun context(review: Map<String, Any?>, content: RevisionContent, asOf: LocalDate): ReviewContext {
-        val participants = sup.sectionEditors(content.revision.revisionId)
+        // Java 판 content.revision().revisionId() 역참조 — revision 이 null 이면 같은 NPE
+        val rev = content.revision!!
+        val participants = sup.sectionEditors(rev.revisionId)
         val ev = evidence.evidence(QarEvidencePort.Query(QarJdbc.uuid(review, "project_id"),
-            content.revision.revisionId, content.revision.facilityId, participants, asOf))
+            rev.revisionId, rev.facilityId, participants, asOf))
         return ReviewContext(content, asOf, ev ?: ReviewContext.ExternalEvidence.NONE)
     }
 

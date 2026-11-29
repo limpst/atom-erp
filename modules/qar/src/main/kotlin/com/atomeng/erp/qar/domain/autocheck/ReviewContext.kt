@@ -59,9 +59,10 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
         fun key(): String = "$buildingCode/$floorCode/$memberType/$defectType"
     }
 
-    fun revisionId(): UUID? = content.revision.revisionId
+    // Java 판 content.revision().revisionId() · reportType() — revision 이 null 이면 같은 NPE
+    fun revisionId(): UUID? = content.revision!!.revisionId
 
-    fun reportType(): String? = content.revision.reportType
+    fun reportType(): String? = content.revision!!.reportType
 
     fun sections(): List<Section> = content.sections
 
@@ -71,10 +72,11 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
         return out
     }
 
-    fun block(blockId: UUID?): Optional<Block> = blocks().stream().filter { b -> b.blockId.equals(blockId) }.findFirst()
+    // Java 판 b.blockId().equals(..) · s.sectionKey().equals(..) — null 이면 NPE. 같은 동작으로 !!
+    fun block(blockId: UUID?): Optional<Block> = blocks().stream().filter { b -> b.blockId!!.equals(blockId) }.findFirst()
 
     fun section(key: String?): Optional<Section> =
-        content.sections.stream().filter { s -> s.sectionKey.equals(key) }.findFirst()
+        content.sections.stream().filter { s -> s.sectionKey!!.equals(key) }.findFirst()
 
     fun defects(): List<Defect> = content.defects
 
@@ -113,7 +115,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
         a["blockId"] = b.blockId
         a["start"] = start
         a["end"] = end
-        a["quote"] = b.text.substring(start, end)
+        a["quote"] = b.text!!.substring(start, end)   // Java 판도 역참조(NPE 같음)
         return a
     }
 

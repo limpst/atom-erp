@@ -16,7 +16,7 @@ interface QarEvidencePort {
         val projectId: UUID?,
         val revisionId: UUID?,
         val facilityId: UUID?,
-        val participants: List<UUID>?,
+        val participants: List<UUID?>?,   // rpt Editor.editorId 가 nullable(ReviewSupport.sectionEditors)
         val asOf: LocalDate?,
     )
 

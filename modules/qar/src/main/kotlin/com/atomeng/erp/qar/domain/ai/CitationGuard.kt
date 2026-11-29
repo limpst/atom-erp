@@ -44,7 +44,7 @@ class CitationGuard private constructor() {
      * @param facts           AI 요청에 실어 보낸 근거 데이터(JSON)
      */
     @JvmRecord
-    data class Context(val blockTexts: Map<UUID, String?>, val anchorBlockIds: Set<UUID>?, val facts: JsonNode?)
+    data class Context(val blockTexts: Map<UUID?, String?>, val anchorBlockIds: Set<UUID?>?, val facts: JsonNode?)
 
     companion object {
         @JvmField

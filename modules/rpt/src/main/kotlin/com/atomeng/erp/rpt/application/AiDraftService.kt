@@ -49,7 +49,7 @@ class AiDraftService(
         } catch (e: AipJobApi.AipUnavailableException) {
             throw DomainException(RptCodes.AI_DRAFT_UNAVAILABLE, "AI 소견 초안 사용 불가: " + e.message)
         }
-        val out = r.output
+        val out = r.output!!   // Java 판도 null 이면 out.path 에서 NPE
         val v = LinkedHashMap<String, Any?>()
         v["revisionId"] = revisionId
         v["jobId"] = r.jobId

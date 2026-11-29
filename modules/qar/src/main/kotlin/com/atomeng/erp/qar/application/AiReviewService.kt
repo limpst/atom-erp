@@ -182,22 +182,26 @@ class AiReviewService(
         for (s in content.sections) {
             val blocks = ArrayList<AtomAiCorePort.BlockIn>()
             for (b in s.blocks) {
-                if (b.text != null && !b.text.jblank()) {
-                    blocks.add(AtomAiCorePort.BlockIn(b.blockId, b.text))
+                val text = b.text   // 다른 모듈 property 라 smart cast 불가 → 지역 변수(같은 판정)
+                if (text != null && !text.jblank()) {
+                    blocks.add(AtomAiCorePort.BlockIn(b.blockId, text))
                 }
             }
             sections.add(AtomAiCorePort.SectionIn(s.sectionKey, blocks))
         }
-        return AtomAiCorePort.Request(QarJdbc.uuid(round, "id"), content.revision.reportType, "ko", sections,
+        // Java 판 content.revision().reportType() — revision 이 null 이면 같은 NPE
+        return AtomAiCorePort.Request(QarJdbc.uuid(round, "id"), content.revision!!.reportType, "ko", sections,
             facts(content), CHECKS)
     }
 
     private fun guardContext(content: RevisionContent, request: AtomAiCorePort.Request): CitationGuard.Context {
-        val texts = HashMap<UUID, String?>()
+        // Java 판 HashMap · HashSet 은 null 키(blockId)를 그대로 담았다 → 키 형을 nullable 로 넓힘(CitationGuard.Context 도)
+        val texts = HashMap<UUID?, String?>()
         content.sections.forEach { s -> s.blocks.forEach { b -> texts[b.blockId] = b.text } }
-        val anchors: Optional<AnchorSet> = sup.rpt().anchors(content.revision.revisionId)
-        val anchorIds: Set<UUID>? = anchors.map<Set<UUID>> { a ->
-            val ids = HashSet<UUID>()
+        // Java 판 content.revision().revisionId() — revision 이 null 이면 같은 NPE
+        val anchors: Optional<AnchorSet> = sup.anchors(content.revision!!.revisionId)
+        val anchorIds: Set<UUID?>? = anchors.map<Set<UUID?>> { a ->
+            val ids = HashSet<UUID?>()
             a.anchors.forEach { x -> ids.add(x.blockId) }
             ids
         }.orElse(null)

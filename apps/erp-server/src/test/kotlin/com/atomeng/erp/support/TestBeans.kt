@@ -213,10 +213,11 @@ class TestBeans {
             return enabled
         }
 
-        override fun post(path: String, body: JsonNode, timeout: Duration): AipWorkerPort.Response {
+        override fun post(path: String, body: JsonNode?, timeout: Duration): AipWorkerPort.Response {
             if (!enabled) {
                 throw AipJobApi.AipDisabledException("DISABLED: 시험 대역 비활성")
             }
+            val body = body!!   // 워커 요청 본문은 항상 있다(Java 판도 deepCopy 에서 역참조)
             requests.add(java.util.Map.entry(path, body.deepCopy<JsonNode>()))
             val fn = handlers.get(path)
             return AipWorkerPort.Response(200, if (fn != null) fn.apply(body) else AipSamples.reply(path, body), 5)

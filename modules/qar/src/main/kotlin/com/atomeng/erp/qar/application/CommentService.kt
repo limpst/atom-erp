@@ -84,7 +84,7 @@ class CommentService(private val sup: ReviewSupport) {
         }
         val type = `in`["type"].toString()
         val content: RevisionContent = sup.content(revisionId)
-        val anchors: Optional<AnchorSet> = sup.rpt().anchors(revisionId)
+        val anchors: Optional<AnchorSet> = sup.anchors(revisionId)
         val out = LinkedHashMap(`in`)
         out["revisionId"] = revisionId
         if ("SECTION" == type) {
@@ -108,10 +108,11 @@ class CommentService(private val sup: ReviewSupport) {
             fb["requested"] = `in`
             return fb
         }
-        if (anchors.get().anchors.none { a -> a.blockId.equals(block.blockId) }) {
+        // Java 판 a.blockId().equals(..) 는 null 이면 NPE — 같은 NPE 를 위해 !!
+        if (anchors.get().anchors.none { a -> a.blockId!! == block.blockId }) {
             throw DomainException(QarCodes.ANCHOR_INVALID, "anchors.json 에 없는 블록: " + block.blockId)
         }
-        anchors.get().anchors.firstOrNull { a -> a.blockId.equals(block.blockId) }
+        anchors.get().anchors.firstOrNull { a -> a.blockId!! == block.blockId }
             ?.let { a -> out.putIfAbsent("pdf", mapOf("page" to a.page)) }
         if ("TEXT_RANGE" == type) {
             return AnchorResolver.validateTextRange(out, block).orElseThrow {

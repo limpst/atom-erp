@@ -19,15 +19,15 @@ class FldUploadLimitsPolicyTest {
     @Test
     @DisplayName("FLD-02b: 확정 기본값 — 사진 50MB · 사용자당 열린 세션 20 · 세션 7일 · 첨부 50MB (코드 기본값 = application.yml)")
     fun defaultsAreFinal() {
-        val code: FldProperties.Upload = FldProperties(null, null, null).upload
-        assertThat(code.maxFileBytes).isEqualTo(MB50)
-        assertThat(code.maxOpenSessionsPerUser).isEqualTo(20)
-        assertThat(code.sessionTtl).isEqualTo(Duration.ofDays(7))
-        assertThat(code.maxChunkBytes).isEqualTo(5 * 1024 * 1024)
+        val code: FldProperties.Upload = FldProperties(null, null, null).upload()
+        assertThat(code.maxFileBytes()).isEqualTo(MB50)
+        assertThat(code.maxOpenSessionsPerUser()).isEqualTo(20)
+        assertThat(code.sessionTtl()).isEqualTo(Duration.ofDays(7))
+        assertThat(code.maxChunkBytes()).isEqualTo(5 * 1024 * 1024)
         assertThat(AttachmentService.DEFAULT_MAX_BYTES).isEqualTo(MB50)
 
         val yml = applicationYml()
-        val fromYml: FldProperties.Upload = yml.bind("atom.fld", FldProperties::class.java).get().upload
+        val fromYml: FldProperties.Upload = yml.bind("atom.fld", FldProperties::class.java).get().upload()
         assertThat(fromYml).isEqualTo(code)
         // Java Long.class(박싱 형) = javaObjectType
         assertThat(yml.bind("atom.attachment.max-bytes", Long::class.javaObjectType).get())
@@ -47,11 +47,11 @@ class FldUploadLimitsPolicyTest {
                 ),
             ),
         )
-        val u: FldProperties.Upload = b.bind("atom.fld", FldProperties::class.java).get().upload
-        assertThat(u.maxFileBytes).isEqualTo(100L * 1024 * 1024)
-        assertThat(u.maxOpenSessionsPerUser).isEqualTo(5)
-        assertThat(u.sessionTtl).isEqualTo(Duration.ofDays(3))
-        assertThat(u.maxChunkBytes).isEqualTo(FldProperties.Upload.DEFAULT_MAX_CHUNK_BYTES) // 지정 안 한 값은 기본
+        val u: FldProperties.Upload = b.bind("atom.fld", FldProperties::class.java).get().upload()
+        assertThat(u.maxFileBytes()).isEqualTo(100L * 1024 * 1024)
+        assertThat(u.maxOpenSessionsPerUser()).isEqualTo(5)
+        assertThat(u.sessionTtl()).isEqualTo(Duration.ofDays(3))
+        assertThat(u.maxChunkBytes()).isEqualTo(FldProperties.Upload.DEFAULT_MAX_CHUNK_BYTES) // 지정 안 한 값은 기본
         assertThat(b.bind("atom.attachment.max-bytes", Long::class.javaObjectType).get()).isEqualTo(10L * 1024 * 1024)
     }
 

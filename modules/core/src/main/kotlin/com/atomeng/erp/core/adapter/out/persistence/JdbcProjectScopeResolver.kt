@@ -15,7 +15,8 @@ import org.springframework.stereotype.Component
 @Component
 internal class JdbcProjectScopeResolver(private val jdbc: JdbcTemplate) : ProjectScopeResolver {
 
-    override fun isMember(employeeId: UUID, projectId: UUID, asOf: LocalDate): Boolean {
+    override fun isMember(employeeId: UUID?, projectId: UUID?, asOf: LocalDate?): Boolean {
+        if (employeeId == null || projectId == null || asOf == null) return false   // Java 판: SQL 행 없음 → false
         val exists = jdbc.queryForObject(
             """
             SELECT EXISTS (SELECT 1 FROM core.project_member
@@ -26,7 +27,8 @@ internal class JdbcProjectScopeResolver(private val jdbc: JdbcTemplate) : Projec
         return true == exists
     }
 
-    override fun clientOf(projectId: UUID): Optional<UUID> =
+    override fun clientOf(projectId: UUID?): Optional<UUID> =
+        if (projectId == null) Optional.empty() else   // Java 판: SQL 행 없음 → empty
         jdbc.query(
             "SELECT client_id FROM core.project WHERE id = ? AND deleted_at IS NULL",
             RowMapper { rs, _ -> rs.getObject(1, UUID::class.java) }, projectId,

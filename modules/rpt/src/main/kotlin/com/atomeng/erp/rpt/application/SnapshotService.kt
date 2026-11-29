@@ -75,7 +75,7 @@ class SnapshotService(
             val defects = ArrayList<Defect>()
             val skipped = ArrayList<String?>()
             val blds = doc0.buildings
-            for (d in ex.defects) {
+            for (d in ex.defects!!) {   // Java 판도 null 이면 NPE
                 val type = FLD_DEFECT_TYPES[d.typeCode]
                 if (type == null) {
                     skipped.add(d.code)

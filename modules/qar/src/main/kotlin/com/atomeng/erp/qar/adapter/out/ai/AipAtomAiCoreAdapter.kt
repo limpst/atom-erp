@@ -44,7 +44,8 @@ class AipAtomAiCoreAdapter(private val aip: AipJobApi, private val timeout: Dura
         } catch (e: AipJobApi.AipUnavailableException) {
             throw AiUnavailableException(e.message, e)   // DISABLED 접두어 유지 → 스킵 사유 DISABLED
         }
-        val out: JsonNode = r.output
+        // Java 판은 r.output() 을 바로 역참조(out.path) — null 이면 같은 NPE
+        val out: JsonNode = r.output!!
         val model = out.path("model").asText(r.model ?: "aip")
         return Response("aip:" + model + (if (r.modelVersion == null) "" else "@" + r.modelVersion) + "#job=" + r.jobId,
             VllmAtomAiCoreClient.findings(out.path("findings")))

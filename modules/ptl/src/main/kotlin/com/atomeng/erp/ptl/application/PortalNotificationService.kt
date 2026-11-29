@@ -261,7 +261,8 @@ class PortalNotificationService(
             Timestamp.from(clock.instant()))
     }
 
-    private fun ownerOf(buildingId: UUID): Optional<FacQueryApi.BuildingSummary> {
+    // fac 이벤트 buildingId 는 nullable. fac.building(UUID?) 가 null 을 받아 Java 판처럼 빈 결과(SQL 행 없음) → 알림 생략
+    private fun ownerOf(buildingId: UUID?): Optional<FacQueryApi.BuildingSummary> {
         val b = fac.building(buildingId).filter { x -> x.ownerClientId != null }
         if (b.isEmpty) {
             log.debug("PTL: 소유 고객사 없는 시설물 — 알림 생략 building={}", buildingId)

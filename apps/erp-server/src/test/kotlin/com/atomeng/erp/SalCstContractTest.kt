@@ -43,7 +43,7 @@ class SalCstContractTest {
         assertThat(SalEvents.ContractSigned.TYPE).isEqualTo(CstSubscriptionContracts.SalContractSigned.TYPE)
         assertThat(OM.readValue(OM.writeValueAsString(c), SalEvents.ContractSigned::class.java)).isEqualTo(ev)
         assertThat(c.estimateLines).hasSize(2)
-        assertThat(c.estimateLines[0].manDays).isEqualByComparingTo("7.50")
+        assertThat(c.estimateLines!![0].manDays).isEqualByComparingTo("7.50")
         assertThat(OM.readTree(json).fieldNames()).toIterable().containsExactlyInAnyOrder(
             "contractId", "projectId",
             "projectNo", "clientId", "facilityIds", "estimateId", "amount", "currency", "jointShare", "signedDate",

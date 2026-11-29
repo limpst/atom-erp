@@ -54,7 +54,7 @@ class TestBeans {
             failing.add(pilotId)
         }
 
-        override fun check(pilotId: UUID, mtowKg: BigDecimal, on: LocalDate): PilotQualificationPort.Result {
+        override fun check(pilotId: UUID?, mtowKg: BigDecimal?, on: LocalDate?): PilotQualificationPort.Result {
             if (failing.contains(pilotId)) {
                 throw IllegalStateException("synthetic HRQ outage")
             }
@@ -82,10 +82,10 @@ class TestBeans {
 
         // estimateId: sal.contract.estimate_id 는 NULL 허용 컬럼(ContractService.sign 이 그대로 넘긴다)
         override fun check(
-            contractId: UUID,
+            contractId: UUID?,
             estimateId: UUID?,
-            from: LocalDate,
-            to: LocalDate,
+            from: LocalDate?,
+            to: LocalDate?,
         ): AssignmentFeasibilityPort.Result {
             return if (conflicting.contains(contractId)) {
                 AssignmentFeasibilityPort.Result(
@@ -159,7 +159,7 @@ class TestBeans {
             return ReviewContext.ExternalEvidence.NONE
         }
 
-        override fun approverQualification(approverId: UUID, projectId: UUID, on: LocalDate): QarEvidencePort.Qualification {
+        override fun approverQualification(approverId: UUID, projectId: UUID?, on: LocalDate): QarEvidencePort.Qualification {
             return if (invalidApprovers.contains(approverId)) {
                 QarEvidencePort.Qualification.INVALID
             } else {

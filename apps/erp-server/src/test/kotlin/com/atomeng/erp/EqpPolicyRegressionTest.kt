@@ -348,7 +348,7 @@ class EqpPolicyRegressionTest : IntegrationTestBase() {
             .isInstanceOf(IllegalStateException::class.java)
         assertThat(
             StubPilotQualificationAdapter(false, StandardEnvironment())
-                .check(UUID.randomUUID(), null, today()).status.name,
+                .check(UUID.randomUUID(), null, today()).status!!.name,
         ).isEqualTo("VALID")
     }
 

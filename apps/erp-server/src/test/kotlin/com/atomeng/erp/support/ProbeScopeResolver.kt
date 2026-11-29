@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component
 @Component
 class ProbeScopeResolver : ScopeResolver {
 
-    override fun resolve(resourceKey: Any): Optional<ScopeTarget> = Optional.ofNullable(TARGETS[resourceKey as UUID])
+    override fun resolve(resourceKey: Any?): Optional<ScopeTarget> = Optional.ofNullable(TARGETS[resourceKey as UUID])
 
     companion object {
         @JvmField

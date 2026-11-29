@@ -28,3 +28,9 @@ dependencies {
     testImplementation("org.flywaydb:flyway-core")
     testImplementation("org.flywaydb:flyway-database-postgresql")
 }
+
+// Kotlin 전환(2026-11-29): Java record 의 type-use 검증 annotation(List<@Valid BuildingIn> · List<@NotBlank String>)을
+// Kotlin 도 bytecode 에 남기게 한다(기본값은 남기지 않아 요소 검증이 빠진다).
+extensions.configure<org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension> {
+    compilerOptions { freeCompilerArgs.add("-Xemit-jvm-type-annotations") }
+}

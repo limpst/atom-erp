@@ -59,7 +59,8 @@ class ExpenseService(
             return
         }
         val r: ProjectScopeResolver? = members.getIfAvailable()
-        if (r == null || !r.isMember(owner, projectId, txnDate)) {
+        // owner 가 null 이면 Java 판은 SQL `employee_id = NULL` 로 행이 없어 '투입 아님' 이었다 — 같은 결과
+        if (r == null || owner == null || !r.isMember(owner, projectId, txnDate)) {
             throw DomainException(
                 FcdErrors.PROJECT_NOT_ASSIGNED,
                 "FCD-10: 사용일(" + txnDate + ")에 투입되지 않은 프로젝트에는 경비를 귀속할 수 없습니다",

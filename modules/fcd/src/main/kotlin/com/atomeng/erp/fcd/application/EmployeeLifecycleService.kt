@@ -32,7 +32,7 @@ class EmployeeLifecycleService(
             ON CONFLICT (employee_id) DO UPDATE SET emp_no = EXCLUDED.emp_no, resigned_on = EXCLUDED.resigned_on,
                  source = EXCLUDED.source, received_at = now()
             """.trimIndent(),
-            e.employeeId, e.empNo, e.resignedOn?.let { Date.valueOf(it) }, e.source,
+            e.employeeId, e.empNo, Date.valueOf(e.resignedOn), e.source,
         )
         val reason = "퇴사 확정(hrq.employee.terminated, " + e.resignedOn + ") — 정지 요청 검토 필요(자동 차단 없음)"
         val cards: List<UUID> = jdbc.query(

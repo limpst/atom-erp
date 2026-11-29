@@ -14,5 +14,6 @@ interface DomainEvent {
 
     fun aggregateType(): String
 
-    fun aggregateId(): UUID
+    /** Java 판과 같이 null 을 허용한다(null 이면 outbox INSERT 의 NOT NULL 제약이 막는다). 구현은 non-null `UUID` 로 좁혀도 된다. */
+    fun aggregateId(): UUID?
 }

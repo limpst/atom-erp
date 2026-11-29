@@ -1,0 +1,411 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../api/erp_api.dart';
+import '../api/http_client.dart';
+import '../auth/auth_state.dart';
+
+export '../api/http_client.dart' show Json, asList, asJson, ProblemError;
+
+// ------------------------------------------------------------------ 형식
+
+String fmtMoney(Object? v) {
+  if (v == null || v == '') return '—';
+  final n = v is num ? v : num.tryParse('$v');
+  if (n == null) return '$v';
+  final neg = n < 0;
+  final s = n.abs().round().toString();
+  final b = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
+    b.write(s[i]);
+  }
+  return '${neg ? '-' : ''}$b';
+}
+
+String fmtNum(Object? v, [int digits = 2]) {
+  if (v == null || v == '') return '—';
+  final n = v is num ? v : num.tryParse('$v');
+  if (n == null) return '$v';
+  return n == n.roundToDouble() ? fmtMoney(n) : n.toStringAsFixed(digits);
+}
+
+String fmtDateTime(Object? v) {
+  if (v == null || v == '') return '—';
+  final d = DateTime.tryParse('$v');
+  if (d == null) return '$v';
+  final l = d.toLocal();
+  String two(int x) => x.toString().padLeft(2, '0');
+  return '${l.year}-${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
+}
+
+String fmtDate(Object? v) => v == null || v == '' ? '—' : '$v'.split('T').first;
+String short(Object? id, [int n = 8]) => id == null ? '—' : ('$id'.length > n ? '${'$id'.substring(0, n)}…' : '$id');
+String todayIso() => DateTime.now().toIso8601String().substring(0, 10);
+String thisMonth() => todayIso().substring(0, 7).replaceAll('-', '');
+
+// ------------------------------------------------------------------ 접근자
+
+extension Ctx on BuildContext {
+  ErpApi get api => read<ErpApi>();
+  AuthState get auth => read<AuthState>();
+  bool hasRole(List<String> roles) => read<AuthState>().hasRole(roles);
+  String get me => read<AuthState>().session?.actorId ?? '';
+  void go(String path) => Navigator.of(this).pushNamed(path);
+}
+
+// ------------------------------------------------------------------ 표시 부품
+
+enum Tone { ok, warn, danger, info, none }
+
+Color toneColor(BuildContext c, Tone t) {
+  final s = Theme.of(c).colorScheme;
+  switch (t) {
+    case Tone.ok:
+      return const Color(0xFF2E7D32);
+    case Tone.warn:
+      return const Color(0xFFB26A00);
+    case Tone.danger:
+      return s.error;
+    case Tone.info:
+      return s.primary;
+    case Tone.none:
+      return s.outline;
+  }
+}
+
+class StatusBadge extends StatelessWidget {
+  const StatusBadge(this.text, {super.key, this.tone = Tone.none});
+  final String text;
+  final Tone tone;
+  @override
+  Widget build(BuildContext context) {
+    final c = toneColor(context, tone);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10), border: Border.all(color: c.withValues(alpha: 0.5))),
+      child: Text(text, style: TextStyle(color: c, fontSize: 12, fontWeight: FontWeight.w600)),
+    );
+  }
+}
+
+class Kpi extends StatelessWidget {
+  const Kpi(this.label, this.value, {super.key, this.tone = Tone.none});
+  final String label, value;
+  final Tone tone;
+  @override
+  Widget build(BuildContext context) => Card(
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 140),
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+            Text(label, style: Theme.of(context).textTheme.labelMedium),
+            const SizedBox(height: 4),
+            Text(value,
+                style: Theme.of(context).textTheme.titleLarge?.copyWith(color: tone == Tone.none ? null : toneColor(context, tone))),
+          ]),
+        ),
+      );
+}
+
+class Section extends StatelessWidget {
+  const Section({super.key, required this.title, required this.child, this.actions = const []});
+  final String title;
+  final Widget child;
+  final List<Widget> actions;
+  @override
+  Widget build(BuildContext context) => Card(
+        margin: const EdgeInsets.only(bottom: 16),
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              ...actions,
+            ]),
+            const SizedBox(height: 8),
+            child,
+          ]),
+        ),
+      );
+}
+
+class PageScaffold extends StatelessWidget {
+  const PageScaffold({super.key, required this.title, required this.children, this.actions = const []});
+  final String title;
+  final List<Widget> children;
+  final List<Widget> actions;
+  @override
+  Widget build(BuildContext context) => ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 8, children: [
+            Text(title, style: Theme.of(context).textTheme.headlineSmall),
+            ...actions,
+          ]),
+          const SizedBox(height: 12),
+          ...children,
+        ],
+      );
+}
+
+class ProblemBox extends StatelessWidget {
+  const ProblemBox(this.error, {super.key, this.onRetry});
+  final Object error;
+  final VoidCallback? onRetry;
+  @override
+  Widget build(BuildContext context) {
+    final e = error;
+    final title = e is ProblemError ? (e.status == 0 ? e.title : 'HTTP ${e.status} ${e.code ?? ''}') : '오류';
+    final detail = e is ProblemError ? e.detail : '$e';
+    return Card(
+      color: Theme.of(context).colorScheme.errorContainer,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onErrorContainer)),
+          Text(detail, style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer)),
+          if (e is ProblemError && e.errors.isNotEmpty) Text(e.errors.map((x) => '$x').join('\n'), style: const TextStyle(fontSize: 12)),
+          if (onRetry != null) TextButton(onPressed: onRetry, child: const Text('다시 시도')),
+        ]),
+      ),
+    );
+  }
+}
+
+class Banner2 extends StatelessWidget {
+  const Banner2(this.text, {super.key, this.tone = Tone.info});
+  final String text;
+  final Tone tone;
+  @override
+  Widget build(BuildContext context) {
+    final c = toneColor(context, tone);
+    return Container(
+      margin: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.10), border: Border(left: BorderSide(color: c, width: 4))),
+      child: Text(text),
+    );
+  }
+}
+
+/// 진행 단계 표시(보고서 리비전 · QAR)
+class Steps extends StatelessWidget {
+  const Steps(this.steps, this.current, {super.key});
+  final Map<String, String> steps;
+  final String? current;
+  @override
+  Widget build(BuildContext context) {
+    final keys = steps.keys.toList();
+    final ci = keys.indexOf(current ?? '');
+    return Wrap(spacing: 4, runSpacing: 4, children: [
+      for (var i = 0; i < keys.length; i++)
+        Chip(
+          label: Text(steps[keys[i]]!),
+          backgroundColor: i == ci
+              ? Theme.of(context).colorScheme.primaryContainer
+              : (i < ci ? Theme.of(context).colorScheme.surfaceContainerHighest : null),
+          avatar: i < ci ? const Icon(Icons.check, size: 16) : null,
+        ),
+    ]);
+  }
+}
+
+/// key: value 줄 묶음
+class KvList extends StatelessWidget {
+  const KvList(this.items, {super.key});
+  final Map<String, Object?> items;
+  @override
+  Widget build(BuildContext context) => Wrap(spacing: 24, runSpacing: 6, children: [
+        for (final e in items.entries)
+          Row(mainAxisSize: MainAxisSize.min, children: [
+            Text('${e.key}: ', style: Theme.of(context).textTheme.labelMedium),
+            Flexible(child: SelectableText(e.value == null ? '—' : '${e.value}')),
+          ]),
+      ]);
+}
+
+// ------------------------------------------------------------------ 동작 · 대화상자
+
+/// 서버 호출 + 결과 알림(SnackBar). 성공하면 [then] 실행.
+Future<T?> act<T>(BuildContext context, Future<T> Function() fn, {String Function(T r)? ok, VoidCallback? then}) async {
+  final m = ScaffoldMessenger.maybeOf(context);
+  try {
+    final r = await fn();
+    m?.showSnackBar(SnackBar(content: Text(ok == null ? '완료' : ok(r))));
+    then?.call();
+    return r;
+  } catch (e) {
+    m?.showSnackBar(SnackBar(
+      backgroundColor: Colors.red.shade700,
+      content: Text(e is ProblemError ? (e.code == null ? e.detail : '${e.code} — ${e.detail}') : '$e'),
+      duration: const Duration(seconds: 6),
+    ));
+    return null;
+  }
+}
+
+enum FKind { text, number, date, multiline, select, check }
+
+class FSpec {
+  const FSpec(this.key, this.label, {this.kind = FKind.text, this.options = const {}, this.initial, this.required = false, this.hint});
+  final String key, label;
+  final FKind kind;
+  final Map<String, String> options;
+  final Object? initial;
+  final bool required;
+  final String? hint;
+}
+
+/// 간단한 입력 대화상자. 값은 문자열(숫자 칸은 num, 체크는 bool)로 돌려준다. 취소면 null.
+Future<Map<String, dynamic>?> formDialog(BuildContext context, String title, List<FSpec> fields, {String submit = '저장', String? note}) {
+  return showDialog<Map<String, dynamic>>(context: context, builder: (_) => _FormDialog(title: title, fields: fields, submit: submit, note: note));
+}
+
+class _FormDialog extends StatefulWidget {
+  const _FormDialog({required this.title, required this.fields, required this.submit, this.note});
+  final String title, submit;
+  final String? note;
+  final List<FSpec> fields;
+  @override
+  State<_FormDialog> createState() => _FormDialogState();
+}
+
+class _FormDialogState extends State<_FormDialog> {
+  final _values = <String, dynamic>{};
+  final _ctrl = <String, TextEditingController>{};
+  String? _err;
+
+  @override
+  void initState() {
+    super.initState();
+    for (final f in widget.fields) {
+      if (f.kind == FKind.select) {
+        _values[f.key] = f.initial ?? (f.options.isEmpty ? null : f.options.keys.first);
+      } else if (f.kind == FKind.check) {
+        _values[f.key] = f.initial == true;
+      } else {
+        _ctrl[f.key] = TextEditingController(text: f.initial == null ? '' : '${f.initial}');
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    for (final c in _ctrl.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  Widget _field(FSpec f) {
+    switch (f.kind) {
+      case FKind.select:
+        return DropdownButtonFormField<String>(
+          key: ValueKey('f-${f.key}'),
+          initialValue: _values[f.key] as String?,
+          isExpanded: true,
+          decoration: InputDecoration(labelText: f.label),
+          items: [for (final e in f.options.entries) DropdownMenuItem(value: e.key, child: Text(e.value, overflow: TextOverflow.ellipsis))],
+          onChanged: (v) => setState(() => _values[f.key] = v),
+        );
+      case FKind.check:
+        return CheckboxListTile(
+          key: ValueKey('f-${f.key}'),
+          contentPadding: EdgeInsets.zero,
+          title: Text(f.label),
+          value: _values[f.key] as bool,
+          onChanged: (v) => setState(() => _values[f.key] = v ?? false),
+        );
+      default:
+        return TextField(
+          key: ValueKey('f-${f.key}'),
+          controller: _ctrl[f.key],
+          maxLines: f.kind == FKind.multiline ? 8 : 1,
+          keyboardType: f.kind == FKind.number ? const TextInputType.numberWithOptions(decimal: true, signed: true) : null,
+          decoration: InputDecoration(labelText: f.label + (f.required ? ' *' : ''), hintText: f.hint ?? (f.kind == FKind.date ? 'yyyy-MM-dd' : null)),
+        );
+    }
+  }
+
+  void _submit() {
+    final out = <String, dynamic>{};
+    for (final f in widget.fields) {
+      if (f.kind == FKind.select || f.kind == FKind.check) {
+        out[f.key] = _values[f.key];
+      } else {
+        final t = _ctrl[f.key]!.text.trim();
+        if (f.required && t.isEmpty) {
+          setState(() => _err = '${f.label} 을(를) 입력하세요');
+          return;
+        }
+        if (f.kind == FKind.number) {
+          if (t.isEmpty) {
+            out[f.key] = null;
+          } else {
+            final n = num.tryParse(t.replaceAll(',', ''));
+            if (n == null) {
+              setState(() => _err = '${f.label} 은(는) 숫자');
+              return;
+            }
+            out[f.key] = n;
+          }
+        } else {
+          out[f.key] = t.isEmpty ? null : t;
+        }
+      }
+    }
+    Navigator.of(context).pop(out);
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(widget.title),
+        content: SizedBox(
+          width: 480,
+          child: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              if (widget.note != null) Text(widget.note!, style: Theme.of(context).textTheme.bodySmall),
+              for (final f in widget.fields) Padding(padding: const EdgeInsets.only(bottom: 8), child: _field(f)),
+              if (_err != null) Text(_err!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            ]),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('취소')),
+          FilledButton(key: const ValueKey('form-submit'), onPressed: _submit, child: Text(widget.submit)),
+        ],
+      );
+}
+
+Future<bool> confirm(BuildContext context, String message, {String ok = '확인'}) async =>
+    (await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(content: Text(message), actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('취소')),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok)),
+      ]),
+    )) ??
+    false;
+
+/// JSON 내용을 읽기 전용으로 보여 준다(상세 · 이력)
+Future<void> showJson(BuildContext context, String title, Object? data) => showDialog(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(title),
+        content: SizedBox(width: 640, child: SingleChildScrollView(child: SelectableText(prettyJson(data), style: const TextStyle(fontFamily: 'monospace', fontSize: 12)))),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기'))],
+      ),
+    );
+
+String prettyJson(Object? d, [String indent = '']) {
+  if (d is Map) {
+    if (d.isEmpty) return '{}';
+    return '{\n${d.entries.map((e) => '$indent  ${e.key}: ${prettyJson(e.value, '$indent  ')}').join(',\n')}\n$indent}';
+  }
+  if (d is List) {
+    if (d.isEmpty) return '[]';
+    return '[\n${d.map((e) => '$indent  ${prettyJson(e, '$indent  ')}').join(',\n')}\n$indent]';
+  }
+  return d == null ? 'null' : '$d';
+}

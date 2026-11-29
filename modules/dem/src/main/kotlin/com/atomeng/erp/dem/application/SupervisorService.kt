@@ -145,7 +145,7 @@ class SupervisorService(
             if (valid) {
                 qualified = true
             } else if (blockedByEvent || "EXPIRED" == c.status ||
-                (c.expiresOn != null && c.expiresOn.isBefore(on))) {
+                c.expiresOn?.isBefore(on) == true) {
                 expiredQualifying = true
             }
             val e = LinkedHashMap<String, Any?>()

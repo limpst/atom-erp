@@ -31,7 +31,7 @@ internal class DemAttachmentOwnerResolver(
             RowMapper { rs, _ -> rs.getObject(1, UUID::class.java) }, chainScope).stream().findFirst()
     }
 
-    override fun mayAttach(employeeId: UUID?, ownerType: String?, ownerId: UUID?, chainScope: UUID?): Boolean =
+    override fun mayAttach(employeeId: UUID, ownerType: String?, ownerId: UUID?, chainScope: UUID?): Boolean =
         supervisors.isActiveSupervisor(chainScope, employeeId, LocalDate.now(clock.withZone(SEOUL)))
 
     private companion object {

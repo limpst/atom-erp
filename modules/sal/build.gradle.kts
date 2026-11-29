@@ -22,9 +22,3 @@ dependencies {
     testImplementation("org.flywaydb:flyway-core")
     testImplementation("org.flywaydb:flyway-database-postgresql")
 }
-
-// Kotlin 전환: 요청 record 의 원소 제약(List<@Valid X> · List<@NotNull BigDecimal>)을 Java 와 같이 TYPE_USE annotation 으로
-// bytecode 에 남긴다(Hibernate Validator 가 컨테이너 원소 제약을 읽는 곳). 이 플래그가 없으면 Kotlin 은 타입 인자 annotation 을 버린다.
-tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
-    compilerOptions.freeCompilerArgs.add("-Xemit-jvm-type-annotations")
-}

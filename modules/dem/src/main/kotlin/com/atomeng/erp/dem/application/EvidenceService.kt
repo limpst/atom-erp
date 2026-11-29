@@ -102,7 +102,7 @@ class EvidenceService(
 
     private fun rehash(bucket: String?, key: String?): String {
         try {
-            return storage.get(bucket, key).use { input -> HashChain.sha256(input) }
+            return storage.get(bucket!!, key!!).use { input -> HashChain.sha256(input) }
         } catch (e: IOException) {
             throw UncheckedIOException(e)
         }

@@ -116,10 +116,12 @@ class DemAccess(
         val r = scopes.getIfAvailable()
         val allowed = when (scope) {
             PermissionScope.ALL -> true
-            PermissionScope.PROJECT -> p.employeeId != null && ((r != null &&
-                r.isMember(p.employeeId, projectId, LocalDate.now(clock.withZone(SEOUL)))) ||
-                (alsoAllowed != null && alsoAllowed.test(p.employeeId)))
-            PermissionScope.CLIENT -> p.clientOrgId != null && r != null &&
+            PermissionScope.PROJECT -> p.employeeId.let { eid ->
+                // projectId 가 null 이면 Java 판은 SQL 에서 행이 없어 false 였다 — 같은 결과
+                eid != null && ((projectId != null && r != null && r.isMember(eid, projectId, LocalDate.now(clock.withZone(SEOUL)))) ||
+                    (alsoAllowed != null && alsoAllowed.test(eid)))
+            }
+            PermissionScope.CLIENT -> p.clientOrgId != null && r != null && projectId != null &&
                 r.clientOf(projectId).map { it == p.clientOrgId }.orElse(false)
             else -> false
         }

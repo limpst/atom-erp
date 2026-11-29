@@ -42,7 +42,9 @@ subprojects {
                 jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_21)
                 javaParameters.set(true)              // = javac -parameters (Spring 바인딩 · SpEL #이름)
                 allWarningsAsErrors.set(true)         // = javac -Werror
-                freeCompilerArgs.addAll("-Xjsr305=strict")
+                // -Xemit-jvm-type-annotations: List<@Valid X> · List<@NotNull BigDecimal> 의 원소 제약을 Java 처럼 bytecode 에 남긴다
+                // (Hibernate Validator 가 읽는 TYPE_USE annotation, sal 전환 때 javap 로 확인). 없으면 Kotlin 이 버린다.
+                freeCompilerArgs.addAll("-Xjsr305=strict", "-Xemit-jvm-type-annotations")
             }
         }
         extensions.configure<org.jetbrains.kotlin.allopen.gradle.AllOpenExtension> {

@@ -17,3 +17,9 @@ dependencies {
     testImplementation("org.flywaydb:flyway-core")
     testImplementation("org.flywaydb:flyway-database-postgresql")
 }
+
+// Kotlin 전환(2026-11-29): List<@Pattern String> 같은 type-use 제약(LocationNodeController.GenerateRequest)을
+// class 파일에 남긴다 — Java 원본과 같은 Bean Validation 원소 검사. 이 옵션이 없으면 Kotlin 은 type-use 주석을 버린다.
+tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+    compilerOptions.freeCompilerArgs.add("-Xemit-jvm-type-annotations")
+}

@@ -11,7 +11,7 @@
 -- 설정 1행(id = 1). on/off · 미리보기 기간(개월) · 대상 점검 종류
 CREATE TABLE sal.due_auto_lead_setting (
   id                smallint PRIMARY KEY DEFAULT 1 CHECK (id = 1),
-  enabled           boolean NOT NULL DEFAULT true,
+  enabled           boolean NOT NULL DEFAULT false,  -- 2026-12-03 사용자 결정: 기본 꺼짐(주기 규칙 시드가 예시 값 · 첫 실행에 리드가 몰리는 것 방지)
   lookahead_months  smallint NOT NULL DEFAULT 6 CHECK (lookahead_months BETWEEN 1 AND 24),
   inspection_types  varchar(20)[] NOT NULL DEFAULT '{REGULAR,DETAILED,PRECISION_DIAG,BMA_CHECK}',
   updated_at        timestamptz NOT NULL DEFAULT now(),

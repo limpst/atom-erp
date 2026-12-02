@@ -200,7 +200,12 @@ python3 apps/erp_flutter/tool/serve_web.py --port 8790 --backend http://127.0.0.
 | IndexedDB | 브라우저 안의 큰 데이터 저장소 | 인덱스드 디비 |
 
 ### 한글 글꼴
-- `assets/fonts/NotoSansKR-Regular.otf`(400) · `NotoSansKR-Bold.otf`(700) — Noto Sans KR(SubsetOTF/KR, notofonts/noto-cjk). 합계 약 9.4 MB. subset 은 만들지 않았다.
+- `assets/fonts/NotoSansKR-Regular.otf`(400) · `NotoSansKR-Bold.otf`(700) — Noto Sans KR(SubsetOTF/KR, notofonts/noto-cjk).
+- 2026-12-03 사용자 결정으로 subset 을 만들었다: 합계 9.4 MB → 1.05 MB(글리프 3,607개).
+  - 남긴 글자: KS X 1001 완성형 한글 2,350자 · 앱/서버 메시지/시드에 쓰인 한글(모두 2,350자 안) · ASCII · Latin-1 · 문장부호 · 화살표 · 도형 · 원문자 · 한글 호환 자모 · 전각 기호.
+  - 빠진 글자: 2,350자 밖 한글(예: '똠'). 사용자 데이터에 나오면 web 은 대체 글꼴을, Android 는 기기 글꼴을 쓴다.
+  - 다시 만들기: `~/venvs/optiq/bin/python -I -m fontTools.subset <원본.otf> --text-file=<글자목록> --unicodes=<범위> --layout-features='*' --name-IDs='*'` (범위는 커밋 9d35b05 이후 메시지 참고).
+  - 라이선스 OFL 1.1 그대로(`OFL.txt`). 글꼴 이름에 Reserved Font Name('Source')이 없어 수정판도 이름 "Noto Sans KR" 을 쓸 수 있다.
 - 라이선스: **SIL Open Font License 1.1 — `apps/erp_flutter/assets/fonts/OFL.txt`**. 앱 라이선스 화면에도 등록(`lib/app/fonts.dart`).
 - theme `fontFamily: 'NotoSansKR'`(`lib/app/theme.dart`). 그래서 web 은 한글을 그리려고 fonts.gstatic.com 을 부르지 않는다.
 

@@ -5,6 +5,8 @@ import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc.LedgerRow
+import com.atomeng.erp.cst.adapter.out.persistence.FxJdbc
+import com.atomeng.erp.cst.domain.fx.CurrencyRules
 import com.atomeng.erp.cst.domain.ledger.LaborCost
 import com.atomeng.erp.cst.domain.shared.Money
 import com.atomeng.erp.cst.domain.shared.PeriodYm
@@ -33,6 +35,7 @@ class CostLedgerService(
     private val rates: RateService,
     private val hrq: HrqQueryApi,
     private val actor: CurrentActor,
+    private val fxJdbc: FxJdbc,
 ) {
 
     /** 타임시트 1행 전기 요청 (confirmed 의 line, corrected 의 새 리비전) */
@@ -47,6 +50,51 @@ class CostLedgerService(
                            val costElement: String?, val postingDate: LocalDate?, val requestedPeriod: PeriodYm?,
                            val amountKrw: BigDecimal?, val qty: BigDecimal?, val employeeId: UUID?,
                            val sourceRef: String?, val flags: List<String>?)
+
+    /**
+     * 외화 원가 수동 전기(다통화 V0067, 2026-12-03) — 해외 현장 경비 · 현지 외주 등 원통화 금액 + 적용 환율.
+     * 원장 행: source_type ADJUST · flags FX_MANUAL · orig_currency/orig_amount(ISO 4217 자릿수) · fx_rate · amount_krw =
+     * amount_std_krw = 원통화 × 환율(원 단위 HALF_UP 1회). 인건비(LABOR)는 타임시트가 유일한 원천이라 받지 않는다.
+     * 멱등: (ADJUST, sourceId) 가 이미 있으면 건너뜀.
+     */
+    @JvmRecord
+    data class ForeignCostPosting(val sourceId: UUID?, val projectId: UUID?, val wbsCode: String?, val costElement: String?,
+                                  val postingDate: LocalDate?, val currency: String?, val origAmount: BigDecimal?,
+                                  val rate: FxService.Rate, val sourceRef: String?)
+
+    @Transactional(propagation = Propagation.MANDATORY)
+    fun postForeignCost(p: ForeignCostPosting): Optional<LedgerRow> {
+        if (p.costElement == null || !ELEMENTS.contains(p.costElement) || p.costElement == "LABOR") {
+            throw DomainException(CstErrors.INVALID, "외화 원가요소(인건비 제외): " + p.costElement)
+        }
+        val cur = FxService.currency(p.currency)
+        if (cur == CurrencyRules.KRW || cur != p.rate.currency) {
+            throw DomainException(FxService.FX_INVALID, "외화 원가는 KRW 가 아닌 통화와 그 통화 환율로만: $cur")
+        }
+        if (jdbc.findPosted("ADJUST", p.sourceId).isPresent) {
+            return Optional.empty()
+        }
+        val orig = FxService.guard { CurrencyRules.normalizeAmount(cur, p.origAmount) }
+        if (orig.signum() <= 0) {
+            throw DomainException(FxService.FX_INVALID, "외화 원가 금액은 0 보다 커야 합니다(정정은 역분개)")
+        }
+        val krw = CurrencyRules.toKrw(orig, p.rate.krwPerUnit)
+        val requested = PeriodYm.of(p.postingDate!!)
+        val period = periods.attribution(requested)
+        val flags = ArrayList<String>(java.util.List.of(FLAG_FX_MANUAL))
+        if (period != requested) {
+            flags.add("PERIOD_SHIFTED")
+        }
+        val row = LedgerRow(UuidV7.next(), p.projectId, jdbc.wbsIdOf(p.projectId, p.wbsCode).orElse(null),
+            p.postingDate, period.value(), "ADJUST", p.sourceId, p.costElement, null, null, null, null, null,
+            krw, krw, cur, orig, p.rate.krwPerUnit, null, p.sourceRef, flags, actor.actorIdOrSystem())
+        val inserted = jdbc.insertLedger(row)
+        inserted.ifPresent {
+            fxJdbc.insertLedgerFx(FxJdbc.LedgerFx(row.id, row.periodYm, cur, p.rate.id, p.rate.rateDate,
+                p.rate.krwPerUnit, p.rate.source))
+        }
+        return inserted.map { row }
+    }
 
     /** @return 새로 기록한 원장 행(이미 전기된 원천이면 empty) */
     @Transactional(propagation = Propagation.MANDATORY)
@@ -94,7 +142,15 @@ class CostLedgerService(
             original.amountKrw!!.negate(), original.amountStdKrw!!.negate(), original.origCurrency,
             original.origAmount!!.negate(), original.fxRate, original.id, sourceRef, java.util.List.of(),
             actor.actorIdOrSystem())
-        return jdbc.insertLedger(rev).map { rev }
+        val inserted = jdbc.insertLedger(rev)
+        // 다통화(V0067): 외화 원 행이면 같은 환율 근거를 역분개 행에도 남긴다
+        inserted.ifPresent {
+            fxJdbc.ledgerFx(original.id).ifPresent { x ->
+                fxJdbc.insertLedgerFx(FxJdbc.LedgerFx(rev.id, rev.periodYm, x.currency, x.fxRateId, x.rateDate,
+                    x.krwPerUnit, x.source))
+            }
+        }
+        return inserted.map { rev }
     }
 
     @Transactional(propagation = Propagation.MANDATORY)
@@ -120,6 +176,9 @@ class CostLedgerService(
 
     companion object {
         private val log = LoggerFactory.getLogger(CostLedgerService::class.java)
+
+        /** 외화 수동 전기 표시(V0067) */
+        const val FLAG_FX_MANUAL: String = "FX_MANUAL"
 
         @JvmField
         val ELEMENTS: Set<String> = java.util.Set.of("LABOR", "TRAVEL", "LODGING", "VEHICLE", "EQUIP_USE",

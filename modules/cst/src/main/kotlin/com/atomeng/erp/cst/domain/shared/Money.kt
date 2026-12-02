@@ -82,6 +82,10 @@ class Money(amount: BigDecimal?, currency: Currency?) : Comparable<Money> {
         @JvmStatic
         fun zero(c: Currency?): Money = Money(BigDecimal.ZERO, c)
 
-        internal fun scaleOf(c: Currency): Int = if (c == KRW) 0 else 2
+        /**
+         * 소수 자릿수: KRW 0(예전과 같음). 외화는 ISO 4217 minor unit(2026-12-03 다통화 — VND · JPY 0, USD · EUR · KGS 2),
+         * minor unit 이 없는 코드(XAU 등)는 예전처럼 2.
+         */
+        internal fun scaleOf(c: Currency): Int = if (c == KRW) 0 else c.defaultFractionDigits.let { if (it < 0) 2 else it }
     }
 }

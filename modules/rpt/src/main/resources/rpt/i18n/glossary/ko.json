@@ -1,0 +1,68 @@
+{
+  "language": "ko",
+  "name": "한국어",
+  "glossaryVersion": "2026.1",
+  "fallback": null,
+  "localizeCodes": false,
+  "review": {
+    "status": "SOURCE",
+    "label": "원문(기준 언어)",
+    "note": "기준 언어. 값은 2026-12-03 이전 compose · render 코드의 문자열과 한 글자도 다르지 않아야 한다(KoGlossaryParityTest). localizeCodes=false — 표 칸의 부재 · 결함 코드는 예전처럼 코드 그대로 둔다."
+  },
+  "sections": {
+    "ch1.overview": "1. 개요",
+    "ch4.quantities": "4. 결함물량표",
+    "ch5.drawings": "5. 외관조사망도",
+    "ch6.condition": "6. 상태평가 및 안전등급",
+    "ch7.opinion": "7. 종합 의견"
+  },
+  "columns": {
+    "quantities": ["동", "층", "부재", "결함", "개소", "길이(m)", "면적(m²)"],
+    "condition": ["동", "층", "부재", "부재 수", "등급", "점수", "가중치", "판정 근거"]
+  },
+  "reportTypes": {
+    "RT_REG": "정기안전점검",
+    "RT_PRC": "정밀안전점검",
+    "RT_PSD": "정밀안전진단",
+    "RT_EMG": "긴급안전점검",
+    "RT_BLD": "건축물관리점검",
+    "RT_SEI": "내진성능평가",
+    "RT_ADJ_PRE": "인접건축물 사전조사",
+    "RT_ADJ_POST": "인접건축물 사후조사",
+    "RT_DEM": "해체공사 구조안전성 검토"
+  },
+  "defectTypes": {
+    "CRACK": "균열",
+    "SPALL": "박리·박락",
+    "REBAR_EXPOSURE": "철근 노출",
+    "EFFLORESCENCE": "백태",
+    "LEAK": "누수"
+  },
+  "memberTypes": {
+    "FOUNDATION": "기초",
+    "COLUMN": "기둥",
+    "BEAM": "보",
+    "SLAB": "슬래브",
+    "WALL": "벽체",
+    "ROOF": "지붕"
+  },
+  "grades": {
+    "A": "우수",
+    "B": "양호",
+    "C": "보통",
+    "D": "미흡",
+    "E": "불량"
+  },
+  "text": {
+    "overview": "%s %s — 점검일 %s, 조사 동 %d개 · 층 %d개 · 부재 그룹 %d개 · 결함 %d건(스냅샷 v%d, SHA-256 %s…).",
+    "drawingCaption": "%s %s 외관조사망도 — 결함 %d건",
+    "noDrawings": "기록된 결함이 없어 외관조사망도를 생략합니다.",
+    "noEvidence": "결함 없음",
+    "summary": "가중 점수 %s → 산정 등급 %s (rule %s)%s",
+    "floorRules": " · 하한 규칙 ",
+    "opinion": "결함 %d건을 조사하였으며 상태평가 결과는 위 표와 같다. 보수·보강 우선순위와 종합 의견은 책임기술자가 작성한다.",
+    "undecided": "미확정",
+    "figure": "[그림]",
+    "notice": "용어집 %s %s — %s"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "language": "vi",
+  "name": "Tiếng Việt",
+  "glossaryVersion": "2026.1",
+  "fallback": "en",
+  "localizeCodes": true,
+  "review": {
+    "status": "NEEDS_REVIEW",
+    "label": "bản dịch chưa được kỹ sư có chuyên môn kiểm tra",
+    "note": "검수 필요: 기계 번역 API 없이 작성한 초안. 베트남 현지 협력 기술자가 용어(결함 유형 · 부재 · 등급 · 섹션 제목)를 확인한 뒤 status 를 REVIEWED 로 바꾼다."
+  },
+  "sections": {
+    "ch1.overview": "1. Tổng quan",
+    "ch4.quantities": "4. Bảng khối lượng khuyết tật",
+    "ch5.drawings": "5. Sơ đồ khảo sát khuyết tật",
+    "ch6.condition": "6. Đánh giá tình trạng và cấp an toàn",
+    "ch7.opinion": "7. Ý kiến tổng hợp"
+  },
+  "columns": {
+    "quantities": ["Tòa nhà", "Tầng", "Cấu kiện", "Khuyết tật", "Số vị trí", "Chiều dài (m)", "Diện tích (m²)"],
+    "condition": ["Tòa nhà", "Tầng", "Cấu kiện", "Số cấu kiện", "Cấp", "Điểm", "Trọng số", "Căn cứ đánh giá"]
+  },
+  "reportTypes": {
+    "RT_REG": "Kiểm tra an toàn định kỳ",
+    "RT_PRC": "Kiểm tra an toàn chi tiết",
+    "RT_PSD": "Chẩn đoán an toàn chi tiết",
+    "RT_EMG": "Kiểm tra an toàn khẩn cấp",
+    "RT_BLD": "Kiểm tra quản lý công trình",
+    "RT_SEI": "Đánh giá khả năng kháng chấn",
+    "RT_ADJ_PRE": "Khảo sát công trình lân cận trước thi công",
+    "RT_ADJ_POST": "Khảo sát công trình lân cận sau thi công",
+    "RT_DEM": "Thẩm tra an toàn kết cấu khi phá dỡ"
+  },
+  "defectTypes": {
+    "CRACK": "Vết nứt",
+    "SPALL": "Bong tróc",
+    "REBAR_EXPOSURE": "Lộ cốt thép",
+    "EFFLORESCENCE": "Vệt muối (efflorescence)",
+    "LEAK": "Thấm dột"
+  },
+  "memberTypes": {
+    "FOUNDATION": "Móng",
+    "COLUMN": "Cột",
+    "BEAM": "Dầm",
+    "SLAB": "Sàn",
+    "WALL": "Tường",
+    "ROOF": "Mái"
+  },
+  "grades": {
+    "A": "Tốt",
+    "B": "Khá",
+    "C": "Trung bình",
+    "D": "Kém",
+    "E": "Nguy hiểm"
+  },
+  "text": {
+    "overview": "%s %s — ngày kiểm tra %s; %d tòa nhà, %d tầng, %d nhóm cấu kiện, %d khuyết tật (snapshot v%d, SHA-256 %s…).",
+    "drawingCaption": "Sơ đồ khuyết tật %s %s — %d khuyết tật",
+    "noDrawings": "Không ghi nhận khuyết tật nên bỏ qua sơ đồ khảo sát.",
+    "noEvidence": "Không có khuyết tật",
+    "summary": "Điểm có trọng số %s → cấp tính toán %s (rule %s)%s",
+    "floorRules": " · quy tắc cấp tối thiểu ",
+    "opinion": "Đã khảo sát %d khuyết tật; kết quả đánh giá tình trạng như bảng trên. Thứ tự ưu tiên sửa chữa, gia cường và ý kiến tổng hợp do kỹ sư chịu trách nhiệm soạn.",
+    "undecided": "Chưa xác định",
+    "figure": "[Hình]",
+    "notice": "Bảng thuật ngữ %s %s — %s"
+  }
+}

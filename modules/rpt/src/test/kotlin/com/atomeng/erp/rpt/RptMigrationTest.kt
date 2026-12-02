@@ -27,7 +27,9 @@ class RptMigrationTest {
         assertThat(jdbc.queryForObject("SELECT count(*) FROM rpt.rule_set WHERE status = 'DEPLOYED'", Long::class.javaObjectType))
             .isEqualTo(6L)
         assertThat(jdbc.queryForObject("SELECT count(*) FROM rpt.template_version WHERE status = 'DEPLOYED'",
-            Long::class.javaObjectType)).isEqualTo(1L)
+            Long::class.javaObjectType)).isEqualTo(4L)   // ko 1 + V0066 다국어 en · vi · ru 3
+        assertThat(jdbc.queryForList("SELECT t.locale FROM rpt.template_version v JOIN rpt.template t ON t.id = v.template_id "
+            + "WHERE v.status = 'DEPLOYED' ORDER BY t.locale", String::class.java)).containsExactly("en", "ko", "ru", "vi")
         assertThat(jdbc.queryForList("SELECT role FROM core.role_permission WHERE permission = 'rpt:delivery:confirm' "
             + "ORDER BY role", String::class.java)).containsExactly("ADMIN", "PM")
         assertThat(jdbc.queryForObject("SELECT scope FROM core.role_permission WHERE role = 'PM' "

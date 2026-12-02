@@ -4,6 +4,7 @@ import com.atomeng.common.identity.authz.RequirePermission
 import com.atomeng.common.web.http.IfMatch
 import com.atomeng.erp.rpt.application.AiDraftService
 import com.atomeng.erp.rpt.application.ComposeService
+import com.atomeng.erp.rpt.application.I18nService
 import com.atomeng.erp.rpt.application.PublishService
 import com.atomeng.erp.rpt.application.RenderService
 import com.atomeng.erp.rpt.application.ReportService
@@ -57,6 +58,7 @@ internal class RptController(
     private val rules: RuleTableService,
     private val query: RptRevisionQueryService,
     private val aiDraft: AiDraftService,
+    private val i18n: I18nService,
 ) {
 
     @JvmRecord
@@ -66,7 +68,7 @@ internal class RptController(
         @field:NotBlank val reportType: String?,
         @field:NotBlank @field:Size(max = 300) val title: String?,
         @field:NotNull val inspectionDate: LocalDate?,
-        @field:Pattern(regexp = "ko|en|vi") val locale: String?,
+        @field:Pattern(regexp = "ko|en|vi|ru") val locale: String?,
         @field:Size(max = 30) val facilityClass: String?,
         val dueDate: LocalDate?,
         val templateVersionId: UUID?,
@@ -146,7 +148,13 @@ internal class RptController(
     data class CorrectionRequest(
         @field:NotBlank @field:Size(min = 5, max = 2000) val changeNote: String?,
         val reuseSnapshot: Boolean?,
+        /** 다국어(2026-12-03): 정정본 언어. 없으면 이전 판 언어 */
+        @field:Pattern(regexp = "ko|en|vi|ru") val language: String? = null,
     )
+
+    /** 다국어(2026-12-03): 리비전 언어 지정 */
+    @JvmRecord
+    data class LanguageRequest(@field:NotBlank @field:Pattern(regexp = "ko|en|vi|ru") val language: String?)
 
     @JvmRecord
     data class DeliveryRequest(
@@ -184,7 +192,7 @@ internal class RptController(
     @PostMapping("/reports/{id}/revisions")
     @RequirePermission(value = "rpt:report:create", scopeCheckedInService = true)
     fun correction(@PathVariable id: UUID, @Valid @RequestBody r: CorrectionRequest): ResponseEntity<Map<String, Any?>> {
-        val v = reports.createCorrection(id, r.changeNote, r.reuseSnapshot == null || r.reuseSnapshot)
+        val v = reports.createCorrection(id, r.changeNote, r.reuseSnapshot == null || r.reuseSnapshot, r.language)
         return ResponseEntity.created(URI.create("/api/v1/rpt/revisions/" + v["id"])).body(v)
     }
 
@@ -285,6 +293,31 @@ internal class RptController(
         ResponseEntity.status(201).body(publish.confirmDelivery(revId, PublishService.DeliveryConfirmation(
             r.deliveredAt?.toInstant(), r.recipientName, r.recipientOrg,
             r.receiptAttachmentId, r.note)))
+
+    // ------------------------------------------------------------------------------------- 다국어 (2026-12-03)
+    /** 언어별 용어집 요약(검수 상태 · 빈 키 수) */
+    @GetMapping("/glossaries")
+    @RequirePermission("rpt:glossary:read")
+    fun glossaries(): List<Map<String, Any?>> = i18n.glossaries()
+
+    /** 용어집 전체(빈 키는 fallback 언어로 채운 값 + missingKeys) */
+    @GetMapping("/glossaries/{language}")
+    @RequirePermission("rpt:glossary:read")
+    fun glossary(@PathVariable language: String): Map<String, Any?> = i18n.glossary(language)
+
+    /** 리비전 언어 지정(If-Match) — DRAFT · SNAPSHOT_FROZEN · COMPOSING, COMPOSING 이면 그 언어로 다시 compose */
+    @PutMapping("/revisions/{revId}/language")
+    @RequirePermission(value = "rpt:report:update", scopeCheckedInService = true)
+    fun setLanguage(@PathVariable revId: UUID,
+                    @RequestHeader(value = "If-Match", required = false) ifMatch: String?,
+                    @Valid @RequestBody r: LanguageRequest): ResponseEntity<Map<String, Any?>> =
+        withEtag(i18n.setLanguage(revId, IfMatch.require(ifMatch), r.language!!))
+
+    /** 그 언어 템플릿으로 바인딩한 HWPX 글자 미리보기(저장 안 함) */
+    @GetMapping("/revisions/{revId}/preview")
+    @RequirePermission(value = "rpt:report:read", scopeCheckedInService = true)
+    fun preview(@PathVariable revId: UUID, @RequestParam(required = false) language: String?): Map<String, Any?> =
+        i18n.preview(revId, language)
 
     // ------------------------------------------------------------------------------------- rule table
     @GetMapping("/rule-sets")

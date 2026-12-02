@@ -1,0 +1,68 @@
+{
+  "language": "en",
+  "name": "English",
+  "glossaryVersion": "2026.1",
+  "fallback": "ko",
+  "localizeCodes": true,
+  "review": {
+    "status": "NEEDS_REVIEW",
+    "label": "translation not yet reviewed by a qualified engineer",
+    "note": "검수 필요: 기계 번역 API 없이 작성한 초안. 해외 사업 담당 책임기술자가 용어(결함 유형 · 부재 · 등급 · 섹션 제목)를 확인한 뒤 status 를 REVIEWED 로 바꾼다."
+  },
+  "sections": {
+    "ch1.overview": "1. Overview",
+    "ch4.quantities": "4. Defect Quantity Table",
+    "ch5.drawings": "5. Visual Inspection Defect Maps",
+    "ch6.condition": "6. Condition Assessment and Safety Grade",
+    "ch7.opinion": "7. General Opinion"
+  },
+  "columns": {
+    "quantities": ["Building", "Floor", "Member", "Defect", "Count", "Length (m)", "Area (m²)"],
+    "condition": ["Building", "Floor", "Member", "Members", "Rating", "Score", "Weight", "Basis"]
+  },
+  "reportTypes": {
+    "RT_REG": "Regular Safety Inspection",
+    "RT_PRC": "Detailed Safety Inspection",
+    "RT_PSD": "Precision Safety Diagnosis",
+    "RT_EMG": "Emergency Safety Inspection",
+    "RT_BLD": "Building Management Inspection",
+    "RT_SEI": "Seismic Performance Evaluation",
+    "RT_ADJ_PRE": "Adjacent Building Pre-construction Survey",
+    "RT_ADJ_POST": "Adjacent Building Post-construction Survey",
+    "RT_DEM": "Demolition Structural Safety Review"
+  },
+  "defectTypes": {
+    "CRACK": "Crack",
+    "SPALL": "Spalling",
+    "REBAR_EXPOSURE": "Rebar exposure",
+    "EFFLORESCENCE": "Efflorescence",
+    "LEAK": "Leakage"
+  },
+  "memberTypes": {
+    "FOUNDATION": "Foundation",
+    "COLUMN": "Column",
+    "BEAM": "Beam",
+    "SLAB": "Slab",
+    "WALL": "Wall",
+    "ROOF": "Roof"
+  },
+  "grades": {
+    "A": "Excellent",
+    "B": "Good",
+    "C": "Fair",
+    "D": "Poor",
+    "E": "Unsafe"
+  },
+  "text": {
+    "overview": "%s %s — inspected on %s; %d building(s), %d floor(s), %d member group(s), %d defect(s) (snapshot v%d, SHA-256 %s…).",
+    "drawingCaption": "%s %s defect map — %d defect(s)",
+    "noDrawings": "No defects were recorded, so the defect maps are omitted.",
+    "noEvidence": "No defects",
+    "summary": "Weighted score %s → computed grade %s (rule %s)%s",
+    "floorRules": " · floor rules ",
+    "opinion": "%d defect(s) were surveyed; the condition assessment results are shown in the table above. The responsible engineer writes the repair and strengthening priorities and the general opinion.",
+    "undecided": "Not decided",
+    "figure": "[Figure]",
+    "notice": "Glossary %s %s — %s"
+  }
+}

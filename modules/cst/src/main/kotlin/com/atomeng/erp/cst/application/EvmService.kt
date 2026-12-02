@@ -105,6 +105,18 @@ class EvmService(
             input.revNo)
     }
 
+    /**
+     * 계산만(스냅샷 저장 없음) — 다통화 보기(MultiCurrencyService)용. 결과는 [evaluate] 의 응답과 같은 계산(KRW).
+     * 호출자 트랜잭션 안에서 Baseline 없음(404)을 잡아 처리하므로 트랜잭션 annotation 을 두지 않는다.
+     */
+    fun calculate(projectId: UUID?, asOf: LocalDate, realCostVisible: Boolean): EvmView {
+        val input = inputs(projectId, asOf)
+        val basis = if (realCostVisible) input.real else input.std
+        val r = calc.compute(basis)
+        return EvmView(projectId, asOf, if (realCostVisible) "REAL" else "STANDARD", r,
+            calc.assess(r, basis, AlertPolicy.defaults()), input.revNo)
+    }
+
     /** 진척률 수동 보정 (FR-CST-009, BR-CST-013: 직전 대비 ±15%p 초과는 EXEC 만). 사유 필수 */
     @Transactional
     fun recordManualProgress(projectId: UUID?, wbsId: UUID?, asOf: LocalDate?, pct: BigDecimal?, reason: String?,

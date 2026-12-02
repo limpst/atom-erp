@@ -9,6 +9,7 @@ import '../../widgets/download.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
 import '../admin/admin_pages.dart' show empName;
+import 'rpt_i18n_panel.dart';
 
 Tone revTone(Object? s) => s == 'PUBLISHED' || s == 'DELIVERED' ? Tone.ok : (s == 'SUPERSEDED' ? Tone.none : Tone.info);
 
@@ -27,6 +28,7 @@ class _ReportsPageState extends State<ReportsPage> {
       const FSpec('title', '제목', initial: '(합성) 정밀안전점검 보고서', required: true),
       FSpec('reportType', '보고서 유형', kind: FKind.select, options: rptReportTypeLabel, initial: 'RT_PRC'),
       FSpec('inspectionDate', '점검일', kind: FKind.date, initial: todayIso(), required: true),
+      const FSpec('locale', '보고서 언어', kind: FKind.select, options: rptLocaleLabel, initial: 'ko'),
     ], submit: '생성');
     if (f == null || !mounted) return;
     final r = await act(context, () => context.api.rpt.create({'projectId': _pid, 'facilityId': newIdempotencyKey(), ...f}),
@@ -284,7 +286,7 @@ class RevisionDetailPage extends StatelessWidget {
     final api = context.api.rpt;
     return Loader<Json>(
       load: () => api.revision(revId),
-      builder: (context, rev, _) => PageScaffold(title: '리비전 Rev.${rev['revNo']}', actions: [
+      builder: (context, rev, reload) => PageScaffold(title: '리비전 Rev.${rev['revNo']}', actions: [
         StatusBadge('${rev['status']}', tone: revTone(rev['status'])),
         TextButton(onPressed: () => context.go('/reports/$reportId'), child: const Text('← 보고서')),
       ], children: [
@@ -296,6 +298,7 @@ class RevisionDetailPage extends StatelessWidget {
             '변경 메모': rev['changeNote'],
           }),
         ),
+        ReportLanguagePanel(rev: rev, onChanged: reload),
         Loader<Json>(
           load: () => api.grade(revId),
           builder: (context, g, _) {

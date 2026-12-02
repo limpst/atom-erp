@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'fonts.dart';
 import 'storage.dart';
 
 const _seed = Color(0xFF1F5FAD);
@@ -8,6 +9,7 @@ ThemeData buildTheme(Brightness b) {
   final scheme = ColorScheme.fromSeed(seedColor: _seed, brightness: b);
   return ThemeData(
     colorScheme: scheme,
+    fontFamily: kAppFontFamily, // 앱 내장 Noto Sans KR(web 이 글꼴을 인터넷에서 받지 않게, 2026-12-03)
     useMaterial3: true,
     visualDensity: VisualDensity.compact,
     scaffoldBackgroundColor: b == Brightness.light ? const Color(0xFFF6F7F9) : const Color(0xFF14161A),

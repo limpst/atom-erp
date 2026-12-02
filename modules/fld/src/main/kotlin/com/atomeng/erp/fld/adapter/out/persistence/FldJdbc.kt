@@ -30,7 +30,10 @@ class FldJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) {
     )
 
     @JvmRecord
-    data class Zone(val id: UUID?, val roundId: UUID?, val name: String?, val assigneeId: UUID?, val status: String?, val floorNodeId: UUID?) {
+    data class Zone(
+        val id: UUID?, val roundId: UUID?, val name: String?, val assigneeId: UUID?, val status: String?, val floorNodeId: UUID?,
+        val sheetId: UUID? = null,
+    ) {
         fun locked(): Boolean = "LOCKED" == status
     }
 
@@ -188,7 +191,7 @@ class FldJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) {
 
         private fun mapZone(rs: ResultSet): Zone = Zone(rs.getObject("id", UUID::class.java), rs.getObject("round_id", UUID::class.java),
             rs.getString("zone_name"), rs.getObject("assignee_id", UUID::class.java), rs.getString("status"),
-            rs.getObject("floor_node_id", UUID::class.java))
+            rs.getObject("floor_node_id", UUID::class.java), rs.getObject("sheet_id", UUID::class.java))
 
         private val ROUND = RowMapper { rs, _ -> mapRound(rs) }
         private val ZONE = RowMapper { rs, _ -> mapZone(rs) }

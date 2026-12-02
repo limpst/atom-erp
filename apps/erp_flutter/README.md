@@ -13,10 +13,10 @@
 |---|---|
 | 화면 | erp-web 의 nav 항목 전부(32개 경로) + 상세 4개 + 고객 포털 4개 + Flutter 전용 "현장조사 기록 (오프라인)" |
 | 인증 | dev 헤더 인증(UserPicker) · OIDC(web 만) |
-| 오프라인 | FLD 결함 기록 큐 · DEM 감리일지 초안(로컬 저장 → 온라인 때 재전송) |
-| 시험 | `flutter test` 52개 통과 + 실제 서버 연동 5개(`ERP_LIVE_BASE` 있을 때만) |
+| 오프라인 | FLD 결함 기록 큐 · 사진 이어 올리기(tus) · pull(다른 기기 변경) · 도면 그림 기기 저장 · DEM 감리일지 초안 |
+| 시험 | `flutter test` 66개 통과(2026-12-03, 전 52) + 실제 서버 연동 5개(`ERP_LIVE_BASE` 있을 때만) |
 | 빌드 | `flutter build web --release` · `flutter build apk --release`(debug 키 서명) 성공 |
-| 남은 것 | 사진 업로드(tus) · Android OIDC · 도면 시트 그림 · 파일 저장(Android) — 아래 "남은 문제" |
+| 남은 것 | Android OIDC · 파일 저장(Android) · 음성 메모 · 도면 타일(큰 도면) — 아래 "남은 문제" |
 
 ## 용어 정리
 
@@ -133,7 +133,7 @@ export PUB_CACHE=$HOME/dev_sdk/pub-cache GRADLE_USER_HOME=$HOME/dev_sdk/gradle  
 export ANDROID_HOME=$HOME/dev_sdk/android ANDROID_SDK_ROOT=$HOME/dev_sdk/android
 cd apps/erp_flutter
 flutter pub get
-flutter test                                   # 52개(live 5개는 건너뜀)
+flutter test                                   # 66개(live 5개는 건너뜀)
 ERP_LIVE_BASE=http://127.0.0.1:8081 flutter test test/live_server_test.dart   # dev 서버 연동
 nice -n 15 systemd-run --user --scope -q -p MemoryMax=5G flutter build web --release
 nice -n 15 systemd-run --user --scope -q -p MemoryMax=5G flutter build apk --release   # debug 키 서명
@@ -158,13 +158,51 @@ python3 apps/erp_flutter/tool/serve_web.py --port 8790 --backend http://127.0.0.
 ## 서버 API 에 부족한 것 (Flutter 쪽에서 본 것)
 
 1. **CORS 없음** — web 을 다른 origin 에서 띄우면 호출이 막힌다. 서버가 `build/web` 을 같이 서빙(+ SPA fallback)하거나 배포 쪽 rewrite 가 필요하다.
-2. **도면 시트 그림 API 없음** — 구역에 `sheetId` 는 있으나 시트 이미지를 받을 경로가 없다. 지금은 격자 배경 위에 핀을 찍는다(좌표는 서버 규약대로 0~1).
+2. ~~도면 시트 그림 API 없음~~ → 2026-12-03 FAC 에 추가(아래 "FLD 사진 · pull · 도면"). 도면 타일은 FAC 담당(2026-11-29 결정).
 3. **dev 고객사 ID 조회** — 고객 사용자의 `X-Client-Org-Id` 를 이름으로 찾으려고 경영지원 헤더로 `/core/clients` 를 부른다(erp-web 과 같은 dev 전용 우회). dev 시드가 고정 ID 를 주면 없앨 수 있다.
 
 ## 남은 문제
 
-- 사진 업로드(`/fld/uploads` tus 이어 올리기) · 음성 메모는 아직 없다. 카메라 · 파일 플러그인을 붙여야 한다.
+- 음성 메모(VoiceMemoAttached)는 아직 없다. 사진은 2026-12-03 에 붙였다.
 - Android: OIDC 로그인 · 파일 저장(HWPX · DXF · PDF)은 아직 없다(받은 크기만 알림). 명세서 업로드도 web 에서만 된다.
-- FLD pull(`/fld/sync/pull`)로 다른 기기 변경을 받아 오는 일은 아직 없다(push 만).
+- 도면은 단일 이미지 모드다(PNG · JPEG 20 MB · 한 변 16384 px 이하). 아주 큰 도면은 타일러(FAC P4-8 다음 단계)가 필요하다.
+- Android 실제 기기에서 카메라 촬영은 아직 손으로 확인하지 않았다(에뮬레이터 · web 파일 선택 · 시험 대역으로만 확인).
 - 표는 Material `DataTable` 이다. 수천 행이면 느려질 수 있다(지금 목록 크기 ≤ 500).
-- 한글 글꼴: web 은 처음 그릴 때 Noto 글꼴을 인터넷에서 받는다. 내부망 배포라면 글꼴을 assets 로 넣어야 한다.
+- ~~한글 글꼴을 인터넷에서 받음~~ → 2026-12-03 앱에 내장(아래 "한글 글꼴"). 글꼴에 없는 기호(이모지 등)만 web 이 대체 글꼴을 찾을 수 있다.
+
+## FLD 사진 · pull · 도면 (2026-12-03)
+
+### 배경
+- 현장 앱은 결함 핀과 측정값만 보낼 수 있었다. 사진 · 다른 기기 변경 · 실제 도면이 없었다.
+- 서버에는 tus 이어 올리기(`/fld/uploads`)와 pull(`/fld/sync/pull`, change token)이 이미 있었다. 도면 그림 API 는 없었다.
+
+### 현황
+| 항목 | 구현 |
+|---|---|
+| 사진 | 결함 표의 카메라 · 갤러리 버튼(`image_picker`, Android + web). 원본을 그대로 기기에 저장(`BlobStore`: Android 앱 지원 폴더 · web IndexedDB) → `PhotoAttached` op(결함 연결) + 업로드 대기열 |
+| 업로드 | push 가 `PhotoAttached` 를 반영한 뒤 `POST /fld/uploads` → `PATCH` 청크(1 MiB, 서버 `Fld-Max-Chunk-Bytes` 보다 크지 않게, `Upload-Checksum: sha256 …`). 끊기면 offset 을 저장하고 다음 동기화가 `HEAD` 의 `Upload-Offset` 부터 이어 보낸다. 409 offset 불일치는 서버 `currentOffset` 으로 맞춘다 |
+| 거부 | 서버 해시 불일치(FLD-409-004) · 형식 오류 → REJECTED. pull 의 `reuploadRequests` 가 오면 다시 대기로(원본이 기기에 있을 때) |
+| pull | "지금 동기화" = push → 사진 → 기기에 저장된 회차마다 pull(`changeToken` 커서, `hasMore` 면 이어서). 다음 push 의 `clientLastPulledSeq` = 받은 seq |
+| 결함 상태 | 서버 `DefectState` 와 같은 규칙: 필드마다 HLC 가 큰 값이 이김(LWW) · 삭제 우선 · 생성 정보 1회. 들어오는 이벤트는 서버가 이미 받아들인 것뿐이라 도착 순서와 상관없이 서버 정본과 같다 |
+| 도면 | 회차 저장 때 구역 `sheet` 의 그림(`GET /api/v1/fac/drawings/{sheetId}/image`)을 기기에 저장 → 격자 대신 실제 도면. 두 손가락 · 휠 확대(최대 8배) · 끌어 이동 · 확대 버튼. 핀 좌표는 그림 기준 0~1, DefectCreated 에 `sheetId` · `sheetVersion` 을 같이 남긴다 |
+| 핀 색 | 주황 = 전송 대기 · 초록 = 서버 반영(이 기기) · 파랑 = 다른 기기 · 노랑 = 충돌 · 빨강 = 거부 |
+| 설정 화면 | `/fld/setup` 에 "회차 건물의 도면 시트" 표 · "도면 올리기"(PNG · JPEG) · 구역 추가 때 도면 시트 선택 |
+
+### 용어 정리
+| 용어 | 쉬운 뜻 | 어떻게 읽나 |
+|---|---|---|
+| tus | 끊겨도 이어 올리는 업로드 규약(offset 기준) | 터스 |
+| offset | 서버가 지금까지 받은 바이트 수 | 오프셋 |
+| change token | pull 이 다음에 어디서부터 받을지 알려 주는 불투명 커서 | 체인지 토큰 |
+| LWW | Last Writer Wins. HLC 가 더 큰(늦은) 값이 이김 | 엘더블유더블유 |
+| BlobStore | 사진 · 도면 같은 큰 바이트를 기기에 두는 저장소 | 블롭 스토어 |
+| IndexedDB | 브라우저 안의 큰 데이터 저장소 | 인덱스드 디비 |
+
+### 한글 글꼴
+- `assets/fonts/NotoSansKR-Regular.otf`(400) · `NotoSansKR-Bold.otf`(700) — Noto Sans KR(SubsetOTF/KR, notofonts/noto-cjk). 합계 약 9.4 MB. subset 은 만들지 않았다.
+- 라이선스: **SIL Open Font License 1.1 — `apps/erp_flutter/assets/fonts/OFL.txt`**. 앱 라이선스 화면에도 등록(`lib/app/fonts.dart`).
+- theme `fontFamily: 'NotoSansKR'`(`lib/app/theme.dart`). 그래서 web 은 한글을 그리려고 fonts.gstatic.com 을 부르지 않는다.
+
+### 결론
+- 사진 · pull · 도면을 붙여 현장 앱의 오프라인 흐름(기록 → 사진 → 전송 → 받기)이 한 바퀴 돈다.
+- 한 줄 요약: **사진은 끊겨도 이어 올리고, 다른 기기 변경은 서버 규칙 그대로 받아 오며, 핀은 실제 도면 위에 찍는다.**

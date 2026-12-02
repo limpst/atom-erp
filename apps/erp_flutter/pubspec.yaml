@@ -44,6 +44,10 @@ dependencies:
   uuid: ^4.6.0
   crypto: ^3.0.7
   web: ^1.1.1
+  # FLD 현장 사진(카메라 · 갤러리, Android + web) — 2026-12-03
+  image_picker: ^1.2.4
+  # FLD 오프라인 사진 · 도면 원본을 앱 폴더에 보관(Android). web 은 IndexedDB(package:web) — 2026-12-03
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -66,6 +70,17 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # 한글 글꼴 앱 내장(2026-12-03): web 이 Google Fonts 를 인터넷에서 받지 않게 Noto Sans KR Regular · Bold(SIL OFL 1.1)
+  # 라이선스 assets/fonts/OFL.txt (앱 라이선스 화면에도 등록 — lib/app/fonts.dart)
+  fonts:
+    - family: NotoSansKR
+      fonts:
+        - asset: assets/fonts/NotoSansKR-Regular.otf
+        - asset: assets/fonts/NotoSansKR-Bold.otf
+          weight: 700
+  assets:
+    - assets/fonts/OFL.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -168,8 +168,10 @@ class PhotoUploadService(
                 """.trimIndent(), id, c.photoId, c.sizeBytes, c.deviceId, Timestamp.from(now),
                 Timestamp.from(now), Timestamp.from(now.plus(props.upload().sessionTtl())), actor.actorIdOrSystem(),
             )
-            fld.jdbc().update("UPDATE fld.photo SET upload_state = 'UPLOADING', size_bytes = ? WHERE id = ? " +
-                "AND upload_state IN ('PENDING','REJECTED')", c.sizeBytes, c.photoId)
+            // PhotoAttached op 로 먼저 생긴 사진 행은 mime 이 기본값(image/jpeg)이다 — 업로드 생성 때 신고 형식으로 맞춘다
+            // (실제 형식은 완료 때 매직 바이트로 다시 확인, 2026-12-03 앱 사진 업로드)
+            fld.jdbc().update("UPDATE fld.photo SET upload_state = 'UPLOADING', size_bytes = ?, mime_type = ? WHERE id = ? " +
+                "AND upload_state IN ('PENDING','REJECTED')", c.sizeBytes, mime, c.photoId)
             state(id, true)
         }!!
     }

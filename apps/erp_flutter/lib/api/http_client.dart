@@ -88,11 +88,13 @@ class ApiClient {
     String? accept,
     bool asBytes = false,
     Map<String, String>? headersOverride,
+    Map<String, String>? extraHeaders, // 인증 머리에 더할 머리(tus Upload-Offset 등)
   }) async {
     final m = method.toUpperCase();
     final headers = <String, String>{
       'Accept': accept ?? 'application/json, application/problem+json',
       ...(headersOverride ?? _headers()),
+      ...?extraHeaders,
     };
     Object? payload;
     if (rawBody != null) {

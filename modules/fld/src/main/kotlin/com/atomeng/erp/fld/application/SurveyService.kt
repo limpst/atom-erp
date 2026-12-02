@@ -5,6 +5,7 @@ import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.core.util.Hashing
 import com.atomeng.common.events.OutboxPublisher
+import com.atomeng.erp.fac.api.FacDrawingQuery
 import com.atomeng.erp.fac.api.FacQueryApi
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc.Round
@@ -37,6 +38,7 @@ class SurveyService(
     private val fld: FldJdbc,
     private val access: FldAccess,
     private val fac: FacQueryApi,
+    private val drawings: FacDrawingQuery,
     private val outbox: OutboxPublisher,
     private val actor: CurrentActor,
     private val clock: Clock,
@@ -95,6 +97,13 @@ class SurveyService(
             val node = fac.locationNode(z.floorNodeId)
             if (node.isEmpty || node.get().buildingId != r.buildingId || node.get().deleted) {
                 throw DomainException(FldErrors.INVALID, "회차 건물의 위치 노드가 아닙니다: " + z.floorNodeId)
+            }
+        }
+        if (z.sheetId != null) {
+            // 도면 시트는 FAC 가 만든다(2026-11-29 결정) — 회차 건물의 시트여야 한다(2026-12-03)
+            val sheet = drawings.sheet(z.sheetId)
+            if (sheet.isEmpty || sheet.get().buildingId != r.buildingId) {
+                throw DomainException(FldErrors.INVALID, "회차 건물의 도면 시트가 아닙니다: " + z.sheetId)
             }
         }
         if ("COMPLETED" == r.status) {
@@ -179,6 +188,25 @@ class SurveyService(
         return m
     }
 
+    /** 구역 도면 시트 요약(현장 앱이 그림 · 크기를 기기에 저장, 2026-12-03). 시트가 없거나 지워졌으면 null */
+    private fun sheetView(sheetId: UUID?): Map<String, Any?>? {
+        if (sheetId == null) {
+            return null
+        }
+        val s = drawings.sheet(sheetId).orElse(null) ?: return null
+        val m = LinkedHashMap<String, Any?>()
+        m["sheetId"] = s.sheetId
+        m["title"] = s.title
+        m["drawingKind"] = s.drawingKind
+        m["versionNo"] = s.versionNo
+        m["widthPx"] = s.widthPx
+        m["heightPx"] = s.heightPx
+        m["mimeType"] = s.mimeType
+        m["sha256"] = s.sha256
+        m["imagePath"] = if (s.versionId == null) null else "/api/v1/fac/drawings/" + s.sheetId + "/image"
+        return m
+    }
+
     private fun zoneView(z: Zone): MutableMap<String, Any?> {
         val m = LinkedHashMap<String, Any?>()
         m["id"] = z.id
@@ -186,6 +214,8 @@ class SurveyService(
         m["zoneName"] = z.name
         m["assigneeId"] = z.assigneeId
         m["floorNodeId"] = z.floorNodeId
+        m["sheetId"] = z.sheetId
+        m["sheet"] = sheetView(z.sheetId)
         m["status"] = z.status
         m["defectCount"] = fld.jdbc().queryForObject(
             "SELECT count(*) FROM fld.defect_current WHERE zone_id = ? AND status <> 'REMOVED'", Int::class.javaObjectType, z.id)

@@ -5,9 +5,21 @@ import com.atomeng.common.identity.AtomSecurityProperties
 import com.atomeng.common.identity.IdentityAutoConfiguration
 import com.atomeng.common.identity.ProductionGuards
 import com.atomeng.erp.aip.adapter.out.worker.WorkerRequestSigner
+import com.atomeng.common.core.pii.PiiCipher
+import com.atomeng.erp.eqp.adapter.out.hrq.HrqPilotQualificationAdapter
 import com.atomeng.erp.eqp.adapter.out.hrq.StubPilotQualificationAdapter
+import com.atomeng.erp.eqp.application.port.PilotQualificationPort
+import com.atomeng.erp.hrq.adapter.out.crypto.HrqPiiCipherConfig
+import com.atomeng.erp.hrq.api.AssignmentFeasibilityQuery
+import com.atomeng.erp.hrq.api.PilotQualificationQuery
 import com.atomeng.erp.fcd.application.CardService
+import com.atomeng.erp.sal.adapter.out.hrq.HrqAssignmentFeasibilityAdapter
 import com.atomeng.erp.sal.adapter.out.hrq.StubAssignmentFeasibilityAdapter
+import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort
+import java.math.BigDecimal
+import java.time.LocalDate
+import java.util.Base64
+import java.util.UUID
 import java.nio.charset.StandardCharsets
 import java.time.Clock
 import org.assertj.core.api.Assertions.assertThat
@@ -20,18 +32,22 @@ import org.springframework.beans.factory.support.DefaultListableBeanFactory
 import org.springframework.boot.Banner
 import org.springframework.boot.WebApplicationType
 import org.springframework.boot.builder.SpringApplicationBuilder
+import org.springframework.boot.test.context.runner.ApplicationContextRunner
 import org.springframework.boot.context.properties.source.ConfigurationPropertySources
 import org.springframework.context.ConfigurableApplicationContext
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.env.StandardEnvironment
 import org.springframework.core.env.SystemEnvironmentPropertySource
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver
+import org.springframework.jdbc.core.JdbcTemplate
+import org.springframework.jdbc.datasource.SimpleDriverDataSource
 import org.springframework.mock.env.MockEnvironment
 
 /**
  * 운영(prod) 가드 묶음 점검 — Kotlin 전환(2026-11-29) 뒤 빠진 점검이 없는지 erp-server 클래스패스에서 다시 확인한다.
  * Java 판(b456945)의 운영 가드 8종: CMN-04 헤더 인증 · CMN-04 배포 표식 · CMN-06 audience · CMN-13 DB 비밀번호 ·
  * CMN-07 Object Lock 저장소 · CMN-07 자격 증명 위치 · EQP-03/SAL-08 HRQ 스텁 · FCD-01 HMAC 키 · AIP-06 워커 비밀.
+ * 2026-12-03: 실제 HRQ 어댑터가 있으면 prod 기동 가능(스텁 비활성) · BR-HRQ-010 민감정보 키 가드.
  * 합성 값만 쓴다. 외부 서비스 · DB 를 부르지 않는다.
  */
 class ProdProfileGuardsTest {
@@ -107,6 +123,65 @@ class ProdProfileGuardsTest {
     }
 
     @Test
+    @DisplayName("EQP-03 · SAL-08 해소(2026-12-03): prod 에서 실제 HRQ 어댑터 2개가 포트 빈이 되고 스텁은 만들어지지 않아 기동 가능, atom.hrq.ports=stub 이면 여전히 기동 거부")
+    fun hrqRealAdaptersAllowProd() {
+        val runner = ApplicationContextRunner()
+            .withInitializer { it.environment.setActiveProfiles("prod") }
+            .withBean(PilotQualificationQuery::class.java, { SYNTHETIC_PILOT })
+            .withBean(AssignmentFeasibilityQuery::class.java, { SYNTHETIC_FEASIBILITY })
+            .withBean(JdbcTemplate::class.java, { JdbcTemplate(SimpleDriverDataSource()) })   // 연결하지 않는 합성 DataSource
+            .withUserConfiguration(
+                HrqPilotQualificationAdapter::class.java, StubPilotQualificationAdapter::class.java,
+                HrqAssignmentFeasibilityAdapter::class.java, StubAssignmentFeasibilityAdapter::class.java,
+            )
+        runner.run { ctx ->
+            assertThat(ctx).hasNotFailed()
+            assertThat(ctx.getBean(PilotQualificationPort::class.java)).isInstanceOf(HrqPilotQualificationAdapter::class.java)
+            assertThat(ctx.getBean(AssignmentFeasibilityPort::class.java)).isInstanceOf(HrqAssignmentFeasibilityAdapter::class.java)
+            assertThat(ctx).doesNotHaveBean(StubPilotQualificationAdapter::class.java)
+            assertThat(ctx).doesNotHaveBean(StubAssignmentFeasibilityAdapter::class.java)
+            // 실제 어댑터는 HRQ 판정을 그대로 옮긴다(합성 판정: 무효 + 이유)
+            val r = ctx.getBean(PilotQualificationPort::class.java).check(UUID.randomUUID(), BigDecimal("5"), LocalDate.of(2026, 12, 3))
+            assertThat(r!!.status).isEqualTo(PilotQualificationPort.Status.INVALID)
+            assertThat(r.detail).startsWith("NO_CREDENTIAL")
+        }
+        runner.withPropertyValues("atom.hrq.ports=stub").run { ctx ->
+            assertThat(ctx).hasFailed()
+            assertThat(ctx.startupFailure).rootCause().hasMessageContaining("EQP-03")
+        }
+    }
+
+    @Test
+    @DisplayName("BR-HRQ-010: 민감정보 키 — prod 에서 ATOM_PII_KEY_V1 없음 · 개발 키 · 32바이트 아님이면 기동 거부, 운영 키가 있으면 통과, 개발은 고정 시험 키")
+    fun piiKeyGuard() {
+        val cfg = HrqPiiCipherConfig()
+        assertThatThrownBy { cfg.hrqPiiCipher(prod()) }.hasMessageContaining("ATOM_PII_KEY_V1")
+        assertThatThrownBy { cfg.hrqPiiCipher(prod().withProperty("atom.pii.key.v1", PiiCipher.DEV_TEST_KEY_B64)) }
+            .isInstanceOf(IllegalStateException::class.java)
+        assertThatThrownBy { cfg.hrqPiiCipher(prod().withProperty("atom.pii.key.v1", Base64.getEncoder().encodeToString(ByteArray(16)))) }
+            .hasMessageContaining("32")
+        val key = Base64.getEncoder().encodeToString(ByteArray(32) { (it * 7 + 3).toByte() })   // 합성 키
+        assertThat(cfg.hrqPiiCipher(prod().withProperty("atom.pii.key.v1", key)).activeVersion).isEqualTo(1)
+        assertThatCode { cfg.hrqPiiCipher(MockEnvironment()) }.doesNotThrowAnyException()
+        // 환경변수 이름 연결(ATOM_PII_KEY_V1 → atom.pii.key.v1, ATOM_PII_ACTIVE_VERSION → atom.pii.active-version)
+        val env = StandardEnvironment()
+        env.propertySources.addFirst(
+            SystemEnvironmentPropertySource(
+                "systemEnvironment",
+                mapOf<String, Any>("ATOM_PII_KEY_V1" to key, "ATOM_PII_KEY_V2" to key, "ATOM_PII_ACTIVE_VERSION" to "2"),
+            ),
+        )
+        ConfigurationPropertySources.attach(env)
+        env.setActiveProfiles("prod")
+        val rotated = cfg.hrqPiiCipher(env)
+        assertThat(rotated.activeVersion).isEqualTo(2)
+        assertThat(rotated.versions()).containsExactly(1, 2)
+        // preflight 필수 목록 · 양식에 키 이름이 있다
+        assertThat(DeployLauncherPolicyTest.read("preflight.sh")).contains("ATOM_PII_KEY_V1")
+        assertThat(DeployLauncherPolicyTest.read("erp.env.example")).contains("ATOM_PII_KEY_V1=")
+    }
+
+    @Test
     @DisplayName("FCD-01 · AIP-06: 운영(OIDC) 모드의 카드 토큰 HMAC 키와 AIP 워커 공유 비밀은 32바이트 이상")
     fun secretLengthGuards() {
         assertThatThrownBy { CardService.requireUsableKey(CardService.DEV_KEY, true) }.isInstanceOf(IllegalStateException::class.java)
@@ -173,6 +248,7 @@ class ProdProfileGuardsTest {
             "PG_APP_PASSWORD", "KEYCLOAK_URL", "ATOM_SECURITY_AUDIENCES", "ATOM_EVIDENCE_S3_ENDPOINT",
             "ATOM_EVIDENCE_S3_ACCESS_KEY", "ATOM_EVIDENCE_S3_SECRET_KEY", "ATOM_FCD_TOKEN_HMAC_V1",
         )
+        assertThat(required).contains("ATOM_PII_KEY_V1")   // BR-HRQ-010 민감정보 암호화 키(2026-12-03)
         val keys = DeployLauncherPolicyTest.read("erp.env.example").lines()
             .map { it.trim() }.filter { it.isNotEmpty() && !it.startsWith("#") && it.contains('=') }
             .map { it.substringBefore('=') }
@@ -199,6 +275,17 @@ class ProdProfileGuardsTest {
 
     companion object {
         val ISSUERS: List<String> = listOf("https://kc.example.test/realms/atom-internal", "https://kc.example.test/realms/atom-portal")
+
+        /** 합성 HRQ 판정 — 늘 "유효 자격 없음" */
+        val SYNTHETIC_PILOT = object : PilotQualificationQuery {
+            override fun check(pilotId: UUID?, mtowKg: BigDecimal?, on: LocalDate?) =
+                PilotQualificationQuery.PilotCheck(false, "NO_CREDENTIAL", "DRONE_PILOT_3", null, true, "합성")
+        }
+
+        val SYNTHETIC_FEASIBILITY = object : AssignmentFeasibilityQuery {
+            override fun check(request: AssignmentFeasibilityQuery.Request) =
+                AssignmentFeasibilityQuery.Feasibility(true, listOf(), listOf())
+        }
 
         /** 운영 프로필 + 배포 표식 + 합성 DB 비밀번호 */
         fun prod(): MockEnvironment {

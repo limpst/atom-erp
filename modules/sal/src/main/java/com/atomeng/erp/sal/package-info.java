@@ -4,5 +4,5 @@
  * BR-SAL-014) · 나라장터 공고 수집(collect_log 구간, BR-SAL-013) · 점검 도래 리드(BR-SAL-007).
  * 다른 업무 모듈에는 {@code core::api} · {@code fac::api} 공개 타입으로만 의존한다(CST 와는 {@code sal.contract.signed} 이벤트 계약만).
  */
-@org.springframework.modulith.ApplicationModule(displayName = "SAL 수주·영업", allowedDependencies = {"core::api", "fac::api"})
+@org.springframework.modulith.ApplicationModule(displayName = "SAL 수주·영업", allowedDependencies = {"core::api", "fac::api", "hrq::api"})
 package com.atomeng.erp.sal;

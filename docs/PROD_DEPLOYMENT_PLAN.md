@@ -19,7 +19,7 @@
 | 기동 전 점검 `deploy/prod/preflight.sh` | 새로 만듦. 가짜 psql · curl 로 시험 7개(`ProdPreflightScriptTest`) |
 | Render 운영판 초안 `deploy/render/render.prod.yaml` · `Dockerfile.prod` · `start.prod.sh` | 새로 만듦. **적용 · 빌드 안 함**. 시험 3개(`RenderProdBlueprintTest`) |
 | 환경 양식 `deploy/prod/erp.env.example` | `ATOM_FCD_TOKEN_HMAC_V1` 이 빠져 있었다. 추가함(아래 "빈 곳" 1) |
-| **운영 기동 차단 요인** | **있다.** HRQ 스텁 2개가 `prod` 에서 기동을 거부한다. 실제 HRQ 어댑터가 없다(아래 "빈 곳" 2) |
+| **운영 기동 차단 요인** | ~~있다. HRQ 스텁 2개가 `prod` 에서 기동을 거부한다.~~ → 2026-12-03 해소: 실제 HRQ 어댑터 2개(아래 "빈 곳" 2). 대신 민감정보 키 `ATOM_PII_KEY_V1` 이 새 필수 값 |
 | 어느 구성안으로 갈지 | 사람 결정 |
 
 ## 용어 정리
@@ -154,6 +154,9 @@
 **빈 곳 (찾은 것)**
 1. `erp.env.example` 에 `ATOM_FCD_TOKEN_HMAC_V1` 이 없었다. 운영(OIDC) 모드는 이 키가 없으면 기동이 실패한다. 양식대로 채우면 서버가 뜨지 않았다. → 추가하고, preflight 필수 목록과 양식이 같은지 시험으로 묶었다.
 2. HRQ 스텁 2개(`StubPilotQualificationAdapter` · `StubAssignmentFeasibilityAdapter`)는 `@Component` 이고 `prod` 에서 기동을 거부한다. 실제 어댑터가 없다. → **지금 코드로는 `prod` 기동이 불가능하다.** Java 판도 같았다. 업무 모듈 일이라 손대지 않았다.
+   - 2026-12-03 해소(묶음 J): 판정은 HRQ 가 `hrq::api`(`PilotQualificationQuery` · `AssignmentFeasibilityQuery`)로 한다. EQP · SAL 은 얇은 어댑터(`HrqPilotQualificationAdapter` · `HrqAssignmentFeasibilityAdapter`)로 부른다.
+   - 스텁은 `atom.hrq.ports=stub` 일 때만 만들어진다(기본 `hrq`). 스텁의 `prod` 기동 거부는 그대로다. 시험 `ProdProfileGuardsTest#hrqRealAdaptersAllowProd`.
+   - 새 필수 환경변수 `ATOM_PII_KEY_V1`(장애 정도 암호화, base64 32바이트). 없으면 `prod` 기동 거부. preflight · `erp.env.example` 에 추가.
 3. Gotenberg 가 없으면 스텁 PDF 변환기를 쓴다. 로그에 "운영 금지" 경고만 남고 기동은 된다. → 서버 가드는 없다(rpt 모듈 범위). preflight 에서 FAIL 로 막는다.
 4. `StubDouzoneVoucherAdapter` 는 항상 등록된다. 운영 가드가 없다. → 보고만 한다(cst 모듈 범위).
 5. `KEYCLOAK_URL` 이 없으면 issuer 가 `http://localhost:8180` 으로 정해진다. 서버는 기동하고 모든 토큰을 401 로 거절한다(안전한 쪽 실패). → preflight 가 https · 루프백 금지로 막는다.

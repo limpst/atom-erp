@@ -8,6 +8,7 @@ dependencies {
     implementation(project(":common:common-identity"))
     implementation(project(":common:common-events"))
     implementation(project(":common:common-audit"))
+    implementation(project(":modules:hrq"))   // hrq::api(PilotQualificationQuery) — 2026-12-03 조종자 자격 실제 어댑터
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-json")
     implementation("org.springframework.boot:spring-boot-starter-validation")

@@ -69,7 +69,7 @@ info "$ENV_FILE_NOTE"
 # ---------------------------------------------------------------------
 echo "-- 1) 환경변수"
 # 운영 기동에 반드시 있어야 하는 값(비어 있으면 FAIL). 이 목록은 erp.env.example 과 같아야 한다(DeployLauncherPolicyTest).
-REQUIRED_VARS="PG_HOST PG_PORT PG_DB PG_APP_USER PG_APP_PASSWORD KEYCLOAK_URL ATOM_SECURITY_AUDIENCES ATOM_EVIDENCE_S3_ENDPOINT ATOM_EVIDENCE_S3_REGION ATOM_EVIDENCE_S3_ACCESS_KEY ATOM_EVIDENCE_S3_SECRET_KEY ATOM_FCD_TOKEN_HMAC_V1 GOTENBERG_URL"
+REQUIRED_VARS="PG_HOST PG_PORT PG_DB PG_APP_USER PG_APP_PASSWORD KEYCLOAK_URL ATOM_SECURITY_AUDIENCES ATOM_EVIDENCE_S3_ENDPOINT ATOM_EVIDENCE_S3_REGION ATOM_EVIDENCE_S3_ACCESS_KEY ATOM_EVIDENCE_S3_SECRET_KEY ATOM_FCD_TOKEN_HMAC_V1 ATOM_PII_KEY_V1 GOTENBERG_URL"
 for v in $REQUIRED_VARS; do
   eval "val=\${$v:-}"
   if [ -z "$val" ]; then
@@ -89,6 +89,15 @@ if [ -n "${ATOM_FCD_TOKEN_HMAC_V1:-}" ]; then
     fail "ATOM_FCD_TOKEN_HMAC_V1 이 개발 키이거나 32바이트 미만이다(FCD-01)"
   else
     pass "ATOM_FCD_TOKEN_HMAC_V1 길이 32바이트 이상"
+  fi
+fi
+# BR-HRQ-010: 민감정보(장애 정도) 암호화 키 — base64 로 32바이트(AES-256) · 개발 시험 키 금지(PiiCipher.requireUsableKeys)
+if [ -n "${ATOM_PII_KEY_V1:-}" ]; then
+  pii_len=$(printf '%s' "$ATOM_PII_KEY_V1" | base64 -d 2>/dev/null | wc -c | tr -d ' ')
+  if [ "$ATOM_PII_KEY_V1" = "YXRvbS1kZXYtdGVzdC1vbmx5LXBpaS1rZXktMDAwMSE=" ] || [ "${pii_len:-0}" -ne 32 ]; then
+    fail "ATOM_PII_KEY_V1 이 개발 시험 키이거나 base64 32바이트가 아니다(BR-HRQ-010)"
+  else
+    pass "ATOM_PII_KEY_V1 base64 32바이트"
   fi
 fi
 # AIP-06: 워커를 켜면 공유 비밀 32바이트 이상

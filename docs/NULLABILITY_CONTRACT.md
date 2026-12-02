@@ -36,7 +36,7 @@
 "반환 · 형" 은 함수의 반환 형 또는 속성의 형이다. 형 이름에서 패키지는 뺐다.
 
 <!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->
-형 278개 · 멤버 542개 · 인자 · 필드 947개 중 null 허용 724개
+형 286개 · 멤버 550개 · 인자 · 필드 975개 중 null 허용 739개
 
 ### aip
 
@@ -468,6 +468,12 @@
 
 | 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
 |---|---|---|---|---|
+| `AssignmentFeasibilityQuery` | fun | `check` | `request: AssignmentFeasibilityQuery.Request` | `AssignmentFeasibilityQuery.Feasibility` |
+| `AssignmentFeasibilityQuery.Conflict` | constructor | `<init>` | `code: String`, `severity: String`, `employeeId: UUID?`, `grade: String?`, `reason: String` | — |
+| `AssignmentFeasibilityQuery.Feasibility` | constructor | `<init>` | `ok: Boolean`, `conflicts: List<AssignmentFeasibilityQuery.Conflict>`, `warnings: List<AssignmentFeasibilityQuery.Conflict>` | — |
+| `AssignmentFeasibilityQuery.GradeDemand` | constructor | `<init>` | `grade: String?`, `manDays: BigDecimal?` | — |
+| `AssignmentFeasibilityQuery.PlannedEngineer` | constructor | `<init>` | `employeeId: UUID?`, `role: String?`, `ratio: BigDecimal?` | — |
+| `AssignmentFeasibilityQuery.Request` | constructor | `<init>` | `from: LocalDate?`, `to: LocalDate?`, `plannedEngineers: List<AssignmentFeasibilityQuery.PlannedEngineer>`, `gradeDemands: List<AssignmentFeasibilityQuery.GradeDemand>`, `excludeProjectId: UUID?` | — |
 | `HrqEvents.CredentialExpired` | constructor | `<init>` | `employeeId: UUID`, `credentialId: UUID`, `credentialType: String`, `expiredOn: LocalDate` | — |
 | `HrqEvents.CredentialExpired` | fun | `aggregateId` | — | `UUID` |
 | `HrqEvents.CredentialExpired` | fun | `aggregateType` | — | `String` |
@@ -504,6 +510,8 @@
 | `HrqQueryApi` | fun | `gradeOf` | `employeeId: UUID?`, `date: LocalDate?` | `Optional<String>` |
 | `HrqQueryApi.CredentialView` | constructor | `<init>` | `credentialId: UUID`, `typeCode: String`, `status: String`, `acquiredOn: LocalDate`, `expiresOn: LocalDate?` | — |
 | `HrqQueryApi.CredentialView` | fun | `validOn` | `date: LocalDate` | `Boolean` |
+| `PilotQualificationQuery` | fun | `check` | `pilotId: UUID?`, `mtowKg: BigDecimal?`, `on: LocalDate?` | `PilotQualificationQuery.PilotCheck` |
+| `PilotQualificationQuery.PilotCheck` | constructor | `<init>` | `valid: Boolean`, `reason: String`, `requiredType: String?`, `credentialId: UUID?`, `ruleVerified: Boolean`, `detail: String` | — |
 
 ### ptl
 

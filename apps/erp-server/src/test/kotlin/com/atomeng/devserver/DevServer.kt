@@ -56,7 +56,7 @@ class DevServer private constructor() {
             props.forEach { (k, value) -> System.setProperty(k, value.toString()) }
             // AIP 워커 대역(평소 DISABLED, 시드 동안만 켬 — DevAipWorker)
             val app = SpringApplication(ErpServerApplication::class.java, DevAipWorker.Config::class.java)
-            app.run(*args)
+            val ctx = app.run(*args)
 
             if (seed) {
                 try {
@@ -65,6 +65,11 @@ class DevServer private constructor() {
                 } catch (e: Exception) {
                     System.err.println("[dev-seed] 실패: $e")
                     e.printStackTrace()
+                }
+                try {
+                    DevSeedWorkplace(ctx).run()   // 표준사업장 지표 합성 장애 정보 · 월 임금(2026-12-03)
+                } catch (e: Exception) {
+                    System.err.println("[dev-seed] 표준사업장 시드 실패: $e")
                 }
             }
             // ATOM_DEV_AIP_ONLINE=true: 시드 뒤에도 AIP 워커 대역(합성 응답)을 켜 둔다 — Flutter "AI 균열 검토" 화면 연습용

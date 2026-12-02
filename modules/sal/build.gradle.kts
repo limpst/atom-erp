@@ -10,6 +10,7 @@ dependencies {
     implementation(project(":common:common-audit"))
     implementation(project(":modules:core"))   // core::api(ProjectCommandApi) — Modulith 가 api 외 참조를 차단
     implementation(project(":modules:fac"))    // fac::api(FacEvents.InspectionDueApproaching)
+    implementation(project(":modules:hrq"))    // hrq::api(AssignmentFeasibilityQuery) — 2026-12-03 BR-SAL-011 실제 어댑터
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-json")

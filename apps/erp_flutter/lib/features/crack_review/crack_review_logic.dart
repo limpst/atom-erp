@@ -104,6 +104,7 @@ List<FldOp> draftOps({
   String? locationNodeId,
   DateTime? now,
   String Function()? idGen,
+  String? memoExtra, // 진입 파라미터(드론 프레임 위치 메타 등) — 메모 끝에 붙인다
 }) {
   final gen = idGen ?? const Uuid().v4;
   final v = decidedValues(suggestion, feedback);
@@ -125,7 +126,8 @@ List<FldOp> draftOps({
     op('DefectAttributesSet', {
       'fields': {
         'memo': 'AI 제안 ${'${suggestion['id']}'.split('-').first} 에서 만든 결함 초안 — 도면 위치는 현장 앱에서 보정'
-            '${v['description'] == null ? '' : ' · ${v['description']}'}',
+            '${v['description'] == null ? '' : ' · ${v['description']}'}'
+            '${memoExtra == null || memoExtra.isEmpty ? '' : ' · $memoExtra'}',
       },
     }),
   ];

@@ -52,6 +52,10 @@ class EqpErrors private constructor() {
         const val CLIENT_TIME_OUT_OF_RANGE = "EQP-422-006"
         /** EQP-04 검교정 예외는 오늘 이후 시작만(소급 금지) */
         const val OVERRIDE_RETROACTIVE = "EQP-422-007"
+        /** 드론 비행계획(V0064): 승인자 = 작성자 또는 조종자(4-eyes 위반) */
+        const val FLIGHT_PLAN_SELF_APPROVAL = "EQP-403-006"
+        /** 드론 비행계획(V0064): 사전 검사(BLOCK) 실패 — 제출 · 승인 차단, problem 에 checks */
+        const val FLIGHT_PLAN_CHECK_FAILED = "EQP-409-013"
 
         /** 유효성 판정 사유(설계 문자열) → 오류 코드 */
         @JvmField

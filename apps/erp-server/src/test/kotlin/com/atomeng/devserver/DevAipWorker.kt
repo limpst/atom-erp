@@ -3,6 +3,7 @@ package com.atomeng.devserver
 import com.atomeng.erp.aip.api.AipJobApi.AipDisabledException
 import com.atomeng.erp.aip.application.port.AipWorkerPort
 import com.atomeng.erp.support.AipSamples
+import com.atomeng.erp.support.DroneFrameSamples
 import com.fasterxml.jackson.databind.JsonNode
 import java.time.Duration
 import org.springframework.context.annotation.Bean
@@ -22,6 +23,10 @@ class DevAipWorker : AipWorkerPort {
     }
 
     override fun post(path: String, body: JsonNode?, timeout: Duration): AipWorkerPort.Response {
+        // 드론 영상 프레임 추출(FRAME_EXTRACT, V0065): 합성 JPEG 프레임(DroneFrameSamples — 실제 ffmpeg 호출 없음)
+        if (online && path == AipWorkerPort.FRAME_EXTRACT) {
+            return AipWorkerPort.Response(200, DroneFrameSamples.reply(body!!), 40)
+        }
         if (!online || !SERVED.contains(path)) {
             throw AipDisabledException("DISABLED: dev 워커 대역 — $path")
         }

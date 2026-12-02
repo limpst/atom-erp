@@ -106,10 +106,13 @@ class _CrackReviewPageState extends State<CrackReviewPage> {
 
 /// 사진 1장의 Job · 오버레이 · 제안 결정 · 결함 초안
 class PhotoCrackReview extends StatefulWidget {
-  const PhotoCrackReview({super.key, required this.api, required this.projectId, required this.roundId, required this.photo});
+  const PhotoCrackReview({super.key, required this.api, required this.projectId, required this.roundId, required this.photo, this.draftMemo});
   final CrackReviewApi api;
   final String projectId, roundId;
   final Json photo;
+
+  /// 진입 파라미터: 결함 초안 메모 끝에 붙일 문장(예: 드론 프레임 시간 · GPS · 고도)
+  final String? draftMemo;
   @override
   State<PhotoCrackReview> createState() => _PhotoCrackReviewState();
 }
@@ -192,6 +195,7 @@ class _PhotoCrackReviewState extends State<PhotoCrackReview> {
                               roundId: widget.roundId,
                               review: sel,
                               onChanged: _bump,
+                              draftMemo: widget.draftMemo,
                             );
                       final list = DataTableView<Json>(
                         rows: d.reviews,
@@ -291,11 +295,12 @@ class CrackOverlay extends StatelessWidget {
 
 /// 제안 1건 — 값 · 결정 · 결함 초안 · 학습 데이터 경로
 class SuggestionPanel extends StatelessWidget {
-  const SuggestionPanel({super.key, required this.api, required this.roundId, required this.review, required this.onChanged});
+  const SuggestionPanel({super.key, required this.api, required this.roundId, required this.review, required this.onChanged, this.draftMemo});
   final CrackReviewApi api;
   final String roundId;
   final Json review;
   final VoidCallback onChanged;
+  final String? draftMemo;
 
   Json get _s => asJson(review['suggestion']);
 
@@ -347,6 +352,7 @@ class SuggestionPanel extends StatelessWidget {
       suggestion: _s,
       feedback: review['feedback'] == null ? null : asJson(review['feedback']),
       clock: HlcClock('crackreview'),
+      memoExtra: draftMemo,
     );
     await act(context, () async {
       final res = await api.pushDraft(roundId, ops);

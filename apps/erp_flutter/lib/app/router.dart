@@ -7,6 +7,7 @@ import '../features/cst/cst_pages.dart';
 import '../features/defect_trend/defect_trend_page.dart';
 import '../features/dem/dem_log_page.dart';
 import '../features/dem/dem_page.dart';
+import '../features/drone/drone_pages.dart';
 import '../features/eqp/eqp_pages.dart';
 import '../features/fac/fac_pages.dart';
 import '../features/fcd/fcd_pages.dart';
@@ -97,6 +98,10 @@ final List<RouteDef> routes = [
   RouteDef('/sal/due-leads', (a) => const DueAutoLeadPage()),
   RouteDef('/qar/ai-review', (a) => const AiReviewInboxPage()),
   RouteDef('/qar/rounds/:roundId/ai-review', (a) => AiReviewPage(roundId: a['roundId'])),
+  RouteDef('/drone', (a) => DronePlansPage(initialProject: a.query['project'])),
+  RouteDef('/drone/plans/:id', (a) => DronePlanDetailPage(id: a['id'])),
+  RouteDef('/drone/videos/:id', (a) => DroneVideoPage(id: a['id'])),
+  RouteDef('/drone/frames/:attachmentId/review', (a) => DroneFrameReviewPage(attachmentId: a['attachmentId'], initialProject: a.query['project'])),
   RouteDef('/portal', (a) => const PortalHomePage(), portal: true),
   RouteDef('/portal/reports', (a) => const PortalReportsPage(), portal: true),
   RouteDef('/portal/requests', (a) => const PortalRequestsPage(), portal: true),

@@ -9,6 +9,7 @@ dependencies {
     implementation(project(":common:common-identity"))
     implementation(project(":common:common-events"))
     implementation(project(":common:common-audit"))
+    implementation(project(":common:common-evidence"))   // 드론 영상 — 증거 저장소(WORM) 직접 보관(core 첨부는 이미지 · PDF 만)
     implementation(project(":modules:core"))   // core::api — Modulith 가 api 외 참조를 차단
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-web")

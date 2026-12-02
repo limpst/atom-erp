@@ -23,6 +23,8 @@ class JobExecutor(
     private val worker: AipWorkerPort,
     private val props: AipProperties,
     private val images: JobImageLoader,
+    /** 드론 영상 프레임 추출 단계(V0065). 기존 시험의 3인자 생성은 그대로 — 없으면 FRAME_EXTRACT 미지원 */
+    private val frames: DroneFrameStep? = null,
 ) {
 
     /** output = 워커 응답(체인은 합친 객체), provenance = 모델 출처(있으면), adapter = 서빙 LoRA */
@@ -51,6 +53,8 @@ class JobExecutor(
                 "retrievedChunkIds")
             AipServiceCode.REPORT_REVIEW -> single(AipWorkerPort.REPORT_REVIEW, withJob(payload, jobId, route), timeout, null)
             AipServiceCode.KB_SEARCH -> single(AipWorkerPort.KB_SEARCH, payload, timeout, null)
+            AipServiceCode.FRAME_EXTRACT -> (frames ?: throw DomainException(AipCodes.UNSUPPORTED_SERVICE,
+                "프레임 추출 단계 미구성: $code")).extract(jobId, payload, timeout)
             else -> throw DomainException(AipCodes.UNSUPPORTED_SERVICE, "이번 단계 미지원 서비스: $code")
         }
     }

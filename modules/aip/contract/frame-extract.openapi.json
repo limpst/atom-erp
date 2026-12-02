@@ -1,0 +1,115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AIP worker — FRAME_EXTRACT (drone video frames)",
+    "version": "1.0.0-draft",
+    "description": "ERP aip Job FRAME_EXTRACT 가 부르는 워커 계약(초안, 2026-12-03). 워커는 ffmpeg/ffprobe 로 영상을 읽어 everyMs 간격 프레임을 JPEG 로 돌려준다. 영상 본문은 요청에 싣지 않는다 — 워커가 증거 저장소(S3 호환, 읽기 전용 자격)에서 bucket/objectKey 를 읽고 sha256 을 확인한다. 실제 워커(services/aip-worker)는 아직 이 경로가 없다 — 구현 시 이 문서를 FastAPI 모델로 옮기고 contract/openapi.json 에 기록한다."
+  },
+  "paths": {
+    "/internal/v1/video/frames": {
+      "post": {
+        "operationId": "extract_frames",
+        "summary": "영상 → 프레임(JPEG) 추출",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FrameExtractRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "추출 성공(프레임 0장도 성공 — 영상이 짧은 경우)",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FrameExtractResponse" } } }
+          },
+          "422": { "description": "요청 형식 오류 · 영상 sha256 불일치 · 디코딩 불가(재시도 무의미)" },
+          "503": { "description": "저장소 · ffmpeg 일시 장애(ERP 가 백오프 재시도)" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "VideoRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bucket", "objectKey", "sha256", "sizeBytes", "mimeType"],
+        "properties": {
+          "bucket": { "type": "string", "minLength": 1, "maxLength": 63 },
+          "objectKey": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 1 },
+          "mimeType": { "enum": ["video/mp4", "video/quicktime"] }
+        }
+      },
+      "FrameExtractRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jobId", "video", "everyMs", "maxFrames", "maxWidth", "format"],
+        "properties": {
+          "jobId": { "type": "string", "format": "uuid" },
+          "video": { "$ref": "#/components/schemas/VideoRef" },
+          "everyMs": { "type": "integer", "minimum": 200, "maximum": 600000, "description": "프레임 간격(ms). 첫 프레임 t=0" },
+          "maxFrames": { "type": "integer", "minimum": 1, "maximum": 300 },
+          "maxWidth": { "type": "integer", "minimum": 160, "maximum": 4096, "description": "가로가 더 크면 비율 유지 축소" },
+          "format": { "const": "jpeg" }
+        }
+      },
+      "Gps": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lat", "lng"],
+        "description": "영상 텔레메트리(예: DJI 자막 트랙 SRT)에서 읽은 위치. 없으면 생략 — ERP 가 비행 기록 경로로 보간",
+        "properties": {
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+          "altM": { "type": "number" }
+        }
+      },
+      "Frame": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "tMs", "width", "height", "sha256", "imageB64"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "tMs": { "type": "integer", "minimum": 0, "description": "영상 시작부터의 시각(ms, 실제 디코딩한 프레임의 pts)" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "imageB64 를 디코딩한 JPEG 바이트의 SHA-256" },
+          "imageB64": { "type": "string", "minLength": 4, "description": "JPEG(최대 15MB)" },
+          "gps": { "$ref": "#/components/schemas/Gps" }
+        }
+      },
+      "VideoMeta": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["durationMs", "width", "height"],
+        "properties": {
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "fps": { "type": "number", "minimum": 0 },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "codec": { "type": "string" },
+          "telemetry": { "enum": ["SRT", "NONE"] }
+        }
+      },
+      "Provenance": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["tool"],
+        "properties": {
+          "tool": { "type": "string", "description": "예: ffmpeg 7.1 (버전 기록)" },
+          "worker": { "type": "string" }
+        }
+      },
+      "FrameExtractResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jobId", "video", "frames", "provenance"],
+        "properties": {
+          "jobId": { "type": "string", "format": "uuid" },
+          "video": { "$ref": "#/components/schemas/VideoMeta" },
+          "frames": { "type": "array", "maxItems": 300, "items": { "$ref": "#/components/schemas/Frame" } },
+          "provenance": { "$ref": "#/components/schemas/Provenance" }
+        }
+      }
+    }
+  }
+}

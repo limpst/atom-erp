@@ -8,6 +8,7 @@ dependencies {
     implementation(project(":common:common-identity"))
     implementation(project(":common:common-events"))
     implementation(project(":common:common-audit"))
+    implementation(project(":modules:core"))   // core::api — 첨부 소유자 해석(비행 로그 파일) · 첨부 조회. Modulith 가 api 외 참조 차단
     implementation("org.springframework.boot:spring-boot-starter-jdbc")
     implementation("org.springframework.boot:spring-boot-starter-json")
     implementation("org.springframework.boot:spring-boot-starter-validation")

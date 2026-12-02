@@ -3,6 +3,7 @@ package com.atomeng.erp.fcd.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.erp.fcd.adapter.out.persistence.LedgerStore
 import com.atomeng.erp.fcd.api.FcdEvents
@@ -248,7 +249,7 @@ class ImportService(
             RowMapper { rs, _ -> ledger.canonical(rs.getString(1)) }, id,
         )
         val counts: MutableMap<String, Int> = TreeMap()
-        val touched = LinkedHashSet<UUID>()
+        val touched = mutableSetOf<UUID>()
         val merchants = ledger.merchantResolver()
         for (r in rows) {
             val d = DedupEngine.decide(r, ledger) // 커밋 시점 재판정
@@ -344,7 +345,7 @@ class ImportService(
     internal data class PlanItem(val sourceId: UUID?, val txnId: UUID?, val action: String)
 
     internal fun plan(batchId: UUID): List<PlanItem> {
-        val out = ArrayList<PlanItem>()
+        val out = mutableListOf<PlanItem>()
         jdbc.query(
             """
             SELECT s.id, s.txn_id, s.kind, t.created_batch_id,
@@ -406,7 +407,7 @@ class ImportService(
      */
     @Transactional
     fun requestRollback(id: UUID, reason: String?, actor: UUID?): Map<String, Any?> {
-        if (reason == null || reason.all { Character.isWhitespace(it) }) {
+        if (reason == null || reason.isBlankJava()) {
             throw DomainException(FcdErrors.INVALID, "롤백 사유 필수")
         }
         val status = lockStatus(id)
@@ -489,9 +490,9 @@ class ImportService(
             throw DomainException(FcdErrors.STATE, "커밋된 배치만 롤백 가능")
         }
         val plan = plan(id)
-        val removed = ArrayList<UUID?>()
-        val kept = ArrayList<UUID?>()
-        val recompute = LinkedHashSet<UUID>()
+        val removed = mutableListOf<UUID?>()
+        val kept = mutableListOf<UUID?>()
+        val recompute = mutableSetOf<UUID>()
         for (p in plan) {
             when (p.action) {
                 "DELETE_TXN" -> {

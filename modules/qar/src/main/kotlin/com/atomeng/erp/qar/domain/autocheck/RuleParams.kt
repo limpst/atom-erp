@@ -17,7 +17,7 @@ data class RuleParams(val node: JsonNode) {
         if (node.path(key).isNumber) node.path(key).decimalValue() else dflt
 
     fun strings(key: String): List<String> {
-        val out = ArrayList<String>()
+        val out = mutableListOf<String>()
         node.path(key).forEach { n -> out.add(n.asText()) }
         return out
     }

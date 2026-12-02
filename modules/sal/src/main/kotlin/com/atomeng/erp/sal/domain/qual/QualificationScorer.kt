@@ -44,7 +44,7 @@ class QualificationScorer {
         val pass = criteria.path("passScore").decimalValue()
         val lower = criteria.path("lowerLimitRate").decimalValue()
         val pf = criteria.path("priceFormula")
-        val scenarios = ArrayList<Scenario>()
+        val scenarios = mutableListOf<Scenario>()
         for (r in bidRates) {
             val below = r.compareTo(lower) < 0
             val price = if (below) BigDecimal.ZERO.setScale(SCALE) else priceScore(pf, r)
@@ -58,7 +58,7 @@ class QualificationScorer {
     }
 
     fun capability(criteria: JsonNode, snap: CompanySnapshot, estPrice: BigDecimal?): Capability {
-        val items = ArrayList<ItemScore>()
+        val items = mutableListOf<ItemScore>()
         var total = BigDecimal.ZERO
         for (item in criteria.path("capabilityItems")) {
             val key = item.path("key").asText()
@@ -111,7 +111,7 @@ class QualificationScorer {
                 return ItemScore(key, raw, null, BigDecimal.ZERO, max)
             }
             val ratio = raw.divide(reference, 6, RoundingMode.HALF_UP)
-            val rows = ArrayList<JsonNode>()
+            val rows = mutableListOf<JsonNode>()
             item.path("table").forEach { rows.add(it) }
             rows.sortWith(Comparator.comparing { r: JsonNode -> r.path("ratioGte").decimalValue() }.reversed())
             val hit = rows.stream().filter { ratio.compareTo(it.path("ratioGte").decimalValue()) >= 0 }.findFirst()
@@ -129,7 +129,7 @@ class QualificationScorer {
         /** 응답 · 스냅샷용 맵 */
         @JvmStatic
         fun view(s: ItemScore): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["key"] = s.key
             m["raw"] = s.raw
             m["ratio"] = s.ratio

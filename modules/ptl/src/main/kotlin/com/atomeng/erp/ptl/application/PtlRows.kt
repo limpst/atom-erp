@@ -19,7 +19,7 @@ internal object PtlRows {
 
     @JvmStatic
     fun normalize(row: Map<String, Any?>): Map<String, Any?> {
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         row.forEach { (k, v) -> m[k] = value(v) }
         return m
     }

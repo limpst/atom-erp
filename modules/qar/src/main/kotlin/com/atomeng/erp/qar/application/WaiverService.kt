@@ -6,8 +6,8 @@ import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.identity.Role
 import com.atomeng.erp.qar.adapter.out.persistence.QarJdbc
 import com.atomeng.erp.qar.domain.QarCodes
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.stripJava
 import java.util.UUID
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -36,7 +36,7 @@ class WaiverService(private val sup: ReviewSupport) {
             throw DomainException(QarCodes.WAIVER_NOT_ALLOWED, "WARNING 결과만 예외 승인할 수 있습니다(현재 $sev)")
                 .with("reason", "QAR_WAIVER_NOT_ALLOWED")
         }
-        if (reason == null || reason.jblank()) {
+        if (reason == null || reason.isBlankJava()) {
             throw DomainException(QarCodes.INVALID, "예외 승인 사유가 필요합니다")
         }
         val pm = sup.access().has(Role.PM)
@@ -69,7 +69,7 @@ class WaiverService(private val sup: ReviewSupport) {
         if (w == null) {
             val id = UuidV7.next()
             qar.jdbc().update("INSERT INTO qar.waiver(id, autocheck_result_id, " + side + "_id, " + side + "_reason, " +
-                side + "_at, status) VALUES (?, ?, ?, ?, now(), 'PENDING')", id, resultId, actor, reason.jstrip())
+                side + "_at, status) VALUES (?, ?, ?, ?, now(), 'PENDING')", id, resultId, actor, reason.stripJava())
             w = qar.get("waiver", id)
         } else {
             if (w[side + "_id"] != null) {
@@ -80,12 +80,12 @@ class WaiverService(private val sup: ReviewSupport) {
                 throw DomainException(QarCodes.WAIVER_CONFLICT, "PM · QA 사유는 서로 다른 사람이 입력해야 합니다")
             }
             qar.jdbc().update("UPDATE qar.waiver SET " + side + "_id = ?, " + side + "_reason = ?, " + side +
-                "_at = now(), status = 'GRANTED' WHERE id = ?", actor, reason.jstrip(), w["id"])
+                "_at = now(), status = 'GRANTED' WHERE id = ?", actor, reason.stripJava(), w["id"])
             w = qar.get("waiver", QarJdbc.uuid(w, "id"))
         }
         sup.audit().append("QAR", AuditLog.Action.APPROVE, "Waiver", QarJdbc.uuid(w, "id"), null,
             mapOf("resultId" to resultId, "side" to side, "status" to QarJdbc.str(w, "status")))
-        val v = LinkedHashMap<String, Any?>()
+        val v = mutableMapOf<String, Any?>()
         v["id"] = w["id"]
         v["autocheckResultId"] = resultId
         v["ruleId"] = result["rule_id"]

@@ -2,7 +2,7 @@
 
 package com.atomeng.erp.dem.application
 
-import com.atomeng.erp.dem.domain.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
@@ -89,7 +89,7 @@ class StructuralService(
     fun document(documentId: UUID?): MutableMap<String, Any?> {
         val d = dem.one("도서", "SELECT id, work_package_id, doc_no, title, discipline, is_input FROM dem.document " +
             "WHERE id = ?", documentId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = d["id"]
         m["workPackageId"] = d["work_package_id"]
         m["docNo"] = d["doc_no"]
@@ -132,7 +132,7 @@ class StructuralService(
                        r.created_by, r.review_requested_by, r.file_replaced_by
                   FROM dem.document_revision r JOIN dem.document d ON d.id = r.document_id WHERE r.id = ?""".trimIndent(),
             revisionId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = r["id"]
         m["documentId"] = r["document_id"]
         m["docNo"] = r["doc_no"]
@@ -221,7 +221,7 @@ class StructuralService(
                                                        load_combinations, design_code, change_summary, created_by)
                 VALUES (?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?)""".trimIndent(), id, wpId, next, v.software,
             v.fileAttachmentId, dem.json(v.loadCombinations), v.designCode, v.changeSummary, actor.actorIdOrSystem())
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = id
         m["workPackageId"] = wpId
         m["versionNo"] = next
@@ -247,7 +247,7 @@ class StructuralService(
         if (revs.size != ids.size) {
             throw DomainException(DemErrors.NOT_FOUND, "리비전 없음(요청 %d, 존재 %d)".format(ids.size, revs.size))
         }
-        val docs = HashSet<UUID?>()
+        val docs = hashSetOf<UUID?>()
         for (r in revs) {
             if (c.workPackageId!! != r["work_package_id"]) {
                 throw DomainException(DemErrors.INVALID, "다른 업무 패키지의 리비전: ${r["id"]}")
@@ -265,7 +265,7 @@ class StructuralService(
         if ("FOR_CONSTRUCTION" == c.purpose) {   // BR-DEM-009
             val open = unresolved(ArrayList<UUID?>(docs))
             if (!open.isEmpty()) {
-                val byStatus = LinkedHashMap<String, Long>()
+                val byStatus = mutableMapOf<String, Long>()
                 open.forEach { o -> byStatus.merge(o["status"] as String, 1L) { x, y -> x + y } }
                 throw DomainException(DemErrors.OPEN_COMMENTS_EXIST,
                     "미결 검토의견 %d건(OPEN · RESPONDED · REJECTED)이 있어 최종 발행(FOR_CONSTRUCTION)할 수 없습니다"
@@ -283,7 +283,7 @@ class StructuralService(
                                             recipient_name, issued_at, issued_by)
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), trId, c.workPackageId, trNo, c.purpose,
             c.recipientClientId, c.recipientName, Timestamp.from(now), by)
-        val issued = ArrayList<DemEvents.IssuedRevision>()
+        val issued = mutableListOf<DemEvents.IssuedRevision>()
         for (r in revs) {
             val revId = r["id"] as UUID?
             val docId = r["document_id"] as UUID?
@@ -307,7 +307,7 @@ class StructuralService(
         outbox.publish(DemEvents.RevisionIssued(trId, trNo, c.workPackageId, c.purpose, issued))
         audit.append("DEM", AuditLog.Action.APPROVE, "transmittal", trId, null,
             java.util.Map.of("transmittalNo", trNo, "purpose", c.purpose, "revisions", ids))
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = trId
         m["transmittalNo"] = trNo
         m["purpose"] = c.purpose
@@ -394,7 +394,7 @@ class StructuralService(
         val c = dem.one("검토의견", """
                 SELECT id, revision_id, comment_no, source, severity, body, status, author_id, version
                   FROM dem.review_comment WHERE id = ?""".trimIndent(), commentId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = c["id"]
         m["revisionId"] = c["revision_id"]
         m["commentNo"] = c["comment_no"]
@@ -426,7 +426,7 @@ class StructuralService(
 
         /** 리비전 작성 측(작성자 · 검토 요청자 · 파일 교체자) — DEM-03(c)(d) */
         private fun revisionAuthors(r: Map<String, Any?>): Set<UUID> {
-            val s = HashSet<UUID>()
+            val s = hashSetOf<UUID>()
             for (k in java.util.List.of("created_by", "review_requested_by", "file_replaced_by")) {
                 if (r[k] != null) {
                     s.add(r[k] as UUID)

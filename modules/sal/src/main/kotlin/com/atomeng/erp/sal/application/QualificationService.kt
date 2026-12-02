@@ -94,7 +94,7 @@ class QualificationService(
             s.creditGrade, s.disabledStandardWorkplace)
         val result = scorer.simulate(criteria, snap, estPrice, s.bidRates)
 
-        val inputs = LinkedHashMap<String, Any?>()
+        val inputs = mutableMapOf<String, Any?>()
         inputs["noticeDate"] = noticeDate.toString()
         inputs["estPrice"] = estPrice
         inputs["serviceType"] = serviceType
@@ -107,9 +107,9 @@ class QualificationService(
         inputs["creditGrade"] = s.creditGrade
         inputs["disabledStandardWorkplace"] = s.disabledStandardWorkplace
         val items: List<Map<String, Any?>> = result.capability.items.stream().map { QualificationScorer.view(it) }.toList()
-        val scenarios = ArrayList<Map<String, Any?>>()
+        val scenarios = mutableListOf<Map<String, Any?>>()
         result.scenarios.forEach { sc ->
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["bidRate"] = sc.bidRate
             m["priceScore"] = sc.priceScore
             m["total"] = sc.total
@@ -125,7 +125,7 @@ class QualificationService(
             id, opportunityId, criteriaId, json(inputs), json(java.util.Map.of("items", items,
                 "total", result.capability.total)), json(scenarios), result.recommendedBidRate,
             actor.actorIdOrSystem())
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = id
         m["opportunityId"] = opportunityId
         m["criteriaCode"] = result.criteriaCode
@@ -146,9 +146,9 @@ class QualificationService(
     fun importRecords(rows: List<PerformanceInput>, source: String?): Map<String, Any?> {
         val src = source ?: "MIGRATED"
         val by = actor.actorIdOrSystem()
-        val inserted = ArrayList<String?>()
-        val rejected = ArrayList<Map<String, Any?>>()
-        val seen = HashSet<String>()
+        val inserted = mutableListOf<String?>()
+        val rejected = mutableListOf<Map<String, Any?>>()
+        val seen = hashSetOf<String>()
         for (r in rows) {
             var reason = validate(r)
             if (reason == null && r.certNo != null && !seen.add(r.certNo)) {
@@ -171,7 +171,7 @@ class QualificationService(
                 rejected.add(java.util.Map.of<String, Any?>("certNo", r.certNo, "reason", "DUPLICATE_CERT_NO"))
             }
         }
-        val report = LinkedHashMap<String, Any?>()
+        val report = mutableMapOf<String, Any?>()
         report["source"] = src
         report["requested"] = rows.size
         report["inserted"] = inserted.size

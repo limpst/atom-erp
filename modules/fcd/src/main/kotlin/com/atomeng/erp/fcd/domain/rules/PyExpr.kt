@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.rules
 
+import com.atomeng.common.core.text.trimJava
 import java.util.concurrent.ConcurrentHashMap
 import java.util.regex.Pattern
 
@@ -45,7 +46,7 @@ object PyExpr {
             throw ExprError("expression too long: " + src.length + " > " + MAX_EXPR_LENGTH)
         }
         // Java: String.join(" ", src.trim().split("\\s+")) — trim 은 ' ' 이하 문자, split 은 뒤쪽 빈 조각 버림
-        val norm = WS.split(src!!.trim { it <= ' ' }).joinToString(" ")
+        val norm = WS.split(src!!.trimJava()).joinToString(" ")
         return CACHE.computeIfAbsent(norm) { s -> Parser(Lexer(s).tokens()).parseAll() }
     }
 
@@ -78,7 +79,7 @@ object PyExpr {
         private var i = 0
 
         fun tokens(): List<Tok> {
-            val out = ArrayList<Tok>()
+            val out = mutableListOf<Tok>()
             while (true) {
                 while (i < s.length && Character.isWhitespace(s[i])) {
                     i++
@@ -239,7 +240,7 @@ object PyExpr {
             if (!isOp(",")) {
                 return first
             }
-            val items = ArrayList<Node>()
+            val items = mutableListOf<Node>()
             items.add(first)
             while (isOp(",")) {
                 p++
@@ -374,8 +375,8 @@ object PyExpr {
 
         private fun comparison(): Node {
             val left = bitOr()
-            val ops = ArrayList<String>()
-            val comps = ArrayList<Node>()
+            val ops = mutableListOf<String>()
+            val comps = mutableListOf<Node>()
             while (true) {
                 val op = compOp() ?: break
                 ops.add(op)
@@ -523,7 +524,7 @@ object PyExpr {
                         throw ExprError("function call not allowed: " + (if (isBareName) nameTok.text else "expr"))
                     }
                     p++
-                    val args = ArrayList<Node>()
+                    val args = mutableListOf<Node>()
                     while (!isOp(")")) {
                         if (peek().type == T.NAME && toks[p + 1].type == T.OP && toks[p + 1].text == "=") {
                             throw ExprError("keyword arguments not allowed")
@@ -624,7 +625,7 @@ object PyExpr {
                             return seq(items, "tuple")
                         }
                         "[" -> {
-                            val items = ArrayList<Node>()
+                            val items = mutableListOf<Node>()
                             while (!isOp("]")) {
                                 items.add(test())
                                 if (isKw("for")) {
@@ -641,7 +642,7 @@ object PyExpr {
                             if (isOp("}")) {
                                 throw ExprError("syntax not allowed: Dict")
                             }
-                            val items = ArrayList<Node>()
+                            val items = mutableListOf<Node>()
                             while (!isOp("}")) {
                                 items.add(test())
                                 if (isOp(":")) {
@@ -690,7 +691,7 @@ object PyExpr {
                     { l -> java.util.Collections.unmodifiableList(ArrayList(l)) }
                 }
                 if (allConst) {
-                    val vals = ArrayList<Any?>()
+                    val vals = mutableListOf<Any?>()
                     items.forEach { n -> vals.add((n as Const).value) }
                     return Const(ctor(vals))
                 }

@@ -1,8 +1,8 @@
 package com.atomeng.erp.qar.domain.ai
 
 import com.atomeng.erp.qar.domain.anchor.TextNorm
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jtrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.IntNode
 import com.fasterxml.jackson.databind.node.MissingNode
@@ -101,7 +101,7 @@ class CitationGuard private constructor() {
         /** "quantityTable[0].count" · "grade.computed" · "defects.length" · "defects[D-0001].widthMm" */
         @JvmStatic
         fun resolve(root: JsonNode?, ref: String?): Optional<JsonNode> {
-            if (root == null || ref == null || ref.jblank()) {
+            if (root == null || ref == null || ref.isBlankJava()) {
                 return Optional.empty()
             }
             var cur: JsonNode = root
@@ -153,7 +153,7 @@ class CitationGuard private constructor() {
                 return null
             }
             return try {
-                BigDecimal(s.jtrim())
+                BigDecimal(s.trimJava())
             } catch (e: NumberFormatException) {
                 null
             }

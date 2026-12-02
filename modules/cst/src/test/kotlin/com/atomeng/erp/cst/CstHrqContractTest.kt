@@ -2,6 +2,9 @@ package com.atomeng.erp.cst
 
 import com.atomeng.common.events.EventEnvelope
 import com.atomeng.common.events.EventNames
+import com.atomeng.common.testing.anyK
+import com.atomeng.common.testing.captureK
+import com.atomeng.common.testing.eqK
 import com.atomeng.erp.cst.adapter.`in`.event.ExternalCostListener
 import com.atomeng.erp.cst.adapter.`in`.event.HrqTimesheetListener
 import com.atomeng.erp.cst.api.CstEvents
@@ -26,8 +29,6 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers.any
-import org.mockito.ArgumentMatchers.eq
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.verify
 import org.mockito.Mockito.verifyNoMoreInteractions
@@ -159,25 +160,6 @@ class CstHrqContractTest {
             assertThat(actual).usingRecursiveComparison()
                 .withComparatorForType(Comparator<BigDecimal> { a, b -> a.compareTo(b) }, BigDecimal::class.java)
                 .isEqualTo(expected)
-        }
-
-        /**
-         * Mockito 매처는 null 을 돌려준다 — Kotlin 이 호출 지점에 넣는 null 검사를 피하려고 매처를 등록한 뒤
-         * 같은 형의 아무 값(dummy)을 넘긴다. 매처가 등록되면 Mockito 는 넘긴 값 대신 매처로 비교한다(KOTLIN_MIGRATION 규칙 7).
-         */
-        fun <T> anyK(dummy: T): T {
-            any<T>()
-            return dummy
-        }
-
-        fun <T> eqK(value: T): T {
-            eq(value)
-            return value
-        }
-
-        fun <T> captureK(c: ArgumentCaptor<T>, dummy: T): T {
-            c.capture()
-            return dummy
         }
 
         fun fields(n: JsonNode): List<String> {

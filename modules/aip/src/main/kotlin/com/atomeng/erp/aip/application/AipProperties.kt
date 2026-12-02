@@ -1,6 +1,6 @@
 package com.atomeng.erp.aip.application
 
-import com.atomeng.erp.aip.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import java.time.Duration
 import java.util.Objects
 import org.springframework.boot.context.properties.ConfigurationProperties

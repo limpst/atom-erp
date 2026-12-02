@@ -44,7 +44,7 @@ class FeeEngine {
         val overheadRate = rule.overheadRate.requireWithin(cmd.overheadRate, "제경비율")
         val techFeeRate = rule.techFeeRate.requireWithin(cmd.techFeeRate, "기술료율")
 
-        val explanations = ArrayList<String>()
+        val explanations = mutableListOf<String>()
         var adj = BigDecimal.ONE
         for (f in rule.adjustmentFactors) {
             val on = f.matches(fac, asOfYear)
@@ -54,12 +54,12 @@ class FeeEngine {
             explanations.add("%s 보정 %s %s (%s)".format(f.key, f.factor.toPlainString(), if (on) "적용" else "미적용",
                 describe(f, fac, asOfYear)))
         }
-        val warnings = ArrayList<String>()
+        val warnings = mutableListOf<String>()
         warnings.add("연면적 %s㎡ → 규칙 구간 %s–%s㎡ 적용".format(grossArea.toPlainString(),
             band.fromM2.toPlainString(), band.toM2.toPlainString()))
 
         val lineR = rule.lineRounding
-        val lines = ArrayList<FeeLine>()
+        val lines = mutableListOf<FeeLine>()
         var directLabor = BigDecimal.ZERO
         for (wi in band.workItems.entries) {
             var itemAdj: BigDecimal = adj

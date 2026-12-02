@@ -106,7 +106,7 @@ class DemProjectService(
         val p = dem.one("DEM 프로젝트", """
                 SELECT project_id, building_id, status, completed_on, completion_submission_id, closed_at, version
                   FROM dem.project WHERE project_id = ?""".trimIndent(), projectId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["projectId"] = p["project_id"]
         m["buildingId"] = p["building_id"]
         m["status"] = p["status"]
@@ -114,12 +114,12 @@ class DemProjectService(
         m["completionSubmissionId"] = p["completion_submission_id"]
         m["closedAt"] = DemJdbc.inst(p["closed_at"])
         m["version"] = p["version"]
-        val pkgs = ArrayList<Map<String, Any?>>()
+        val pkgs = mutableListOf<Map<String, Any?>>()
         for (w in dem.jdbc().queryForList("""
                 SELECT id, package_type, facility_id, status, locale, currency, supervisor_gap, version
                   FROM dem.work_package WHERE project_id = ? AND deleted_at IS NULL ORDER BY package_type""".trimIndent(),
             projectId)) {
-            val x = LinkedHashMap<String, Any?>()
+            val x = mutableMapOf<String, Any?>()
             x["id"] = w["id"]
             x["packageType"] = w["package_type"]
             x["facilityId"] = w["facility_id"]
@@ -254,7 +254,7 @@ class DemProjectService(
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?::uuid[], ?)""".trimIndent(), id, projectId, s.authorityName,
             s.submissionType, seq, Timestamp.from(s.submittedAt ?: clock.instant()), s.receiptNo,
             s.status ?: "SUBMITTED", DemJdbc.uuidArray(s.bundleAttachmentIds), by)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = id
         m["projectId"] = projectId
         m["submissionType"] = s.submissionType

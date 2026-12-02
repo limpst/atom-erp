@@ -1,6 +1,6 @@
 package com.atomeng.erp.qar.domain.anchor
 
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.stripJava
 import java.text.Normalizer
 import java.util.regex.Pattern
 
@@ -17,7 +17,7 @@ class TextNorm private constructor() {
                 return ""
             }
             val n = HYPHEN_BREAK.matcher(Normalizer.normalize(s, Normalizer.Form.NFC)).replaceAll("")
-            return SPACES.matcher(n).replaceAll(" ").jstrip()
+            return SPACES.matcher(n).replaceAll(" ").stripJava()
         }
 
         /** 레벤슈타인 거리 */

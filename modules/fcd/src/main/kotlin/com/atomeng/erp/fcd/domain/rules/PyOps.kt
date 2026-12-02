@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.rules
 
+import com.atomeng.common.core.text.stripJava
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.regex.Pattern
@@ -71,12 +72,12 @@ object PyOps {
             return v.toString()
         }
         if (v is Map<*, *>) {
-            val out = LinkedHashMap<String, Any?>()
+            val out = mutableMapOf<String, Any?>()
             v.forEach { (k, x) -> out[k.toString()] = normalize(x) }
             return out
         }
         if (v is Set<*>) {
-            val out = java.util.LinkedHashSet<Any?>()
+            val out = mutableSetOf<Any?>()
             v.forEach { x -> out.add(normalize(x)) }
             return out
         }
@@ -551,7 +552,7 @@ object PyOps {
         }
         if (v is String) {
             // Java strip() = Character.isWhitespace, toLowerCase(Locale.ROOT) = lowercase()
-            val t = v.trim { Character.isWhitespace(it) }.replace("_", "").lowercase()
+            val t = v.stripJava().replace("_", "").lowercase()
             when (t) {
                 "nan", "+nan", "-nan" -> return Double.NaN
                 "inf", "+inf", "infinity", "+infinity" -> return Double.POSITIVE_INFINITY
@@ -588,7 +589,7 @@ object PyOps {
         }
         if (v is String) {
             try {
-                return java.lang.Long.parseLong(v.trim { Character.isWhitespace(it) }.replace("_", ""))
+                return java.lang.Long.parseLong(v.stripJava().replace("_", ""))
             } catch (e: NumberFormatException) {
                 throw PyValueError("invalid literal for int() with base 10: '$v'")
             }
@@ -605,7 +606,7 @@ object PyOps {
             return v.keys
         }
         if (v is String) {
-            val out = ArrayList<Any?>()
+            val out = mutableListOf<Any?>()
             v.codePoints().forEach { cp -> out.add(String(Character.toChars(cp))) }
             return out
         }

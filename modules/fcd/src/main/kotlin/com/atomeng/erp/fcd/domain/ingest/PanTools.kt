@@ -108,7 +108,7 @@ class PanTools private constructor() {
         /** NFR-FCD-005 스캐너: 평문 PAN 후보(마스킹된 형태) */
         @JvmStatic
         fun scanPans(text: String?): List<String> {
-            val out: MutableList<String> = ArrayList()
+            val out: MutableList<String> = mutableListOf()
             if (text == null) {
                 return out
             }

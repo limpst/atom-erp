@@ -8,10 +8,9 @@ import com.atomeng.erp.fac.adapter.out.persistence.BuildingRepository
 import com.atomeng.erp.fac.adapter.out.persistence.FacJdbc
 import com.atomeng.erp.fac.adapter.out.persistence.NodeJdbc
 import com.atomeng.erp.fac.api.FacEvents
-import com.atomeng.erp.fac.domain.jIsBlank
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fac.domain.location.MemberCode
 import com.atomeng.erp.fac.domain.model.FacTypes.BuildingStatus
-import java.util.LinkedHashMap
 import java.util.UUID
 import java.util.stream.Stream
 import org.springframework.jdbc.core.JdbcTemplate
@@ -56,7 +55,7 @@ class MergeService(
         if (sourceId == targetId) {
             throw DomainException(MERGE_INVALID, "같은 시설물로 병합할 수 없습니다")
         }
-        if (reason == null || reason.jIsBlank()) {
+        if (reason == null || reason.isBlankJava()) {
             throw DomainException(BuildingService.INVALID, "병합 사유(reason)가 필요합니다")
         }
         val order: List<UUID> = Stream.of(sourceId, targetId).sorted().toList()
@@ -103,7 +102,7 @@ class MergeService(
             cycle.recompute(targetId)
         }
         val report = MergeReport(sourceId, targetId, nodeCount, drawings, grades, dues, repairs, parcels)
-        val after = LinkedHashMap<String, Any?>()
+        val after = mutableMapOf<String, Any?>()
         after["targetId"] = targetId.toString()
         after["reason"] = reason
         after["report"] = report

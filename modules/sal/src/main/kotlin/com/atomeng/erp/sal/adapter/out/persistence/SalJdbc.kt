@@ -78,6 +78,12 @@ class SalJdbc(private val jdbc: JdbcTemplate) {
         @JvmStatic
         fun str(row: Map<String, Any?>, col: String): String? = row[col]?.toString()
 
+        /**
+         * row[col] 문자열 → enum 상수. Java 판 `X.valueOf(str(row, col))` 와 같다 — 값이 null 이면 NPE,
+         * 없는 이름이면 IllegalArgumentException(Enum.valueOf 같은 메시지). 호출 자리마다 붙던 `!!` 를 이 한 곳에 모았다.
+         */
+        internal inline fun <reified E : Enum<E>> enumOf(row: Map<String, Any?>, col: String): E = enumValueOf(str(row, col)!!)
+
         @JvmStatic
         fun dec(row: Map<String, Any?>, col: String): BigDecimal? {
             val o = row[col] ?: return null

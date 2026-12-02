@@ -1,6 +1,6 @@
 package com.atomeng.erp.aip.application
 
-import com.atomeng.erp.aip.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.events.OutboxPublisher

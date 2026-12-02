@@ -1,5 +1,6 @@
 package com.atomeng.erp.rpt.domain
 
+import com.atomeng.common.core.text.stripJava as jstrip
 import com.atomeng.common.core.util.Hashing
 import com.fasterxml.jackson.core.JsonGenerator
 import com.fasterxml.jackson.core.JsonProcessingException

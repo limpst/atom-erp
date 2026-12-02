@@ -9,7 +9,6 @@ import jakarta.validation.Valid
 import jakarta.validation.constraints.NotNull
 import jakarta.validation.constraints.Pattern
 import jakarta.validation.constraints.Size
-import java.util.LinkedHashMap
 import java.util.UUID
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -94,11 +93,11 @@ internal class LocationNodeController(
     @RequirePermission("fac:node:read")
     fun tree(@PathVariable id: UUID, @RequestParam(required = false) depth: Int?): List<TreeNode> {
         val flat = nodes.tree(id, depth)
-        val byId = LinkedHashMap<UUID?, TreeNode>()
-        val roots = ArrayList<TreeNode>()
+        val byId = mutableMapOf<UUID?, TreeNode>()
+        val roots = mutableListOf<TreeNode>()
         for (n in flat) { // 1차: 노드 생성 (층 순서 → 경로 순서)
             byId[n.id] = TreeNode(n.id, n.nodeType, n.memberType, n.code, n.name, n.floorLevel,
-                n.gridRef, n.path, ArrayList())
+                n.gridRef, n.path, mutableListOf())
         }
         for (n in flat) { // 2차: 부모 연결 (이동된 노드도 안전)
             val t = byId[n.id]!!

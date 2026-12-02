@@ -124,7 +124,7 @@ data class FeeRuleSet(val id: UUID?, val ruleVersion: String?, val legalBasis: S
 
     /** 01-IMPL Step 4 FeeRuleSemanticValidator — gradeMix 합 1.0, 면적 구간 연속, 요율 min ≤ default ≤ max */
     fun semanticErrors(): List<String> {
-        val errors = ArrayList<String>()
+        val errors = mutableListOf<String>()
         for (s in baseManDays) {
             val mix = s.gradeMix.values.fold(BigDecimal.ZERO) { a, b -> a.add(b) }
             if (mix.compareTo(BigDecimal.ONE) != 0) {
@@ -164,15 +164,15 @@ data class FeeRuleSet(val id: UUID?, val ruleVersion: String?, val legalBasis: S
         @JvmStatic
         fun parse(id: UUID?, b: JsonNode): FeeRuleSet {
             try {
-                val prices = LinkedHashMap<String, BigDecimal>()
+                val prices = mutableMapOf<String, BigDecimal>()
                 for (e in b.path("laborUnitPrices").properties()) {
                     if (!e.key.startsWith("_")) {
                         prices[e.key] = e.value.decimalValue()
                     }
                 }
-                val services = ArrayList<ServiceBand>()
+                val services = mutableListOf<ServiceBand>()
                 for (s in b.path("baseManDays")) {
-                    val bands = ArrayList<AreaBand>()
+                    val bands = mutableListOf<AreaBand>()
                     for (a in s.path("areaBands")) {
                         bands.add(AreaBand(a.get("fromM2").decimalValue(), a.get("toM2").decimalValue(),
                             decimalMap(a.path("workItems"))))
@@ -181,7 +181,7 @@ data class FeeRuleSet(val id: UUID?, val ruleVersion: String?, val legalBasis: S
                     services.add(ServiceBand(s.get("serviceType").asText(), s.get("facilityClass").asText(),
                         java.util.List.copyOf(bands), mix))
                 }
-                val factors = ArrayList<AdjustmentFactor>()
+                val factors = mutableListOf<AdjustmentFactor>()
                 for (f in b.path("adjustmentFactors")) {
                     factors.add(AdjustmentFactor(f.get("key").asText(), f.get("when").asText(),
                         f.get("factor").decimalValue()))
@@ -203,7 +203,7 @@ data class FeeRuleSet(val id: UUID?, val ruleVersion: String?, val legalBasis: S
             RateRange(n.get("min").decimalValue(), n.get("max").decimalValue(), n.get("default").decimalValue())
 
         private fun decimalMap(n: JsonNode): Map<String, BigDecimal> {
-            val entries = ArrayList<Map.Entry<String, JsonNode>>()
+            val entries = mutableListOf<Map.Entry<String, JsonNode>>()
             n.properties().forEach { entries.add(it) }
             entries.sortWith { a, b ->
                 val ia = CANONICAL_ORDER.indexOf(a.key)
@@ -216,7 +216,7 @@ data class FeeRuleSet(val id: UUID?, val ruleVersion: String?, val legalBasis: S
                     a.key.compareTo(b.key)
                 }
             }
-            val m = LinkedHashMap<String, BigDecimal>()
+            val m = mutableMapOf<String, BigDecimal>()
             entries.forEach { m[it.key] = it.value.decimalValue() }
             return m
         }

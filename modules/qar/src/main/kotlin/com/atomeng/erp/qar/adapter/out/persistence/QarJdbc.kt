@@ -2,7 +2,7 @@ package com.atomeng.erp.qar.adapter.out.persistence
 
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.qar.domain.QarCodes
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.stripJava
 import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.ObjectMapper
@@ -108,8 +108,14 @@ class QarJdbc(private val jdbc: JdbcTemplate) {
         @JvmStatic
         fun str(row: Map<String, Any?>, col: String): String? {
             val v = row[col] ?: return null
-            return v.toString().jstrip()
+            return v.toString().stripJava()
         }
+
+        /**
+         * row[col] 문자열 → enum 상수. Java 판 `X.valueOf(str(row, col))` 와 같다 — 값이 null 이면 NPE,
+         * 없는 이름이면 IllegalArgumentException(Enum.valueOf 같은 메시지). 호출 자리마다 붙던 `!!` 를 이 한 곳에 모았다.
+         */
+        internal inline fun <reified E : Enum<E>> enumOf(row: Map<String, Any?>, col: String): E = enumValueOf(str(row, col)!!)
 
         @JvmStatic
         fun integer(row: Map<String, Any?>, col: String): Int {

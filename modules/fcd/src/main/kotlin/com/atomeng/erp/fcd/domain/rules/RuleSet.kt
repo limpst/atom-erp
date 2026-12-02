@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.rules
 
+import com.atomeng.common.core.text.isBlankJava
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.security.NoSuchAlgorithmException
@@ -89,7 +90,7 @@ class RuleSet private constructor(
                 throw RuleSetError("$ruleId: severity must be hard|soft|flag")
             }
             // Java isBlank() = 모든 문자가 Character.isWhitespace
-            if (legalBasis.isEmpty() || legalBasis.stream().anyMatch { x -> x == null || x.all { Character.isWhitespace(it) } }) {
+            if (legalBasis.isEmpty() || legalBasis.stream().anyMatch { x -> x == null || x.isBlankJava() }) {
                 throw RuleSetError("$ruleId: legal_basis must not be empty")
             }
             if (!(weight >= 0.0 && weight <= 1.0)) {
@@ -173,7 +174,7 @@ class RuleSet private constructor(
             if (s <= 0 && kind() != "flag") {
                 return null
             }
-            val ev = LinkedHashMap<String, Any?>()
+            val ev = mutableMapOf<String, Any?>()
             for (path in evidence) {
                 ev[path] = resolve(env, path)
             }
@@ -191,7 +192,7 @@ class RuleSet private constructor(
     /** Python RuleSet.evaluate — 층 필터 · 규칙별 시행일 · 가중치 대체 */
     fun evaluate(env: Map<String, Any?>, on: LocalDate, layers: Set<String>?,
                  weightOverrides: Map<String, Double>?): List<RuleHit> {
-        val out = ArrayList<RuleHit>()
+        val out = mutableListOf<RuleHit>()
         for (r in rules) {
             if (layers != null && !layers.contains(r.layer())) {
                 continue
@@ -208,7 +209,7 @@ class RuleSet private constructor(
     }
 
     fun usesUnverified(hits: Collection<RuleHit>): Boolean {
-        val ids = java.util.HashSet<String>()
+        val ids = hashSetOf<String>()
         rules.stream().filter(Rule::unverified).forEach { r -> ids.add(r.ruleId()) }
         return hits.stream().anyMatch { h -> ids.contains(h.ruleId) }
     }
@@ -279,7 +280,7 @@ class RuleSet private constructor(
         @Suppress("UNCHECKED_CAST") // YAML 정규화 결과(Map<String, Any?>) 를 Java 원본과 같이 무검사 cast
         internal fun fromMap(d: Map<String, Any?>, defaultSource: String?, sha: String): RuleSet {
             val rsSource: String? = if (d.containsKey("source")) PyFormat.str(d["source"]) else defaultSource
-            val rules = ArrayList<Rule>()
+            val rules = mutableListOf<Rule>()
             for (o in listOfAny(d["rules"])) {
                 val rd = o as Map<String, Any?>
                 if (!rd.containsKey("rule_id") || !rd.containsKey("condition_expr")) {

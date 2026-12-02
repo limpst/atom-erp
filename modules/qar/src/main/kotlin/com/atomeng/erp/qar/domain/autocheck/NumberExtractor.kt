@@ -1,6 +1,6 @@
 package com.atomeng.erp.qar.domain.autocheck
 
-import com.atomeng.erp.qar.domain.jtrim
+import com.atomeng.common.core.text.trimJava
 import java.math.BigDecimal
 import java.util.Locale
 import java.util.regex.Pattern
@@ -57,7 +57,7 @@ class NumberExtractor private constructor() {
 
         @JvmStatic
         fun extract(text: String?): List<Mention> {
-            val out = ArrayList<Mention>()
+            val out = mutableListOf<Mention>()
             if (text == null) {
                 return out
             }
@@ -86,7 +86,7 @@ class NumberExtractor private constructor() {
                 // 총수 표현: "총 N건" · "결함 N건"(수치 앞에 층 · 부재 한정이 없을 때)
                 val total = before.contains("총") || before.contains("전체") || before.contains("합계") ||
                     (unit == Unit.COUNT && before.contains("결함") && floorBefore == null && memberBefore == null)
-                out.add(Mention(m.start(), m.end(), m.group().jtrim(), m.group("approx") != null,
+                out.add(Mention(m.start(), m.end(), m.group().trimJava(), m.group("approx") != null,
                     BigDecimal(m.group("v1")), if (m.group("v2") == null) null else BigDecimal(m.group("v2")), unit,
                     floor, member, defect, total))
             }

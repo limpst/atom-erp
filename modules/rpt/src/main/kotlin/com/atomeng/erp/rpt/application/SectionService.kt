@@ -7,7 +7,7 @@ import com.atomeng.erp.rpt.adapter.out.persistence.RptJdbc
 import com.atomeng.erp.rpt.domain.ReportStatus
 import com.atomeng.erp.rpt.domain.RptCodes
 import com.atomeng.erp.rpt.domain.RptJson
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import java.util.UUID
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional

@@ -5,8 +5,8 @@ import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.core.util.Hashing
 import com.atomeng.erp.ptl.domain.WatermarkStamp
-import com.atomeng.erp.ptl.domain.jblank
-import com.atomeng.erp.ptl.domain.jstrip
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.rpt.api.RptPublishedDocumentQuery
 import java.sql.Timestamp
 import java.time.Clock
@@ -71,7 +71,7 @@ class PortalReportService(
             throw DomainException(PtlErrors.REPORT_REVOKED, "공개가 회수된 보고서입니다: $id")
         }
         val revisionId = row["revision_id"] as UUID
-        val expected = (row["pdf_sha256"] as String).jstrip()
+        val expected = (row["pdf_sha256"] as String).stripJava()
         val source: ByteArray
         try {
             source = rptDocs.publishedPdf(revisionId)
@@ -95,7 +95,7 @@ class PortalReportService(
             accessLog.appendInContext(c.customerId, c.actorId, "DOWNLOAD", "PublishedReport", id,
                 "download-id $downloadId")
         }
-        val after = LinkedHashMap<String, Any?>()
+        val after = mutableMapOf<String, Any?>()
         after["downloadId"] = downloadId
         after["customerId"] = c.customerId
         after["revisionId"] = revisionId
@@ -132,7 +132,7 @@ class PortalReportService(
         @JvmStatic
         internal fun view(raw: Map<String, Any?>): Map<String, Any?> {
             val r = PtlRows.normalize(raw)
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = r["id"]
             m["reportId"] = r["report_id"]
             m["revisionId"] = r["revision_id"]
@@ -141,7 +141,7 @@ class PortalReportService(
             m["reportType"] = r["report_type"]
             m["title"] = r["title"]
             m["inspectionDate"] = r["inspection_date"]
-            m["safetyGrade"] = r["safety_grade"]?.toString()?.jstrip()
+            m["safetyGrade"] = r["safety_grade"]?.toString()?.stripJava()
             m["pageCount"] = r["page_count"]
             m["deliveredAt"] = r["delivered_at"]
             m["status"] = r["status"]
@@ -157,7 +157,7 @@ class PortalReportService(
         /** IP 앞 2옥텟만 보관(개인정보 최소화, B7.1) */
         @JvmStatic
         internal fun maskIp(ip: String?): String? {
-            if (ip == null || ip.jblank()) {
+            if (ip == null || ip.isBlankJava()) {
                 return null
             }
             val p = DOT.split(ip)

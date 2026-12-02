@@ -3,7 +3,7 @@ package com.atomeng.erp.fac.adapter.out.persistence
 import com.atomeng.common.core.UuidV7
 import com.atomeng.erp.fac.domain.cycle.InspectionCycleEngine.CycleRule
 import com.atomeng.erp.fac.domain.cycle.InspectionCycleEngine.RuleSource
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.fac.domain.model.FacTypes.DueStatus
 import com.atomeng.erp.fac.domain.model.FacTypes.Grade
 import com.atomeng.erp.fac.domain.model.FacTypes.InspectionType
@@ -172,7 +172,7 @@ class FacJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) : Ru
         val fdm = rs.getObject("first_due_months")
         val g = rs.getString("grade")
         return CycleRule(rs.getObject("id", UUID::class.java), rs.getString("rule_code"), rs.getString("law_code"),
-            rs.getString("facility_class"), if (g == null) null else Grade.valueOf(g.jTrim()),
+            rs.getString("facility_class"), if (g == null) null else Grade.valueOf(g.trimJava()),
             InspectionType.valueOf(rs.getString("inspection_type")), rs.getInt("cycle_months"),
             rs.getString("first_due_basis"), if (fdm == null) null else (fdm as Number).toInt(), substitutes,
             rs.getDate("effective_from").toLocalDate(), to?.toLocalDate(),
@@ -254,7 +254,7 @@ class FacJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) : Ru
         const val ACTIVE = "status NOT IN ('DONE','LOST','CANCELLED')"
 
         fun toPgArray(ids: List<UUID>?): String {
-            val s = ArrayList<String>()
+            val s = mutableListOf<String>()
             (ids ?: listOf()).forEach { u -> s.add(u.toString()) }
             return "{" + s.joinToString(",") + "}"
         }

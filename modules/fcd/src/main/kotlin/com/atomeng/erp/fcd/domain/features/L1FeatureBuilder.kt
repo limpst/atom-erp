@@ -79,7 +79,7 @@ class L1FeatureBuilder private constructor() {
                 val hour: Long? = if ("DATE" == t.precision) null else at.hour.toLong()
                 val isNight = hour != null && (hour >= nf || hour < nt)
                 val pi = port.getOrDefault(t.txnId, PortInput.NONE)
-                val tx: MutableMap<String, Any?> = LinkedHashMap()
+                val tx: MutableMap<String, Any?> = mutableMapOf()
                 tx["amount"] = t.netAmount().toDouble()
                 tx["gross_amount"] = t.amountKrw.toDouble()
                 tx["cancelled"] = "CANCELLED" == t.status
@@ -117,7 +117,7 @@ class L1FeatureBuilder private constructor() {
                 tx["online_personal"] = m != null && m.isOnline && PERSONAL_KW.stream().anyMatch { k -> m.name!!.contains(k) }
                 tx["preapproved"] = pi.preapproved
                 tx["preapproved_cat"] = pi.preapprovedCat
-                val ctx: MutableMap<String, Any?> = LinkedHashMap()
+                val ctx: MutableMap<String, Any?> = mutableMapOf()
                 ctx["shared_unassigned"] = "SHARED" == card.cardType && emp == null
                 ctx["trip_overseas"] = pi.tripOverseas
                 ctx["giftcard_recipients"] = pi.giftcardRecipients
@@ -162,8 +162,8 @@ class L1FeatureBuilder private constructor() {
 
         @JvmStatic
         internal fun limitsAndSplits(rows: List<Row>) {
-            val dayTot: MutableMap<String, Double> = HashMap()
-            val monthCum: MutableMap<String, Double> = HashMap()
+            val dayTot: MutableMap<String, Double> = hashMapOf()
+            val monthCum: MutableMap<String, Double> = hashMapOf()
             for (r in rows) {
                 if (cancelled(r)) {
                     r.tx["day_total"] = 0.0
@@ -199,10 +199,10 @@ class L1FeatureBuilder private constructor() {
                 r.tx["split_multi_total"] = 0.0
             }
             // R-SPLIT: 같은 사용자(카드) · 같은 가맹점 · ±60분, 각 건 ≤ 1회 한도 < 합계 (v3.0 G3.3 의도성)
-            val grp: MutableMap<String, MutableList<Row>> = LinkedHashMap()
+            val grp: MutableMap<String, MutableList<Row>> = mutableMapOf()
             for (r in rows) {
                 if (!cancelled(r)) {
-                    grp.computeIfAbsent(person(r) + "|" + r.txn.merchantId) { ArrayList() }.add(r)
+                    grp.computeIfAbsent(person(r) + "|" + r.txn.merchantId) { mutableListOf() }.add(r)
                 }
             }
             for (lst in grp.values) {
@@ -236,10 +236,10 @@ class L1FeatureBuilder private constructor() {
                 }
             }
             // R-SPLIT-MULTI: 같은 가맹점 · 10분 창 · 서로 다른 사용자 ≥ 2 · 합계 > 관련 카드 최소 1회 한도, 쪼개기 모양만
-            val bym: MutableMap<String, MutableList<Row>> = LinkedHashMap()
+            val bym: MutableMap<String, MutableList<Row>> = mutableMapOf()
             for (r in rows) {
                 if (!cancelled(r) && !(r.tx["is_online"] as Boolean)) {
-                    bym.computeIfAbsent(r.txn.merchantId.toString()) { ArrayList() }.add(r)
+                    bym.computeIfAbsent(r.txn.merchantId.toString()) { mutableListOf() }.add(r)
                 }
             }
             for (lst in bym.values) {
@@ -254,7 +254,7 @@ class L1FeatureBuilder private constructor() {
                         j++
                     }
                     val win = lst.subList(j, i + 1)
-                    val users: MutableSet<String> = HashSet()
+                    val users: MutableSet<String> = hashSetOf()
                     win.forEach { x -> users.add(person(x)) }
                     if (users.size >= 2) {
                         var tot = 0.0
@@ -281,13 +281,13 @@ class L1FeatureBuilder private constructor() {
         /** 부록 A 결함 3: 같은 카드 · 가맹점이 3개월 이상 유사 일자(±3일) · 유사 금액(±15%)으로 반복 → recurring */
         @JvmStatic
         internal fun recurring(rows: List<Row>) {
-            val grp: MutableMap<String, MutableList<Row>> = LinkedHashMap()
+            val grp: MutableMap<String, MutableList<Row>> = mutableMapOf()
             for (r in rows) {
-                grp.computeIfAbsent(r.txn.cardId + "|" + r.txn.merchantId) { ArrayList() }.add(r)
+                grp.computeIfAbsent(r.txn.cardId + "|" + r.txn.merchantId) { mutableListOf() }.add(r)
                 r.tx["recurring"] = false
             }
             for (lst in grp.values) {
-                val months: MutableSet<String> = HashSet()
+                val months: MutableSet<String> = hashSetOf()
                 lst.forEach { x -> months.add(x.date.toString().substring(0, 7)) }
                 if (months.size < 3) {
                     continue

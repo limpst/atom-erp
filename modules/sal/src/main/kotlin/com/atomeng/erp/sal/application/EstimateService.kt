@@ -73,7 +73,7 @@ class EstimateService(
         val rate = c.discountRate ?: BigDecimal.ZERO
         DiscountPolicy.requireValidRate(rate)
         val opp = sal.lock("opportunity", opportunityId)
-        val stage = OpportunityStage.valueOf(SalJdbc.str(opp, "stage")!!)
+        val stage = SalJdbc.enumOf<OpportunityStage>(opp, "stage")
         if (!stage.allowsEstimate()) {
             throw DomainException(SalCodes.STAGE_NOT_ALLOWED,
                 "견적은 QUALIFYING · PROPOSING · NEGOTIATING 단계에서만 작성합니다: $stage")
@@ -108,7 +108,7 @@ class EstimateService(
         val vat = FeeEngine.vatOf(offer)
         val validDays: Int = c.validDays ?: props.estimateValidDays!!
         val id = UuidV7.next()
-        val trace = LinkedHashMap<String, Any?>()
+        val trace = mutableMapOf<String, Any?>()
         trace["explanations"] = r.explanations
         trace["warnings"] = r.warnings
         trace["command"] = calc
@@ -146,7 +146,7 @@ class EstimateService(
     @Transactional
     fun issue(id: UUID?): MutableMap<String, Any?> {
         val e = sal.lock("estimate", id)
-        val st = EstimateStatus.valueOf(SalJdbc.str(e, "status")!!)
+        val st = SalJdbc.enumOf<EstimateStatus>(e, "status")
         if (st != EstimateStatus.DRAFT && st != EstimateStatus.PENDING_APPROVAL) {
             throw DomainException(SalCodes.ESTIMATE_STATE, "발행할 수 없는 상태: $st")
         }
@@ -187,7 +187,7 @@ class EstimateService(
     fun approveDiscount(id: UUID?, expectedVersion: Long, decision: String?, comment: String?): MutableMap<String, Any?> {
         val e = sal.lock("estimate", id)
         IfMatch.check(expectedVersion, SalJdbc.lng(e, "version"))
-        val st = EstimateStatus.valueOf(SalJdbc.str(e, "status")!!)
+        val st = SalJdbc.enumOf<EstimateStatus>(e, "status")
         if (st != EstimateStatus.PENDING_APPROVAL) {
             throw DomainException(SalCodes.ESTIMATE_STATE, "할인 승인 대기 상태가 아닙니다: $st")
         }
@@ -227,7 +227,7 @@ class EstimateService(
     @Transactional
     fun send(id: UUID?, contacts: List<String>?): MutableMap<String, Any?> {
         val e = sal.lock("estimate", id)
-        val st = EstimateStatus.valueOf(SalJdbc.str(e, "status")!!)
+        val st = SalJdbc.enumOf<EstimateStatus>(e, "status")
         if (st != EstimateStatus.ISSUED) {
             throw DomainException(SalCodes.NOT_ISSUED, "발행(ISSUED)된 견적만 발송할 수 있습니다: $st")
         }
@@ -245,7 +245,7 @@ class EstimateService(
     @Transactional
     fun respond(id: UUID?, accepted: Boolean, note: String?): MutableMap<String, Any?> {
         val e = sal.lock("estimate", id)
-        val st = EstimateStatus.valueOf(SalJdbc.str(e, "status")!!)
+        val st = SalJdbc.enumOf<EstimateStatus>(e, "status")
         val to = if (accepted) EstimateStatus.ACCEPTED else EstimateStatus.REJECTED
         if (!st.canMoveTo(to)) {
             throw DomainException(SalCodes.ESTIMATE_STATE, "견적 상태 전이 불가: %s → %s".format(st, to))
@@ -264,7 +264,7 @@ class EstimateService(
 
     fun get(id: UUID?): MutableMap<String, Any?> {
         val e = sal.get("estimate", id)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = e["id"]
         m["estimateNo"] = e["estimate_no"]
         m["versionNo"] = e["version_no"]
@@ -344,7 +344,7 @@ class EstimateService(
                 .max(BigDecimal.ZERO)
 
         private fun amounts(v: Map<String, Any?>): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             for (k in java.util.List.of("estimateNo", "versionNo", "ruleVersion", "subtotal", "discountRate",
                 "offerAmount", "vat", "status")) {
                 m[k] = v[k]

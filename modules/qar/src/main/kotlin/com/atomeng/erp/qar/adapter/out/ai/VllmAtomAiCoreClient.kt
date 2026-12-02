@@ -85,9 +85,9 @@ class VllmAtomAiCoreClient(baseUrl: String, private val model: String?, timeout:
         /** 지적 JSON 배열 → CitationGuard 초안(잘못된 블록 id 는 null → CitationGuard 가 UNKNOWN_BLOCK 으로 거부). AIP 경로와 공용 */
         @JvmStatic
         fun findings(array: JsonNode): List<CitationGuard.Draft> {
-            val findings = ArrayList<CitationGuard.Draft>()
+            val findings = mutableListOf<CitationGuard.Draft>()
             for (f in array) {
-                val cites = ArrayList<CitationGuard.Citation>()
+                val cites = mutableListOf<CitationGuard.Citation>()
                 for (c in f.path("citations")) {
                     var blockId: UUID? = null
                     try {

@@ -12,9 +12,9 @@ import com.atomeng.common.evidence.ObjectStorage
 import com.atomeng.erp.core.api.AttachmentIngestApi
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
 import com.atomeng.erp.fld.api.FldEvents
-import com.atomeng.erp.fld.isBlankJava
-import com.atomeng.erp.fld.splitJava
-import com.atomeng.erp.fld.trimJava
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.splitJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -396,7 +396,7 @@ class PhotoUploadService(
               FROM fld.photo p JOIN fld.survey_round r ON r.id = p.round_id WHERE p.id = ?
             """.trimIndent(), photoId)
         access.requireProject("fld:photo:verify", p["project_id"] as UUID?)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["photoId"] = photoId
         m["uploadState"] = p["upload_state"]
         m["deviceSha256"] = (p["device_sha256"] as String).trimJava()
@@ -418,7 +418,7 @@ class PhotoUploadService(
         val r = fld.round(roundId)
         access.requireProject("fld:photo:verify", r.projectId)
         val c = attachments.checkChain(roundId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["roundId"] = roundId
         m["evidenceMode"] = r.evidenceMode
         m["valid"] = c.valid

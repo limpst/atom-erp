@@ -2,7 +2,7 @@ package com.atomeng.erp.fac.domain.model
 
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.core.jpa.BaseEntity
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.fac.domain.model.FacTypes.BuildingStatus
 import com.atomeng.erp.fac.domain.model.FacTypes.DataSource
 import jakarta.persistence.Column
@@ -128,10 +128,10 @@ class Building protected constructor() : BaseEntity() {
 
     private fun apply(s: Spec) {
         if (s.name != null) {
-            name = s.name.jTrim()
+            name = s.name.trimJava()
         }
         if (s.dongName != null) {
-            dongName = s.dongName.jTrim()
+            dongName = s.dongName.trimJava()
         }
         if (s.pnu != null) {
             pnu = s.pnu

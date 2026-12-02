@@ -70,7 +70,7 @@ class ScoringService(
             return java.util.List.of()
         }
         val targets: Set<UUID> = java.util.Set.copyOf(targetIds)
-        val targetAt = HashMap<UUID, LocalDateTime>()
+        val targetAt = hashMapOf<UUID, LocalDateTime>()
         for (id in targets) {
             jdbc.query(
                 "SELECT approved_at FROM fcd.txn WHERE id = ? AND removed_at IS NULL",
@@ -85,11 +85,11 @@ class ScoringService(
         val from = months.first().minusMonths(5).atDay(1)
         val to = months.last().plusMonths(1).atDay(1)
 
-        val cards = HashMap<String, CardInfo>()
-        val merchants = HashMap<String, MerchantInfo>()
-        val resigned = HashMap<String, LocalDate>()
-        val window = ArrayList<TxnInput>()
-        val refs = LinkedHashMap<UUID, TxnRef>()
+        val cards = hashMapOf<String, CardInfo>()
+        val merchants = hashMapOf<String, MerchantInfo>()
+        val resigned = hashMapOf<String, LocalDate>()
+        val window = mutableListOf<TxnInput>()
+        val refs = mutableMapOf<UUID, TxnRef>()
         jdbc.query(
             """
             SELECT t.id, t.seq, t.card_id, t.employee_id, t.approved_at, t.approved_at_precision, t.amount_krw,
@@ -160,7 +160,7 @@ class ScoringService(
 
         val refList: List<TxnRef> = ArrayList(refs.values)
         val ctxPort: Map<UUID, Map<String, Any?>> = fraud.context(refList)
-        val port = HashMap<String, PortInput>()
+        val port = hashMapOf<String, PortInput>()
         ctxPort.forEach { (id, c) ->
             port[id.toString()] = PortInput(
                 PyOps.truthy(c["preapproved"]),
@@ -173,8 +173,8 @@ class ScoringService(
             window, cards, merchants, resigned, port, params,
             categories, holidays,
         )
-        val byId = HashMap<UUID, L1FeatureBuilder.Row>()
-        val txFeatures = HashMap<UUID, Map<String, Any?>>()
+        val byId = hashMapOf<UUID, L1FeatureBuilder.Row>()
+        val txFeatures = hashMapOf<UUID, Map<String, Any?>>()
         for (r in rows) {
             val id = UUID.fromString(r.txn.txnId)
             if (refs.containsKey(id)) {
@@ -183,10 +183,10 @@ class ScoringService(
             }
         }
         val l3: Map<UUID, L3Result> = fraud.anomaly(refList, txFeatures)
-        val out = ArrayList<Scored>()
+        val out = mutableListOf<Scored>()
         for (id in refs.keys) {
             val r = byId[id]!!
-            val ctx = HashMap<String, Any?>()
+            val ctx = hashMapOf<String, Any?>()
             val pc = ctxPort[id]
             pc?.forEach { (k, v) -> ctx[k] = PyOps.normalize(v) }
             ctx.putAll(r.ctx)
@@ -212,7 +212,7 @@ class ScoringService(
         txnId: UUID, s: ScoreResult, trigger: String?, tx: Map<String, Any?>?, ctx: Map<String, Any?>,
         l3: Map<String, Any?>?, l3r: L3Result,
     ) {
-        val features = LinkedHashMap<String, Any?>()
+        val features = mutableMapOf<String, Any?>()
         features["tx"] = tx
         features["ctx"] = ctx
         features["l3"] = l3
@@ -251,7 +251,7 @@ class ScoringService(
     private companion object {
         fun hitsJson(hits: List<RuleHit>): List<Map<String, Any?>> =
             hits.map { h ->
-                val m = LinkedHashMap<String, Any?>()
+                val m = mutableMapOf<String, Any?>()
                 m["code"] = h.ruleId
                 m["layer"] = h.layer
                 m["kind"] = h.kind

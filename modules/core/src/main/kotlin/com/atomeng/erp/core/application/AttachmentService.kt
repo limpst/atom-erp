@@ -36,7 +36,6 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.ZoneOffset
 import java.time.temporal.ChronoUnit
-import java.util.HashMap
 import java.util.Locale
 import java.util.Optional
 import java.util.TreeSet
@@ -102,7 +101,7 @@ class AttachmentService(
     data class ChainReport(val chainScope: UUID, val valid: Boolean, val length: Int, val brokenAt: UUID?, val reason: String?)
 
     private val tx: TransactionTemplate = TransactionTemplate(txManager)
-    private val owners: MutableMap<String, AttachmentOwnerResolver> = HashMap()
+    private val owners: MutableMap<String, AttachmentOwnerResolver> = hashMapOf()
 
     init {
         ownerResolvers.forEach { r -> owners[r.ownerModule()] = r }
@@ -201,7 +200,7 @@ class AttachmentService(
             outbox.publish(
                 AttachmentStoredEvent(attachmentId, Buckets.FIELD_ORIGINAL, objectKey, u.mimeType, chainScope, actual),
             )
-            val after: MutableMap<String, Any?> = HashMap()
+            val after: MutableMap<String, Any?> = hashMapOf()
             after["objectKey"] = objectKey
             after["sha256"] = actual
             after["chainHash"] = chainHash
@@ -255,7 +254,7 @@ class AttachmentService(
         if (links.isEmpty()) {
             return ChainReport(chainScope, true, 0, null, null)
         }
-        val byPrev: MutableMap<String, AttachmentJdbcRepository.Link> = HashMap()
+        val byPrev: MutableMap<String, AttachmentJdbcRepository.Link> = hashMapOf()
         for (l in links) {
             val k = l.prevHash ?: "GENESIS"
             if (byPrev.put(k, l) != null) {

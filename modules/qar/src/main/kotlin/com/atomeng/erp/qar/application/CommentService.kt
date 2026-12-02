@@ -10,8 +10,8 @@ import com.atomeng.erp.qar.domain.CommentStatus.ReplyAction
 import com.atomeng.erp.qar.domain.QarCodes
 import com.atomeng.erp.qar.domain.ReviewStatus
 import com.atomeng.erp.qar.domain.anchor.AnchorResolver
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.AnchorSet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Block
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionContent
@@ -41,7 +41,7 @@ class CommentService(private val sup: ReviewSupport) {
     fun create(roundId: UUID?, c: NewComment): Map<String, Any?> {
         val round = sup.round(roundId)
         val review = sup.reviewFor(QarJdbc.uuid(round, "review_id"), "qar:remark:create", true)
-        val st = ReviewStatus.valueOf(QarJdbc.str(review, "status")!!)
+        val st = QarJdbc.enumOf<ReviewStatus>(review, "status")
         if (QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no") ||
             !(st == ReviewStatus.QA_REVIEWING || st == ReviewStatus.PENDING_APPROVAL)) {
             throw DomainException(QarCodes.STATE, "코멘트는 현재 라운드의 QA 검토 · 승인 단계에서만 남깁니다: $st")
@@ -57,7 +57,7 @@ class CommentService(private val sup: ReviewSupport) {
         if (c.issueCode == null || !ISSUE_CODE.matcher(c.issueCode).matches()) {
             throw DomainException(QarCodes.INVALID, "issueCode 형식(QI-XXX) 오류")
         }
-        if (c.body == null || c.body.jblank()) {
+        if (c.body == null || c.body.isBlankJava()) {
             throw DomainException(QarCodes.INVALID, "코멘트 본문이 필요합니다")
         }
         val revisionId = QarJdbc.uuid(round, "revision_id")
@@ -67,7 +67,7 @@ class CommentService(private val sup: ReviewSupport) {
                 INSERT INTO qar.review_comment(id, round_id, origin_round_no, author_id, severity, issue_code, anchor,
                                                anchor_status, body, status, ai_finding_id, created_by, updated_by)
                 VALUES (?, ?, ?, ?, ?, ?, ?::jsonb, 'OK', ?, 'OPEN', ?, ?, ?)""".trimIndent(), id, round["id"],
-            round["round_no"], author, c.severity, c.issueCode, QarJdbc.json(anchor), c.body.jstrip(),
+            round["round_no"], author, c.severity, c.issueCode, QarJdbc.json(anchor), c.body.stripJava(),
             aiFindingId, author, author)
         sup.audit().append("QAR", AuditLog.Action.CREATE, "ReviewComment", id, null,
             mapOf("severity" to c.severity, "issueCode" to c.issueCode, "anchorType" to anchor["type"]))
@@ -100,7 +100,7 @@ class CommentService(private val sup: ReviewSupport) {
             ?: throw DomainException(QarCodes.ANCHOR_INVALID, "리비전에 없는 blockId: " + `in`["blockId"])
         if (anchors.isEmpty) {
             // anchors.json 없는 리비전 → SECTION 폴백(원래 요청은 requested 로 보존)
-            val fb = LinkedHashMap<String, Any?>()
+            val fb = mutableMapOf<String, Any?>()
             fb["type"] = "SECTION"
             fb["revisionId"] = revisionId
             fb["sectionKey"] = block.sectionKey
@@ -137,7 +137,7 @@ class CommentService(private val sup: ReviewSupport) {
         val round = sup.round(QarJdbc.uuid(c, "round_id"))
         val review = sup.reviewFor(QarJdbc.uuid(round, "review_id"), "qar:thread:create", false)
         // SEC-QAR-04: 이월로 닫힌 지난 라운드 코멘트 · 승인 완료 검토의 코멘트는 상태를 바꿀 수 없다
-        if (ReviewStatus.valueOf(QarJdbc.str(review, "status")!!) == ReviewStatus.APPROVED ||
+        if (QarJdbc.enumOf<ReviewStatus>(review, "status") == ReviewStatus.APPROVED ||
             QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no")) {
             throw DomainException(QarCodes.COMMENT_STATE, "현재 라운드의 진행 중인 검토 코멘트만 답변 · 상태 변경할 수 있습니다")
         }
@@ -152,13 +152,13 @@ class CommentService(private val sup: ReviewSupport) {
                 !sup.access().has(Role.ENG))) {
             throw DomainException(QarCodes.NOT_AUTHOR_SIDE, "답변 · 해결 요청은 보고서 작성 측(PM · ENG)만 합니다")
         }
-        val from = CommentStatus.valueOf(QarJdbc.str(c, "status")!!)
+        val from = QarJdbc.enumOf<CommentStatus>(c, "status")
         val to = from.next(action).orElseThrow {
             DomainException(QarCodes.COMMENT_STATE, "코멘트 상태 전이 불가: %s → %s".format(from, action))
         }
         qar.jdbc().update("""
                 INSERT INTO qar.comment_reply(id, comment_id, author_id, body, action, from_status, to_status)
-                VALUES (?, ?, ?, ?, ?, ?, ?)""".trimIndent(), UuidV7.next(), commentId, actor, body?.jstrip() ?: "",
+                VALUES (?, ?, ?, ?, ?, ?, ?)""".trimIndent(), UuidV7.next(), commentId, actor, body?.stripJava() ?: "",
             action.name, from.name, to.name)
         qar.jdbc().update("""
                 UPDATE qar.review_comment SET status = ?, resolved_by = CASE WHEN ? THEN ? ELSE resolved_by END,
@@ -194,7 +194,7 @@ class CommentService(private val sup: ReviewSupport) {
 
     /** 미해결 코멘트(심각도별) */
     internal fun open(roundId: UUID?, severities: Set<String>?): List<Map<String, Any?>> {
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (c in qar.jdbc().queryForList("""
                 SELECT id, severity, issue_code, body FROM qar.review_comment
                  WHERE round_id = ? AND status NOT IN ('RESOLVED','WITHDRAWN') ORDER BY created_at, id""".trimIndent(),
@@ -207,7 +207,7 @@ class CommentService(private val sup: ReviewSupport) {
     }
 
     internal fun view(c: Map<String, Any?>): Map<String, Any?> {
-        val v = LinkedHashMap<String, Any?>()
+        val v = mutableMapOf<String, Any?>()
         v["id"] = c["id"]
         v["roundId"] = c["round_id"]
         v["originRoundNo"] = c["origin_round_no"]
@@ -221,10 +221,10 @@ class CommentService(private val sup: ReviewSupport) {
         v["status"] = c["status"]
         v["aiFindingId"] = c["ai_finding_id"]
         v["version"] = QarJdbc.version(c)
-        val replies = ArrayList<Map<String, Any?>>()
+        val replies = mutableListOf<Map<String, Any?>>()
         for (r in qar.jdbc().queryForList(
             "SELECT * FROM qar.comment_reply WHERE comment_id = ? ORDER BY created_at, id", c["id"])) {
-            val x = LinkedHashMap<String, Any?>()
+            val x = mutableMapOf<String, Any?>()
             x["id"] = r["id"]
             x["authorId"] = r["author_id"]
             x["action"] = r["action"]

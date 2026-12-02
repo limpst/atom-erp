@@ -7,7 +7,7 @@ import com.atomeng.erp.fac.adapter.out.persistence.BuildingRepository
 import com.atomeng.erp.fac.adapter.out.persistence.NodeJdbc
 import com.atomeng.erp.fac.adapter.out.persistence.NodeJdbc.NewNode
 import com.atomeng.erp.fac.adapter.out.persistence.NodeJdbc.Node
-import com.atomeng.erp.fac.domain.jIsBlank
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fac.domain.location.MemberCode
 import com.atomeng.erp.fac.domain.location.MemberCode.MemberType
 import java.util.EnumSet
@@ -60,7 +60,7 @@ class LocationNodeService(
     /** 건축물대장 층수로 FLOOR 노드 생성 (등록 시, 02-IMPL Step 4) */
     @Transactional
     fun createFloors(buildingId: UUID?, floorsBelow: Short?, floorsAbove: Short?): Int {
-        val rows = ArrayList<NewNode>()
+        val rows = mutableListOf<NewNode>()
         val below = floorsBelow?.toInt() ?: 0
         val above = floorsAbove?.toInt() ?: 0
         var order = 0
@@ -82,7 +82,7 @@ class LocationNodeService(
         val types: Set<MemberType> = if (t.memberTypes == null || t.memberTypes.isEmpty())
             EnumSet.of(MemberType.COL, MemberType.GIR, MemberType.SLAB) else t.memberTypes
         val by = actor.actorIdOrSystem()
-        val rows = ArrayList<NewNode>()
+        val rows = mutableListOf<NewNode>()
         val lo = Math.min(t.floorFrom, t.floorTo)
         val hi = Math.max(t.floorFrom, t.floorTo)
         checkGenerateBounds(lo, hi, t.xGrid.size, t.yGrid.size)
@@ -159,7 +159,7 @@ class LocationNodeService(
                     || !zone && !java.util.Set.of("FLOOR", "ZONE").contains(parent.nodeType)) {
                     throw DomainException(NODE_INVALID, c.nodeType + " 의 부모로 " + parent.nodeType + " 불가")
                 }
-                if (c.code == null || c.code.jIsBlank()) {
+                if (c.code == null || c.code.isBlankJava()) {
                     throw DomainException(NODE_INVALID, "code 필요")
                 }
                 val path = parent.path + "." + MemberCode.label(if (zone) "z" else "m", c.code)

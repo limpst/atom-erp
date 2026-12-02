@@ -1,5 +1,7 @@
 package com.atomeng.erp.fcd.domain.ingest
 
+import com.atomeng.common.core.text.stripJava
+import com.atomeng.common.core.text.stripLeadingJava
 import com.atomeng.erp.fcd.domain.rules.PyFormat
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -96,7 +98,7 @@ class RowSource private constructor() {
                 return "XLS"
             }
             val head = String(data, 0, Math.min(512, data.size), StandardCharsets.ISO_8859_1)
-                .trimStart { Character.isWhitespace(it) }
+                .stripLeadingJava()
                 .lowercase(Locale.ROOT)
             if (head.startsWith("<table") || head.startsWith("<html") || head.startsWith("<!doctype html")) {
                 return "HTML_AS_XLS"
@@ -174,7 +176,7 @@ class RowSource private constructor() {
         @JvmStatic
         fun read(data: ByteArray): Result {
             val kind = sniffKind(data)
-            val warnings: MutableList<String> = ArrayList()
+            val warnings: MutableList<String> = mutableListOf()
             when (kind) {
                 "XLSX" -> {
                     return readXlsx(data, warnings)
@@ -196,7 +198,7 @@ class RowSource private constructor() {
                         warnings.add(String.format(Locale.ROOT, "W-REPLACEMENT-CHARS %.2f%%", bad * 100))
                     }
                     val delim = detectDelimiter(text)
-                    val rows: MutableList<List<Any?>> = ArrayList()
+                    val rows: MutableList<List<Any?>> = mutableListOf()
                     for (r in CsvParser.parse(text, delim[0])) {
                         checkRows(rows.size + 1L)
                         checkCols(r.size.toLong())
@@ -229,7 +231,7 @@ class RowSource private constructor() {
             var bestKey: DoubleArray? = null
             for (d in charArrayOf(',', '\t', ';', '|')) {
                 val rows = CsvParser.parse(sample.toString(), d)
-                val counts: MutableList<Int> = ArrayList()
+                val counts: MutableList<Int> = mutableListOf()
                 for (i in 0 until Math.min(20, rows.size)) {
                     val r = rows[i]
                     if (!(r.size == 1 && r[0].isEmpty()) && r.isNotEmpty()) {
@@ -275,7 +277,7 @@ class RowSource private constructor() {
             if (formatted.startsWith(DT_MARK)) {
                 return LocalDateTime.parse(formatted.substring(DT_MARK.length))
             }
-            return formatted.trim { Character.isWhitespace(it) }
+            return formatted.stripJava()
         }
 
         private fun readXlsx(data: ByteArray, warnings: List<String>): Result {
@@ -293,7 +295,7 @@ class RowSource private constructor() {
                     while (iter.hasNext()) {
                         iter.next().use { sheet ->
                             val name = iter.getSheetName()
-                            val rows: MutableList<MutableList<Any?>> = ArrayList()
+                            val rows: MutableList<MutableList<Any?>> = mutableListOf()
                             val h: SheetContentsHandler = object : SheetContentsHandler {
                                 lateinit var cur: MutableList<Any?>
                                 var lastRow = -1
@@ -301,10 +303,10 @@ class RowSource private constructor() {
                                 override fun startRow(rowNum: Int) {
                                     checkRows(rowNum + 1L)
                                     while (lastRow + 1 < rowNum) {   // 빈 행 보존(행 번호 = 파일 행 번호)
-                                        rows.add(ArrayList())
+                                        rows.add(mutableListOf())
                                         lastRow++
                                     }
-                                    cur = ArrayList()
+                                    cur = mutableListOf()
                                 }
 
                                 override fun endRow(rowNum: Int) {
@@ -366,7 +368,7 @@ class RowSource private constructor() {
                             bestCount = n
                         }
                     }
-                    val rows: MutableList<List<Any?>> = ArrayList()
+                    val rows: MutableList<List<Any?>> = mutableListOf()
                     if (best != null) {
                         var width = 0
                         checkRows(best.getLastRowNum() + 1L)
@@ -376,7 +378,7 @@ class RowSource private constructor() {
                         checkCols(width.toLong())
                         for (i in 0..best.getLastRowNum()) {
                             val r: Row? = best.getRow(i)
-                            val out: MutableList<Any?> = ArrayList()
+                            val out: MutableList<Any?> = mutableListOf()
                             for (c in 0 until width) {
                                 val cell: Cell? = r?.getCell(c)
                                 out.add(xlsCell(cell))
@@ -399,7 +401,7 @@ class RowSource private constructor() {
             return when (t) {
                 CellType.NUMERIC -> cellValue(PyCellFormatter.formatNumeric(cell.getNumericCellValue(),
                     cell.getCellStyle().getDataFormat().toInt(), cell.getCellStyle().getDataFormatString()))
-                CellType.STRING -> cell.getStringCellValue().trim { Character.isWhitespace(it) }
+                CellType.STRING -> cell.getStringCellValue().stripJava()
                 CellType.BOOLEAN -> if (cell.getBooleanCellValue()) "TRUE" else "FALSE"
                 else -> ""
             }
@@ -413,14 +415,14 @@ class RowSource private constructor() {
 
         @JvmStatic
         internal fun htmlRows(html: String): List<List<Any?>> {
-            val rows: MutableList<List<Any?>> = ArrayList()
+            val rows: MutableList<List<Any?>> = mutableListOf()
             val tr = TR.matcher(html)
             while (tr.find()) {
-                val row: MutableList<Any?> = ArrayList()
+                val row: MutableList<Any?> = mutableListOf()
                 checkRows(rows.size + 1L)
                 val td = TD.matcher(tr.group(1))
                 while (td.find()) {
-                    row.add(unescape(TAG.matcher(td.group(1)).replaceAll("")).trim { Character.isWhitespace(it) })
+                    row.add(unescape(TAG.matcher(td.group(1)).replaceAll("")).stripJava())
                 }
                 rows.add(row)
             }

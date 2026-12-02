@@ -7,7 +7,7 @@ import com.atomeng.erp.qar.adapter.out.persistence.QarJdbc
 import com.atomeng.erp.qar.domain.QarCodes
 import com.atomeng.erp.qar.domain.ReviewStatus
 import com.atomeng.erp.qar.domain.ai.CitationGuard
-import com.atomeng.erp.qar.domain.jblank
+import com.atomeng.common.core.text.isBlankJava
 import com.fasterxml.jackson.databind.JsonNode
 import java.util.UUID
 import org.springframework.stereotype.Service
@@ -35,7 +35,7 @@ class AiReviewBoardService(
     fun board(roundId: UUID?): Map<String, Any?> {
         val round = sup.round(roundId)
         val review = sup.reviewOfRound(round, "qar:suggestion:read")
-        val blocks = HashMap<String, BlockRef>()
+        val blocks = hashMapOf<String, BlockRef>()
         var facts: JsonNode? = null
         try {
             val content = sup.content(QarJdbc.uuid(round, "revision_id"))
@@ -50,14 +50,14 @@ class AiReviewBoardService(
         } catch (e: DomainException) {
             // 리비전을 읽지 못하면 인용 강조 없이 지적만 보여 준다
         }
-        val notes = HashMap<Any?, MutableList<Map<String, Any?>>>()
+        val notes = hashMapOf<Any?, MutableList<Map<String, Any?>>>()
         for (n in qar.jdbc().queryForList("""
                 SELECT id, finding_id, body, created_by, created_at FROM qar.ai_finding_note
                  WHERE round_id = ? ORDER BY created_at, id""".trimIndent(), roundId)) {
-            notes.computeIfAbsent(n["finding_id"]) { ArrayList() }.add(noteView(n))
+            notes.computeIfAbsent(n["finding_id"]) { mutableListOf() }.add(noteView(n))
         }
-        val findings = ArrayList<Map<String, Any?>>()
-        val bySeverity = LinkedHashMap<String, Int>()
+        val findings = mutableListOf<Map<String, Any?>>()
+        val bySeverity = mutableMapOf<String, Int>()
         SEVERITIES.forEach { bySeverity[it] = 0 }
         var open = 0
         var adopted = 0
@@ -83,7 +83,7 @@ class AiReviewBoardService(
                 else -> open++
             }
         }
-        val hidden = LinkedHashMap<String, Int>()
+        val hidden = mutableMapOf<String, Int>()
         for (h in qar.jdbc().queryForList("""
                 SELECT guard_reason, count(*) AS n FROM qar.ai_finding WHERE round_id = ? AND NOT guard_passed
                  GROUP BY guard_reason ORDER BY guard_reason""".trimIndent(), roundId)) {
@@ -94,13 +94,13 @@ class AiReviewBoardService(
                        finished_at AS "finishedAt", deadline_at AS "deadlineAt", finding_count AS "findingCount", error,
                        rerun_reason AS "rerunReason", rerun_requested_by AS "rerunRequestedBy"
                   FROM qar.ai_review_job WHERE round_id = ? ORDER BY created_at DESC, id DESC""".trimIndent(), roundId)
-        val status = ReviewStatus.valueOf(QarJdbc.str(review, "status")!!)
+        val status = QarJdbc.enumOf<ReviewStatus>(review, "status")
         val current = QarJdbc.integer(review, "current_round") == QarJdbc.integer(round, "round_no")
         val activeJob = jobs.any { it["status"] == "QUEUED" || it["status"] == "RUNNING" }
         val qaReviewing = status == ReviewStatus.QA_REVIEWING && current
         val me = sup.actorId()
 
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["reviewId"] = review["id"]
         out["reviewStatus"] = status.name
         out["reviewVersion"] = review["version"]
@@ -111,7 +111,7 @@ class AiReviewBoardService(
         out["aiStatus"] = round["ai_status"]
         out["aiSkipReason"] = round["ai_skip_reason"]
         out["aiEnabled"] = props.ai.enabled()
-        val summary = LinkedHashMap<String, Any?>()
+        val summary = mutableMapOf<String, Any?>()
         summary["total"] = findings.size
         summary["open"] = open
         summary["adopted"] = adopted
@@ -134,7 +134,7 @@ class AiReviewBoardService(
         if (f["guard_passed"] != true) {
             throw DomainException(QarCodes.NOT_FOUND, "AI 제안 없음: $findingId").with("reason", "QAR_AI_NOT_VISIBLE")
         }
-        if (body == null || body.jblank()) {
+        if (body == null || body.isBlankJava()) {
             throw DomainException(QarCodes.INVALID, "조치 메모가 비어 있습니다")
         }
         val round = sup.round(QarJdbc.uuid(f, "round_id"))
@@ -157,12 +157,12 @@ class AiReviewBoardService(
      */
     @Transactional
     fun requestRerun(roundId: UUID?, reason: String?): Map<String, Any?> {
-        if (reason == null || reason.jblank()) {
+        if (reason == null || reason.isBlankJava()) {
             throw DomainException(QarCodes.INVALID, "다시 검토 요청 사유가 필요합니다")
         }
         val round = sup.round(roundId)
         val review = sup.reviewFor(QarJdbc.uuid(round, "review_id"), "qar:ai-job:run", true)
-        if (ReviewStatus.valueOf(QarJdbc.str(review, "status")!!) != ReviewStatus.QA_REVIEWING ||
+        if (QarJdbc.enumOf<ReviewStatus>(review, "status") != ReviewStatus.QA_REVIEWING ||
             QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no")) {
             throw DomainException(QarCodes.STATE, "AI 다시 검토는 현재 라운드 QA 검토 중에만 요청합니다")
         }
@@ -190,12 +190,12 @@ class AiReviewBoardService(
 
     /** 인용 강조 정보 — report: 블록 원문 · 섹션 · 인용 시작/끝(원문 그대로 찾을 때), data: 주장값 · 실제값 · 일치 */
     private fun citations(cites: JsonNode?, blocks: Map<String, BlockRef>, facts: JsonNode?): List<Map<String, Any?>> {
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         if (cites == null || !cites.isArray) {
             return out
         }
         for (c in cites) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             val kind = c.path("kind").asText("")
             m["kind"] = kind
             if ("report".equals(kind, ignoreCase = true)) {
@@ -231,7 +231,7 @@ class AiReviewBoardService(
         val SEVERITIES = listOf("CRITICAL", "MAJOR", "MINOR", "INFO")
 
         fun noteView(n: Map<String, Any?>): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = n["id"]
             m["findingId"] = n["finding_id"]
             m["body"] = n["body"]

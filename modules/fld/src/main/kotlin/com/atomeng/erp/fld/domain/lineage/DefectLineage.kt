@@ -185,7 +185,7 @@ class DefectLineage private constructor() {
          */
         @JvmStatic
         fun project(events: List<Event>): Map<UUID, Link> {
-            val out = LinkedHashMap<UUID, Link>()
+            val out = mutableMapOf<UUID, Link>()
             for (e in events.sortedBy { it.seq }) {
                 when (e.type) {
                     "LINKED" -> {
@@ -210,7 +210,7 @@ class DefectLineage private constructor() {
         fun chain(anchor: UUID, links: Collection<Link>): List<UUID> {
             val byNext = links.associateBy { it.nextDefectId }
             val byPrev = links.associateBy { it.prevDefectId }
-            val seen = HashSet<UUID>()
+            val seen = hashSetOf<UUID>()
             var root = anchor
             seen.add(root)
             while (true) {
@@ -220,8 +220,8 @@ class DefectLineage private constructor() {
                 }
                 root = p
             }
-            val out = ArrayList<UUID>()
-            val walked = HashSet<UUID>()
+            val out = mutableListOf<UUID>()
+            val walked = hashSetOf<UUID>()
             var cur: UUID? = root
             while (cur != null && walked.add(cur)) {
                 out.add(cur)

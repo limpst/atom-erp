@@ -2,7 +2,7 @@ package com.atomeng.erp.fac.adapter.out.external
 
 import com.atomeng.erp.fac.application.port.RegisterPorts.BuildingRegisterPort
 import com.atomeng.erp.fac.application.port.RegisterPorts.ExternalUnavailable
-import com.atomeng.erp.fac.domain.jIsBlank
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fac.domain.register.RegisterModels.Pnu
 import com.atomeng.erp.fac.domain.register.RegisterModels.RegisterLookupResult
 import com.fasterxml.jackson.databind.JsonNode
@@ -38,7 +38,7 @@ class BuildingRegisterClient(
 
     override fun lookup(pnu: Pnu): RegisterLookupResult {
         val key = props.serviceKey()
-        if (key == null || key.jIsBlank()) {
+        if (key == null || key.isBlankJava()) {
             return RegisterLookupResult.unavailable(pnu, "NOT_CONFIGURED")
         }
         val c = cache[pnu.value]

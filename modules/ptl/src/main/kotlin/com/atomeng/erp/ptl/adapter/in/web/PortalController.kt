@@ -57,7 +57,7 @@ internal class PortalController(
     @RequirePermission(value = "ptl:share:read", scopeCheckedInService = true)
     fun me(): Map<String, Any?> {
         val c = access.require()
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["customerId"] = c.customerId
         m["actorId"] = c.actorId
         return m

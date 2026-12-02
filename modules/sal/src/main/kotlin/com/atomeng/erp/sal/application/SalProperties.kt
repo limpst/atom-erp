@@ -19,7 +19,7 @@ class SalProperties(discountLimits: Map<String, BigDecimal>?, estimateValidDays:
     @get:JvmName("discountLimits")
     val discountLimits: Map<String, BigDecimal> = java.util.Map.copyOf(
         if (discountLimits == null || discountLimits.isEmpty()) {
-            val m = LinkedHashMap<String, BigDecimal>()
+            val m = mutableMapOf<String, BigDecimal>()
             m["SALES"] = BigDecimal("0.05")
             m["SALES_LEAD"] = BigDecimal("0.10")
             m["EXEC"] = BigDecimal("0.49")

@@ -1,6 +1,6 @@
 package com.atomeng.erp.qar.application
 
-import com.atomeng.erp.qar.domain.jblank
+import com.atomeng.common.core.text.isBlankJava
 import java.time.Duration
 import org.springframework.boot.context.properties.ConfigurationProperties
 
@@ -28,7 +28,7 @@ class QarProperties(ai: Ai?, worker: Worker?) {
         val baseUrl: String? = baseUrl
 
         @get:JvmName("model")
-        val model: String = if (model == null || model.jblank()) "atom-qar-review" else model
+        val model: String = if (model == null || model.isBlankJava()) "atom-qar-review" else model
 
         @get:JvmName("deadline")
         val deadline: Duration = deadline ?: Duration.ofMinutes(10)
@@ -39,7 +39,7 @@ class QarProperties(ai: Ai?, worker: Worker?) {
         @get:JvmName("autoStart")
         val autoStart: Boolean = autoStart == null || autoStart
 
-        fun enabled(): Boolean = baseUrl != null && !baseUrl.jblank()
+        fun enabled(): Boolean = baseUrl != null && !baseUrl.isBlankJava()
     }
 
     class Worker(enabled: Boolean?, pollInterval: Duration?) {

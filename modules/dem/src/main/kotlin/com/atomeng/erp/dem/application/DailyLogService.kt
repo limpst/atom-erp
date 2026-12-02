@@ -2,7 +2,7 @@
 
 package com.atomeng.erp.dem.application
 
-import com.atomeng.erp.dem.domain.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
@@ -76,18 +76,18 @@ class DailyLogService(
             throw DomainException(DemErrors.RULE_MISSING, "점검표 템플릿 없음: $phaseCode @$on")
                 .with("reason", "DEM_TEMPLATE_MISSING")
         }
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = t[0]["id"]
         m["phaseCode"] = t[0]["phase_code"]
         m["versionNo"] = t[0]["version_no"]
         m["effectiveFrom"] = DemJdbc.ld(t[0]["effective_from"])
         m["legalBasis"] = t[0]["legal_basis"]
         m["example"] = t[0]["approved_by"] == null
-        val items = ArrayList<Map<String, Any?>>()
+        val items = mutableListOf<Map<String, Any?>>()
         for (i in dem.jdbc().queryForList("""
                 SELECT id, seq, title, photo_required, default_severity FROM dem.checklist_template_item
                  WHERE template_id = ? ORDER BY seq""".trimIndent(), t[0]["id"])) {
-            val x = LinkedHashMap<String, Any?>()
+            val x = mutableMapOf<String, Any?>()
             x["id"] = i["id"]
             x["seq"] = i["seq"]
             x["title"] = i["title"]
@@ -166,7 +166,7 @@ class DailyLogService(
             dem.json(u.weather), dem.json(u.equipment), u.remarks, status, DemJdbc.ts(u.deviceSignedAt),
             Timestamp.from(now), lateSync, Timestamp.from(now), author, newVersion, logId)
 
-        val orders = ArrayList<Map<String, Any?>>()
+        val orders = mutableListOf<Map<String, Any?>>()
         var failCount = 0
         for (c in u.checklist ?: listOf()) {
             val resultId = upsertResult(logId, c)
@@ -213,7 +213,7 @@ class DailyLogService(
     /** 잠금 이후 도착한 동기화(B7.1 · TC-DEM-005): 원문 · 잠금 해시는 그대로, 자동 Amendment 초안(PENDING) → PM 확인 대기 */
     private fun lockedArrival(logId: UUID?, version: Long, sha: String?, u: Upsert, author: UUID, now: Instant): Result {
         val amendmentId = UuidV7.next()
-        val proposed = LinkedHashMap<String, Any?>()
+        val proposed = mutableMapOf<String, Any?>()
         proposed["phaseCode"] = u.phaseCode
         proposed["progressPct"] = u.progressPct
         proposed["workersCount"] = u.workersCount
@@ -251,15 +251,15 @@ class DailyLogService(
         if (inputs == null || inputs.isEmpty()) {
             return
         }
-        val photoRequired = HashMap<UUID?, Boolean?>()
+        val photoRequired = hashMapOf<UUID?, Boolean?>()
         for (r in dem.jdbc().queryForList("SELECT id, photo_required FROM dem.checklist_template_item " +
             "WHERE template_id = ?", templateId)) {
             photoRequired[r["id"] as UUID?] = r["photo_required"] as Boolean?
         }
-        val unknownItems = ArrayList<UUID?>()
-        val missingPhotos = ArrayList<UUID?>()
-        val photoIds = HashSet<UUID>()
-        val seen = HashSet<UUID?>()
+        val unknownItems = mutableListOf<UUID?>()
+        val missingPhotos = mutableListOf<UUID?>()
+        val photoIds = hashSetOf<UUID>()
+        val seen = hashSetOf<UUID?>()
         for (c in inputs) {
             if (c.templateItemId == null || !photoRequired.containsKey(c.templateItemId)) {
                 unknownItems.add(c.templateItemId)
@@ -341,7 +341,7 @@ class DailyLogService(
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), id, resultId, no, severity, Timestamp.from(due), stop,
             by, by)
         outbox.publish(DemEvents.CorrectiveOrderIssued(id, no, wpId, severity, due, stop))
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["orderNo"] = no
         m["severity"] = severity
         m["dueAt"] = due
@@ -355,7 +355,7 @@ class DailyLogService(
                        weather_json::text AS weather, equipment_json::text AS equipment, remarks, status, device_signed_at,
                        server_received_at, late_sync, locked_at, content_sha256, version
                   FROM dem.daily_log WHERE id = ?""".trimIndent(), logId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = r["id"]
         m["workPackageId"] = r["work_package_id"]
         m["logDate"] = DemJdbc.ld(r["log_date"])!!.toString()
@@ -374,7 +374,7 @@ class DailyLogService(
         m["lockedAt"] = str(DemJdbc.inst(r["locked_at"]))
         m["contentSha256"] = r["content_sha256"]
         m["version"] = (r["version"] as Number).toLong()
-        val results = ArrayList<Map<String, Any?>>()
+        val results = mutableListOf<Map<String, Any?>>()
         for (c in dem.jdbc().queryForList("""
                 SELECT cr.id, cr.template_item_id, i.seq, i.title, cr.result, cr.severity, cr.note,
                        (SELECT array_agg(cp.evidence_photo_id::text ORDER BY cp.evidence_photo_id)
@@ -383,7 +383,7 @@ class DailyLogService(
                   FROM dem.checklist_result cr JOIN dem.checklist_template_item i ON i.id = cr.template_item_id
                   LEFT JOIN dem.corrective_order co ON co.checklist_result_id = cr.id
                  WHERE cr.daily_log_id = ? ORDER BY i.seq""".trimIndent(), logId)) {
-            val x = LinkedHashMap<String, Any?>()
+            val x = mutableMapOf<String, Any?>()
             x["id"] = c["id"]
             x["templateItemId"] = c["template_item_id"]
             x["seq"] = c["seq"]
@@ -428,7 +428,7 @@ class DailyLogService(
 
     fun detail(logId: UUID?): MutableMap<String, Any?> {
         val m = view(logId)
-        val amendments = ArrayList<Map<String, Any?>>()
+        val amendments = mutableListOf<Map<String, Any?>>()
         val effective = LinkedHashMap<String, Any?>(canonicalView(logId))
         for (a in dem.jdbc().queryForList("""
                 SELECT a.id, a.field_path, a.old_value::text AS old_value, a.new_value::text AS new_value, a.reason,
@@ -441,7 +441,7 @@ class DailyLogService(
                   FROM dem.log_amendment a LEFT JOIN dem.log_amendment_decision d ON d.amendment_id = a.id
                  WHERE a.daily_log_id = ? ORDER BY a.amended_at, a.id""".trimIndent(),
             logId)) {
-            val x = LinkedHashMap<String, Any?>()
+            val x = mutableMapOf<String, Any?>()
             x["id"] = a["id"]
             x["fieldPath"] = a["field_path"]
             x["oldValue"] = dem.tree(a["old_value"] as String?)
@@ -486,7 +486,7 @@ class DailyLogService(
         m["equipment"] = plain(r["equipment"] as String?)
         m["remarks"] = r["remarks"]
         m["deviceSignedAt"] = str(DemJdbc.inst(r["device_signed_at"]))
-        val items = ArrayList<Map<String, Any?>>()
+        val items = mutableListOf<Map<String, Any?>>()
         for (c in dem.jdbc().queryForList("""
                 SELECT cr.id, i.seq, cr.template_item_id, cr.result, cr.severity, cr.note,
                        (SELECT array_agg(p.sha256 ORDER BY p.sha256) FROM dem.checklist_photo cp

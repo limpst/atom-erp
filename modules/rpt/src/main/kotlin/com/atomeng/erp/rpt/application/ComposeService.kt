@@ -21,7 +21,7 @@ import com.atomeng.erp.rpt.domain.grade.GradeEngine
 import com.atomeng.erp.rpt.domain.grade.GradeResult
 import com.atomeng.erp.rpt.domain.grade.QuantityAggregator
 import com.atomeng.erp.rpt.domain.grade.SafetyGrade
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import com.atomeng.erp.rpt.domain.snapshot.SnapshotDocument.Defect
 import java.math.BigDecimal
 import java.nio.charset.StandardCharsets

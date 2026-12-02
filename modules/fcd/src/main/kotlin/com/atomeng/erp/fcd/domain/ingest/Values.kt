@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.ingest
 
+import com.atomeng.common.core.text.stripJava
 import java.math.BigDecimal
 import java.time.DateTimeException
 import java.time.LocalDate
@@ -103,7 +104,7 @@ class Values private constructor() {
             if (raw is LocalDate) {
                 return raw
             }
-            var s = raw?.toString()?.trim { Character.isWhitespace(it) } ?: ""
+            var s = raw?.toString()?.stripJava() ?: ""
             if (s.isEmpty()) {
                 throw ValueParseException("E-DATE", s)
             }
@@ -143,7 +144,7 @@ class Values private constructor() {
                 val t = raw.toLocalTime()
                 return arrayOf(t, if (t.second != 0) "SECOND" else "MINUTE")
             }
-            val s = raw.toString().trim { Character.isWhitespace(it) }
+            val s = raw.toString().stripJava()
             if (s.isEmpty()) {
                 return arrayOf(null, "DATE")
             }
@@ -167,7 +168,7 @@ class Values private constructor() {
                 val prec = if (raw.second != 0) "SECOND" else (if (raw.hour != 0 || raw.minute != 0) "MINUTE" else "DATE")
                 return Timed(raw, prec)
             }
-            val s = raw?.toString()?.trim { Character.isWhitespace(it) }?.replace("T", " ") ?: ""
+            val s = raw?.toString()?.stripJava()?.replace("T", " ") ?: ""
             val parts = SPACE1.split(s, 2)
             val d = parseDate(parts[0], dateFmt)
             if (parts.size == 1) {

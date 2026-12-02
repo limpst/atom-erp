@@ -30,7 +30,7 @@ open class HttpFraudServiceAdapter(baseUrl: String, timeout: Duration) : FraudSe
 
     @Suppress("UNCHECKED_CAST") // Python 서비스 JSON 응답(Map) — 원래 Java 코드와 같은 무검사 cast
     override fun context(txns: List<TxnRef>): Map<UUID, Map<String, Any?>> {
-        val out = HashMap<UUID, Map<String, Any?>>()
+        val out = hashMapOf<UUID, Map<String, Any?>>()
         try {
             val res = client.post().uri("/v1/fraud/context").body(java.util.Map.of("txns", body(txns, null)))
                 .retrieve().body(Map::class.java) as Map<String, Any?>?
@@ -46,7 +46,7 @@ open class HttpFraudServiceAdapter(baseUrl: String, timeout: Duration) : FraudSe
 
     @Suppress("UNCHECKED_CAST") // Python 서비스 JSON 응답(Map) — 원래 Java 코드와 같은 무검사 cast
     override fun anomaly(txns: List<TxnRef>, txFeatures: Map<UUID, Map<String, Any?>>?): Map<UUID, L3Result> {
-        val out = HashMap<UUID, L3Result>()
+        val out = hashMapOf<UUID, L3Result>()
         var status: String
         try {
             val res = client.post().uri("/v1/fraud/score").body(java.util.Map.of("txns", body(txns, txFeatures)))
@@ -72,7 +72,7 @@ open class HttpFraudServiceAdapter(baseUrl: String, timeout: Duration) : FraudSe
 
         private fun body(txns: List<TxnRef>, tx: Map<UUID, Map<String, Any?>>?): List<Map<String, Any?>> =
             txns.map { t ->
-                val m = LinkedHashMap<String, Any?>()
+                val m = mutableMapOf<String, Any?>()
                 m["txn_id"] = t.txnId
                 m["emp_id"] = t.employeeId
                 m["card_id"] = t.cardId

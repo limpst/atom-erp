@@ -7,7 +7,6 @@ import com.atomeng.erp.fac.api.DemolitionCompletedContract
 import com.atomeng.erp.fac.api.FacEvents
 import com.atomeng.erp.fac.domain.model.Building
 import com.atomeng.erp.fac.domain.model.FacTypes.BuildingStatus
-import java.util.LinkedHashMap
 import java.util.UUID
 import org.slf4j.LoggerFactory
 import org.springframework.jdbc.core.JdbcTemplate
@@ -58,7 +57,7 @@ class DemolitionRecordingService(
         val cancelled = jdbc.update("""
                 UPDATE fac.inspection_due SET status = 'CANCELLED', updated_at = now(), version = version + 1
                  WHERE building_id = ? AND status NOT IN ('DONE','LOST','CANCELLED')""".trimIndent(), b.getId())
-        val after = LinkedHashMap<String, Any?>()
+        val after = mutableMapOf<String, Any?>()
         after["status"] = "DEMOLISHED"
         after["demolishedOn"] = e.completedOn
         after["projectId"] = e.projectId

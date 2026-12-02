@@ -1,7 +1,7 @@
 package com.atomeng.erp.aip.adapter.out.worker
 
-import com.atomeng.erp.aip.isBlankJava
-import com.atomeng.erp.aip.trimJava
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.aip.api.AipJobApi.AipTimeoutException
 import com.atomeng.erp.aip.api.AipJobApi.AipUnavailableException
 import com.atomeng.erp.aip.application.port.AipWorkerPort

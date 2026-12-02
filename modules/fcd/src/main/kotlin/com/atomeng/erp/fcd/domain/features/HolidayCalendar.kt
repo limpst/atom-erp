@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.features
 
+import com.atomeng.common.core.text.isBlankJava
 import java.io.BufferedReader
 import java.io.IOException
 import java.io.InputStreamReader
@@ -42,8 +43,8 @@ class HolidayCalendar(days: Set<LocalDate>) {
             try {
                 Objects.requireNonNull(HolidayCalendar::class.java.getResourceAsStream("/fcd/kr-holidays.csv")).use { input ->
                     BufferedReader(InputStreamReader(input, StandardCharsets.UTF_8)).use { r ->
-                        val s: MutableSet<LocalDate> = HashSet()
-                        r.lines().skip(1).filter { l -> !l.all { Character.isWhitespace(it) } }
+                        val s: MutableSet<LocalDate> = hashSetOf()
+                        r.lines().skip(1).filter { l -> !l.isBlankJava() }
                             .forEach { l -> s.add(LocalDate.parse(COMMA.split(l)[0])) }
                         return HolidayCalendar(s)
                     }

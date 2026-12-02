@@ -1,6 +1,6 @@
 package com.atomeng.erp.dem.application
 
-import com.atomeng.erp.dem.domain.trimJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
@@ -67,7 +67,7 @@ class EvidenceService(
         val recorded = (att["sha256"] as String).trimJava()
         val server = rehash(att["bucket"] as String?, att["object_key"] as String?)
         if (claimed != recorded || recorded != server) {
-            val detail = LinkedHashMap<String, Any?>()
+            val detail = mutableMapOf<String, Any?>()
             detail["attachmentId"] = r.attachmentId!!.toString()
             detail["client"] = claimed
             detail["attachment"] = recorded
@@ -126,13 +126,13 @@ class EvidenceService(
         dem.jdbc().update("UPDATE dem.evidence_photo SET last_verify = ?, last_verified_at = ? WHERE id = ?", result,
             Timestamp.from(now), photoId)
         if ("MISMATCH" == result) {
-            val detail = LinkedHashMap<String, Any?>()
+            val detail = mutableMapOf<String, Any?>()
             detail["photoId"] = photoId.toString()
             detail["expected"] = expected
             detail["actual"] = actual
             security.hashMismatch("evidence-photo", photoId, detail)
         }
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["photoId"] = photoId
         m["result"] = result
         m["expectedSha256"] = expected
@@ -146,7 +146,7 @@ class EvidenceService(
         val p = dem.one("증거 사진", """
                 SELECT id, attachment_id, work_package_id, sha256, captured_at, received_at, lat, lng, device_id,
                        last_verify FROM dem.evidence_photo WHERE id = ?""".trimIndent(), photoId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = p["id"]
         m["attachmentId"] = p["attachment_id"]
         m["workPackageId"] = p["work_package_id"]

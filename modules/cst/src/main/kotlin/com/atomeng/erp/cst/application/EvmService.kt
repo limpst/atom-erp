@@ -12,7 +12,7 @@ import com.atomeng.erp.cst.domain.evm.EvmModels.EvmInput
 import com.atomeng.erp.cst.domain.evm.EvmModels.EvmResult
 import com.atomeng.erp.cst.domain.evm.EvmModels.PlannedLine
 import com.atomeng.erp.cst.domain.evm.EvmModels.WbsProgress
-import com.atomeng.erp.cst.domain.shared.jIsBlank
+import com.atomeng.common.core.text.isBlankJava as jIsBlank
 import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.math.BigDecimal

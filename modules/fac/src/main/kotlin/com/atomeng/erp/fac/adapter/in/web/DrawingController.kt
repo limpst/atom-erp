@@ -106,7 +106,7 @@ internal class DrawingController(private val service: DrawingService) {
         }
 
         private fun view(s: DrawingSheet): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = s.sheetId
             m["sheetId"] = s.sheetId
             m["buildingId"] = s.buildingId

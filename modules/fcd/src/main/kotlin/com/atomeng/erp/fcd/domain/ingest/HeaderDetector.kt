@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.ingest
 
+import com.atomeng.common.core.text.stripJava
 import java.util.Locale
 import java.util.Optional
 import java.util.TreeSet
@@ -42,7 +43,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
                               val dateFormat: String?, val cancelMode: String, val cancelValues: List<String>,
                               val partialCancelValues: List<String>, val footerStopPattern: String?, val active: Boolean) {
         fun columnIndex(hm: HeaderMatch): Map<String, Int> {
-            val idx: MutableMap<String, Int> = HashMap()
+            val idx: MutableMap<String, Int> = hashMapOf()
             for (i in hm.headers.indices) {
                 idx.putIfAbsent(normHeader(hm.headers[i]), i)
             }
@@ -50,7 +51,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
             for (i in hm.headers.indices) {
                 idx[normHeader(hm.headers[i])] = i
             }
-            val out: MutableMap<String, Int> = LinkedHashMap()
+            val out: MutableMap<String, Int> = mutableMapOf()
             columnMap.forEach { (f, h) ->
                 val i = idx[normHeader(h)]
                 if (i != null) {
@@ -64,7 +65,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
     @JvmRecord
     data class ProfilePick(val profile: Optional<MappingProfile>, val score: Double)
 
-    private val synonyms: MutableMap<String, MutableSet<String>> = LinkedHashMap()
+    private val synonyms: MutableMap<String, MutableSet<String>> = mutableMapOf()
 
     constructor() : this(java.util.List.of())
 
@@ -74,7 +75,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
      */
     init {
         SYNONYMS.forEach { (f, xs) ->
-            val s: MutableSet<String> = HashSet()
+            val s: MutableSet<String> = hashSetOf()
             xs.forEach { x -> s.add(normHeader(x)) }
             synonyms[f] = s
         }
@@ -82,12 +83,12 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
             if (p == null) {
                 continue
             }
-            p.columnMap.forEach { (f, h) -> synonyms.computeIfAbsent(f) { HashSet() }.add(normHeader(h)) }
+            p.columnMap.forEach { (f, h) -> synonyms.computeIfAbsent(f) { hashSetOf() }.add(normHeader(h)) }
         }
     }
 
     private fun score(row: List<String>): Map<String, Int> {
-        val found: MutableMap<String, Int> = LinkedHashMap()
+        val found: MutableMap<String, Int> = mutableMapOf()
         for (c in row.indices) {
             val n = normHeader(row[c])
             if (n.isEmpty()) {
@@ -106,8 +107,8 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
         var best: HeaderMatch? = null
         val rows = topRows.subList(0, Math.min(30, topRows.size))
         for (i in rows.indices) {
-            val cands: MutableList<List<String>> = ArrayList()
-            val nrows: MutableList<Int> = ArrayList()
+            val cands: MutableList<List<String>> = mutableListOf()
+            val nrows: MutableList<Int> = mutableListOf()
             cands.add(cellStrings(rows[i]))
             nrows.add(1)
             if (i + 1 < rows.size) {
@@ -136,7 +137,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
     companion object {
         /** 헤더 동의어 사전(프로토타입 profiles.py) — 카드사 양식에서 추출한 헤더만 */
         @JvmField
-        val SYNONYMS: MutableMap<String, List<String>> = LinkedHashMap()
+        val SYNONYMS: MutableMap<String, List<String>> = mutableMapOf()
 
         @JvmField
         val REQUIRED: List<String> = java.util.List.of("approved_date", "amount", "merchant_name")
@@ -200,13 +201,13 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
         @JvmStatic
         internal fun combine(upper: List<Any?>, lower: List<Any?>): List<String> {
             val n = Math.max(upper.size, lower.size)
-            val up: MutableList<String> = ArrayList()
-            val lo: MutableList<String> = ArrayList()
+            val up: MutableList<String> = mutableListOf()
+            val lo: MutableList<String> = mutableListOf()
             for (i in 0 until n) {
-                up.add(if (i >= upper.size || upper[i] == null) "" else upper[i].toString().trim { Character.isWhitespace(it) })
-                lo.add(if (i >= lower.size || lower[i] == null) "" else lower[i].toString().trim { Character.isWhitespace(it) })
+                up.add(if (i >= upper.size || upper[i] == null) "" else upper[i].toString().stripJava())
+                lo.add(if (i >= lower.size || lower[i] == null) "" else lower[i].toString().stripJava())
             }
-            val filled: MutableList<String> = ArrayList()
+            val filled: MutableList<String> = mutableListOf()
             var last = ""
             for (i in 0 until n) {
                 if (up[i].isNotEmpty()) {
@@ -218,7 +219,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
                     filled.add("")
                 }
             }
-            val out: MutableList<String> = ArrayList()
+            val out: MutableList<String> = mutableListOf()
             for (i in 0 until n) {
                 val u = filled[i]
                 val l = lo[i]
@@ -236,7 +237,7 @@ class HeaderDetector(profiles: Collection<MappingProfile?>) {
                 if (!p.active) {
                     continue
                 }
-                val ps: MutableSet<String> = HashSet()
+                val ps: MutableSet<String> = hashSetOf()
                 p.headerSignature.forEach { x -> ps.add(normHeader(x)) }
                 val s = jaccard(sig, ps)
                 if (s > bestS) {

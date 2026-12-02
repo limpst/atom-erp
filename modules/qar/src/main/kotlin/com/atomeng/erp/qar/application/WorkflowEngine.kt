@@ -14,10 +14,9 @@ import com.atomeng.erp.qar.domain.ReviewStatus
 import com.atomeng.erp.qar.domain.TransitionTable
 import com.atomeng.erp.qar.domain.TransitionTable.Effect
 import com.atomeng.erp.qar.domain.TransitionTable.Guard
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionInfo
-import java.util.Optional
 import java.util.TreeMap
 import java.util.UUID
 import org.slf4j.LoggerFactory
@@ -72,7 +71,7 @@ class WorkflowEngine(
     }
 
     private fun apply(review: Map<String, Any?>, cmd: Command, input: Input) {
-        val from = ReviewStatus.valueOf(QarJdbc.str(review, "status")!!)
+        val from = QarJdbc.enumOf<ReviewStatus>(review, "status")
         val t = TransitionTable.find(from, cmd).orElseThrow {
             DomainException(QarCodes.STATE, "현재 상태(%s)에서 할 수 없는 명령: %s".format(from, cmd)).with("reason", "QAR_STATE")
                 .with("status", from.name).with("command", cmd.name)
@@ -81,13 +80,13 @@ class WorkflowEngine(
             throw DomainException(QarCodes.NOT_ASSIGNEE, "최종 승인 단계 결정은 책임기술자(PM)만 합니다")
         }
         val ctx = Ctx(review, sup.currentRound(review), input, cmd)
-        val violations = ArrayList<Violation>()
+        val violations = mutableListOf<Violation>()
         for (g in t.guards) {
-            check(g, ctx).ifPresent { violations.add(it) }
+            check(g, ctx)?.let { violations.add(it) }
         }
         if (violations.isNotEmpty()) {
             val list = violations.map { v ->
-                val m = LinkedHashMap<String, Any?>()
+                val m = mutableMapOf<String, Any?>()
                 m["code"] = v.code
                 m["message"] = v.message
                 m["refs"] = v.refs
@@ -107,10 +106,10 @@ class WorkflowEngine(
                 chainAi = true
             }
         }
-        val before = LinkedHashMap<String, Any?>()
+        val before = mutableMapOf<String, Any?>()
         before["status"] = from.name
         before["cmd"] = cmd.name
-        val after = LinkedHashMap<String, Any?>()
+        val after = mutableMapOf<String, Any?>()
         after["status"] = t.to.name
         after["round"] = qar.get("review", reviewId)["current_round"]
         if (ctx.summary != null) {
@@ -162,7 +161,7 @@ class WorkflowEngine(
         fun reportType(): String? = QarJdbc.str(review, "report_type")
     }
 
-    private fun check(g: Guard, c: Ctx): Optional<Violation> {
+    private fun check(g: Guard, c: Ctx): Violation? {
         val actor = sup.actorId()
         return when (g) {
             Guard.REVISION_LOCKED -> {
@@ -173,7 +172,7 @@ class WorkflowEngine(
                 } else if (!i.renderFresh || i.renderedPdfSha256 == null) {
                     v("QAR_RENDER_STALE", "현재 본문으로 렌더된 PDF 가 없습니다", i.revisionId)
                 } else {
-                    Optional.empty()
+                    null
                 }
             }
             Guard.AUTOCHECK_FRESH -> {
@@ -188,42 +187,42 @@ class WorkflowEngine(
                         v("QAR_AUTOCHECK_STALE", "본문 또는 유효 규칙 세트(" + expectVersion +
                             ")가 마지막 AUTO-CHECK 이후 바뀌었습니다 — 다시 실행하세요", run.get()["id"])
                     } else {
-                        Optional.empty()
+                        null
                     }
                 }
             }
             Guard.NO_BLOCKING -> {
                 val blocking = autochecks.blockingOfLatest(c.roundId())
                 if (blocking.isEmpty()) {
-                    Optional.empty()
+                    null
                 } else {
-                    Optional.of(Violation("QAR_BLOCKING_EXISTS", "BLOCKING 자동검사 결과 %d건(waiver 불가, BR-QAR-001)"
-                        .format(blocking.size), blocking.toList()))
+                    Violation("QAR_BLOCKING_EXISTS", "BLOCKING 자동검사 결과 %d건(waiver 불가, BR-QAR-001)"
+                        .format(blocking.size), blocking.toList())
                 }
             }
             Guard.CHECKLIST_SELF_COMPLETE, Guard.CHECKLIST_QA_COMPLETE -> {
                 val s = if (g == Guard.CHECKLIST_SELF_COMPLETE) ChecklistService.Stage.SELF else ChecklistService.Stage.QA
                 val missing = checklist.missing(c.roundId(), checklist.template(c.round, c.reportType()).id, s)
                 if (missing.isEmpty()) {
-                    Optional.empty()
+                    null
                 } else {
-                    Optional.of(Violation("QAR_CHECKLIST_INCOMPLETE",
-                        s.toString() + " 체크리스트 미응답 문항 %d건".format(missing.size), missing.toList()))
+                    Violation("QAR_CHECKLIST_INCOMPLETE",
+                        s.toString() + " 체크리스트 미응답 문항 %d건".format(missing.size), missing.toList())
                 }
             }
             Guard.NO_OPEN_SEVERE -> {
                 val open = comments.open(c.roundId(), SEVERE)
                 if (open.isEmpty()) {
-                    Optional.empty()
+                    null
                 } else {
-                    Optional.of(Violation("QAR_OPEN_SEVERE_COMMENTS", "미해결 CRITICAL · MAJOR 코멘트 %d건".format(open.size),
-                        open.map { m -> m["id"] }))
+                    Violation("QAR_OPEN_SEVERE_COMMENTS", "미해결 CRITICAL · MAJOR 코멘트 %d건".format(open.size),
+                        open.map { m -> m["id"] })
                 }
             }
             Guard.ACTOR_IS_QA_ASSIGNEE -> {
                 val assignee = checklist.activeAssignee(c.roundId(), "QA_REVIEW")
                 if (actor == assignee) {
-                    Optional.empty()
+                    null
                 } else {
                     v("QAR_NOT_ASSIGNEE", "이 라운드 QA 담당자만 결정할 수 있습니다", assignee)
                 }
@@ -235,7 +234,7 @@ class WorkflowEngine(
                     // 보안 검토 2026-10-19 QAR-01: 최종 승인자 ≠ 작성자 · 섹션 편집자 · 제출자 · 등급 결정자(3자 분리)
                     val role = if (c.cmd == Command.APPROVE) sup.authorRole(c.review, c.round, actor, true) else null
                     if (role == null) {
-                        Optional.empty()
+                        null
                     } else {
                         v("QAR_SOD_VIOLATION", "작성 · 편집 · 제출 · 등급 결정에 참여한 사람은 최종 승인자가 될 수 없습니다(" +
                             role + ")", actor)
@@ -247,12 +246,12 @@ class WorkflowEngine(
                     QarEvidencePort.Qualification.INVALID) {
                     v("QAR_QUALIFICATION_INVALID", "책임기술자 자격이 유효하지 않습니다(" + sup.today() + " 기준)", actor)
                 } else {
-                    Optional.empty()
+                    null
                 }
             Guard.REVISION_UNCHANGED -> {
                 val i = c.info()
                 if ("IN_REVIEW" == i.status && i.contentHash.equals(QarJdbc.str(c.round, "content_hash"))) {
-                    Optional.empty()
+                    null
                 } else {
                     v("QAR_REVISION_CHANGED", "제출 후 RPT 리비전 상태 · 본문이 바뀌었습니다: " + i.status, i.revisionId)
                 }
@@ -262,7 +261,7 @@ class WorkflowEngine(
                 if (c.summary == null) {
                     v("QAR_REJECT_SUMMARY_REQUIRED", "반려 사유(요약)가 필요합니다", c.roundId())
                 } else {
-                    Optional.empty()
+                    null
                 }
             }
             Guard.REVISION_CHANGED -> {
@@ -271,14 +270,14 @@ class WorkflowEngine(
                 val changed = !cur.revisionId!!.equals(QarJdbc.uuid(c.round, "revision_id")) ||
                     !cur.contentHash!!.equals(QarJdbc.str(c.round, "content_hash"))
                 if (changed) {
-                    Optional.empty()
+                    null
                 } else {
                     v("QAR_REVISION_NOT_CHANGED", "반려 후 RPT 본문이 수정되지 않았습니다", cur.revisionId)
                 }
             }
             Guard.CORRECTION_REVISION_EXISTS ->
                 if (c.current().revNo > QarJdbc.integer(c.round, "rev_no")) {
-                    Optional.empty()
+                    null
                 } else {
                     v("QAR_NO_CORRECTION_REVISION", "정정본(새 Rev) 이 없습니다", QarJdbc.uuid(c.review, "report_id"))
                 }
@@ -288,8 +287,8 @@ class WorkflowEngine(
     /** 반려 요약: 입력값 또는 미해결 코멘트 심각도 · 유형별 묶음(FR-QAR-012) */
     private fun rejectSummary(c: Ctx): String? {
         val given = c.input.rejectSummary
-        if (given != null && !given.jblank()) {
-            return given.jstrip()
+        if (given != null && !given.isBlankJava()) {
+            return given.stripJava()
         }
         val open = comments.open(c.roundId(), null)
         if (open.isEmpty()) {
@@ -309,7 +308,7 @@ class WorkflowEngine(
                     .append("건").append(codes).append("; ")
             }
         }
-        return sb.toString().jstrip()
+        return sb.toString().stripJava()
     }
 
     // ------------------------------------------------------------------ 효과
@@ -330,7 +329,7 @@ class WorkflowEngine(
             }
             Effect.PUBLISH_SUBMITTED -> {
                 val r = sup.round(roundId)
-                val versions = LinkedHashMap<String, String>()
+                val versions = mutableMapOf<String, String>()
                 QarJdbc.map(r["rule_versions"])!!.forEach { (k, v) -> versions[k] = v.toString() }
                 outbox.publish(QarEvents.ReviewSubmitted(reviewId, QarJdbc.uuid(c.review, "report_id"),
                     QarJdbc.integer(r, "round_no"), QarJdbc.uuid(r, "revision_id"), QarJdbc.str(r, "pdf_sha256"),
@@ -362,7 +361,7 @@ class WorkflowEngine(
             Effect.PUBLISH_REJECTED -> {
                 val openCounts = TreeMap<String, Int>()
                 comments.open(roundId, null).forEach { o -> openCounts.merge(QarJdbc.str(o, "severity")!!, 1) { a, b -> a + b } }
-                val step = if (ReviewStatus.valueOf(QarJdbc.str(c.review, "status")!!) == ReviewStatus.PENDING_APPROVAL) {
+                val step = if (QarJdbc.enumOf<ReviewStatus>(c.review, "status") == ReviewStatus.PENDING_APPROVAL) {
                     "FINAL_APPROVAL"
                 } else {
                     "QA_REVIEW"
@@ -419,12 +418,12 @@ class WorkflowEngine(
             Command.APPROVE -> "qar:approval:approve"
         }
 
-        private fun v(code: String, message: String, ref: Any?): Optional<Violation> {
-            val refs = ArrayList<Any?>()
+        private fun v(code: String, message: String, ref: Any?): Violation {
+            val refs = mutableListOf<Any?>()
             if (ref != null) {
                 refs.add(ref)
             }
-            return Optional.of(Violation(code, message, refs))
+            return Violation(code, message, refs)
         }
     }
 }

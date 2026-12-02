@@ -11,7 +11,7 @@ import java.util.regex.Pattern
  */
 class RuleSetRegistry {
 
-    private val sets = ArrayList<RuleSet>()
+    private val sets = mutableListOf<RuleSet>()
 
     fun add(rs: RuleSet): RuleSetRegistry {
         if (sets.stream().anyMatch { x -> x.name() == rs.name() && x.version() == rs.version() }) {

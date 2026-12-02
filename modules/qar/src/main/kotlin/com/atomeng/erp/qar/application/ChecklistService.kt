@@ -33,12 +33,12 @@ class ChecklistService(private val sup: ReviewSupport, private val rules: QarRul
         val round = sup.round(roundId)
         val review = sup.reviewOfRound(round, "qar:review:read")
         val t = template(round, QarJdbc.str(review, "report_type"))
-        val answers = LinkedHashMap<String, Map<String, Any?>>()
+        val answers = mutableMapOf<String, Map<String, Any?>>()
         qar.jdbc().queryForList("SELECT * FROM qar.checklist_response WHERE round_id = ?", roundId)
             .forEach { a -> answers["${a["item_id"]}:${a["stage"]}"] = a }
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (i in items(t.id)) {
-            val v = LinkedHashMap<String, Any?>()
+            val v = mutableMapOf<String, Any?>()
             v["itemId"] = i["id"]
             v["itemNo"] = i["item_no"]
             v["category"] = i["category"]
@@ -50,7 +50,7 @@ class ChecklistService(private val sup: ReviewSupport, private val rules: QarRul
             for (s in Stage.entries) {
                 val a = answers["${i["id"]}:${s.name}"]
                 if (a != null) {
-                    val ans = LinkedHashMap<String, Any?>()
+                    val ans = mutableMapOf<String, Any?>()
                     ans["answer"] = a["answer"]
                     ans["autoPrefilled"] = a["auto_prefilled"]
                     ans["label"] = if (a["auto_prefilled"] == true) "자동 " + a["answer"] + "(사람 확인 권장)"
@@ -62,7 +62,7 @@ class ChecklistService(private val sup: ReviewSupport, private val rules: QarRul
             }
             out.add(v)
         }
-        val r = LinkedHashMap<String, Any?>()
+        val r = mutableMapOf<String, Any?>()
         r["roundId"] = roundId
         r["template"] = t.label()
         r["items"] = out
@@ -81,7 +81,7 @@ class ChecklistService(private val sup: ReviewSupport, private val rules: QarRul
         if (QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no")) {
             throw DomainException(QarCodes.STATE, "지난 라운드의 체크리스트는 고칠 수 없습니다")
         }
-        val st = ReviewStatus.valueOf(QarJdbc.str(review, "status")!!)
+        val st = QarJdbc.enumOf<ReviewStatus>(review, "status")
         if (!setOf("PASS", "FAIL", "NA").contains(answer)) {
             throw DomainException(QarCodes.INVALID, "answer 는 PASS · FAIL · NA")
         }

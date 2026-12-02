@@ -1,6 +1,6 @@
 package com.atomeng.erp.sal.application
 
-import com.atomeng.erp.sal.domain.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
@@ -188,7 +188,7 @@ class ContractService(
                        version = version + 1, updated_at = now(), updated_by = ? WHERE id = ?""".trimIndent(),
             created.projectId, by, Timestamp.from(clock.instant()), by, id)
         val oppId = SalJdbc.uuid(c, "opportunity_id")
-        val facilities = ArrayList<UUID>()
+        val facilities = mutableListOf<UUID>()
         if (oppId != null) {
             opportunities.moveIfAllowed(oppId, OpportunityStage.CONTRACTED, "계약 서명 " + c["contract_no"])
             val fac = SalJdbc.uuid(sal.get("opportunity", oppId), "facility_id")
@@ -208,7 +208,7 @@ class ContractService(
 
     fun get(id: UUID?): MutableMap<String, Any?> {
         val c = sal.get("contract", id)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = c["id"]
         m["contractNo"] = c["contract_no"]
         m["opportunityId"] = c["opportunity_id"]

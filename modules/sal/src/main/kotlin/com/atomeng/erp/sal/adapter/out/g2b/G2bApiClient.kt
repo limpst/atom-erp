@@ -1,7 +1,8 @@
 package com.atomeng.erp.sal.adapter.out.g2b
 
-import com.atomeng.erp.sal.domain.trimJava
-import com.atomeng.erp.sal.domain.isBlankJava
+import com.atomeng.common.core.text.stripLeadingJava
+import com.atomeng.common.core.text.trimJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.sal.application.port.BidNoticeSourcePort
 import com.atomeng.erp.sal.application.port.BidNoticeSourcePort.NoticeItem
 import com.atomeng.erp.sal.application.port.BidNoticeSourcePort.Page
@@ -107,7 +108,7 @@ open class G2bApiClient(private val http: RestClient, private val props: G2bProp
             if (body == null || body.isBlankJava()) {
                 throw SourceUnavailable("EMPTY_BODY", null)
             }
-            val trimmed = body.trimStart { Character.isWhitespace(it) }   // = Java String.stripLeading()
+            val trimmed = body.stripLeadingJava()   // = Java String.stripLeading()
             if (trimmed.startsWith("<")) {   // 오류 XML (SERVICE_KEY_IS_NOT_REGISTERED_ERROR 등)
                 throw SourceUnavailable("XML_ERROR:" + abbreviate(trimmed, 200), null)
             }
@@ -127,7 +128,7 @@ open class G2bApiClient(private val http: RestClient, private val props: G2bProp
             if (items.has("item")) {
                 items = items.path("item")
             }
-            val list = ArrayList<NoticeItem>()
+            val list = mutableListOf<NoticeItem>()
             if (items.isArray) {
                 items.forEach { list.add(item(it)) }
             } else if (items.isObject && !items.isEmpty) {

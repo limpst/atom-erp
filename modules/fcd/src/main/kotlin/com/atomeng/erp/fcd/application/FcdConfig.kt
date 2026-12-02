@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.application
 
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fcd.adapter.out.aip.HttpFraudServiceAdapter
 import com.atomeng.erp.fcd.adapter.out.aip.StubFraudServiceAdapter
 import com.atomeng.erp.fcd.application.port.FraudServicePort
@@ -21,7 +22,7 @@ class FcdConfig {
         @Value("\${atom.fcd.aip.base-url:}") baseUrl: String?,
         @Value("\${atom.fcd.aip.timeout:800ms}") timeout: Duration,
     ): FraudServicePort =
-        if (baseUrl == null || baseUrl.all { Character.isWhitespace(it) }) StubFraudServiceAdapter()
+        if (baseUrl == null || baseUrl.isBlankJava()) StubFraudServiceAdapter()
         else HttpFraudServiceAdapter(baseUrl, timeout)
 
     @Bean

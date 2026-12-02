@@ -15,8 +15,8 @@ import com.atomeng.erp.fac.api.DrawingVersionPublished
 import com.atomeng.erp.fac.api.FacDrawingQuery
 import com.atomeng.erp.fac.api.FacDrawingQuery.DrawingSheet
 import com.atomeng.erp.fac.domain.drawing.SheetImage
-import com.atomeng.erp.fac.domain.jIsBlank
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import java.io.ByteArrayInputStream
 import java.time.Clock
 import java.util.Optional
@@ -82,8 +82,8 @@ class DrawingService(
     @Transactional
     fun create(s: NewSheet, bytes: ByteArray): Upload {
         ensureBuilding(s.buildingId)
-        val title = s.title?.jTrim()
-        if (title == null || title.jIsBlank() || title.length > 200) {
+        val title = s.title?.trimJava()
+        if (title == null || title.isBlankJava() || title.length > 200) {
             throw DomainException(INVALID, "title(1~200자) 필수")
         }
         val kind = s.kind ?: "PLAN"

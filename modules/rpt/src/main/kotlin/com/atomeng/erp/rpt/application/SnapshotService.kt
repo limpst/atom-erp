@@ -11,7 +11,7 @@ import com.atomeng.erp.rpt.api.RptEvents
 import com.atomeng.erp.rpt.domain.ReportStatus
 import com.atomeng.erp.rpt.domain.RptCodes
 import com.atomeng.erp.rpt.domain.RptJson
-import com.atomeng.erp.rpt.domain.jblank
+import com.atomeng.common.core.text.isBlankJava as jblank
 import com.atomeng.erp.rpt.domain.snapshot.SnapshotDocument
 import com.atomeng.erp.rpt.domain.snapshot.SnapshotDocument.Defect
 import java.nio.charset.StandardCharsets

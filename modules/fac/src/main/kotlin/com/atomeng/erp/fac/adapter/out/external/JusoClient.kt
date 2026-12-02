@@ -2,7 +2,7 @@ package com.atomeng.erp.fac.adapter.out.external
 
 import com.atomeng.erp.fac.application.port.RegisterPorts.AddressPort
 import com.atomeng.erp.fac.application.port.RegisterPorts.ExternalUnavailable
-import com.atomeng.erp.fac.domain.jIsBlank
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fac.domain.register.RegisterModels.NormalizedAddress
 import com.atomeng.erp.fac.domain.register.RegisterModels.Pnu
 import com.fasterxml.jackson.databind.JsonNode
@@ -18,7 +18,7 @@ class JusoClient(private val http: RestClient, private val props: FacExternalPro
 
     override fun normalize(keyword: String?): Optional<NormalizedAddress> {
         val key = props.confmKey()
-        if (key == null || key.jIsBlank()) {
+        if (key == null || key.isBlankJava()) {
             throw ExternalUnavailable("NOT_CONFIGURED", null)
         }
         val body: JsonNode? = Retry.call("juso", 2, Duration.ofMillis(100)) {

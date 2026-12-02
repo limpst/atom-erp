@@ -3,7 +3,7 @@ package com.atomeng.erp.rpt.adapter.out.pdf
 import com.atomeng.common.core.util.Hashing
 import com.atomeng.erp.rpt.application.port.PdfConverterPort
 import com.atomeng.erp.rpt.application.port.PdfConverterPort.Result
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import java.io.ByteArrayOutputStream
 import java.nio.charset.StandardCharsets
 

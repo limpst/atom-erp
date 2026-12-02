@@ -68,7 +68,7 @@ class TxnDerivation private constructor() {
             }
             val cancels = sources.filter { r -> r.kind == "CANCEL" }
             var cancelled = 0L
-            val seen: MutableSet<String> = HashSet()
+            val seen: MutableSet<String> = hashSetOf()
             for (c in cancels) {
                 if (seen.add(DedupEngine.cancelKey(c))) {
                     cancelled += c.cancelAmount ?: 0L

@@ -180,7 +180,7 @@ class DefectState(private val id: UUID?) {
     }
 
     fun attachedPhotos(): List<String> {
-        val out = ArrayList<String>()
+        val out = mutableListOf<String>()
         photos.forEach { (k, v) ->
             if (v) {
                 out.add(k)

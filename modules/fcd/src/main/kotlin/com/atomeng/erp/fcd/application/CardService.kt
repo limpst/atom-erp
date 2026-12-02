@@ -3,6 +3,7 @@ package com.atomeng.erp.fcd.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.fcd.domain.ingest.FileParser
 import com.atomeng.erp.fcd.domain.ingest.PanTools
 import com.atomeng.erp.fcd.domain.ingest.PanTools.CardToken
@@ -181,7 +182,7 @@ class CardService(
 
     /** 명세서 카드 식별: 전체 PAN(드묾) → 토큰, 마스킹 앞6 · 뒤4(+카드사) → 유일하면 확정, 여럿이면 별칭 */
     fun resolver(): FileParser.CardResolver = FileParser.CardResolver { ref, company, alias ->
-        val s = ref.trim { Character.isWhitespace(it) }
+        val s = ref.stripJava()
         val digits = NON_DIGIT.matcher(s).replaceAll("")
         if (digits.length >= 13 && digits.length <= 19 && !s.contains("*") && PanTools.luhnValid(digits)) {
             val token = PanTools.tokenize(digits.toCharArray(), key, keyVersion).token

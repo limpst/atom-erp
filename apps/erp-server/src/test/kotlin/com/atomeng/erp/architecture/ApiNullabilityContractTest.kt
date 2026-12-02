@@ -1,5 +1,6 @@
 package com.atomeng.erp.architecture
 
+import com.tngtech.archunit.core.domain.JavaClasses
 import com.tngtech.archunit.core.importer.ClassFileImporter
 import com.tngtech.archunit.core.importer.ImportOption
 import java.nio.charset.StandardCharsets
@@ -23,6 +24,9 @@ import org.junit.jupiter.api.Test
 
 /**
  * 모듈 사이 API(`com.atomeng.erp.<모듈>.api` 패키지)의 nullability 계약 고정 (KOTLIN_MIGRATION 규칙 10, 2026-12-03).
+ * 범위에 common 라이브러리의 공개 port · SPI 도 넣는다(2026-12-03): `com.atomeng.common.*`(common-testing 제외)의 public
+ * interface · record 중 업무 모듈(`com.atomeng.erp..`, 시험 제외) 코드가 구현하거나 부르는 형. 예: `ProjectScopeResolver` ·
+ * `CurrentActor` · `DomainEvent` · `EventEnvelope` · `ObjectStorage`. annotation 은 뺀다(인자가 null 일 수 없다).
  *
  * kotlin-reflect 로 public 형 · 생성자 · 함수 · 속성의 인자 · 반환 · 필드 형(`?` = null 허용)을 뽑아
  * `docs/NULLABILITY_CONTRACT.md` 의 생성 구간과 줄 단위로 비교한다. 다르면 실패한다 — merge 에서 누가 `UUID?` 를 `UUID` 로
@@ -60,20 +64,71 @@ class ApiNullabilityContractTest {
         assertThat(modules).containsAll(listOf("aip", "core", "cst", "dem", "eqp", "fac", "fcd", "fld", "hrq", "ptl", "qar", "rpt", "sal"))
     }
 
+    @Test
+    @DisplayName("계약 표가 common 공개 port · SPI 를 포함한다 — 업무 모듈이 구현하거나 부르는 interface · record 만, annotation · 시험 도구 제외")
+    fun contractCoversCommonPorts() {
+        val ports = commonPortClasses()
+        val names = ports.map { it.java.name }
+        assertThat(names).contains(
+            "com.atomeng.common.identity.authz.ProjectScopeResolver",
+            "com.atomeng.common.core.actor.CurrentActor",
+            "com.atomeng.common.events.DomainEvent",
+            "com.atomeng.common.events.EventEnvelope",
+            "com.atomeng.common.evidence.ObjectStorage",
+        )
+        assertThat(names).noneMatch { it.startsWith("com.atomeng.common.testing.") }
+        assertThat(ports).allMatch { (it.java.isInterface && !it.java.isAnnotation) || it.java.isRecord }
+        assertThat(ports.map { libraryOf(it) }.toSortedSet())
+            .containsAll(listOf("common-core", "common-events", "common-evidence", "common-identity"))
+        assertThat(generate()).contains("\n### common-identity\n").contains("`ProjectScopeResolver`")
+    }
+
     companion object {
         const val DOC = "docs/NULLABILITY_CONTRACT.md"
         const val UPDATE_PROPERTY = "atom.nullability.contract.update"
         const val BEGIN = "<!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->"
         const val END = "<!-- nullability-contract:end -->"
         private val API_PACKAGE = Regex("""com\.atomeng\.erp\.(\w+)\.api(\..+)?""")
+        private val COMMON_PACKAGE = Regex("""com\.atomeng\.common\.(\w+)(\..+)?""")
+        private const val ERP_ROOT = "com.atomeng.erp."
         private val GENERATED_FUNCTIONS = setOf("equals", "hashCode", "toString", "copy")
         private val COMPONENT = Regex("""component\d+""")
 
         private fun repoRoot(): Path = Path.of(System.getProperty("atom.repo.root") ?: "../..").toAbsolutePath().normalize()
 
+        /**
+         * 운영 코드(시험 제외) — 업무 모듈 + common 라이브러리. static 에 두지 않는다: 같은 JVM 의 다른 ArchUnit 시험이
+         * 클래스 그래프를 따로 읽으므로, 붙잡고 있으면 시험 JVM 힙이 모자란다(OOM 확인 2026-12-03).
+         */
+        private fun importProduction(): JavaClasses =
+            ClassFileImporter().withImportOption(ImportOption.DoNotIncludeTests()).importPackages("com.atomeng.erp", "com.atomeng.common")
+
+        /**
+         * common 공개 port · SPI: `com.atomeng.common.*`(testing 제외)의 최상위 public interface · record 가운데
+         * 업무 모듈 운영 코드가 의존(구현 · 호출 · 인자 · 필드)하는 형. annotation · object · 일반 class 는 뺀다.
+         */
+        fun commonPortClasses(imported: JavaClasses = importProduction()): List<KClass<*>> = imported
+            .filter { c ->
+                val m = COMMON_PACKAGE.matchEntire(c.packageName)
+                m != null && m.groupValues[1] != "testing" && !c.name.contains('$') && c.simpleName != "package-info"
+            }
+            .filter { c -> c.directDependenciesToSelf.any { it.originClass.name.startsWith(ERP_ROOT) } }
+            .map { Class.forName(it.name) }
+            .filter { c -> java.lang.reflect.Modifier.isPublic(c.modifiers) && ((c.isInterface && !c.isAnnotation) || c.isRecord) }
+            .onEach { c ->
+                val kind = c.getAnnotation(Metadata::class.java)?.kind
+                check(kind == 1) { "${c.name}: Kotlin class 가 아니다(Metadata.kind=$kind) — 계약 표 생성기를 넓혀야 한다" }
+            }
+            .map { it.kotlin }
+            .filter { it.visibility == KVisibility.PUBLIC }
+            .sortedBy { it.java.name }
+
+        /** common 패키지 → 라이브러리 이름(`com.atomeng.common.identity.authz` → `common-identity`) */
+        private fun libraryOf(k: KClass<*>): String =
+            "common-" + (COMMON_PACKAGE.matchEntire(k.java.packageName)?.groupValues?.get(1) ?: error("common 패키지가 아니다: ${k.java.name}"))
+
         /** 최상위 api 형(파일 facade · 중첩 · 합성 클래스 제외) */
-        fun apiClasses(): List<KClass<*>> {
-            val imported = ClassFileImporter().withImportOption(ImportOption.DoNotIncludeTests()).importPackages("com.atomeng.erp")
+        fun apiClasses(imported: JavaClasses = importProduction()): List<KClass<*>> {
             return imported
                 .filter { API_PACKAGE.matches(it.packageName) && !it.name.contains('$') && it.simpleName != "package-info" }
                 .map { Class.forName(it.name) }
@@ -91,16 +146,21 @@ class ApiNullabilityContractTest {
         private fun moduleOf(k: KClass<*>): String =
             API_PACKAGE.matchEntire(k.java.packageName)?.groupValues?.get(1) ?: error("api 패키지가 아니다: ${k.java.name}")
 
-        /** 생성 구간 본문(머리말 · 모듈별 표) */
+        /** 생성 구간 본문(머리말 · 모듈별 표 · common 라이브러리별 표) */
         fun generate(): String {
             val rowsByModule = sortedMapOf<String, MutableList<String>>()
+            val rowsByLibrary = sortedMapOf<String, MutableList<String>>()
             var types = 0
             var params = 0
             var nullableParams = 0
-            for (top in apiClasses()) {
+            var commonTypes = 0
+            val imported = importProduction()
+            val tops = apiClasses(imported).map { it to rowsByModule.getOrPut(moduleOf(it)) { mutableListOf() } } +
+                commonPortClasses(imported).map { it to rowsByLibrary.getOrPut(libraryOf(it)) { mutableListOf() } }
+            for ((top, rows) in tops) {
                 for (k in withNested(top)) {
                     types++
-                    val rows = rowsByModule.getOrPut(moduleOf(top)) { mutableListOf() }
+                    if (top.java.packageName.startsWith("com.atomeng.common.")) commonTypes++
                     for (m in members(k)) {
                         params += m.params.size
                         nullableParams += m.params.count { it.endsWith("?") }
@@ -111,9 +171,12 @@ class ApiNullabilityContractTest {
                 }
             }
             val out = StringBuilder()
-            out.append("형 ").append(types).append("개 · 멤버 ").append(rowsByModule.values.sumOf { it.size })
+            out.append("형 ").append(types).append("개 · 멤버 ")
+                .append(rowsByModule.values.sumOf { it.size } + rowsByLibrary.values.sumOf { it.size })
                 .append("개 · 인자 · 필드 ").append(params).append("개 중 null 허용 ").append(nullableParams).append("개\n")
-            for ((module, rows) in rowsByModule) {
+            out.append("그중 common 공개 port · SPI: 라이브러리 ").append(rowsByLibrary.size).append("개 · 형 ").append(commonTypes)
+                .append("개 · 멤버 ").append(rowsByLibrary.values.sumOf { it.size }).append("개\n")
+            for ((module, rows) in rowsByModule + rowsByLibrary) {
                 out.append("\n### ").append(module).append("\n\n")
                 out.append("| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |\n")
                 out.append("|---|---|---|---|---|\n")

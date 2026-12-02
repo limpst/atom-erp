@@ -24,6 +24,7 @@
 | 멸실 | `DemolitionCompletedListener` → `Building.recordDemolition()` · 진행 중 도래 CANCELLED · `fac.building.demolished` · 재배달 멱등 | 건축물대장 말소 확인 단계(새 규칙 후보) |
 | 웹 | `/fac/buildings` · 등록 마법사 · 상세(위치 트리 · 등급 이력 · 도래 · 분류 · 병합) · `/fac/dues` | 도면 뷰어 · SCR-FAC 나머지(Step 12) |
 | 미착수 | — | 도면 업로드 · 타일링(Step 8) · RLS · FLD 오프라인 패키지(Step 13) · 과거 실적 이관(Step 14) |
+| 도면 시트 그림 (2026-12-03) | `V0058` `fac.drawing_version` + `mime_type` · `size_bytes` · 같은 원본 SHA-256 유일(멱등) · 단일 이미지 모드(tile_status DONE · tile_prefix NULL) · API `POST /api/v1/fac/buildings/{buildingId}/drawings`(multipart) · `GET /buildings/{buildingId}/drawings` · `GET /drawings/{id}` · `POST /drawings/{id}/versions` · `GET /drawings/{id}/image[?version=]`(ETag · 304 · `X-Image-Width/Height`) · 권한 `fac:drawing:read`(EXEC · SALES · PM · ENG · QA · ADMIN · SYSADMIN · AUDITOR) · `fac:drawing:write`(PM · ENG · SYSADMIN), 모두 ALL · 코드 `DrawingController` · `DrawingService` | 타일러(tile_prefix) · `fac.drawing.version-published` 이벤트 · FLD 패키지 청크(Step 4 · 13) |
 
 ## 3. 용어 정리
 

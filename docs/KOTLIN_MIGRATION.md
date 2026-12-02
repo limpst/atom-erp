@@ -53,7 +53,7 @@
 12. KDoc 안의 `/**` (예: 경로 `/api/v1/x/**`)는 중첩 주석으로 읽혀 컴파일 오류가 난다.
 13. `@JvmRecord data class` 의 `toString` 은 `X(a=…)` 이다(Java record 는 `X[a=…]`). 문자열에 기대는 곳은 직접 맞춘다.
 14. 빌드는 `~/atom-erp-kt/kgradle.sh <인자>` 로만 돌린다(동시 2개 · 5G 상한). `./gradlew` 직접 호출 금지.
-15. 모듈 사이 api(`*/api/**`)의 nullability 는 `docs/NULLABILITY_CONTRACT.md` 표가 계약이다. 바꾸면 `ApiNullabilityContractTest` 가 깨진다. 의도한 변경이면 `tools/gen_nullability_contract.sh` 로 표를 다시 만들어 같은 commit 에 넣는다(2026-12-03).
+15. 모듈 사이 api(`*/api/**`)의 nullability 는 `docs/NULLABILITY_CONTRACT.md` 표가 계약이다. 바꾸면 `ApiNullabilityContractTest` 가 깨진다. 의도한 변경이면 `tools/gen_nullability_contract.sh` 로 표를 다시 만들어 같은 commit 에 넣는다(2026-12-03). common 라이브러리의 공개 port · SPI(업무 모듈이 구현하거나 부르는 interface · record, 예: `ProjectScopeResolver` · `CurrentActor` · `ObjectStorage`)도 같은 표에 들어 있다.
 
 ## 근거 — 확인 방법
 - 모듈 시험: `~/atom-erp-kt/kgradle.sh :modules:<m>:test` → 전환 전 수와 같은지 `build/test-results` 로 센다.

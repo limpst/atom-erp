@@ -5,11 +5,15 @@
 - Kotlin 전환 때 merge 에서 가장 많이 고친 것이 모듈 사이 nullability 차이였다(KOTLIN_MIGRATION 규칙 10).
   한 모듈이 `UUID?` 로 받던 인자를 다른 작업자가 `UUID` 로 바꾸면, 부르는 쪽이 컴파일되지 않거나 실행 중 NPE 가 난다.
 - 그래서 `api` 패키지의 인자 · 필드가 null 을 받는지를 표로 적고, 시험으로 고정한다.
+- 모듈은 common 라이브러리의 port · SPI 도 구현하거나 부른다(예: `ProjectScopeResolver` 를 core 가 구현, `ObjectStorage` 를 fld 가 부름).
+  여기서 nullability 가 바뀌어도 같은 문제가 난다. 그래서 2026-12-03 부터 common 공개 port · SPI 도 표에 넣는다.
 
 ## 현황
 - 표는 아래 "근거" 절의 생성 구간이다. 손으로 쓰지 않는다. 시험 `ApiNullabilityContractTest` 가 kotlin-reflect 로 뽑는다.
 - 시험 위치: `apps/erp-server/src/test/kotlin/com/atomeng/erp/architecture/ApiNullabilityContractTest.kt`.
-- 2026-12-03 기준: 모듈 13개 · 형 278개 · 멤버 542개. 인자 · 필드 947개 중 724개(76 %)가 null 허용이다.
+- 2026-12-03 기준(common 포함): 모듈 13개 + common 라이브러리 5개 · 형 293개 · 멤버 570개. 인자 · 필드 999개 중 743개(74 %)가 null 허용이다.
+  그중 common 공개 port · SPI 는 형 15개 · 멤버 28개다(common-core · events · evidence · identity · web).
+  넓히기 전(api 패키지만)은 형 278개 · 멤버 542개 · 인자 · 필드 947개 중 724개(76 %)였다. 늘어난 줄은 범위를 넓혀서 생긴 것이고 코드 변경이 아니다.
   비율이 높은 이유는 규칙 10이다. Java 판에서 null 이 올 수 있던 자리를 Kotlin 전환 때 모두 nullable 로 두었다.
 - 시험은 코드에서 뽑은 표와 이 문서의 표를 줄 단위로 비교한다. 한 줄이라도 다르면 실패한다.
 - 다시 만들기: `tools/gen_nullability_contract.sh` (= `:apps:erp-server:test --tests '*ApiNullabilityContractTest*' -PupdateNullabilityContract`).
@@ -21,9 +25,12 @@
 | `api` 패키지 | `com.atomeng.erp.<모듈>.api` — 다른 모듈이 부를 수 있는 공개 형 | 여기 형이 바뀌면 부르는 모듈이 영향을 받는다 |
 | port | 다른 모듈이 부르는 interface (예: `FacQueryApi`) | 표의 `fun` 줄 |
 | 이벤트 record | 모듈 사이에 오가는 `@JvmRecord data class` (예: `FacEvents.*`) | 표의 `constructor` 줄이 필드 목록이다 |
+| common 공개 port · SPI | `com.atomeng.common.*`(common-testing 제외)의 public interface · record 가운데 업무 모듈 운영 코드가 구현하거나 부르는 형 | 표의 `### common-…` 절. annotation · object · 일반 class 는 넣지 않는다 |
 | kotlin-reflect | 실행 중에 Kotlin 형 정보(`?` 포함)를 읽는 라이브러리 | Java 리플렉션은 `?` 를 모른다. 그래서 이것을 쓴다 |
 
 ## 결론
+- 범위: 업무 모듈 `com.atomeng.erp.<모듈>.api` 전부 + common 공개 port · SPI(업무 모듈이 실제로 의존하는 interface · record 만 — ArchUnit 의존 분석으로 자동 선택).
+  common 에 새 interface · record 를 만들고 업무 모듈이 쓰기 시작하면 표에 새 줄이 생긴다. 그때도 표를 다시 만든다.
 - 아래 표가 계약이다. 표에 `?` 가 있는 자리는 null 이 올 수 있다. 받는 쪽은 null 을 처리해야 한다.
 - 표에 `?` 가 없는 자리에 null 을 넘기면 Kotlin 이 호출 지점에서 막는다(NPE).
 - nullability 를 바꾸는 merge 는 시험이 깨진다. 의도한 변경이면 이렇게 한다.
@@ -36,7 +43,8 @@
 "반환 · 형" 은 함수의 반환 형 또는 속성의 형이다. 형 이름에서 패키지는 뺐다.
 
 <!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->
-형 278개 · 멤버 542개 · 인자 · 필드 947개 중 null 허용 724개
+형 293개 · 멤버 570개 · 인자 · 필드 999개 중 null 허용 743개
+그중 common 공개 port · SPI: 라이브러리 5개 · 형 15개 · 멤버 28개
 
 ### aip
 
@@ -644,7 +652,60 @@
 | `SalQueryApi` | fun | `clientOfOpportunity` | `opportunityId: UUID?` | `Optional<UUID>` |
 | `SalSubscriptionContracts.PtlServiceRequestSubmitted` | constructor | `<init>` | `serviceRequestId: UUID?`, `clientId: UUID?`, `facilityId: UUID?`, `requestType: String?`, `message: String?` | — |
 | `SalSubscriptionContracts.PtlServiceRequestSubmitted.Companion` | val | `TYPE` | — | `String` |
+
+### common-core
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `CurrentActor` | fun | `actorIdOrSystem` | — | `UUID` |
+| `CurrentActor` | fun | `current` | — | `Optional<CurrentActor.Actor>` |
+| `CurrentActor.Actor` | constructor | `<init>` | `actorId: UUID`, `clientId: String?` | — |
+| `CurrentActor.Companion` | val | `SYSTEM` | — | `UUID` |
+
+### common-events
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `DomainEvent` | fun | `aggregateId` | — | `UUID?` |
+| `DomainEvent` | fun | `aggregateType` | — | `String` |
+| `DomainEvent` | fun | `eventType` | — | `String` |
+| `DomainEvent` | fun | `eventVersion` | — | `Int` |
+| `EventEnvelope` | constructor | `<init>` | `eventId: UUID`, `eventType: String`, `eventVersion: Int`, `occurredAt: OffsetDateTime`, `aggregateType: String`, `aggregateId: UUID`, `actorId: UUID?`, `traceId: String?`, `payload: JsonNode` | — |
+
+### common-evidence
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `ObjectStorage` | fun | `delete` | `bucket: String`, `key: String` | `Unit` |
+| `ObjectStorage` | fun | `exists` | `bucket: String`, `key: String` | `Boolean` |
+| `ObjectStorage` | fun | `get` | `bucket: String`, `key: String` | `InputStream` |
+| `ObjectStorage` | fun | `presignPut` | `bucket: String`, `key: String`, `ttl: Duration` | `ObjectStorage.PresignedUpload` |
+| `ObjectStorage` | fun | `put` | `bucket: String`, `key: String`, `content: InputStream`, `contentType: String?` | `Unit` |
+| `ObjectStorage` | fun | `size` | `bucket: String`, `key: String` | `Long` |
+| `ObjectStorage.PresignedUpload` | constructor | `<init>` | `url: URI`, `expiresAt: Instant` | — |
+
+### common-identity
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `AtomPrincipal` | constructor | `<init>` | `subject: String?`, `employeeId: UUID?`, `clientOrgId: UUID?`, `roles: Set<Role>`, `realm: Role.Realm`, `clientId: String?` | — |
+| `AtomPrincipal` | fun | `actorId` | — | `UUID` |
+| `AtomPrincipal` | fun | `has` | `role: Role` | `Boolean` |
+| `ProjectScopeResolver` | fun | `clientOf` | `projectId: UUID?` | `Optional<UUID>` |
+| `ProjectScopeResolver` | fun | `isMember` | `employeeId: UUID?`, `projectId: UUID?`, `asOf: LocalDate?` | `Boolean` |
+| `ScopeResolver` | fun | `resolve` | `resourceKey: Any?` | `Optional<ScopeResolver.ScopeTarget>` |
+| `ScopeResolver.None` | fun | `resolve` | `resourceKey: Any?` | `Optional<ScopeResolver.ScopeTarget>` |
+| `ScopeResolver.ScopeTarget` | constructor | `<init>` | `projectId: UUID?`, `ownerEmployeeId: UUID?`, `clientOrgId: UUID?` | — |
+| `ScopeResolver.ScopeTarget.Companion` | fun | `owner` | `ownerEmployeeId: UUID?` | `ScopeResolver.ScopeTarget` |
+| `ScopeResolver.ScopeTarget.Companion` | fun | `project` | `projectId: UUID?` | `ScopeResolver.ScopeTarget` |
+
+### common-web
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `PageResponse` | constructor | `<init>` | `content: List<T>`, `page: Int`, `size: Int`, `totalElements: Long`, `totalPages: Int` | — |
+| `PageResponse.Companion` | fun | `<T> of` | `p: Page<T>` | `PageResponse<T>` |
 <!-- nullability-contract:end -->
 
 ## 한 줄 요약
-모듈 사이 `api` 의 null 허용 자리를 표로 고정했고, 바뀌면 `ApiNullabilityContractTest` 가 깨진다.
+모듈 사이 `api` 와 common 공개 port · SPI 의 null 허용 자리를 표로 고정했고, 바뀌면 `ApiNullabilityContractTest` 가 깨진다.

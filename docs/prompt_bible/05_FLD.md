@@ -1,7 +1,7 @@
 # FLD 현장조사 — 프롬프트 세트
 # FLD Field Survey — prompt set
 
-작성 2026-11-29 · 근거 README §1 · §4-12 · §4-14 · §5-28 · §7, Notion 05-IMPL (Step 0~15), 코드 `modules/fld/`
+작성 2026-11-29 · 갱신 2026-12-03(V0061 결함 계보 · Hungarian 회차 매칭 · 설계 변경 승인) · 근거 README §1 · §4-12 · §4-14 · §5-28 · §7, Notion 05-IMPL (Step 0~15), 코드 `modules/fld/`
 
 ## 1. 배경 설명
 
@@ -19,7 +19,7 @@
 
 | 구분 | 끝난 것 (README §4-12 근거, 서버만) | 남은 것 (README §5-28 · §7 · 05-IMPL 근거) |
 |---|---|---|
-| 스키마 | `V0017` 18개 표(survey_round · zone_assignment · zone_lock_audit · defect_event · defect_current · measurement · photo · upload_session/chunk · voice_memo · ai_suggestion · sync_batch · sync_op · sync_conflict · device_cursor 등) · `V0018` 권한 | defect_lineage · material_test · formula_registry · 패키지 표 · PostGIS geom_sheet |
+| 스키마 | `V0017` 18개 표(survey_round · zone_assignment · zone_lock_audit · defect_event · defect_current · measurement · photo · upload_session/chunk · voice_memo · ai_suggestion · sync_batch · sync_op · sync_conflict · device_cursor 등) · `V0018` 권한 | ~~defect_lineage~~ → `V0061` 끝남(아래 이전 회차 줄) · material_test · formula_registry · 패키지 표 · PostGIS geom_sheet |
 | 이벤트 소싱 | defect_event(UPDATE · DELETE · TRUNCATE 예외 트리거) → defect_current, 순수 리듀서 `DefectState`, 재구축 API, `history?asOf=` | — |
 | push | 회차 advisory lock · op 별 ACCEPTED/DUPLICATE/CONFLICT/REJECTED · 500건 상한 · 시계 드리프트 5분 경고 | 증거 모드 차단 |
 | 충돌 | 측정값 MANUAL · 기하 GEOM_5MIN · REMOVE_WINS · 그 외 LWW · 해결 API(KEEP_SERVER · KEEP_CLIENT · MERGE) | 앱 충돌 화면 · FCM 알림 |
@@ -28,11 +28,11 @@
 | 사진 | tus 1.0 core 의미(POST · HEAD · PATCH) · 5MB 청크 · 스트리밍 SHA-256 · 불일치 REJECTED · core 첨부 · 회차 해시 체인 · 검증 API | tusd · MinIO Object Lock 운영 배치 |
 | 구역 잠금 | 사유 한 번에(DRAFT · 충돌 · 미결 AI · 거부 사진) 422 · 모든 구역 잠금 → `fld.survey.completed` 1회 · 해제 사유 | "미확인 이전 결함" 검사(Step 12) |
 | AI · 음성 | `ai:analyze` → AipJobApi · 내부 콜백 · 2배 차이 `discrepancy` 1회 · 결정 op · 음성 메모 | AIP 비동기 큐 구독 · 온디바이스 프리뷰 · STT(Step 14) |
-| 이전 회차 | — | Hungarian 매칭 · 승계 상태 · 중복 병합(Step 12) |
+| 이전 회차 | `V0061` `fld.defect_lineage_event`(append-only, UPDATE · DELETE · TRUNCATE 예외) → `fld.defect_lineage` 프로젝션(1:1) · 후보 점수(위치 0.5 + 도면 좌표 0.3 + 크기 0.2) · 승계 상태 4종 연결 · 해제(사유 5자) · 재구축 · 진행 속도(mm/년) · **회차 사이 1:1 최적 매칭(Hungarian, 2026-12-03)** · TC-FLD-010 golden | 중복 병합(DefectMerged) · 잠금 검증 "미확인 이전 결함" · 앱 op(DefectLineageLinked) · 승계 상태 05 FSD 5종 원문 확인 |
 | 패키지 · 도면 | — | 패키지 manifest · 청크 · FAC 도면 타일 읽기(Step 4, 타일은 FAC 가 만든다) |
 | 증거 모드 | core 체인 재사용 · 사진 · 회차 검증 API | 입회자 서명 · TSA 일일 앵커 · 독립 검증기(Step 15) |
 | 앱 | 없음 (`mobile/` 없음 — 이 PC 에 Flutter SDK 없음) | Drift · SQLCipher · HLC · SyncEngine · 충돌 UI · tus 업로더(Step 5~11 앱 쪽) |
-| 시험 | TC-FLD-002 · 003 · 004 · 005 · 006 · 011 · 013 · 014 · 015 + `FldContractTest` | TC-FLD-001 · 007 · 008 · 009 · 010 · 012 |
+| 시험 | TC-FLD-002 · 003 · 004 · 005 · 006 · 010(계보 매칭 golden `DefectLineageMatchGoldenTest`) · 011 · 013 · 014 · 015 + `FldContractTest` · `FldDefectLineageIntegrationTest` | TC-FLD-001 · 007 · 008 · 009 · 012 · 010 통합 시험(회차 매칭 API) |
 | 웹 | 회차 만들기 · 구역 설정 · 관리 화면 | — |
 
 ## 3. 용어 정리
@@ -51,6 +51,9 @@
 | tus | 끊긴 업로드를 이어 올리는 HTTP 규약 | HEAD 로 offset 확인 후 PATCH |
 | 잠정 (provisional) 측정 | 장비 유효성 재검증에 실패한 측정값 | 저장은 하지만 보고서에 안 들어간다 |
 | 승계 상태 | 이전 회차 결함이 이번에 어떻게 되었나 | 진전 · 동일 · 보수 · 신규 등(05 FSD 5종 확인) |
+| 결함 계보 (defect lineage) | 회차마다 같은 균열을 이은 사슬 | 오래된 결함 → 최신 결함. 사슬로 진행 속도(mm/년)를 본다 |
+| Hungarian (Kuhn–Munkres) | 두 묶음 사이 1:1 짝의 점수 합을 가장 크게 고르는 계산법 | 이번 회차 결함 × 이전 결함. 점수 0.550 미만 짝은 연결 없음 |
+| golden | Python 독립 구현이 만든 기대값 파일 | `tools/fld_golden_gen.py` → `match_golden.json`. Kotlin 결과와 같아야 한다 |
 | package manifest | 앱이 오프라인 전에 받을 도면 · 위치 · 장비 목록 | 청크 · ETag 로 바뀐 것만 받는다 |
 
 ## 4. 법령 · 업무 기준
@@ -79,6 +82,7 @@
 3. 측정값은 측정일 기준 장비 유효성을 서버에서 다시 본다. 무효면 잠정으로만 남고 보고서에 못 간다.
 4. 사진 원본 바이트는 촬영 뒤 바꾸지 않는다. 기기 해시와 서버 해시가 다르면 거부하고 다시 올리게 한다.
 5. 앱의 로컬 DB 는 암호화하고, 동기화 규약은 서버가 정답이다. 앱은 서버와 같은 시험 벡터로 같은 결과를 내야 한다.
+6. 이전 회차 결함 매칭은 회차 사이 1:1 최적 매칭(Hungarian)이다. 결과는 제안이다. 연결은 사람이 승계 상태를 골라 확정한다.
 
 ## 6. 프롬프트 세트
 
@@ -275,7 +279,7 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
 끝 조건: flutter test 통과 + 서버 [공통 끝 조건] + 공유 벡터 Dart/Java 결과 동일 + 비행기 모드 E2E(기록 → 재연결 → ACCEPTED) 1건.
 ```
 
-#### P4-4. Step 12 나머지 — 이전 회차 결함 매칭 · 승계 상태 · 중복 병합 (다음)
+#### P4-4. Step 12 나머지 — 이전 회차 결함 매칭 · 승계 상태 · 중복 병합 (매칭 · 승계 끝남 2026-12-03 · 중복 병합 다음)
 
 ```text
 [공통 머리말 — docs/PROMPT_BIBLE.md §5-0]
@@ -293,6 +297,29 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
 만들 것: 마이그레이션(defect_lineage) · MatchingService · 리듀서 확장 · GET /lineages/{id}/timeline · 잠금 검증 항목 · TC-FLD-010 · golden.
 끝 조건: [공통 끝 조건] + python3 tools/fld_golden_gen.py --check 와 Java 패리티 일치, 리듀서 무작위 순서 수렴 시험 유지.
 ```
+
+##### P4-4 진행 (2026-12-03) — 결함 계보 · 회차 매칭
+
+**설계 변경 승인 2026-12-03** (사용자 결정):
+
+| 항목 | 설계 원안 (05_FLD · 05-IMPL) | 승인된 변경 | 이유 |
+|---|---|---|---|
+| 계보 저장 | 앱 op(`DefectLineageLinked`)를 `defect_event` 에 넣는다 | 별도 append-only 표 `fld.defect_lineage_event`(V0061) → 프로젝션 `fld.defect_lineage` 를 **유지한다** | 동기화 · 리듀서를 바꾸지 않는다. 앱 op 연결은 후속 |
+| 지난 점검 조회 | 프로젝트 범위 안 결함만 | 같은 시설물의 지난 점검 결함은 **다른 프로젝트여도 조회 허용**(계보 사슬 · 후보 · 회차 매칭) | 진행성 판단에는 이전 회차 수치가 꼭 필요하다. 기준(다음) 결함 회차의 프로젝트 범위는 그대로 확인한다 |
+
+끝난 것:
+
+| 구분 | 내용 |
+|---|---|
+| 마이그레이션 | `V0061__fld_defect_lineage.sql` — `fld.defect_lineage_event`(LINKED · UNLINKED, 해제 사유 5자 이상, 예외 트리거) · `fld.defect_lineage`(next PK · prev UNIQUE = 1:1) · 권한 `fld:lineage:link` PM · ENG(PROJECT) |
+| 점수 | 위치(같은 부재 노드 1.0 · 같은 층 + 부재 유형 0.6 · 같은 층 0.3) × 0.5 + 도면 좌표(1 − 거리/0.25) × 0.3 + 크기(폭, 없으면 길이) × 0.2. 값이 없으면 0.5. 등급 STRONG ≥ 0.800 · CANDIDATE ≥ 0.550 · 목록 하한 0.300. ⚠️ 05-IMPL 초기안 예시 값 |
+| 매칭 | `DefectLineage.matchRounds` — 자격(다른 회차 · 먼저 관측 · 같은 유형 · 점수 ≥ 0.550) 있는 짝의 점수 합이 가장 큰 1:1 짝(Hungarian, 정수 천분율 가중 `LineageAssignment`). 예전 방식(점수 높은 짝부터)은 1순위 짝을 뺏긴 결함이 짝을 잃는다 — golden G-01: 탐욕 0.970 → 최적 1.378, G-05: 2.808 → 2.856 |
+| API | `GET /api/v1/fld/defects/{id}/lineage` · `GET …/lineage/candidates`(응답에 `proposedPrevDefectId` · 후보별 `proposed` 추가) · `POST …/lineage` · `POST …/lineage:unlink` · `GET /buildings/{id}/lineages` · `POST /buildings/{id}/lineages:rebuild` · **`GET /rounds/{roundId}/lineage/matches[?prevRoundId=]`**(제안 · 신규 후보 · 못 찾은 이전 결함 · 이미 연결된 짝) |
+| 권한 | 조회 · 매칭 제안 `fld:defect:read`(서비스가 회차 → 프로젝트 범위 확인) · 연결 · 해제 `fld:lineage:link` · 재구축 `fld:projection:rebuild` |
+| golden | `tools/fld_golden_gen.py`(Python 독립 구현: 완전 탐색 + scipy `linear_sum_assignment` 교차 확인, 최적이 하나뿐인 합성 사례 7건) → `modules/fld/src/test/resources/golden/lineage/match_golden.json` → `DefectLineageMatchGoldenTest`(TC-FLD-010). `python3 tools/fld_golden_gen.py --check` |
+
+남은 것: 중복 병합(DefectMerged) 리듀서 규칙 · 잠금 검증 "미확인 이전 결함" · 앱 op 연결 · 승계 상태 05 FSD 5종 원문 대조 · 회차 매칭 API 통합 시험 ·
+Hungarian 공용화(DEM `AdjacentMatcher` 와 같은 알고리즘 — 공용 위치로 옮기는 일은 dem · common 범위라 후속).
 
 #### P4-5. Step 13 나머지 — 재료시험 공식 DSL (다음)
 
@@ -337,7 +364,7 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
 할 일: FLD 시험 목록을 채운다.
 입력: 이 파일 P3 BR 표, docs/FLD_DESIGN.md, 기존 시험(DefectStateTest · FldMigrationTest · FldIntegrationTest · FldContractTest · FldUploadLimitsPolicyTest).
 규칙:
-- golden: 이전 회차 매칭(tools/fld_golden_gen.py) · 재료시험 공식(tools/fld_formula_golden_gen.py) → Java 패리티.
+- golden: 이전 회차 매칭(tools/fld_golden_gen.py — 2026-12-03 있음, `--check`) · 재료시험 공식(tools/fld_formula_golden_gen.py) → Kotlin 패리티.
 - 공유 시험 벡터: HLC 비교 · 리듀서 입력/출력 JSON 을 서버 · 앱이 같이 쓴다(modules/fld/src/test/resources/vectors).
 - 경계값: 시계 드리프트 5분 정확히 · 5분 1초, push 500건 · 501건, 청크 5MB · 5MB+1, 잠금 해제 사유 5자 미만.
 - 불변 트리거: defect_event UPDATE/DELETE/TRUNCATE, 검증 photo UPDATE, zone_lock_audit DELETE → DB 예외.
@@ -388,6 +415,9 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
   `application/SyncService.java` · `PhotoUploadService.java` · `SurveyService.java` · `api/FldEvents.java` · `api/FldSurveyQuery.java` ·
   `adapter/in/web/FldController.java` · `db/migration/fld/V0017__fld_schema.sql` · `V0018__fld_seed.sql`.
 - 재사용 후보: `modules/dem/src/main/java/com/atomeng/erp/dem/domain/AdjacentMatcher.java`(Hungarian).
+- 계보 · 회차 매칭(2026-12-03): `modules/fld/src/main/kotlin/com/atomeng/erp/fld/domain/lineage/DefectLineage.kt` · `LineageAssignment.kt` ·
+  `application/lineage/DefectLineageService.kt` · `adapter/in/web/DefectLineageController.kt` · `db/migration/fld/V0061__fld_defect_lineage.sql` ·
+  `tools/fld_golden_gen.py` · `src/test/resources/golden/lineage/match_golden.json` · 시험 `DefectLineageTest` · `DefectLineageMatchGoldenTest` · `FldDefectLineageIntegrationTest`.
 - 시험: `apps/erp-server/src/test/java/com/atomeng/erp/FldIntegrationTest.java` · `FldContractTest.java` · `policy/.../FldUploadLimitsPolicyTest.java` · `modules/fld/src/test/.../DefectStateTest.java`.
 - 웹: `apps/erp-web/src/features/fld/`.
 - Notion: 05-IMPL https://app.notion.com/p/3fa6585be6ea81a9b2f3c940e2c9321a (Step 0~15, BR-FLD-001~011, 파일럿 3주는 Step 13 · 14 사이).

@@ -29,6 +29,7 @@
 | 배정 · 제약 | allocation 표만 | ConstraintChecker(Step 9) · 배정 서비스 · override(Step 10) · 리소스 플래너(Step 11) |
 | 시험 | TC-HRQ-005 · 006 · 007 · 011 · 012 · 013, ComplianceEngine golden 8건 | TC-HRQ-001 · 002 · 003 · 004 · 008 · 009 · 010 |
 | 웹 | 인력 · 자격, 등록요건 예측, 월 마감, 타임시트 화면 | 리소스 플래너 · what-if 화면 |
+| 표준사업장 지표 (2026-12-03) | `V0069` `hrq.disability_profile`(민감정보) · `hrq.wage_month` · `hrq.standard_workplace_rule`(시행일 · verified=false ⚠️) · API `GET /api/v1/hrq/standard-workplace/metrics` · `GET /api/v1/hrq/standard-workplace/rules` · `GET /api/v1/hrq/standard-workplace/roster`(이름 가림, 조회마다 VIEW_PII 감사) · 권한 `hrq:standard-workplace:read`(EXEC · ADMIN · AUDITOR) · `hrq:disability:read`(ADMIN · AUDITOR), 모두 ALL · 코드 `StandardWorkplaceController` | 법령 원문 확인(장애인고용법 · 시행령 · 최저임금 고시) · 더존 임금 연동 |
 
 ## 3. 용어 정리
 

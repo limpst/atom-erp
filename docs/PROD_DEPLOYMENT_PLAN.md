@@ -1,4 +1,4 @@
-# 운영 배포 구성안 (묶음 F, 2026-12-03)
+# 운영 배포 구성안 (묶음 F, 2026-12-03 · 결정 안 A 2026-12-03)
 
 ## 배경
 - 지금 Render 에 올린 판은 **데모**다. 내장 PostgreSQL · 합성 시드 · basic auth · `local-noauth`(헤더 인증)로 돈다.
@@ -20,7 +20,7 @@
 | Render 운영판 초안 `deploy/render/render.prod.yaml` · `Dockerfile.prod` · `start.prod.sh` | 새로 만듦. **적용 · 빌드 안 함**. 시험 3개(`RenderProdBlueprintTest`) |
 | 환경 양식 `deploy/prod/erp.env.example` | `ATOM_FCD_TOKEN_HMAC_V1` 이 빠져 있었다. 추가함(아래 "빈 곳" 1) |
 | **운영 기동 차단 요인** | **있다.** HRQ 스텁 2개가 `prod` 에서 기동을 거부한다. 실제 HRQ 어댑터가 없다(아래 "빈 곳" 2) |
-| 어느 구성안으로 갈지 | 사람 결정 |
+| 어느 구성안으로 갈지 | **결정: 안 A (Render + 외부 S3)** — 사용자 선택 2026-12-03. 남은 일은 아래 "결정: A Render + 외부 S3" 체크리스트 |
 
 ## 용어 정리
 | 용어 | 쉬운 뜻 | 어떻게 읽나 |
@@ -42,7 +42,9 @@
 | CSAP | 한국 공공 클라우드 보안인증 | 씨에스에이피 |
 
 ## 결론
-1. **추천: 안 B(국내 리전).** ERP 서버 · DB · Keycloak 은 국내 리전에 둔다. 증거 저장소는 **AWS S3 서울 Object Lock** 을 쓴다.
+0. **결정(2026-12-03): 안 A(Render + 외부 S3).** 사용자가 골랐다. 아래 1 ~ 3 은 결정 전 비교 기록이다. 그대로 둔다.
+   안 A 의 남은 일은 다음 절 체크리스트(A-1 ~ A-8)다. 체크리스트가 끝나기 전에는 실제 개인정보를 넣지 않는다.
+1. **(결정 전) 추천: 안 B(국내 리전).** ERP 서버 · DB · Keycloak 은 국내 리전에 둔다. 증거 저장소는 **AWS S3 서울 Object Lock** 을 쓴다.
    - 이유 1: 개인정보가 국외로 나가지 않는다. 처리방침에 국외 이전을 적을 일이 없다.
    - 이유 2: NCP 한국 리전 Object Lock 은 보존 기간이 최대 365일이다. 5년 COMPLIANCE 요구를 못 맞춘다(2026-12-03 문서 기준).
    - 이유 3: AWS S3 서울은 COMPLIANCE 모드를 문서로 지원한다. 저장비는 $0.025/GB-월이다. 사진 500 GB 면 약 $12.5/월이다.
@@ -54,6 +56,29 @@
    - Gotenberg(HWP 변환 확장 H2Orestart 포함) 이미지. 없으면 보고서 PDF 가 스텁(합성 PDF)이다.
    - CST 더존 전표 어댑터. 지금은 스텁(`StubDouzoneVoucherAdapter`)만 있고 운영 가드가 없다.
 5. 기동 순서: `preflight.sh` 통과 → `run-erp.sh`. preflight 가 하나라도 FAIL 이면 띄우지 않는다.
+
+## 결정: A Render + 외부 S3 (사용자 선택 2026-12-03)
+
+- 고른 안: **안 A** — ERP · Keycloak · Gotenberg 는 Render(Singapore), DB 는 Render Postgres(Singapore), 증거 저장소는 외부 S3 Object Lock.
+- 고른 이유(결정 전 비교 근거): 가장 빨리 띄운다. Blueprint 초안 `deploy/render/render.prod.yaml` 이 이미 있다. 월 약 $148~$194.
+- 그래서 생기는 일: 서버 · DB 가 국외(싱가포르)에 있다. 개인정보 국외 이전 공개 · 법무 확인이 먼저다.
+- 바꾼 파일: `deploy/render/render.prod.yaml` 머리말 · `[A]` · `[A-확인]` · `[B·C 참고]` 주석(값은 그대로. B · C 메모도 지우지 않았다).
+
+### A 남은 일 체크리스트
+
+| 번호 | 할 일 | 확인할 것 | 누가 | 상태 |
+|---|---|---|---|---|
+| A-1 | 외부 S3 업체 선택 | AWS S3 서울(ap-northeast-2)이 1순위. ① Object Lock **COMPLIANCE** 모드 · 보존 1825일(5년) 이상 설정이 되는지 실제 버킷으로 확인(문서상 지원 — 출처 표 "AWS S3 Object Lock") ② versioning 필수 ③ 버킷 3개는 만들 때 Object Lock 을 켠다(나중에 못 켬) ④ preflight 5묶음 `?object-lock` 응답이 Enabled. 대안 Backblaze B2 는 미국 · EU 저장 → A-3 국외 이전 범위가 늘어난다 | 사람(계약 · 비용) + 운영 | ☐ |
+| A-2 | 버킷 · 접근 키 | WORM 3 + 일반 3 버킷, 최소 권한 IAM 키(PutObject · GetObject · PutObjectRetention · GetObjectLockConfiguration), 키는 Render 화면에 `sync: false` 로만 | 운영 | ☐ |
+| A-3 | 국외 이전 개인정보 처리방침 공개 | Render DB · 서버가 Singapore. 처리방침에 이전 국가 · 이전 항목(직원 정보 · 현장 사진 메타 · 접속기록 · 장애 정보 V0069) · 이전 시기 · 방법 · 받는 자(Render) · 목적 · 보유 기간 · 거부 방법을 적는다(개인정보 보호법 제28조의8 — 2차 출처, 원문 대조 필요) | 사람(법무 · 경영지원) | ☐ |
+| A-4 | 법무 확인 필요 항목 | ① 제28조의8 에서 "처리방침 공개" 로 동의를 갈음할 수 있는 조건인지 ② 민감정보(장애 정보 `hrq.disability_profile`, V0069)를 국외 DB 에 두어도 되는지 — 안 되면 그 표만 국내에 둘 방안 필요 ③ 접속기록 보관 1년 · 조건부 2년(안전성 확보조치 기준 제8조①) ④ Render · AWS 를 처리 위탁 수탁자로 계약 문서화 ⑤ 공공 고객 계약이 CSAP · 국내 저장을 요구하는지 | 사람(법무) | ☐ |
+| A-5 | `render.prod.yaml` plan 이름 새 ID 확인 | 지금 표기 `standard`(web · pserv) · `basic-1gb` · `basic-256mb`(Postgres). 가격표(2026-12-03)는 `1c-2g` 같은 새 ID 를 쓴다. Render Blueprint 문서로 맞는 ID 를 확인해 바꾸고 `RenderProdBlueprintTest` 를 다시 돌린다 | 운영 | ☐ |
+| A-6 | Flutter web 빌드 인자 | Render 가 환경변수(`ERP_OIDC_AUTHORITY`)를 Docker build arg 로 넘기는지 확인. 안 넘기면 `Dockerfile.prod` 기본값 규칙을 정한다 | 운영 | ☐ |
+| A-7 | Gotenberg 이미지 | H2Orestart(HWP) 확장이 든 이미지를 만들어 `atom-gotenberg` 의 `image.url` 을 바꾼다(세 안 공통) | 개발 | ☐ |
+| A-8 | 기동 차단 · 보관 | ① HRQ 실제 어댑터 2개(없으면 `prod` 기동 거부 — 세 안 공통) ② Render PITR 은 7일 → 월 1회 `pg_dump` 를 Object Lock 버킷(별도 접두어)에 5년 보관하는 스크립트 ③ Workspace Pro($25/월, PITR 7일) 가입 ④ Keycloak 도메인(`KC_HOSTNAME` = `KEYCLOAK_URL`) | 개발 + 사람(비용) | ☐ |
+
+- 순서: A-3 · A-4(법무) 와 A-1 · A-2(저장소)를 먼저 한다. A-5 · A-6 은 첫 배포 직전. A-8 ①이 없으면 어느 단계에서도 기동하지 않는다.
+- 끝 조건: 체크리스트 8개 ☑ → Render Blueprints 에서 `deploy/render/render.prod.yaml` 적용 → `preflight.sh` 5묶음 PASS → `run-erp.sh`.
 
 ## 구성안 비교
 
@@ -181,12 +206,12 @@
 - 사진 500 GB 는 가정이다. 실제 양을 알면 저장비만 다시 곱한다.
 
 ## 남은 일 · 사람 결정
-- 구성안 선택(A · B · C). 안 A 면 국외 이전 공개를 법무가 확인한다.
+- ~~구성안 선택(A · B · C)~~ → **안 A 결정(2026-12-03)**. 국외 이전 공개 · 법무 확인은 체크리스트 A-3 · A-4.
 - HRQ 실제 어댑터 2개 — 없으면 어느 안도 기동하지 않는다.
 - PostGIS 사용 여부(첫 설치 때 한 번, 이후 변경 금지).
 - Gotenberg + H2Orestart 이미지, 더존 전표 실제 어댑터.
-- `render.prod.yaml` plan 이름(가격표가 새 ID 를 쓴다)과 Render 가 환경변수를 Docker build arg 로 넘기는지 확인.
+- `render.prod.yaml` plan 이름(가격표가 새 ID 를 쓴다)과 Render 가 환경변수를 Docker build arg 로 넘기는지 확인 → 체크리스트 A-5 · A-6.
 - 월 1회 DB 덤프 5년 보관 스크립트.
 
 ## 한 줄 요약
-운영은 국내 리전 + AWS S3 서울 Object Lock(안 B)을 추천하고, 어느 안이든 HRQ 실제 어댑터가 생겨야 `prod` 로 뜨며, 기동 전에는 `preflight.sh` 가 환경변수 · DB 확장 · 마이그레이션 · Keycloak · Object Lock 을 막아 선다.
+운영은 안 A(Render + 외부 S3 Object Lock)로 정했고(2026-12-03, 결정 전 추천은 안 B), 국외 이전 공개 · 법무 확인 · S3 업체 선택이 먼저이며, 어느 안이든 HRQ 실제 어댑터가 생겨야 `prod` 로 뜨며, 기동 전에는 `preflight.sh` 가 환경변수 · DB 확장 · 마이그레이션 · Keycloak · Object Lock 을 막아 선다.

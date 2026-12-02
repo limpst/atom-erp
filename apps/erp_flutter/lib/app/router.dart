@@ -22,6 +22,8 @@ import '../features/ptl/portal_pages.dart';
 import '../features/rpt/rpt_pages.dart';
 import '../features/sal/estimates_page.dart';
 import '../features/sal/sal_pipeline_page.dart';
+import '../features/sal/due_auto_lead_page.dart';
+import '../features/qar/ai_review_page.dart';
 
 class RouteArgs {
   RouteArgs(this.params, this.query);
@@ -92,6 +94,9 @@ final List<RouteDef> routes = [
   RouteDef('/aip/crack-review', (a) => CrackReviewPage(initialProject: a.query['project'], initialRound: a.query['round'])),
   RouteDef('/defect-trend', (a) => DefectTrendPage(initialBuilding: a.query['building'])),
   RouteDef('/defect-trend/defects/:id', (a) => DefectTrendDetailPage(id: a['id'])),
+  RouteDef('/sal/due-leads', (a) => const DueAutoLeadPage()),
+  RouteDef('/qar/ai-review', (a) => const AiReviewInboxPage()),
+  RouteDef('/qar/rounds/:roundId/ai-review', (a) => AiReviewPage(roundId: a['roundId'])),
   RouteDef('/portal', (a) => const PortalHomePage(), portal: true),
   RouteDef('/portal/reports', (a) => const PortalReportsPage(), portal: true),
   RouteDef('/portal/requests', (a) => const PortalRequestsPage(), portal: true),

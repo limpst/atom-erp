@@ -28,6 +28,8 @@ class SalCodes private constructor() {
         const val GROUP_MEMBER_EXISTS = "SAL-409-011"
         /** SAL-03 WON 은 견적 수락 전이로만(수동 단계 이동 금지) */
         const val WON_BY_ACCEPTANCE_ONLY = "SAL-409-012"
+        /** 점검 도래 자동 등록(V0062)이 꺼져 있어 수동 실행 불가 */
+        const val DUE_LEAD_DISABLED = "SAL-409-013"
         const val INVALID = "SAL-422-001"
         /** BR-SAL-004 / TC-SAL-011 요율 범위 밖 */
         const val RATE_OUT_OF_RANGE = "SAL-422-002"

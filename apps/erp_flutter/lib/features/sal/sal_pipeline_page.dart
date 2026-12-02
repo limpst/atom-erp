@@ -5,6 +5,7 @@ import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
+import 'due_auto_lead_page.dart';
 
 /// "0.877, 0.882" · "87.7 88.2" 처럼 적은 투찰률 목록 → 비율(0~1). 1 보다 큰 값은 % 로 본다(erp-web parseBidRates 와 같음)
 List<double> parseBidRates(String text) => text
@@ -49,48 +50,65 @@ class _SalPipelinePageState extends State<SalPipelinePage> {
   String? _kw;
   String? _simOpp;
   Json? _sim;
+  bool _autoOnly = false;
   void _bump() => setState(() => _v++);
 
   Widget _board(BuildContext context) => Loader<List<Json>>(
         deps: [_v],
         load: () => context.api.sal.opportunities(),
-        builder: (context, opps, _) => SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            for (final s in salBoardStages)
-              Container(
-                width: 230,
-                margin: const EdgeInsets.only(right: 8),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text('${lbl(salStageLabel, s)} (${opps.where((o) => o['stage'] == s).length})', style: const TextStyle(fontWeight: FontWeight.bold)),
-                  const SizedBox(height: 6),
-                  for (final o in opps.where((o) => o['stage'] == s))
-                    Card(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('${o['oppNo']}', style: Theme.of(context).textTheme.labelSmall),
-                          Text('${o['title']}', maxLines: 2, overflow: TextOverflow.ellipsis),
-                          Text('${fmtMoney(o['expectedAmount'])}원 · ${o['probability'] ?? '—'}%', style: Theme.of(context).textTheme.bodySmall),
-                          if (o['criteriaChanged'] == true) const StatusBadge('기준 변경', tone: Tone.warn),
-                          Wrap(spacing: 2, children: [
-                            for (final to in salStageNext['${o['stage']}'] ?? const <String>[])
-                              if (!salSystemOnlyStages.contains(to) || to == 'BID_APPROVED')
-                                TextButton(
-                                  style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 4)),
-                                  onPressed: () => moveOpportunity(context, o, to, _bump),
-                                  child: Text('→ ${lbl(salStageLabel, to)}'),
-                                ),
-                          ]),
-                        ]),
-                      ),
-                    ),
-                ]),
+        builder: (context, all, _) {
+          final opps = _autoOnly ? all.where((o) => o['autoLead'] == true).toList() : all;
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              FilterChip(
+                key: const ValueKey('board-auto-only'),
+                label: Text('점검 도래 자동 등록만 (${all.where((o) => o['autoLead'] == true).length})'),
+                selected: _autoOnly,
+                onSelected: (v) => setState(() => _autoOnly = v),
               ),
-          ]),
-        ),
+            ]),
+            const SizedBox(height: 8),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                for (final s in salBoardStages)
+                  Container(
+                    width: 230,
+                    margin: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: Theme.of(context).colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      Text('${lbl(salStageLabel, s)} (${opps.where((o) => o['stage'] == s).length})', style: const TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 6),
+                      for (final o in opps.where((o) => o['stage'] == s))
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text('${o['oppNo']}', style: Theme.of(context).textTheme.labelSmall),
+                              Text('${o['title']}', maxLines: 2, overflow: TextOverflow.ellipsis),
+                              Text('${fmtMoney(o['expectedAmount'])}원 · ${o['probability'] ?? '—'}%', style: Theme.of(context).textTheme.bodySmall),
+                              if (o['criteriaChanged'] == true) const StatusBadge('기준 변경', tone: Tone.warn),
+                              if (o['autoLead'] == true)
+                                InkWell(onTap: () => showDueEvidence(context, '${o['id']}'), child: const DueAutoLeadBadge()),
+                              Wrap(spacing: 2, children: [
+                                for (final to in salStageNext['${o['stage']}'] ?? const <String>[])
+                                  if (!salSystemOnlyStages.contains(to) || to == 'BID_APPROVED')
+                                    TextButton(
+                                      style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 4)),
+                                      onPressed: () => moveOpportunity(context, o, to, _bump),
+                                      child: Text('→ ${lbl(salStageLabel, to)}'),
+                                    ),
+                              ]),
+                            ]),
+                          ),
+                        ),
+                    ]),
+                  ),
+              ]),
+            ),
+          ]);
+        },
       );
 
   Widget _notices(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -224,8 +242,8 @@ class _SalPipelinePageState extends State<SalPipelinePage> {
   @override
   Widget build(BuildContext context) => PageScaffold(title: '영업 파이프라인 · 공고', children: [
         Tabs(
-          initial: switch (widget.initialTab) { 'notices' => 1, 'sim' => 2, _ => 0 },
-          tabs: {'파이프라인 보드': _board, '공고 수집': _notices, '적격심사 시뮬레이션': _simulation},
+          initial: switch (widget.initialTab) { 'notices' => 1, 'sim' => 2, 'due' => 3, _ => 0 },
+          tabs: {'파이프라인 보드': _board, '공고 수집': _notices, '적격심사 시뮬레이션': _simulation, '점검 도래 자동 등록': (c) => const DueAutoLeadPanel()},
         ),
       ]);
 }

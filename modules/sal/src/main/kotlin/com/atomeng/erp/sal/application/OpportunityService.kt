@@ -71,23 +71,37 @@ class OpportunityService(
         return v
     }
 
-    fun get(id: UUID?): Map<String, Any?> = view(sal.get("opportunity", id))
+    fun get(id: UUID?): Map<String, Any?> {
+        val v = LinkedHashMap(view(sal.get("opportunity", id)))
+        v["autoLead"] = sal.jdbc().queryForObject(
+            "SELECT EXISTS (SELECT 1 FROM sal.due_auto_lead WHERE opportunity_id = ?)", Boolean::class.javaObjectType, id)
+        return v
+    }
 
-    fun list(stage: String?, ownerId: UUID?, source: String?, page: Int, size: Int): List<Map<String, Any?>> =
+    /** autoLead = true 면 점검 도래 자동 등록(근거 있음)만, false 면 그 밖만, null 이면 전부(V0062) */
+    @JvmOverloads
+    fun list(stage: String?, ownerId: UUID?, source: String?, page: Int, size: Int,
+             autoLead: Boolean? = null): List<Map<String, Any?>> =
         sal.jdbc().queryForList("""
-                SELECT * FROM sal.opportunity
-                 WHERE deleted_at IS NULL AND (?::text IS NULL OR stage = ?::text)
-                   AND (?::uuid IS NULL OR owner_id = ?::uuid) AND (?::text IS NULL OR source = ?::text)
-                 ORDER BY created_at DESC, id DESC LIMIT ? OFFSET ?""".trimIndent(),
-            stage, stage, ownerId, ownerId, source, source, size, page.toLong() * size)
+                SELECT o.*, EXISTS (SELECT 1 FROM sal.due_auto_lead a WHERE a.opportunity_id = o.id) AS auto_lead
+                  FROM sal.opportunity o
+                 WHERE o.deleted_at IS NULL AND (?::text IS NULL OR o.stage = ?::text)
+                   AND (?::uuid IS NULL OR o.owner_id = ?::uuid) AND (?::text IS NULL OR o.source = ?::text)
+                   AND (?::boolean IS NULL
+                        OR EXISTS (SELECT 1 FROM sal.due_auto_lead a WHERE a.opportunity_id = o.id) = ?::boolean)
+                 ORDER BY o.created_at DESC, o.id DESC LIMIT ? OFFSET ?""".trimIndent(),
+            stage, stage, ownerId, ownerId, source, source, autoLead, autoLead, size, page.toLong() * size)
             .stream().map { view(it) }.toList()
 
-    fun count(stage: String?, ownerId: UUID?, source: String?): Long {
+    @JvmOverloads
+    fun count(stage: String?, ownerId: UUID?, source: String?, autoLead: Boolean? = null): Long {
         val n: Long? = sal.jdbc().queryForObject("""
-                SELECT count(*) FROM sal.opportunity
-                 WHERE deleted_at IS NULL AND (?::text IS NULL OR stage = ?::text)
-                   AND (?::uuid IS NULL OR owner_id = ?::uuid) AND (?::text IS NULL OR source = ?::text)""".trimIndent(),
-            Long::class.java, stage, stage, ownerId, ownerId, source, source)
+                SELECT count(*) FROM sal.opportunity o
+                 WHERE o.deleted_at IS NULL AND (?::text IS NULL OR o.stage = ?::text)
+                   AND (?::uuid IS NULL OR o.owner_id = ?::uuid) AND (?::text IS NULL OR o.source = ?::text)
+                   AND (?::boolean IS NULL
+                        OR EXISTS (SELECT 1 FROM sal.due_auto_lead a WHERE a.opportunity_id = o.id) = ?::boolean)""".trimIndent(),
+            Long::class.java, stage, stage, ownerId, ownerId, source, source, autoLead, autoLead)
         return n ?: 0
     }
 
@@ -333,6 +347,9 @@ class OpportunityService(
             m["ownerId"] = r["owner_id"]
             m["lostReason"] = r["lost_reason"]
             m["criteriaChanged"] = r["criteria_changed"]
+            if (r.containsKey("auto_lead")) {
+                m["autoLead"] = r["auto_lead"] // V0062 점검 도래 자동 등록(근거 있음)
+            }
             m["version"] = r["version"]
             return m
         }

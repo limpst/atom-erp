@@ -22,7 +22,7 @@ class CstMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'cst' " +
-                    "AND table_type = 'BASE TABLE' AND table_name NOT LIKE 'cost_ledger_entry_%'") as Long).isEqualTo(19L)   // V0052 청구 · 입금 · 배분 + V0054 제안 + V0056 독촉 2개 + V0057 통장 줄 = 7개 추가
+                    "AND table_type = 'BASE TABLE' AND table_name NOT LIKE 'cost_ledger_entry_%'") as Long).isEqualTo(21L)   // V0052 청구 · 입금 · 배분 + V0054 제안 + V0056 독촉 2개 + V0057 통장 줄 = 7개 추가 + V0067 다통화 fx_rate · ledger_fx 2개
                 assertThat(scalar(st, "SELECT count(*) FROM pg_inherits i JOIN pg_class p ON p.oid = i.inhparent " +
                     "WHERE p.relname = 'cost_ledger_entry'") as Long).isGreaterThanOrEqualTo(61L)
                 assertThat(scalar(st, "SELECT count(*) FROM cst.accounting_period") as Long).isGreaterThanOrEqualTo(61L)

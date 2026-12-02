@@ -5,6 +5,7 @@ import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.CoreErrors
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.cst.domain.budget.BudgetApproval
+import com.atomeng.erp.cst.domain.fx.CurrencyRules
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.util.UUID
@@ -25,6 +26,7 @@ class BudgetService(
     private val jdbc: JdbcTemplate,
     private val audit: AuditLog,
     private val actor: CurrentActor,
+    private val fx: FxService,
 ) {
 
     @Transactional(readOnly = true)
@@ -35,7 +37,8 @@ class BudgetService(
     private fun view(revisionId: UUID?): Map<String, Any?> {
         val r = jdbc.queryForMap("""
                 SELECT id, project_id, rev_no, status, bac_krw, contract_amount_krw, expected_margin_pct, approved_by,
-                       approved_at, created_by, submitted_by, submitted_at, version
+                       approved_at, created_by, submitted_by, submitted_at, version, contract_currency,
+                       contract_amount_orig, contract_fx_rate_id, contract_fx_rate, contract_fx_date
                   FROM cst.budget_revision WHERE id = ?""".trimIndent(), revisionId)
         val m = LinkedHashMap<String, Any?>()
         m["id"] = r["id"]
@@ -51,6 +54,12 @@ class BudgetService(
         m["submittedBy"] = r["submitted_by"]
         m["submittedAt"] = r["submitted_at"]
         m["version"] = r["version"]
+        // 다통화(V0067): 계약 통화 · 원통화 금액 · 적용 환율(KRW 계약은 orig · 환율 null)
+        m["contractCurrency"] = r["contract_currency"]
+        m["contractAmountOrig"] = r["contract_amount_orig"]
+        m["contractFxRateId"] = r["contract_fx_rate_id"]
+        m["contractFxRate"] = r["contract_fx_rate"]
+        m["contractFxDate"] = (r["contract_fx_date"] as java.sql.Date?)?.toLocalDate()
         m["wbs"] = jdbc.queryForList("""
                 SELECT w.id, w.code, w.name, w.weight_pct AS "weightPct", w.milestone_event AS "milestoneEvent",
                        coalesce(sum(l.amount_krw), 0) AS "budgetKrw"
@@ -83,6 +92,49 @@ class BudgetService(
             revisionId)
         audit.append("CST", AuditLog.Action.UPDATE, "budget_revision", revisionId, java.util.Map.of("status", "DRAFT"),
             java.util.Map.of("status", "SUBMITTED", "projectId", projectId.toString()))
+        return view(revisionId)
+    }
+
+    /**
+     * 계약 통화 지정(다통화 V0067, 2026-12-03) — 초안(DRAFT)만, If-Match. 외화면 fxDate(없으면 오늘) 이전 마지막 환율로
+     * contract_amount_krw = 원통화 금액 × 환율(원 단위 HALF_UP 1회)을 다시 계산하고 원통화 · 환율 행 · 값 · 일자를 남긴다.
+     * KRW 면 원통화 칸을 비우고 contract_amount_krw = 금액. 승인된 Baseline 은 바꾸지 않는다(새 판으로).
+     */
+    @Transactional
+    fun setContractCurrency(projectId: UUID, revisionId: UUID?, expectedVersion: Long, currency: String?,
+                            amount: java.math.BigDecimal?, fxDate: java.time.LocalDate?,
+                            today: java.time.LocalDate): Map<String, Any?> {
+        val r = lockRevision(projectId, revisionId, expectedVersion)
+        if ("DRAFT" != r["status"]) {
+            throw DomainException(BUDGET_STATE, "계약 통화는 초안(DRAFT)에서만 바꿀 수 있습니다: " + r["status"])
+        }
+        val cur = FxService.currency(currency)
+        val orig = FxService.guard { CurrencyRules.normalizeAmount(cur, amount) }
+        if (orig.signum() < 0) {
+            throw DomainException(FxService.FX_INVALID, "계약 금액은 0 이상")
+        }
+        val by = actor.actorIdOrSystem()
+        val before = jdbc.queryForMap("SELECT contract_currency, contract_amount_krw, contract_amount_orig FROM " +
+            "cst.budget_revision WHERE id = ?", revisionId)
+        if (cur == CurrencyRules.KRW) {
+            jdbc.update("""
+                    UPDATE cst.budget_revision SET contract_currency = 'KRW', contract_amount_orig = NULL,
+                           contract_fx_rate_id = NULL, contract_fx_rate = NULL, contract_fx_date = NULL,
+                           contract_amount_krw = ?, updated_at = now(), updated_by = ?, version = version + 1
+                     WHERE id = ?""".trimIndent(), orig, by, revisionId)
+        } else {
+            val rate = fx.effective(cur, fxDate ?: today)
+            jdbc.update("""
+                    UPDATE cst.budget_revision SET contract_currency = ?, contract_amount_orig = ?, contract_fx_rate_id = ?,
+                           contract_fx_rate = ?, contract_fx_date = ?, contract_amount_krw = ?, updated_at = now(),
+                           updated_by = ?, version = version + 1
+                     WHERE id = ?""".trimIndent(), cur, orig, rate.id, rate.krwPerUnit, java.sql.Date.valueOf(rate.rateDate!!),
+                CurrencyRules.toKrw(orig, rate.krwPerUnit), by, revisionId)
+        }
+        val after = jdbc.queryForMap("SELECT contract_currency, contract_amount_krw, contract_amount_orig, contract_fx_rate " +
+            "FROM cst.budget_revision WHERE id = ?", revisionId)
+        audit.append("CST", AuditLog.Action.UPDATE, "budget_revision", revisionId,
+            before.mapValues { it.value?.toString() }, after.mapValues { it.value?.toString() })
         return view(revisionId)
     }
 

@@ -14,13 +14,11 @@ import com.atomeng.erp.rpt.application.port.EngineerQualificationPort
 import com.atomeng.erp.rpt.domain.ReportStatus
 import com.atomeng.erp.rpt.domain.ReportType
 import com.atomeng.erp.rpt.domain.RptCodes
-import com.atomeng.erp.rpt.domain.RptJson
 import com.atomeng.erp.rpt.domain.drawing.DefectMapPng
 import com.atomeng.erp.rpt.domain.drawing.DxfR12Writer
 import com.atomeng.erp.rpt.domain.grade.GradeEngine
-import com.atomeng.erp.rpt.domain.grade.GradeResult
-import com.atomeng.erp.rpt.domain.grade.QuantityAggregator
 import com.atomeng.erp.rpt.domain.grade.SafetyGrade
+import com.atomeng.erp.rpt.domain.i18n.ReportGlossaries
 import com.atomeng.erp.rpt.domain.jstrip
 import com.atomeng.erp.rpt.domain.snapshot.SnapshotDocument.Defect
 import java.math.BigDecimal
@@ -110,7 +108,9 @@ class ComposeService(
         for (d in doc.defects) {
             byFloor.computeIfAbsent(d.buildingCode + "\u0000" + d.floorCode) { ArrayList() }.add(d)
         }
+        val glossary = ReportGlossaries.of(language(c))
         val drawings = ArrayList<Map<String, String>>()
+        val drawingRefs = ArrayList<ComposeContent.Drawing>()
         for (e in byFloor.entries) {
             val k = e.key.split("\u0000")
             val sheet = DxfR12Writer.write(k[0], k[1], e.value)
@@ -125,63 +125,17 @@ class ComposeService(
                 VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """.trimIndent(), UuidV7.next(), revId, k[0], k[1], "$base.dxf",
                 Hashing.sha256Hex(dxf), "$base.png", sheet.entityCount)
+            val ref = ComposeContent.Drawing(k[0], k[1], e.value.size, "$base.png")
+            drawingRefs.add(ref)
             drawings.add(java.util.Map.of("buildingCode", k[0], "floorCode", k[1], "key", "$base.png",
-                "caption", "%s %s 외관조사망도 — 결함 %d건".format(k[0], k[1], e.value.size)))
+                "caption", ComposeContent.caption(glossary, ref)))
         }
 
-        // 섹션 · 블록
-        val report = c.report
-        val type = ReportType.valueOf(RptJdbc.str(report, "report_type")!!)
-        val content = LinkedHashMap<String, List<SectionService.NewBlock>>()
-        val floors = HashSet<String>()
-        doc.memberGroups.forEach { g -> floors.add(g.buildingCode + "/" + g.floorCode) }
-        val meta = doc.meta!!
-        content["ch1.overview"] = java.util.List.of(SectionService.NewBlock.locked("PARAGRAPH",
-            "%s %s — 점검일 %s, 조사 동 %d개 · 층 %d개 · 부재 그룹 %d개 · 결함 %d건(스냅샷 v%d, SHA-256 %s…)."
-                .format(meta.facilityName, type.displayName(), meta.inspectionDate,
-                    doc.buildings.size, floors.size, doc.memberGroups.size, doc.defects.size,
-                    RptJdbc.integer(snap, "snapshot_ver"), RptJdbc.str(snap, "sha256")!!.substring(0, 12)),
-            java.util.Map.of("bound", java.util.List.of("meta.facilityName", "meta.inspectionDate", "defects.length"))))
-        val qrows = ArrayList<List<String?>>()
-        for (r in QuantityAggregator.aggregate(doc)) {
-            qrows.add(java.util.List.of(r.buildingCode, r.floorCode, r.memberType, r.defectType,
-                r.count.toString(), r.lengthM.toPlainString(), r.areaM2.toPlainString()))
-        }
-        content["ch4.quantities"] = java.util.List.of(SectionService.NewBlock.table(
-            java.util.List.of("동", "층", "부재", "결함", "개소", "길이(m)", "면적(m²)"), qrows))
-        val drawingBlocks = ArrayList<SectionService.NewBlock>()
-        for (d in drawings) {
-            drawingBlocks.add(SectionService.NewBlock.image(d["caption"], d["key"]))
-        }
-        if (drawingBlocks.isEmpty()) {
-            drawingBlocks.add(SectionService.NewBlock.locked("PARAGRAPH", "기록된 결함이 없어 외관조사망도를 생략합니다.", null))
-        }
-        content["ch5.drawings"] = drawingBlocks
-        val grows = ArrayList<List<String?>>()
-        for (m in grade.memberRatings) {
-            val ev = StringBuilder()
-            for (e in m.evidence) {
-                if (e.defectIds.isNotEmpty()) {
-                    ev.append(if (ev.isEmpty()) "" else "; ").append(e.indicator).append(' ')
-                        .append(RptJson.plain(e.value).toPlainString()).append(if (e.unit == "mm") "mm" else "")
-                        .append("→").append(e.rating)
-                }
-            }
-            grows.add(java.util.List.of(m.buildingCode, m.floorCode, m.memberType, m.memberCount.toString(),
-                m.rating, RptJson.plain(m.score!!).toPlainString(), m.weight.toPlainString(),
-                if (ev.isEmpty()) "결함 없음" else ev.toString()))
-        }
-        val summary = "가중 점수 %s → 산정 등급 %s (rule %s)%s".format(grade.facilityScore.toPlainString(),
-            grade.computedGrade, grade.ruleVersions.values.distinct().joinToString(", "),
-            if (grade.appliedFloorRules.isEmpty()) "" else " · 하한 규칙 " + grade.appliedFloorRules.joinToString(", "))
-        content["ch6.condition"] = java.util.List.of(
-            SectionService.NewBlock.table(java.util.List.of("동", "층", "부재", "부재 수", "등급", "점수", "가중치", "판정 근거"), grows),
-            SectionService.NewBlock.locked("PARAGRAPH", summary, java.util.Map.of("bound", java.util.List.of("grade.facilityScore",
-                "grade.computedGrade"))))
-        content["ch7.opinion"] = java.util.List.of(SectionService.NewBlock.editable("PARAGRAPH",
-            "결함 %d건을 조사하였으며 상태평가 결과는 위 표와 같다. 보수·보강 우선순위와 종합 의견은 책임기술자가 작성한다."
-                .format(doc.defects.size)))
-        sections.regenerate(revId, SECTIONS, content)
+        // 섹션 · 블록 — 문구 · 표 머리 · 용어는 리비전 언어의 용어집(ko = 예전과 같은 문자열)
+        val type = ReportType.valueOf(RptJdbc.str(c.report, "report_type")!!)
+        val content = ComposeContent.build(glossary, doc, grade, type, RptJdbc.integer(snap, "snapshot_ver"),
+            RptJdbc.str(snap, "sha256")!!, drawingRefs)
+        sections.regenerate(revId, ComposeContent.sections(glossary), content)
 
         val first = c.rev["drafted_at"] == null
         val now = sup.clock().instant()
@@ -203,6 +157,9 @@ class ComposeService(
         v["drafted"] = first
         return v
     }
+
+    /** 리비전 언어(V0066 rpt.report_revision.language, 없으면 ko) */
+    private fun language(c: RevisionSupport.Ctx): String = RptJdbc.str(c.rev, "language") ?: ReportGlossaries.BASE
 
     @Transactional(readOnly = true)
     fun grade(revId: UUID): Map<String, Any?> = grade(revId, true)

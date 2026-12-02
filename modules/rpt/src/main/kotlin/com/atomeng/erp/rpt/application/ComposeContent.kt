@@ -1,0 +1,83 @@
+package com.atomeng.erp.rpt.application
+
+import com.atomeng.erp.rpt.domain.ReportType
+import com.atomeng.erp.rpt.domain.RptJson
+import com.atomeng.erp.rpt.domain.grade.GradeResult
+import com.atomeng.erp.rpt.domain.grade.QuantityAggregator
+import com.atomeng.erp.rpt.domain.i18n.ReportGlossary
+import com.atomeng.erp.rpt.domain.snapshot.SnapshotDocument
+
+/**
+ * compose 본문(섹션 5개 · 블록) 만들기 — DB 없이 스냅샷 · 등급 결과 · 용어집만으로 (다국어, 2026-12-03).
+ * [ComposeService.compose] 가 저장용으로, [I18nService.preview] 가 다른 언어 미리보기용으로 같은 함수를 쓴다.
+ *
+ * ko 용어집(localizeCodes=false)으로 만든 결과는 2026-12-03 이전 compose 코드의 문자열과 한 글자도 다르지 않다
+ * (시험 `KoComposeParityTest` — 옛 코드를 시험 안에 그대로 두고 골든 12건으로 비교).
+ */
+internal object ComposeContent {
+
+    /** 망도 1장: (동, 층) · 결함 수 · 미리보기 PNG 키(미리보기 경로에서는 null) */
+    @JvmRecord
+    data class Drawing(val buildingCode: String, val floorCode: String, val defects: Int, val key: String?)
+
+    /** 표준 섹션 키 순서 — ComposeService.SECTIONS 와 같은 순서 */
+    @JvmField
+    val SECTION_KEYS: List<String> = listOf("ch1.overview", "ch4.quantities", "ch5.drawings", "ch6.condition",
+        "ch7.opinion")
+
+    /** [SectionService.regenerate] 의 order 인자(키 · 제목) */
+    fun sections(g: ReportGlossary): List<Array<String>> = SECTION_KEYS.map { arrayOf(it, g.section(it)) }
+
+    fun caption(g: ReportGlossary, d: Drawing): String = g.format("drawingCaption", d.buildingCode, d.floorCode, d.defects)
+
+    fun build(g: ReportGlossary, doc: SnapshotDocument, grade: GradeResult, type: ReportType, snapshotVer: Int,
+              snapshotSha: String, drawings: List<Drawing>): LinkedHashMap<String, List<SectionService.NewBlock>> {
+        val content = LinkedHashMap<String, List<SectionService.NewBlock>>()
+        val floors = HashSet<String>()
+        doc.memberGroups.forEach { x -> floors.add(x.buildingCode + "/" + x.floorCode) }
+        val meta = doc.meta!!
+        content["ch1.overview"] = java.util.List.of(SectionService.NewBlock.locked("PARAGRAPH",
+            g.format("overview", meta.facilityName, g.reportType(type.name), meta.inspectionDate,
+                doc.buildings.size, floors.size, doc.memberGroups.size, doc.defects.size,
+                snapshotVer, snapshotSha.substring(0, 12)),
+            java.util.Map.of("bound", java.util.List.of("meta.facilityName", "meta.inspectionDate", "defects.length"))))
+        val qrows = ArrayList<List<String?>>()
+        for (r in QuantityAggregator.aggregate(doc)) {
+            qrows.add(java.util.List.of(r.buildingCode, r.floorCode, g.memberType(r.memberType), g.defectType(r.defectType),
+                r.count.toString(), r.lengthM.toPlainString(), r.areaM2.toPlainString()))
+        }
+        content["ch4.quantities"] = java.util.List.of(SectionService.NewBlock.table(g.columns("quantities"), qrows))
+        val drawingBlocks = ArrayList<SectionService.NewBlock>()
+        for (d in drawings) {
+            drawingBlocks.add(SectionService.NewBlock.image(caption(g, d), d.key))
+        }
+        if (drawingBlocks.isEmpty()) {
+            drawingBlocks.add(SectionService.NewBlock.locked("PARAGRAPH", g.text("noDrawings"), null))
+        }
+        content["ch5.drawings"] = drawingBlocks
+        val grows = ArrayList<List<String?>>()
+        for (m in grade.memberRatings) {
+            val ev = StringBuilder()
+            for (e in m.evidence) {
+                if (e.defectIds.isNotEmpty()) {
+                    ev.append(if (ev.isEmpty()) "" else "; ").append(e.indicator).append(' ')
+                        .append(RptJson.plain(e.value).toPlainString()).append(if (e.unit == "mm") "mm" else "")
+                        .append("→").append(e.rating)
+                }
+            }
+            grows.add(java.util.List.of(m.buildingCode, m.floorCode, g.memberType(m.memberType), m.memberCount.toString(),
+                m.rating, RptJson.plain(m.score!!).toPlainString(), m.weight.toPlainString(),
+                if (ev.isEmpty()) g.text("noEvidence") else ev.toString()))
+        }
+        val summary = g.format("summary", grade.facilityScore.toPlainString(), grade.computedGrade,
+            grade.ruleVersions.values.distinct().joinToString(", "),
+            if (grade.appliedFloorRules.isEmpty()) "" else g.text("floorRules") + grade.appliedFloorRules.joinToString(", "))
+        content["ch6.condition"] = java.util.List.of(
+            SectionService.NewBlock.table(g.columns("condition"), grows),
+            SectionService.NewBlock.locked("PARAGRAPH", summary, java.util.Map.of("bound",
+                java.util.List.of("grade.facilityScore", "grade.computedGrade"))))
+        content["ch7.opinion"] = java.util.List.of(SectionService.NewBlock.editable("PARAGRAPH",
+            g.format("opinion", doc.defects.size)))
+        return content
+    }
+}

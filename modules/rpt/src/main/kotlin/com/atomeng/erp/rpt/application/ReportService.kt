@@ -7,6 +7,7 @@ import com.atomeng.erp.rpt.adapter.out.persistence.RptJdbc
 import com.atomeng.erp.rpt.domain.ReportStatus
 import com.atomeng.erp.rpt.domain.ReportType
 import com.atomeng.erp.rpt.domain.RptCodes
+import com.atomeng.erp.rpt.domain.i18n.ReportGlossaries
 import java.time.LocalDate
 import java.util.Optional
 import java.util.UUID
@@ -45,6 +46,9 @@ class ReportService(
             throw DomainException(RptCodes.INVALID, "보고서 유형 오류: " + c.reportType)
         }
         val locale = c.locale ?: "ko"
+        if (!ReportGlossaries.isSupported(locale)) {
+            throw DomainException(RptCodes.INVALID, "지원하지 않는 보고서 언어: $locale (지원: ${ReportGlossaries.LANGUAGES})")
+        }
         val tv = if (c.templateVersionId != null) requireDeployed(c.templateVersionId)
         else effectiveTemplate(type, locale, sup.today())
         val id = UuidV7.next()
@@ -62,8 +66,9 @@ class ReportService(
         } catch (e: DataIntegrityViolationException) {
             throw DomainException(RptCodes.INVALID, "프로젝트가 없거나 입력이 제약을 어깁니다: " + c.projectId)
         }
-        rpt.jdbc().update("INSERT INTO rpt.report_revision(id, report_id, rev_no, status, created_by, updated_by) "
-            + "VALUES (?, ?, 1, 'DRAFT', ?, ?)", revId, id, by, by)
+        // 다국어(V0066): Rev.1 언어 = 보고서 locale, 템플릿은 보고서에 고정한 것(template_version_id NULL)
+        rpt.jdbc().update("INSERT INTO rpt.report_revision(id, report_id, rev_no, status, language, created_by, updated_by) "
+            + "VALUES (?, ?, 1, 'DRAFT', ?, ?, ?)", revId, id, locale, by, by)
         audit.append("RPT", AuditLog.Action.CREATE, "Report", id, null,
             java.util.Map.of("projectId", c.projectId, "type", type.name, "templateVersionId", tv))
         return report(id)
@@ -91,6 +96,20 @@ class ReportService(
             throw DomainException(RptCodes.TEMPLATE_NOT_FOUND, "오늘 유효한 템플릿 버전이 없습니다: $type")
         }
         return RptJdbc.uuid(rows[0], "id")
+    }
+
+    /**
+     * 리비전 언어의 템플릿 버전 — 보고서 locale 과 같으면 NULL(보고서 템플릿 그대로, BR-RPT-010),
+     * 다르면 그 언어의 오늘 유효한 DEPLOYED 템플릿(유형 전용 우선, 없으면 RT_COMMON). 없으면 RPT-422-007.
+     */
+    internal fun languageTemplate(report: Map<String, Any?>, language: String): UUID? {
+        if (!ReportGlossaries.isSupported(language)) {
+            throw DomainException(RptCodes.INVALID, "지원하지 않는 보고서 언어: $language (지원: ${ReportGlossaries.LANGUAGES})")
+        }
+        if (language == (RptJdbc.str(report, "locale") ?: "ko")) {
+            return null
+        }
+        return effectiveTemplate(ReportType.valueOf(RptJdbc.str(report, "report_type")!!), language, sup.today())
     }
 
     @Transactional(readOnly = true)
@@ -145,7 +164,7 @@ class ReportService(
         v["version"] = RptJdbc.version(r)
         v["revisions"] = rpt.jdbc().queryForList("""
             SELECT id, rev_no AS "revNo", status, version, published_at AS "publishedAt", pdf_sha256 AS "pdfSha256",
-                   superseded_by AS "supersededBy", delivered_at AS "deliveredAt"
+                   superseded_by AS "supersededBy", delivered_at AS "deliveredAt", language
               FROM rpt.report_revision WHERE report_id = ? ORDER BY rev_no
             """.trimIndent(), id)
         val cur = rpt.jdbc().queryForMap(
@@ -178,6 +197,8 @@ class ReportService(
         v["deliveredAt"] = RptJdbc.instant(r["delivered_at"])
         v["supersededBy"] = r["superseded_by"]
         v["version"] = RptJdbc.version(r)
+        v["language"] = RptJdbc.str(r, "language")
+        v["languageTemplateVersionId"] = r["template_version_id"]
         val g = rpt.jdbc().queryForList("""
             SELECT computed_grade AS "computedGrade", final_grade AS "finalGrade", weighted_score AS "weightedScore"
               FROM rpt.grade_result WHERE revision_id = ?
@@ -191,7 +212,9 @@ class ReportService(
      * 그대로 가리켜 SNAPSHOT_FROZEN 으로 시작(재동결도 가능). 이전 발행본은 새 리비전 발행 때 SUPERSEDED.
      */
     @Transactional
-    fun createCorrection(reportId: UUID, changeNote: String?, reuseSnapshot: Boolean): Map<String, Any?> {
+    @JvmOverloads
+    fun createCorrection(reportId: UUID, changeNote: String?, reuseSnapshot: Boolean, language: String? = null):
+        Map<String, Any?> {
         val report = rpt.lock("report", reportId)
         access.requireProject("rpt:report:create", RptJdbc.uuid(report, "project_id"))
         val cur = rpt.jdbc().queryForMap(
@@ -204,13 +227,19 @@ class ReportService(
         }
         val next = RptJdbc.integer(cur, "rev_no") + 1
         val snap = if (reuseSnapshot) RptJdbc.uuid(cur, "snapshot_id") else null
+        // 다국어(V0066): 정정본은 이전 판의 언어 · 언어 템플릿을 잇는다. language 를 주면 그 언어로(템플릿은 오늘 유효한 것)
+        val curLang = RptJdbc.str(cur, "language") ?: "ko"
+        val lang = language ?: curLang
+        val tvId: UUID? = if (lang == curLang) RptJdbc.uuid(cur, "template_version_id")
+        else languageTemplate(report, lang)
         val revId = UuidV7.next()
         val by = sup.actorId()
         rpt.jdbc().update("""
-            INSERT INTO rpt.report_revision(id, report_id, rev_no, snapshot_id, status, change_note, created_by, updated_by)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO rpt.report_revision(id, report_id, rev_no, snapshot_id, status, change_note, language,
+                                            template_version_id, created_by, updated_by)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """.trimIndent(), revId, reportId, next, snap,
-            if (snap == null) "DRAFT" else "SNAPSHOT_FROZEN", changeNote, by, by)
+            if (snap == null) "DRAFT" else "SNAPSHOT_FROZEN", changeNote, lang, tvId, by, by)
         rpt.jdbc().update("UPDATE rpt.report SET current_rev = ?, version = version + 1, updated_at = now(), "
             + "updated_by = ? WHERE id = ?", next, by, reportId)
         sup.syncReport(reportId)

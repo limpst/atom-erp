@@ -1,0 +1,68 @@
+{
+  "language": "ru",
+  "name": "Русский",
+  "glossaryVersion": "2026.1",
+  "fallback": "en",
+  "localizeCodes": true,
+  "review": {
+    "status": "SKELETON",
+    "label": "skeleton only — untranslated entries fall back to English",
+    "note": "틀만: 키는 모두 있고 값은 비어 있다. 빈 값은 fallback(en)으로 채워 렌더한다. 키르기스스탄 사업 착수 때 현지 기술자가 채우고 NEEDS_REVIEW → REVIEWED 로 올린다."
+  },
+  "sections": {
+    "ch1.overview": "",
+    "ch4.quantities": "",
+    "ch5.drawings": "",
+    "ch6.condition": "",
+    "ch7.opinion": ""
+  },
+  "columns": {
+    "quantities": [],
+    "condition": []
+  },
+  "reportTypes": {
+    "RT_REG": "",
+    "RT_PRC": "",
+    "RT_PSD": "",
+    "RT_EMG": "",
+    "RT_BLD": "",
+    "RT_SEI": "",
+    "RT_ADJ_PRE": "",
+    "RT_ADJ_POST": "",
+    "RT_DEM": ""
+  },
+  "defectTypes": {
+    "CRACK": "",
+    "SPALL": "",
+    "REBAR_EXPOSURE": "",
+    "EFFLORESCENCE": "",
+    "LEAK": ""
+  },
+  "memberTypes": {
+    "FOUNDATION": "",
+    "COLUMN": "",
+    "BEAM": "",
+    "SLAB": "",
+    "WALL": "",
+    "ROOF": ""
+  },
+  "grades": {
+    "A": "",
+    "B": "",
+    "C": "",
+    "D": "",
+    "E": ""
+  },
+  "text": {
+    "overview": "",
+    "drawingCaption": "",
+    "noDrawings": "",
+    "noEvidence": "",
+    "summary": "",
+    "floorRules": "",
+    "opinion": "",
+    "undecided": "",
+    "figure": "",
+    "notice": ""
+  }
+}

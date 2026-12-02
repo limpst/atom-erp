@@ -39,6 +39,7 @@ const List<NavGroup> nav = [
     NavItem('점검 도래', 'FAC', path: '/fac/dues', roles: ['EXEC', 'SALES', 'PM']),
     NavItem('보고서 · QAR 검토', 'RPT·QAR', path: '/reports'),
     NavItem('AI 검토 결과 (QA)', 'QAR', path: '/qar/ai-review', roles: ['QA', 'SYSADMIN']),
+    NavItem('보고서 용어집 (다국어)', 'RPT', path: '/rpt/glossary', roles: ['EXEC', 'PM', 'ENG', 'QA', 'ADMIN', 'SYSADMIN', 'AUDITOR']),
   ]),
   NavGroup('G3', 'G3 재무·회계·감사', [
     NavItem('법인카드 검토 큐', 'FCD', path: '/fcd/cases'),
@@ -47,6 +48,7 @@ const List<NavGroup> nav = [
     NavItem('법인카드 목록', 'FCD', path: '/fcd/cards', roles: ['FIN', 'ADMIN', 'EXEC', 'AUDITOR']),
     NavItem('원가 회계기간 · 대사', 'CST', path: '/cst/periods', roles: ['EXEC', 'ADMIN', 'FIN', 'AUDITOR', 'SYSADMIN']),
     NavItem('원가 원장 · EVM', 'CST', path: '/cst/ledger', roles: ['EXEC', 'PM', 'ADMIN', 'FIN', 'AUDITOR']),
+    NavItem('다통화 원가 · 환율', 'CST', path: '/cst/fx-rates', roles: ['EXEC', 'PM', 'ADMIN', 'FIN', 'AUDITOR', 'SYSADMIN']),
   ]),
   NavGroup('G4', 'G4 영업·견적·고객', [
     NavItem('영업 파이프라인 · 공고', 'SAL', path: '/sal/pipeline', roles: ['SALES', 'EXEC', 'ADMIN']),

@@ -75,8 +75,9 @@ class SectionService(private val sup: RevisionSupport) {
                     logEdit(revId, key, RptJdbc.uuid(b, "id"), "DELETE", "AUTO", RptJdbc.str(b, "text_hash"))
                 }
                 rpt.jdbc().update("DELETE FROM rpt.block WHERE section_id = ?", sid)
-                rpt.jdbc().update("UPDATE rpt.section SET version = version + 1, updated_at = now(), updated_by = ? "
-                    + "WHERE id = ?", by, sid)
+                // 다국어(2026-12-03): 리비전 언어가 바뀌면 AUTO 섹션 제목도 그 언어로(ko 는 예전과 같은 제목)
+                rpt.jdbc().update("UPDATE rpt.section SET version = version + 1, updated_at = now(), updated_by = ?, "
+                    + "title = ? WHERE id = ?", by, order[i][1], sid)
             }
             var n = 0
             for (b in content.getOrDefault(key, java.util.List.of())) {

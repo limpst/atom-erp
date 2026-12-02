@@ -14,6 +14,8 @@ import com.atomeng.erp.rpt.domain.hwpx.HwpxBinder
 import com.atomeng.erp.rpt.domain.hwpx.HwpxPackage
 import com.atomeng.erp.rpt.domain.hwpx.HwpxValidator
 import com.atomeng.erp.rpt.domain.hwpx.RenderModel
+import com.atomeng.erp.rpt.domain.i18n.ReportGlossaries
+import com.atomeng.erp.rpt.domain.i18n.ReportGlossary
 import com.atomeng.erp.rpt.domain.layout.AnchorLayout
 import java.io.ByteArrayInputStream
 import java.io.IOException
@@ -45,7 +47,7 @@ class RenderService(
         val c = sup.lock(revId, "rpt:report:update")
         sup.requireStatus(c, ReportStatus.COMPOSING, ReportStatus.IN_REVIEW, ReportStatus.APPROVED)
         val model = model(c)
-        val tv = rpt.get("template_version", RptJdbc.uuid(c.report, "template_version_id"))
+        val tv = rpt.get("template_version", templateVersionId(c))
         val template = HwpxPackage.fromClasspath(RptJdbc.str(tv, "package_ref")!!)
         val hwpx = HwpxBinder.bind(template, model).toZip()
         val report = HwpxValidator.validate(hwpx)
@@ -92,26 +94,56 @@ class RenderService(
         return v
     }
 
-    /** 바인딩 모델 — 표시 문자열은 모두 DB(스냅샷 파생) 값 */
+    /**
+     * 바인딩 모델 — 표시 문자열은 모두 DB(스냅샷 파생) 값. 고정 문구 · 용어는 리비전 언어의 용어집
+     * (ko 용어집 값 = 예전 문자열이라 한국어 출력은 바이트 단위로 같다, KoBaselineHashTest · KoGlossaryParityTest).
+     */
     internal fun model(c: Ctx): RenderModel {
         val revId = c.revId()
-        val report = c.report
-        val values = HashMap<String, String?>()
-        values["report.title"] = RptJdbc.str(report, "title")
-        values["report.typeName"] = ReportType.valueOf(RptJdbc.str(report, "report_type")!!).displayName()
-        values["report.revNo"] = c.revNo().toString()
-        values["inspection.date"] = RptJdbc.localDate(report["inspection_date"]).toString()
         val g = rpt.jdbc().queryForList("SELECT * FROM rpt.grade_result WHERE revision_id = ?", revId)
         if (g.isEmpty()) {
             throw DomainException(RptCodes.STATE, "compose 전에는 렌더할 수 없습니다")
         }
-        values["grade.computed"] = RptJdbc.str(g[0], "computed_grade")
-        values["grade.final"] = if (g[0]["final_grade"] == null) "미확정" else RptJdbc.str(g[0], "final_grade")
-        values["grade.weightedScore"] = RptJson.plain(g[0]["weighted_score"] as BigDecimal).toPlainString()
-        val snap = rpt.get("snapshot", c.snapshotId())
+        val glossary = ReportGlossaries.of(language(c))
+        val values = values(c, glossary, RptJdbc.str(g[0], "computed_grade"), RptJdbc.str(g[0], "final_grade"),
+            g[0]["weighted_score"] as BigDecimal)
+        val stored = storedSections(revId, true, glossary)
+        return RenderModel(java.util.Map.copyOf(values), java.util.Map.of("ruleRows", ruleRows(c.snapshotId())),
+            stored.first, java.util.Map.copyOf(stored.second))
+    }
+
+    /** 리비전 언어(V0066, 없으면 ko) */
+    internal fun language(c: Ctx): String = RptJdbc.str(c.rev, "language") ?: ReportGlossaries.BASE
+
+    /** 렌더 템플릿 버전: 리비전에 고정된 언어 템플릿(V0066) → 없으면 보고서 생성 때 고정한 템플릿(BR-RPT-010) */
+    internal fun templateVersionId(c: Ctx): UUID? =
+        RptJdbc.uuid(c.rev, "template_version_id") ?: RptJdbc.uuid(c.report, "template_version_id")
+
+    /** 단순 placeholder 값 — null 값은 Map.copyOf 에서 걸리므로 등급 값은 호출자가 채운다 */
+    internal fun values(c: Ctx, glossary: ReportGlossary, computed: String?, finalGrade: String?,
+                        weightedScore: BigDecimal): HashMap<String, String?> {
+        val report = c.report
+        val values = HashMap<String, String?>()
+        values["report.title"] = RptJdbc.str(report, "title")
+        values["report.typeName"] = glossary.reportType(ReportType.valueOf(RptJdbc.str(report, "report_type")!!).name)
+        values["report.revNo"] = c.revNo().toString()
+        values["inspection.date"] = RptJdbc.localDate(report["inspection_date"]).toString()
+        values["grade.computed"] = computed
+        values["grade.final"] = finalGrade ?: glossary.text("undecided")
+        values["grade.weightedScore"] = RptJson.plain(weightedScore).toPlainString()
+        values["grade.computedName"] = glossary.grade(computed)
+        values["grade.finalName"] = if (finalGrade == null) glossary.text("undecided") else glossary.grade(finalGrade)
+        values["i18n.language"] = glossary.language
+        values["i18n.notice"] = glossary.notice()
         val doc = RptJdbc.tree(rpt.jdbc().queryForObject("SELECT document::text FROM rpt.snapshot WHERE id = ?",
             String::class.java, c.snapshotId()))!!
         values["facility.name"] = doc.path("meta").path("facilityName").asText(RptJdbc.str(report, "title"))
+        return values
+    }
+
+    /** 적용 rule 표 행(스냅샷 고정 버전) */
+    internal fun ruleRows(snapshotId: UUID?): List<Map<String, String?>> {
+        val snap = rpt.get("snapshot", snapshotId)
         val ruleRows = ArrayList<Map<String, String?>>()
         val pinned = RptJdbc.tree(rpt.jdbc().queryForObject(
             "SELECT rule_set_versions::text FROM rpt.snapshot WHERE id = ?", String::class.java, snap["id"]))!!
@@ -124,6 +156,15 @@ class RenderService(
             ruleRows.add(java.util.Map.of("kind", e.key, "version", ref,
                 "effectiveFrom", if (rs.isEmpty()) "" else RptJdbc.localDate(rs[0]["effective_from"]).toString()))
         }
+        return java.util.List.copyOf(ruleRows)
+    }
+
+    /**
+     * 저장된 섹션 · 블록. withImages=false(미리보기)면 그림을 읽지 않고 IMAGE 블록을 "[그림] 캡션" 문단으로 바꾼다.
+     * @return (섹션, 그림)
+     */
+    internal fun storedSections(revId: UUID, withImages: Boolean, glossary: ReportGlossary):
+        Pair<List<RenderModel.Section>, Map<String, RenderModel.Image>> {
         val sections = ArrayList<RenderModel.Section>()
         val images = LinkedHashMap<String, RenderModel.Image>()
         for (s in rpt.jdbc().queryForList(
@@ -145,6 +186,12 @@ class RenderService(
                         rows.add(row)
                     }
                 }
+                if ("IMAGE" == kind && !withImages) {
+                    blocks.add(RenderModel.Block(RptJdbc.uuid(b, "id"), "PARAGRAPH",
+                        glossary.text("figure") + " " + (b["text"] as String?).orEmpty(), java.util.List.of(),
+                        java.util.List.of(), null))
+                    continue
+                }
                 if ("IMAGE" == kind && data != null) {
                     val key = data.path("objectKey").asText()
                     imageKey = key
@@ -160,8 +207,7 @@ class RenderService(
             sections.add(RenderModel.Section(RptJdbc.str(s, "section_key"), RptJdbc.str(s, "title"),
                 java.util.List.copyOf(blocks)))
         }
-        return RenderModel(java.util.Map.copyOf(values), java.util.Map.of("ruleRows", java.util.List.copyOf(ruleRows)),
-            java.util.List.copyOf(sections), java.util.Map.copyOf(images))
+        return Pair(java.util.List.copyOf(sections), images)
     }
 
     /** 최신 렌더 산출물(HWPX · PDF) 다운로드 */

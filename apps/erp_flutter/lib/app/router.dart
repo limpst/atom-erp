@@ -4,6 +4,7 @@ import '../features/admin/admin_pages.dart';
 import '../features/aip/aip_page.dart';
 import '../features/crack_review/crack_review_page.dart';
 import '../features/cst/cst_pages.dart';
+import '../features/cst/cst_fx_pages.dart';
 import '../features/defect_trend/defect_trend_page.dart';
 import '../features/dem/dem_log_page.dart';
 import '../features/dem/dem_page.dart';
@@ -20,6 +21,7 @@ import '../features/inbox/inbox_page.dart';
 import '../features/projects/projects_page.dart';
 import '../features/ptl/portal_pages.dart';
 import '../features/rpt/rpt_pages.dart';
+import '../features/rpt/rpt_i18n_panel.dart';
 import '../features/sal/estimates_page.dart';
 import '../features/sal/sal_pipeline_page.dart';
 import '../features/sal/due_auto_lead_page.dart';
@@ -90,6 +92,8 @@ final List<RouteDef> routes = [
   RouteDef('/fld/field', (a) => const FldFieldPage()),
   RouteDef('/cst/periods', (a) => const CstPeriodsPage()),
   RouteDef('/cst/ledger', (a) => const CostLedgerPage()),
+  RouteDef('/cst/fx-rates', (a) => const CstFxPage()),
+  RouteDef('/rpt/glossary', (a) => const ReportGlossaryPage()),
   RouteDef('/aip', (a) => AipPage(initialTab: a.query['tab'])),
   RouteDef('/aip/crack-review', (a) => CrackReviewPage(initialProject: a.query['project'], initialRound: a.query['round'])),
   RouteDef('/defect-trend', (a) => DefectTrendPage(initialBuilding: a.query['building'])),

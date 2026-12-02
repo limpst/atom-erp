@@ -5,8 +5,8 @@ import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.cst.domain.fx.CurrencyRules
-import com.atomeng.erp.cst.domain.shared.jIsBlank
-import com.atomeng.erp.cst.domain.shared.jtrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import java.math.BigDecimal
 import java.sql.Date
 import java.time.LocalDate
@@ -50,7 +50,7 @@ class FxService(
         if (rateDate == null) {
             throw DomainException(FX_INVALID, "환율 일자가 없습니다")
         }
-        if (source == null || source.jIsBlank()) {
+        if (source == null || source.isBlankJava()) {
             throw DomainException(FX_INVALID, "환율 출처가 없습니다(예: 수동 · 은행 고시표 일자)")
         }
         val rate = guard { CurrencyRules.normalizeRate(krwPerUnit) }
@@ -64,11 +64,11 @@ class FxService(
         val by = actor.actorIdOrSystem()
         jdbc.update("""
                 INSERT INTO cst.fx_rate(id, currency, rate_date, krw_per_unit, source, supersedes, note, entered_by)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), id, cur, Date.valueOf(rateDate), rate, source.jtrim(),
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), id, cur, Date.valueOf(rateDate), rate, source.trimJava(),
             supersedes, note, by)
         audit.append("CST", AuditLog.Action.CREATE, "fx_rate", id, null,
             java.util.Map.of("currency", cur, "rateDate", rateDate.toString(), "krwPerUnit", rate.toPlainString(),
-                "source", source.jtrim(), "supersedes", supersedes?.toString() ?: ""))
+                "source", source.trimJava(), "supersedes", supersedes?.toString() ?: ""))
         return view(jdbc.queryForMap("SELECT * FROM cst.fx_rate WHERE id = ?", id))
     }
 

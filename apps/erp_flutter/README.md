@@ -12,11 +12,11 @@
 | 항목 | 상태 |
 |---|---|
 | 화면 | erp-web 의 nav 항목 전부(32개 경로) + 상세 4개 + 고객 포털 4개 + Flutter 전용 "현장조사 기록 (오프라인)" |
-| 인증 | dev 헤더 인증(UserPicker) · OIDC(web 만) |
+| 인증 | dev 헤더 인증(UserPicker) · OIDC(web: 리다이렉트 · Android: custom scheme + 안전 저장 + refresh, 2026-12-03) |
 | 오프라인 | FLD 결함 기록 큐 · DEM 감리일지 초안(로컬 저장 → 온라인 때 재전송) |
 | 시험 | `flutter test` 52개 통과 + 실제 서버 연동 5개(`ERP_LIVE_BASE` 있을 때만) |
 | 빌드 | `flutter build web --release` · `flutter build apk --release`(debug 키 서명) 성공 |
-| 남은 것 | 사진 업로드(tus) · Android OIDC · 도면 시트 그림 · 파일 저장(Android) — 아래 "남은 문제" |
+| 남은 것 | 사진 업로드(tus) · 도면 시트 그림 · 파일 저장(Android) — 아래 "남은 문제" · erp-web 대조 `docs/ERP_WEB_TO_FLUTTER.md` |
 
 ## 용어 정리
 
@@ -70,7 +70,7 @@ erp-web `src/auth/auth.tsx` 를 읽고 그대로 따랐다.
    - 이유: dev 서버 · E2E 가 이 방식만 받는다. 같은 합성 ID 라 erp-web 과 같은 시드로 같은 화면을 확인할 수 있다.
 2. **OIDC 모드(`--dart-define=ERP_AUTH_MODE=oidc`)**: Keycloak `atom-internal` realm, 공개 PKCE 클라이언트 `erp-web`(비밀값 없음), redirect `<origin>/auth/callback`. 토큰은 sessionStorage(탭을 닫으면 지워짐). 역할 · 직원 ID 는 access token 의 `roles` · `eid` 클레임에서 읽는다 — erp-web 과 같다.
    - 이유: 운영 서버는 Bearer 토큰만 받는다. 같은 클라이언트 설정을 쓰면 Keycloak 을 더 고치지 않아도 된다.
-   - Android OIDC 는 아직 없다(custom scheme redirect 를 Keycloak 에 등록해야 함). Android 는 dev 모드로 쓴다.
+   - Android(2026-12-03): 공개 PKCE 클라이언트 `field-app`, redirect `com.atomeng.erp:/oauth2redirect`(Keycloak export 에 추가 — 운영 반영은 사람 결정). 로그인 창은 AppAuth(Custom Tab), code 교환 · refresh 는 Dart(`lib/auth/oidc_native.dart`). 토큰은 `flutter_secure_storage`, 만료 30초 전 refresh. 시험 `test/oidc_native_test.dart`.
 3. 고객 포털 사용자는 내부 화면 대신 `/portal` 로 보낸다. 서버도 내부 API 를 403 으로 막는다.
 
 ## API base URL
@@ -81,6 +81,7 @@ erp-web `src/auth/auth.tsx` 를 읽고 그대로 따랐다.
 | Android | `http://10.0.2.2:8081`(에뮬레이터에서 본 호스트 PC) | 같음 |
 
 - 서버에 CORS 설정이 없다. 그래서 web 은 같은 origin 에서 서빙해야 한다(서버가 `build/web` 을 서빙하거나, Render 에서 `/api/*` rewrite).
+- 서버 직접 서빙(2026-12-03): `./gradlew :apps:erp-server:jar -PflutterWeb=apps/erp_flutter/build/web` — 자세히는 `docs/CI_BUILD_DEPLOY.md`.
 - 경로는 `/projects/…` 모양(path URL 전략)이다. 서빙하는 쪽은 모르는 경로에 `index.html` 을 돌려줘야 한다(SPA fallback).
 
 ## 공통 HTTP 규약 (erp-web `http.ts` 와 같음)
@@ -164,7 +165,7 @@ python3 apps/erp_flutter/tool/serve_web.py --port 8790 --backend http://127.0.0.
 ## 남은 문제
 
 - 사진 업로드(`/fld/uploads` tus 이어 올리기) · 음성 메모는 아직 없다. 카메라 · 파일 플러그인을 붙여야 한다.
-- Android: OIDC 로그인 · 파일 저장(HWPX · DXF · PDF)은 아직 없다(받은 크기만 알림). 명세서 업로드도 web 에서만 된다.
+- Android: 파일 저장(HWPX · DXF · PDF)은 아직 없다(받은 크기만 알림). OIDC 로그인은 실제 Keycloak 으로 기기 확인 전. 명세서 업로드도 web 에서만 된다.
 - FLD pull(`/fld/sync/pull`)로 다른 기기 변경을 받아 오는 일은 아직 없다(push 만).
 - 표는 Material `DataTable` 이다. 수천 행이면 느려질 수 있다(지금 목록 크기 ≤ 500).
 - 한글 글꼴: web 은 처음 그릴 때 Noto 글꼴을 인터넷에서 받는다. 내부망 배포라면 글꼴을 assets 로 넣어야 한다.

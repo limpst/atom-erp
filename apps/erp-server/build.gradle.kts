@@ -85,3 +85,19 @@ tasks.register("devServerArgs") {
             "-Dfile.encoding=UTF-8\n-Dstdout.encoding=UTF-8\n-cp \"$path\"\ncom.atomeng.devserver.DevServer\n")
     }
 }
+
+// Flutter web 을 jar 의 static/ 에 넣는다(선택, 묶음 D). Gradle 은 flutter 를 부르지 않는다 — 먼저 만든 web 폴더를 넘긴다.
+//   (apps/erp_flutter) flutter build web --release
+//   ./gradlew :apps:erp-server:jar -PflutterWeb=apps/erp_flutter/build/web   (상대 경로 = 저장소 루트 기준)
+// jar 안에 static/index.html 이 있으면 서버가 화면을 같은 origin 으로 서빙한다(SpaWebConfig · StaticWebSecurityAutoConfiguration).
+// 시험 클래스패스(processResources)에는 넣지 않는다 — 시험은 속성 없이 꺼진 상태 그대로.
+providers.gradleProperty("flutterWeb").orNull?.let { raw ->
+    val webDir = File(raw).let { if (it.isAbsolute) it else rootDir.resolve(raw) }
+    tasks.named<Jar>("jar") {
+        inputs.dir(webDir).withPropertyName("flutterWeb")
+        from(webDir) { into("static") }
+        doFirst {
+            check(webDir.resolve("index.html").isFile) { "flutterWeb=$webDir 에 index.html 이 없습니다(flutter build web 먼저)" }
+        }
+    }
+}

@@ -5,6 +5,7 @@ import '../../auth/dev_users.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
+import '../../widgets/role_gate.dart';
 
 String empName(Object? id) => devUsers.where((u) => u.id == id).map((u) => u.name).firstOrNull ?? short(id);
 Map<String, String> get staffOptions => {for (final u in devUsers.where((u) => !u.roles.contains('CUSTOMER'))) u.id: '${u.name} (${u.roles.join(',')})'};
@@ -169,6 +170,10 @@ const rateKindLabel = {'STD_LABOR': '표준 노임 일 단가', 'OVERHEAD_PCT': 
 bool rateInEffect(Json r, String on) =>
     r['status'] == 'APPROVED' && '${r['validFrom']}'.compareTo(on) <= 0 && (r['validTo'] == null || on.compareTo('${r['validTo']}') < 0);
 
+/// 종료(retire) 가능: 승인됨 + 종료일 없음 또는 오늘 뒤(erp-web 과 같음)
+bool rateCanRetire(Json r, String today) =>
+    r['status'] == 'APPROVED' && (r['validTo'] == null || '${r['validTo']}'.compareTo(today) > 0);
+
 class LaborRatesPage extends StatefulWidget {
   const LaborRatesPage({super.key});
   @override
@@ -195,7 +200,13 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Loader<List<Json>>(
+  Widget build(BuildContext context) => RoleGate(
+        roles: const ['ADMIN', 'EXEC', 'FIN', 'SYSADMIN'],
+        what: '표준 노임 단가',
+        child: _body(context),
+      );
+
+  Widget _body(BuildContext context) => Loader<List<Json>>(
         deps: [_kind, _v],
         load: () => context.api.cst.rates(kind: _kind),
         builder: (context, rows, _) {
@@ -227,9 +238,20 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
                 Col('등록', (r) => empName(r['createdBy'])),
                 Col('승인', (r) => r['approvedBy'] == null ? '' : empName(r['approvedBy'])),
                 jc('반려 사유', 'rejectReason'),
-              ], actions: (r) => [
-                if (r['status'] == 'DRAFT') ...[
-                  TextButton(onPressed: () => act(context, () => context.api.cst.approveRate(r), ok: (_) => '승인', then: _bump), child: const Text('승인')),
+              ], actions: (r) {
+                // 4-eyes: 등록자 본인은 승인할 수 없다(서버 V0038 도 거부)
+                final mine = selfApprovalBlock(context.me, [r['createdBy']], '등록자는 승인할 수 없습니다(4-eyes)');
+                final isExec = context.hasRole(['EXEC']), isAdmin = context.hasRole(['ADMIN']);
+                return [
+                if (r['status'] == 'DRAFT' && isExec) ...[
+                  Tooltip(
+                    message: mine ?? '',
+                    child: TextButton(
+                      key: ValueKey('rate-approve-${r['id']}'),
+                      onPressed: mine != null ? null : () => act(context, () => context.api.cst.approveRate(r), ok: (_) => '승인', then: _bump),
+                      child: const Text('승인'),
+                    ),
+                  ),
                   TextButton(
                     onPressed: () async {
                       final f = await formDialog(context, '반려', [const FSpec('reason', '사유', required: true)], submit: '반려');
@@ -238,11 +260,15 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
                     },
                     child: const Text('반려'),
                   ),
+                ],
+                if (r['status'] == 'DRAFT' && isAdmin)
                   TextButton(
+                    key: ValueKey('rate-edit-${r['id']}'),
                     onPressed: () async {
                       final f = await formDialog(context, '초안 수정', [
                         FSpec('value', '값', kind: FKind.number, initial: r['value']),
                         FSpec('validFrom', '시행일', kind: FKind.date, initial: r['validFrom']),
+                        FSpec('validTo', '종료일(없으면 비움)', kind: FKind.date, initial: r['validTo']),
                         FSpec('sourceRef', '근거', initial: r['sourceRef']),
                       ]);
                       if (f == null || !context.mounted) return;
@@ -250,8 +276,7 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
                     },
                     child: const Text('수정'),
                   ),
-                ],
-                if (r['status'] == 'APPROVED' && r['validTo'] == null)
+                if (isAdmin && rateCanRetire(r, today))
                   TextButton(
                     onPressed: () async {
                       final f = await formDialog(context, '종료(retire)', [FSpec('validTo', '종료일', kind: FKind.date, initial: today, required: true)], submit: '종료');
@@ -260,7 +285,8 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
                     },
                     child: const Text('종료'),
                   ),
-              ]),
+              ];
+              }),
             ),
           ]);
         },

@@ -88,8 +88,9 @@ class _CstPeriodsPageState extends State<CstPeriodsPage> {
                     Col('기술자', (d) => short(d['employeeId'])),
                     jc('등급', 'grade'),
                     jc('업무', 'workType'),
-                    jc('HRQ', 'hrq', fmt: fmtNum, numeric: true),
-                    jc('CST', 'cst', fmt: fmtNum, numeric: true),
+                    // 서버 detail.diffs 키 = hrqMandays · cstMandays (ReconciliationService)
+                    jc('HRQ', 'hrqMandays', fmt: fmtNum, numeric: true),
+                    jc('CST', 'cstMandays', fmt: fmtNum, numeric: true),
                     jc('차이', 'diff', fmt: fmtNum, numeric: true),
                   ]),
                 ],

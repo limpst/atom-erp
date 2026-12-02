@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
@@ -6,6 +7,8 @@ import '../api/config.dart';
 import '../app/storage.dart';
 import 'dev_users.dart';
 import 'oidc.dart';
+import 'oidc_native.dart';
+import 'token_store.dart';
 
 const allRoles = ['EXEC', 'SALES', 'PM', 'ENG', 'QA', 'ADMIN', 'LABELER', 'CUSTOMER', 'SYSADMIN', 'EMPLOYEE', 'FIN', 'AUDITOR'];
 
@@ -36,15 +39,30 @@ class Session {
 
 /// 인증 상태 — erp-web src/auth/auth.tsx 와 같은 두 방식.
 /// - dev: local-noauth 서버. 선택한 합성 사용자를 X-Actor-Id · X-Roles(· X-Client-Org-Id) 헤더로 보낸다.
-/// - oidc: Keycloak(atom-internal realm) 공개 PKCE 클라이언트. Authorization: Bearer <access token>.
+/// - oidc: Keycloak(atom-internal realm) 공개 PKCE 클라이언트. `Authorization: Bearer <access token>`.
+///   web = 리다이렉트 흐름(sessionStorage), Android = [NativeOidcClient](custom scheme · 안전 저장 · refresh 예약).
 class AuthState extends ChangeNotifier {
-  AuthState({required this.mode, required this.store, OidcClient? oidc}) : _oidc = oidc ?? OidcClient();
+  AuthState({required this.mode, required this.store, OidcClient? oidc, NativeOidcClient? nativeOidc, bool? native})
+      : _oidc = oidc ?? OidcClient(),
+        _nativeClient = nativeOidc,
+        _native = native ?? !kIsWeb;
 
   static const devKey = 'atom-erp.dev-session';
 
   final AuthMode mode;
   final KeyValueStore store;
   final OidcClient _oidc;
+  final bool _native;
+  NativeOidcClient? _nativeClient;
+  Timer? _refreshTimer;
+  OidcTokens? _tokens;
+
+  /// Android OIDC 를 쓰는가(oidc 모드 + web 아님)
+  bool get usesNativeOidc => mode == AuthMode.oidc && _native;
+  NativeOidcClient get _nat => _nativeClient ??= NativeOidcClient(store: SecureTokenStore());
+
+  /// 현재 토큰의 만료 시각(Android refresh 예약 확인용)
+  DateTime? get tokenExpiresAt => _tokens?.expiresAt;
   Session? session;
   String? accessToken;
   bool ready = false;
@@ -55,7 +73,7 @@ class AuthState extends ChangeNotifier {
       session = await _loadDev();
     } else {
       try {
-        final t = await _oidc.restoreOrHandleCallback();
+        final t = usesNativeOidc ? await _nat.restore() : await _oidc.restoreOrHandleCallback();
         _applyToken(t);
       } catch (e) {
         error = 'OIDC 오류: $e';
@@ -74,8 +92,42 @@ class AuthState extends ChangeNotifier {
   }
 
   void _applyToken(OidcTokens? t) {
+    _tokens = t;
     accessToken = t?.accessToken;
     session = t == null ? null : sessionFromAccessToken(t.accessToken, fallbackName: t.name);
+    _scheduleRefresh();
+  }
+
+  /// Android: access token 만료 30초 전에 refresh_token 으로 갱신을 예약한다
+  void _scheduleRefresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = null;
+    final t = _tokens;
+    if (!usesNativeOidc || t == null || t.refreshToken == null || t.expiresAt == null) return;
+    var wait = t.expiresAt!.difference(DateTime.now()) - NativeOidcClient.refreshSkew;
+    if (wait.isNegative) wait = Duration.zero;
+    _refreshTimer = Timer(wait, () => refreshNow());
+  }
+
+  /// Android: 지금 갱신. 거절(만료 · 폐기)이면 로그아웃 상태로, 네트워크 오류면 그대로 두고 1분 뒤 다시.
+  Future<bool> refreshNow() async {
+    final t = _tokens;
+    if (!usesNativeOidc || t == null) return false;
+    try {
+      _applyToken(await _nat.refresh(t));
+      error = null;
+      notifyListeners();
+      return true;
+    } on OidcRefreshRejected catch (e) {
+      _applyToken(null);
+      error = '로그인이 만료되었습니다. 다시 로그인하세요($e)';
+      notifyListeners();
+      return false;
+    } catch (_) {
+      _refreshTimer?.cancel();
+      _refreshTimer = Timer(const Duration(minutes: 1), () => refreshNow());
+      return false;
+    }
   }
 
   /// 요청 헤더(ApiClient.headerProvider)
@@ -90,6 +142,12 @@ class AuthState extends ChangeNotifier {
     };
   }
 
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
   bool hasRole(List<String> roles) => session != null && roles.any(session!.roles.contains);
 
   Future<void> switchDevUser(Session s) async {
@@ -101,11 +159,25 @@ class AuthState extends ChangeNotifier {
   }
 
   Future<void> login() async {
+    if (usesNativeOidc) {
+      try {
+        _applyToken(await _nat.login());
+        error = null;
+      } catch (e) {
+        error = 'OIDC 로그인 실패: $e';
+      }
+      notifyListeners();
+      return;
+    }
     if (mode == AuthMode.oidc) await _oidc.login();
   }
 
   Future<void> logout() async {
-    if (mode == AuthMode.oidc) {
+    if (usesNativeOidc) {
+      await _nat.logout();
+      _applyToken(null);
+      notifyListeners();
+    } else if (mode == AuthMode.oidc) {
       await _oidc.logout();
     } else {
       session = null;

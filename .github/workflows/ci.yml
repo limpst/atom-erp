@@ -1,0 +1,152 @@
+# atom-erp CI (묶음 D, 2026-12-03) — push · PR 마다 4개 job 을 병렬로 돌린다. 비밀값은 쓰지 않는다.
+#  1) gradle  : Kotlin 서버 · 모듈 · 공통 라이브러리 전체 시험(JDK 21). 내장 PostgreSQL 16(zonky)은 Maven 에서 받은 바이너리로 runner 사용자(non-root)가 띄운다.
+#  2) flutter : apps/erp_flutter — flutter analyze(경고 0) + flutter test. Flutter 3.50.1 고정.
+#  3) erp-web : apps/erp-web vitest(React 화면 — Flutter 로 옮기는 동안 유지, docs/ERP_WEB_TO_FLUTTER.md).
+#  4) docker  : deploy/render/Dockerfile 빌드(push 없음) → 컨테이너를 띄워 /healthz · basic auth · 화면 · API 를 확인.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gradle:
+    name: Gradle 전체 시험 (JDK 21)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Gradle 배포판 · 의존성(zonky postgres 바이너리 포함) · 빌드 캐시
+      - uses: gradle/actions/setup-gradle@v4
+      - name: 내장 PostgreSQL 공유 라이브러리 확인(zonky 바이너리 NEEDED = libxml2.so.2 · libz.so.1)
+        run: |
+          ldconfig -p | grep -q 'libxml2\.so\.2'
+          ldconfig -p | grep -q 'libz\.so\.1'
+      - name: 전체 시험
+        run: >-
+          ./gradlew test --continue --console=plain
+          -Dorg.gradle.jvmargs=-Xmx3g
+          -Pkotlin.compiler.execution.strategy=in-process
+      - name: 시험 수 요약
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          t = f = e = s = 0
+          for p in glob.glob('**/build/test-results/test/*.xml', recursive=True):
+              r = ET.parse(p).getroot()
+              t += int(r.get('tests', 0)); f += int(r.get('failures', 0)); e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
+          print(f"tests={t} failures={f} errors={e} skipped={s}")
+          EOF
+      - name: 시험 보고서 올리기(실패 때)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-test-reports
+          path: |
+            **/build/reports/tests/test/
+            **/build/test-results/test/*.xml
+          retention-days: 7
+
+  flutter:
+    name: Flutter analyze · test (3.50.1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/erp_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.1"   # pubspec sdk ^3.14 = Dart 3.14 (Flutter 3.50)
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get --enforce-lockfile
+      # 규칙 = 경고 0(warning · error 는 실패). info 6건(dem · eqp · fld 기존 코드, 2026-12-03)은 실패로 보지 않는다
+      - run: flutter analyze --no-fatal-infos
+      # live_server_test 는 ERP_LIVE_BASE 가 없으면 건너뛴다(실제 서버 호출 없음)
+      - run: flutter test
+
+  erp-web:
+    name: erp-web vitest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/erp-web
+    steps:
+      - uses: actions/checkout@v4
+      # jsdom 30 · vitest 5 가 Node ^22.22 또는 ^24.15 를 요구한다(package-lock engines)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/erp-web/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  docker:
+    name: Render 데모 이미지 빌드 · 기동 확인 (push 없음)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      IMAGE: atom-erp-demo:ci
+      # 합성 값 — CI 컨테이너 안에서만 쓰고 버린다(비밀값 아님)
+      DEMO_USER: ci
+      DEMO_PASSWORD: ci-synthetic-only-0001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: 이미지 빌드(load, push 없음)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/render/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Caddyfile 문법 검사(이미지 안 caddy)
+        run: |
+          hash=$(docker run --rm "$IMAGE" caddy hash-password --plaintext "$DEMO_PASSWORD")
+          docker run --rm -e DEMO_USER -e DEMO_PASSWORD_HASH="$hash" -e PORT=10000 "$IMAGE" \
+            caddy validate --config /app/Caddyfile --adapter caddyfile
+      - name: 컨테이너 기동(내장 PostgreSQL non-root · 합성 시드)
+        run: |
+          docker run -d --name demo -p 10000:10000 -e PORT=10000 -e DEMO_USER -e DEMO_PASSWORD "$IMAGE"
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/healthz || true)
+            echo "healthz try $i: $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' demo)" != "true" ]; then break; fi
+            sleep 5
+          done
+          docker logs demo | tail -200
+          exit 1
+      - name: 앞단 확인(basic auth · 화면 · API)
+        run: |
+          set -e
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/)" = "401"
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" http://127.0.0.1:10000/ | grep -qi '<html'
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" http://127.0.0.1:10000/projects | grep -qi '<html'
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" \
+            -H 'X-Actor-Id: 00000000-0000-4000-8000-0000000000c1' -H 'X-Roles: EXEC' \
+            http://127.0.0.1:10000/api/v1/core/projects > /dev/null
+      - name: 컨테이너 로그(실패 때)
+        if: failure()
+        run: docker logs demo 2>&1 | tail -300 || true

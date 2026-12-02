@@ -7,6 +7,7 @@ import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
+import '../../widgets/role_gate.dart';
 
 const serviceTypes = {'PRECISE_DIAG': 'PRECISE_DIAG 정밀안전진단', 'PRECISE_INSP': 'PRECISE_INSP 정밀안전점검', 'SEISMIC_EVAL': 'SEISMIC_EVAL 내진성능평가'};
 
@@ -66,7 +67,8 @@ class _ProjectsPageState extends State<ProjectsPage> {
                 onChanged: (v) => setState(() => _status = v),
               ),
             ),
-            FilledButton.icon(onPressed: () => _create(cs), icon: const Icon(Icons.add), label: const Text('새 프로젝트')),
+            if (context.hasRole(['SALES', 'PM']))
+              FilledButton.icon(onPressed: () => _create(cs), icon: const Icon(Icons.add), label: const Text('새 프로젝트')),
           ], children: [
             Section(
               title: '프로젝트 목록',
@@ -225,16 +227,26 @@ class _BudgetTab extends StatelessWidget {
                 title: Text('Rev.${b['revNo']} · ${b['status']} · BAC ${fmtMoney(b['bacKrw'])} · 예상 이익률 ${fmtNum(b['expectedMarginPct'])}%'),
                 subtitle: Text('승인 ${short(b['approvedBy'])} ${fmtDateTime(b['approvedAt'])}'),
                 trailing: Wrap(spacing: 4, children: [
-                  if (b['status'] == 'DRAFT')
+                  if (b['status'] == 'DRAFT' && context.hasRole(['PM', 'ADMIN', 'FIN']))
                     OutlinedButton(
                       onPressed: () => act(context, () => context.api.cst.submitBudget(projectId, b), ok: (r) => '제출 → ${r['status']}', then: onChanged),
                       child: const Text('제출'),
                     ),
-                  if (b['status'] == 'SUBMITTED' || b['status'] == 'REVIEWED')
-                    FilledButton(
-                      onPressed: () => act(context, () => context.api.cst.approveBudget(projectId, b), ok: (r) => '승인 → ${r['status']}', then: onChanged),
-                      child: const Text('승인'),
-                    ),
+                  if ((b['status'] == 'SUBMITTED' || b['status'] == 'REVIEWED') && context.hasRole(['EXEC', 'ADMIN', 'FIN']))
+                    Builder(builder: (context) {
+                      // CST-01: 작성 · 상신자는 결재할 수 없다(서버도 거부)
+                      final block = selfApprovalBlock(context.me, [b['createdBy'], b['submittedBy']], '작성 · 상신자는 결재할 수 없습니다(CST-01)');
+                      return Tooltip(
+                        message: block ?? '',
+                        child: FilledButton(
+                          key: ValueKey('budget-approve-${b['id']}'),
+                          onPressed: block != null
+                              ? null
+                              : () => act(context, () => context.api.cst.approveBudget(projectId, b), ok: (r) => '승인 → ${r['status']}', then: onChanged),
+                          child: const Text('승인'),
+                        ),
+                      );
+                    }),
                 ]),
                 children: [
                   DataTableView<Json>(searchable: false, rows: asList(b['wbs']), columns: [

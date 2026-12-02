@@ -22,7 +22,7 @@ internal class SalMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'sal' " +
-                        "AND table_type = 'BASE TABLE'")).isEqualTo(18L)
+                        "AND table_type = 'BASE TABLE'")).isEqualTo(21L)   // 18 + V0062 점검 도래 자동 등록 3개
                 assertThat(scalar(st, "SELECT string_agg(rule_version, ',' ORDER BY valid_from) FROM sal.fee_rule_set " +
                         "WHERE status = 'ACTIVE'")).isEqualTo("2025.1,2026.1")
                 assertThat(scalar(st, "SELECT body->'laborUnitPrices'->>'SPECIAL' FROM sal.fee_rule_set " +

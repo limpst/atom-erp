@@ -187,12 +187,13 @@ internal class SalController(
     fun opportunities(@RequestParam(required = false) stage: String?,
                       @RequestParam(required = false) ownerId: UUID?,
                       @RequestParam(required = false) source: String?,
+                      @RequestParam(required = false) autoLead: Boolean?,
                       @RequestParam(defaultValue = "0") page: Int,
                       @RequestParam(defaultValue = "50") size: Int): PageResponse<Map<String, Any?>> {
         val p = Math.max(page, 0)
         val s = Math.min(Math.max(size, 1), 500)
-        val total = opportunities.count(stage, ownerId, source)
-        return PageResponse(opportunities.list(stage, ownerId, source, p, s), p, s, total,
+        val total = opportunities.count(stage, ownerId, source, autoLead)
+        return PageResponse(opportunities.list(stage, ownerId, source, p, s, autoLead), p, s, total,
             ((total + s - 1) / s).toInt())
     }
 

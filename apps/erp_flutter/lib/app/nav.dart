@@ -36,6 +36,7 @@ const List<NavGroup> nav = [
     NavItem('시설물', 'FAC', path: '/fac/buildings'),
     NavItem('점검 도래', 'FAC', path: '/fac/dues', roles: ['EXEC', 'SALES', 'PM']),
     NavItem('보고서 · QAR 검토', 'RPT·QAR', path: '/reports'),
+    NavItem('AI 검토 결과 (QA)', 'QAR', path: '/qar/ai-review', roles: ['QA', 'SYSADMIN']),
   ]),
   NavGroup('G3', 'G3 재무·회계·감사', [
     NavItem('법인카드 검토 큐', 'FCD', path: '/fcd/cases'),
@@ -48,6 +49,7 @@ const List<NavGroup> nav = [
   NavGroup('G4', 'G4 영업·견적·고객', [
     NavItem('영업 파이프라인 · 공고', 'SAL', path: '/sal/pipeline', roles: ['SALES', 'EXEC', 'ADMIN']),
     NavItem('영업기회 · 견적', 'SAL', path: '/sal/estimates'),
+    NavItem('점검 도래 자동 영업', 'SAL', path: '/sal/due-leads', roles: ['SALES', 'EXEC', 'ADMIN', 'AUDITOR', 'SYSADMIN']),
     NavItem('고객 포털(고객 전용 /portal)', 'PTL'),
   ]),
   NavGroup('G5', 'G5 인력·자원', [

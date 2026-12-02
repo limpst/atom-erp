@@ -128,7 +128,7 @@ class _FldFieldPageState extends State<FldFieldPage> {
       final p = await q.addPhoto(roundId: _rid!, defectId: defectId, bytes: picked.bytes, name: picked.name);
       m.showSnackBar(SnackBar(content: Text('사진 기기에 저장 — ${p.mimeType} ${fmtBytes(p.sizeBytes)} · 업로드 대기 ${q.photoWaitingCount}장')));
     } on ArgumentError catch (e) {
-      m.showSnackBar(SnackBar(backgroundColor: Colors.red.shade700, content: Text('${e.message}')));
+      m.showSnackBar(SnackBar(backgroundColor: const Color(0xFFB71C1C), content: Text('${e.message}', style: const TextStyle(color: Colors.white)))); // 대비 4.5:1
     }
   }
 
@@ -283,7 +283,7 @@ class _FldFieldPageState extends State<FldFieldPage> {
               tapKey: const ValueKey('fld-sheet'),
               image: _sheet,
               aspectRatio: aspect,
-              pins: [for (final r in rows) if (r.uv != null) SheetPin(r.uv!, r.label, r.color, id: r.defectId)],
+              pins: [for (final r in rows) if (r.uv != null) SheetPin(r.uv!, r.label, r.color, id: r.defectId, semanticLabel: '${r.label} · ${r.state}')],
               onTap: _pin,
             ),
             const SizedBox(height: 6),

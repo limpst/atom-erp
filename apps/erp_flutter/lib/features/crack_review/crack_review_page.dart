@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/fld_api.dart';
 import '../../api/http_client.dart' show newIdempotencyKey;
 import '../../api/labels.dart';
+import '../../widgets/a11y.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -262,7 +263,7 @@ class CrackOverlay extends StatelessWidget {
                 child: Text(snap.connectionState == ConnectionState.done ? '사진 원본을 불러오지 못했습니다(박스 위치만 표시)' : '사진 불러오는 중…'),
               );
               if (b == null || b.isEmpty) return placeholder;
-              return Image.memory(b, fit: BoxFit.fill, gaplessPlayback: true, errorBuilder: (_, _, _) => placeholder);
+              return Image.memory(b, semanticLabel: '균열 사진 원본(AI 제안 박스 아래)', fit: BoxFit.fill, gaplessPlayback: true, errorBuilder: (_, _, _) => placeholder);
             },
           ),
           for (final x in boxes)
@@ -271,15 +272,21 @@ class CrackOverlay extends StatelessWidget {
               top: x.rect.top * c.maxHeight,
               width: (x.rect.width * c.maxWidth).clamp(6, c.maxWidth),
               height: (x.rect.height * c.maxHeight).clamp(6, c.maxHeight),
-              child: GestureDetector(
-                key: ValueKey('crack-box-${x.id}'),
+              child: Semantics(
+                button: true,
+                selected: x.id == selected,
+                label: 'AI 제안 박스 ${x.label}',
                 onTap: () => onSelect(x.id),
-                child: Container(
-                  decoration: BoxDecoration(border: Border.all(color: x.color, width: x.id == selected ? 3 : 1.5)),
-                  alignment: Alignment.topLeft,
-                  child: x.id == selected
-                      ? Container(color: x.color, padding: const EdgeInsets.symmetric(horizontal: 3), child: Text(x.label, style: const TextStyle(color: Colors.white, fontSize: 11)))
-                      : null,
+                child: GestureDetector(
+                  key: ValueKey('crack-box-${x.id}'),
+                  onTap: () => onSelect(x.id),
+                  child: Container(
+                    decoration: BoxDecoration(border: Border.all(color: x.color, width: x.id == selected ? 3 : 1.5)),
+                    alignment: Alignment.topLeft,
+                    child: x.id == selected
+                        ? Container(color: x.color, padding: const EdgeInsets.symmetric(horizontal: 3), child: Text(x.label, style: TextStyle(color: onColor(x.color), fontSize: 11)))
+                        : null,
+                  ),
                 ),
               ),
             ),

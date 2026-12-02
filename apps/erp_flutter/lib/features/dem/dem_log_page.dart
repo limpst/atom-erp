@@ -182,6 +182,7 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
               width: 200,
               child: DropdownButtonFormField<String>(
                 initialValue: _phase,
+                isExpanded: true, // 글자 200 % 에서 넘치지 않게(WCAG 1.4.4)
                 decoration: const InputDecoration(isDense: true, labelText: '공정'),
                 items: [for (final e in demPhaseLabel.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
                 onChanged: (v) => setState(() {

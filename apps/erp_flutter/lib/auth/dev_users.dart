@@ -26,6 +26,7 @@ final List<DevUser> devUsers = [
   DevUser(devUserId(13), '시스템관리', ['SYSADMIN'], note: '원가 회계 재오픈 · AI 모델 단계 전이(운영)'),
   DevUser(devUserId(14), '겸직임원', ['SALES', 'EXEC'], note: '영업+임원 겸직 — 본인 견적 할인 승인 불가(SAL-06)'),
   DevUser(devUserId(15), '겸직책임', ['PM', 'ENG', 'EXEC'], note: 'PM·ENG·임원 겸직 — 본인 타임시트 · 본인이 올린 예산 승인 불가'),
+  DevUser(devUserId(16), '강라벨', ['LABELER'], note: '균열 라벨링 직무(장애인 표준사업장 × AI) — 과제 받기 · 제출'),
   DevUser(devUserId(11), '(고객A) 한빛 담당', ['CUSTOMER'], clientName: '(합성) 한빛자산관리', note: '고객 포털 — 한빛자산관리'),
   DevUser(devUserId(12), '(고객B) 푸른 담당', ['CUSTOMER'], clientName: '(합성) 푸른시설공단', note: '고객 포털 — 푸른시설공단'),
 ];

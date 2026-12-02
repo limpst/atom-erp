@@ -6,6 +6,7 @@ import '../api/labels.dart';
 import '../auth/auth_state.dart';
 import '../auth/dev_users.dart';
 import '../features/inbox/inbox_page.dart';
+import '../widgets/a11y.dart';
 import '../widgets/common.dart';
 import 'nav.dart';
 import 'theme.dart';
@@ -26,17 +27,20 @@ class AppShell extends StatelessWidget {
       final wide = c.maxWidth >= kWideBreakpoint;
       final menu = SideNav(groups: groups, current: path, inDrawer: !wide);
       if (wide) {
+        // 첫 Tab = "본문으로 건너뛰기"(2.4.1) — 메뉴 30여 항목을 지나지 않고 본문으로
         return Scaffold(
-          body: Row(children: [
-            SizedBox(width: 260, child: Material(elevation: 1, child: menu)),
-            Expanded(
-              child: Column(children: [
-                const TopBar(),
-                const Divider(height: 1),
-                Expanded(child: child),
-              ]),
-            ),
-          ]),
+          body: SkipLinkFrame(
+            builder: (content) => Row(children: [
+              SizedBox(width: 260, child: Material(elevation: 1, child: menu)),
+              Expanded(
+                child: Column(children: [
+                  const TopBar(),
+                  const Divider(height: 1),
+                  Expanded(child: content(child)),
+                ]),
+              ),
+            ]),
+          ),
         );
       }
       return Scaffold(
@@ -75,12 +79,15 @@ class SideNav extends StatelessWidget {
             if (g.items.isNotEmpty) ...[
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                child: Text(g.label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.outline)),
+                // 메뉴 묶음 제목: outline(그래픽용 3:1) 대신 onSurfaceVariant — 글자 대비 4.5:1(1.4.3) · 화면 낭독기 머리글(1.3.1)
+                child: Semantics(
+                  header: true,
+                  child: Text(g.label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
+                ),
               ),
               for (final i in g.items)
                 ListTile(
                   dense: true,
-                  visualDensity: VisualDensity.compact,
                   enabled: i.path != null,
                   selected: i.path != null && _active(i.path!),
                   title: Text(i.label),
@@ -133,7 +140,7 @@ class UserPicker extends StatelessWidget {
           child: DropdownButton<String>(
           key: const ValueKey('dev-user-picker'),
           value: devUsers.any((u) => u.id == s?.actorId) ? s?.actorId : null,
-          isDense: true,
+          isDense: false, // 터치 대상 48dp(2.5.8) — isDense 는 24dp
           isExpanded: true,
           hint: const Text('사용자 선택'),
           items: [for (final u in devUsers) DropdownMenuItem(value: u.id, child: Text('${u.name} (${u.roles.join(',')})', overflow: TextOverflow.ellipsis))],

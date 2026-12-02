@@ -59,6 +59,7 @@ class _ProjectsPageState extends State<ProjectsPage> {
               width: 200,
               child: DropdownButtonFormField<String?>(
                 initialValue: _status,
+                isExpanded: true, // 글자 200 % 에서 넘치지 않게(WCAG 1.4.4)
                 decoration: const InputDecoration(labelText: '상태', isDense: true),
                 items: [
                   const DropdownMenuItem(value: null, child: Text('전체')),

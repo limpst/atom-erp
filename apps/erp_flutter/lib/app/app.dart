@@ -7,6 +7,7 @@ import '../api/http_client.dart';
 import '../auth/auth_state.dart';
 import '../features/fld/offline_queue.dart';
 import '../features/ptl/portal_pages.dart';
+import 'nav.dart';
 import 'router.dart';
 import 'shell.dart';
 import 'storage.dart';
@@ -100,9 +101,27 @@ class RouteGate extends StatelessWidget {
       if (!customer) return AppShell(path: '/', child: const Center(child: Text('고객 포털은 고객(CUSTOMER) 계정 전용입니다')));
       return PortalShell(path: r.path, child: r.def!.builder(r.args));
     }
-    return AppShell(
-      path: r.path,
-      child: r.def == null ? const Center(child: Text('페이지를 찾을 수 없습니다')) : r.def!.builder(r.args),
+    return Title(
+      title: pageTitleFor(r.path), // 브라우저 탭 · 화면 낭독기 제목(WCAG 2.4.2)
+      color: Theme.of(context).colorScheme.primary,
+      child: AppShell(
+        path: r.path,
+        child: r.def == null ? const Center(child: Text('페이지를 찾을 수 없습니다')) : r.def!.builder(r.args),
+      ),
     );
   }
+}
+
+/// 화면 제목 = 경로와 가장 길게 맞는 메뉴 이름 + " — 에이톰 ERP" (상세 화면은 목록 메뉴 이름)
+String pageTitleFor(String path) {
+  NavItem? best;
+  for (final g in nav) {
+    for (final i in g.items) {
+      final p = i.path;
+      if (p == null) continue;
+      final hit = p == '/' ? path == '/' : (path == p || path.startsWith('$p/'));
+      if (hit && (best == null || p.length > best.path!.length)) best = i;
+    }
+  }
+  return best == null ? '에이톰 ERP' : '${best.label} — 에이톰 ERP';
 }

@@ -59,7 +59,7 @@ class _SalPipelinePageState extends State<SalPipelinePage> {
         builder: (context, all, _) {
           final opps = _autoOnly ? all.where((o) => o['autoLead'] == true).toList() : all;
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [
+            Wrap(children: [ // Wrap: 글자 200 % 에서 넘치지 않게(WCAG 1.4.4)
               FilterChip(
                 key: const ValueKey('board-auto-only'),
                 label: Text('점검 도래 자동 등록만 (${all.where((o) => o['autoLead'] == true).length})'),

@@ -24,6 +24,9 @@ import '../features/sal/estimates_page.dart';
 import '../features/sal/sal_pipeline_page.dart';
 import '../features/sal/due_auto_lead_page.dart';
 import '../features/qar/ai_review_page.dart';
+import '../features/labeling/labeling_page.dart';
+import '../features/labeling/label_review_page.dart';
+import '../features/hrq/standard_workplace_page.dart';
 
 class RouteArgs {
   RouteArgs(this.params, this.query);
@@ -97,6 +100,9 @@ final List<RouteDef> routes = [
   RouteDef('/sal/due-leads', (a) => const DueAutoLeadPage()),
   RouteDef('/qar/ai-review', (a) => const AiReviewInboxPage()),
   RouteDef('/qar/rounds/:roundId/ai-review', (a) => AiReviewPage(roundId: a['roundId'])),
+  RouteDef('/aip/labeling', (a) => const LabelingPage()),
+  RouteDef('/aip/label-review', (a) => const LabelReviewPage()),
+  RouteDef('/hrq/standard-workplace', (a) => const StandardWorkplacePage()),
   RouteDef('/portal', (a) => const PortalHomePage(), portal: true),
   RouteDef('/portal/reports', (a) => const PortalReportsPage(), portal: true),
   RouteDef('/portal/requests', (a) => const PortalRequestsPage(), portal: true),

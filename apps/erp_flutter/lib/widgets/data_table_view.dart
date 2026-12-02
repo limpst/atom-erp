@@ -89,6 +89,40 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
     return list;
   }
 
+  void _sortBy(int i) => setState(() {
+        if (_sortCol != i) {
+          _sortCol = i;
+          _dir = SortDir.asc;
+        } else {
+          _dir = nextSort(_dir);
+        }
+      });
+
+  /// 머리 칸: 마우스 · 터치 · 키보드(Tab → Enter/Space) 로 정렬. 화면 낭독기는 "열 이름, 정렬 상태, 버튼" 으로 읽는다(1.3.1 · 4.1.2).
+  Widget _header(int i) {
+    final label = widget.columns[i].label;
+    final on = _sortCol == i && _dir != SortDir.none;
+    final state = !on ? '정렬 안 됨' : (_dir == SortDir.asc ? '오름차순 정렬됨' : '내림차순 정렬됨');
+    return Semantics(
+      button: true,
+      label: '$label 열',
+      value: state,
+      hint: '누르면 오름차순 → 내림차순 → 원래 순서',
+      excludeSemantics: true,
+      child: InkWell(
+        key: ValueKey('th-$label'),
+        onTap: () => _sortBy(i),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48), // 폭은 글자 그대로(표 폭 유지) — 2.5.8 은 24px + 열 간격 20 으로 충족
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+            if (on) Text(_dir == SortDir.asc ? ' ▲' : ' ▼'),
+          ]),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final rows = _visible;
@@ -107,7 +141,8 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
               ),
             ),
             const SizedBox(width: 12),
-            Text('${rows.length} / ${widget.rows.length}건', style: Theme.of(context).textTheme.bodySmall),
+            // 검색 결과 수는 상태 메시지(4.1.3) — 화면 낭독기가 바뀔 때 읽는다
+            Semantics(liveRegion: true, child: Text('${rows.length} / ${widget.rows.length}건', style: Theme.of(context).textTheme.bodySmall)),
           ]),
         ),
       if (rows.isEmpty)
@@ -118,8 +153,9 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
           child: DataTable(
             key: widget.tableKey,
             showCheckboxColumn: false,
-            headingRowHeight: 40,
-            dataRowMinHeight: widget.dense ? 36 : 48,
+            // 접근성: 머리 칸 · 누를 수 있는 행은 터치 대상 48dp(docs/ACCESSIBILITY_WCAG.md 2.5.8)
+            headingRowHeight: 48,
+            dataRowMinHeight: widget.dense && widget.onTap == null && sel == null && !hasActions ? 36 : 48,
             dataRowMaxHeight: widget.dense ? 56 : 72,
             columnSpacing: 20,
             columns: [
@@ -127,23 +163,10 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
               for (var i = 0; i < widget.columns.length; i++)
                 DataColumn(
                   numeric: widget.columns[i].numeric,
-                  label: InkWell(
-                    key: ValueKey('th-${widget.columns[i].label}'),
-                    onTap: () => setState(() {
-                      if (_sortCol != i) {
-                        _sortCol = i;
-                        _dir = SortDir.asc;
-                      } else {
-                        _dir = nextSort(_dir);
-                      }
-                    }),
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Text(widget.columns[i].label, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      if (_sortCol == i && _dir != SortDir.none) Text(_dir == SortDir.asc ? ' ▲' : ' ▼'),
-                    ]),
-                  ),
+                  label: _header(i),
                 ),
-              if (hasActions) const DataColumn(label: Text('')),
+              // 동작 열: 보이는 글자는 비우고(표 폭 유지) 화면 낭독기 이름만 "동작"(1.3.1)
+              if (hasActions) const DataColumn(label: Text('', semanticsLabel: '동작')),
             ],
             rows: [
               for (final r in rows)

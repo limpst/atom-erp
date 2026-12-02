@@ -1,0 +1,131 @@
+# =====================================================================
+# Render Blueprint 초안 — atom-erp **운영판** (2026-12-03, 묶음 F). **아직 적용하지 않는다.**
+#  · 데모(저장소 루트 render.yaml · 내장 PG · 합성 시드 · basic auth)와 따로 둔다. 데모 파일은 바꾸지 않았다.
+#  · 적용하려면 사람이 Render 화면 › Blueprints 에서 이 파일 경로를 고르고, sync: false 값을 화면에서 직접 넣는다.
+#  · 구성: web(ERP, Docker, prod 프로필 고정 run-erp.sh) + web(Keycloak) + pserv(Gotenberg) + Render Postgres 2개.
+#    증거 저장소(S3 Object Lock)는 Render 에 없다 → 외부 S3 호환(AWS S3 서울 또는 Backblaze B2). docs/PROD_DEPLOYMENT_PLAN.md 안 A.
+#  · 비밀값은 전부 sync: false(저장소에 값 없음) 또는 fromDatabase(Render 가 관리). RenderProdBlueprintTest 가 검사한다.
+#  · region: Render 에 한국 region 이 없다(2026-12-03 render.com/docs/regions: Oregon · Ohio · Virginia · Frankfurt · Singapore).
+#    개인정보가 국외(싱가포르)에 저장된다 → 개인정보 처리방침에 국외 이전 공개 필요(개인정보 보호법 제28조의8). 사람 결정.
+#  · plan 이름은 데모와 같은 표기(standard)다. 가격표(2026-12-03)는 1c-2g 같은 새 ID 를 쓴다 — 적용 전에 Blueprint 문서로 확인.
+# =====================================================================
+services:
+  # ERP 서버 — deploy/render/Dockerfile.prod: installDist + Flutter web, 기동 = preflight.sh → run-erp.sh(prod 고정)
+  - type: web
+    name: atom-erp
+    runtime: docker
+    dockerfilePath: ./deploy/render/Dockerfile.prod
+    dockerContext: .
+    branch: main                 # 운영 배포 브랜치 — 사람 결정(데모는 feat/kotlin-flutter)
+    plan: standard               # 2 GB. 1 GB 이하는 Spring Boot 모듈 13개가 들어가지 않는다(데모 경험)
+    region: singapore
+    healthCheckPath: /actuator/health
+    autoDeploy: false            # 운영은 수동 배포(사람이 Deploy 버튼)
+    envVars:
+      # DB — Render Postgres(아래 databases) 연결. 비밀번호는 Render 가 관리
+      - key: PG_HOST
+        fromDatabase: { name: atom-erp-db, property: host }
+      - key: PG_PORT
+        fromDatabase: { name: atom-erp-db, property: port }
+      - key: PG_DB
+        fromDatabase: { name: atom-erp-db, property: database }
+      - key: PG_APP_USER
+        fromDatabase: { name: atom-erp-db, property: user }
+      - key: PG_APP_PASSWORD
+        fromDatabase: { name: atom-erp-db, property: password }
+      - key: SPRING_PROFILES_INCLUDE
+        sync: false              # postgis 를 쓸지 첫 설치 때 정한다(설치 뒤 변경 금지, README 마이그레이션 규칙 6) — 사람 결정
+      # Keycloak — 외부 주소(https://<keycloak 서비스 주소 또는 사용자 도메인>)
+      - key: KEYCLOAK_URL
+        sync: false
+      - key: ATOM_SECURITY_AUDIENCES
+        value: atom-erp-api
+      # 증거 · 발행본 — 외부 S3 호환 Object Lock(COMPLIANCE)
+      - key: ATOM_EVIDENCE_S3_ENDPOINT
+        sync: false
+      - key: ATOM_EVIDENCE_S3_REGION
+        sync: false
+      - key: ATOM_EVIDENCE_S3_BUCKET_PREFIX
+        sync: false
+      - key: ATOM_EVIDENCE_S3_ACCESS_KEY
+        sync: false
+      - key: ATOM_EVIDENCE_S3_SECRET_KEY
+        sync: false
+      # 카드 PAN 토큰 HMAC 키(FCD-01, 32바이트 이상)
+      - key: ATOM_FCD_TOKEN_HMAC_V1
+        sync: false
+      # 보고서 PDF 변환 — 아래 pserv atom-gotenberg (내부망 host:port)
+      - key: GOTENBERG_HOSTPORT
+        fromService: { type: pserv, name: atom-gotenberg, property: hostport }
+      # 선택: AI 워커 · 조달청 수집
+      - key: ATOM_AIP_WORKER_URL
+        sync: false
+      - key: ATOM_AIP_WORKER_SECRET
+        sync: false
+      - key: G2B_SERVICE_KEY
+        sync: false
+      # Flutter web 빌드 인자(OIDC authority = KEYCLOAK_URL/realms/atom-internal). Render 는 환경변수를 Docker build arg 로도 넘긴다(확인 필요)
+      - key: ERP_OIDC_AUTHORITY
+        sync: false
+      - key: JAVA_OPTS
+        value: -Xmx1200m -XX:+UseSerialGC
+
+  # Keycloak — 브라우저가 로그인 화면에 직접 오므로 web(공개). TLS 는 Render 가 끝낸다(proxy headers).
+  # realm import 는 자동으로 하지 않는다: deploy/keycloak/*-realm.json 의 ${…} 비밀값을 채워 관리 콘솔로 넣는다(deploy/keycloak/README.md).
+  - type: web
+    name: atom-keycloak
+    runtime: image
+    image:
+      url: quay.io/keycloak/keycloak:26.4   # 버전은 적용 전에 확정 — 사람 결정
+    plan: standard               # Keycloak 공식 sizing: pod 1개 기본 1250 MB(2026-12-03 keycloak.org)
+    region: singapore
+    dockerCommand: /opt/keycloak/bin/kc.sh start --http-enabled=true --proxy-headers=xforwarded --health-enabled=true
+    healthCheckPath: /realms/master
+    autoDeploy: false
+    envVars:
+      - key: KC_DB
+        value: postgres
+      - key: KC_DB_URL_HOST
+        fromDatabase: { name: atom-keycloak-db, property: host }
+      - key: KC_DB_URL_PORT
+        fromDatabase: { name: atom-keycloak-db, property: port }
+      - key: KC_DB_URL_DATABASE
+        fromDatabase: { name: atom-keycloak-db, property: database }
+      - key: KC_DB_USERNAME
+        fromDatabase: { name: atom-keycloak-db, property: user }
+      - key: KC_DB_PASSWORD
+        fromDatabase: { name: atom-keycloak-db, property: password }
+      - key: KC_HOSTNAME
+        sync: false              # 예: https://login.<회사 도메인> — KEYCLOAK_URL 과 같아야 issuer 가 맞는다
+      - key: KC_BOOTSTRAP_ADMIN_USERNAME
+        sync: false
+      - key: KC_BOOTSTRAP_ADMIN_PASSWORD
+        sync: false              # 첫 기동 뒤 관리자 계정을 새로 만들고 이 임시 계정은 지운다
+
+  # Gotenberg — 보고서 HWP/DOCX → PDF(내부망 전용 private service). H2Orestart(HWP) 확장이 든 이미지는 따로 만들어야 한다(확인 필요)
+  - type: pserv
+    name: atom-gotenberg
+    runtime: image
+    image:
+      url: gotenberg/gotenberg:8
+    plan: standard
+    region: singapore
+    autoDeploy: false
+
+databases:
+  # ERP DB — Render Postgres 는 postgis · pg_trgm · btree_gist · ltree 를 지원(2026-12-03 render.com/docs/postgresql-extensions)
+  - name: atom-erp-db
+    databaseName: atom_erp
+    user: atom_app
+    plan: basic-1gb              # 이름 · 크기 적용 전 확인(가격표 2026-12-03: 1 GB $19/월 · 4 GB $55/월, storage $0.30/GB-월)
+    region: singapore
+    postgresMajorVersion: "16"   # 시험 기준(내장 PG 16)과 같게
+    diskSizeGB: 20
+    ipAllowList: []              # 외부 접속 차단 — Render 내부망(web 서비스)만
+  - name: atom-keycloak-db
+    databaseName: keycloak
+    user: keycloak
+    plan: basic-256mb
+    region: singapore
+    postgresMajorVersion: "16"
+    ipAllowList: []

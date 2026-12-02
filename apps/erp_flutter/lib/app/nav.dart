@@ -35,6 +35,7 @@ const List<NavGroup> nav = [
     NavItem('결함 진행 추적', 'FLD', path: '/defect-trend', roles: ['PM', 'ENG', 'QA', 'EXEC', 'AUDITOR']),
     NavItem('균열 라벨링 작업', 'AIP', path: '/aip/labeling', roles: ['LABELER']),
     NavItem('라벨 검수 · 할당', 'AIP', path: '/aip/label-review', roles: ['QA', 'SYSADMIN']),
+    NavItem('드론 점검 · 비행계획', 'EQP·AIP', path: '/drone', roles: ['PM', 'ENG', 'QA', 'EXEC', 'ADMIN']),
   ]),
   NavGroup('G2', 'G2 진단 보고·표준', [
     NavItem('시설물', 'FAC', path: '/fac/buildings'),

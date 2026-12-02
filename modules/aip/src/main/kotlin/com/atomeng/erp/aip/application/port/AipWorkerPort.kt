@@ -25,5 +25,7 @@ interface AipWorkerPort {
         const val KB_SEARCH = "/internal/v1/kb/search"
         const val REPORT_DRAFT = "/internal/v1/report/draft"
         const val REPORT_REVIEW = "/internal/v1/report/review"
+        /** 드론 영상 프레임 추출(계약: docs/DRONE_INSPECTION_PIPELINE.md · aip 시험 자원 frame-extract.schema.json) */
+        const val FRAME_EXTRACT = "/internal/v1/video/frames"
     }
 }

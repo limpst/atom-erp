@@ -77,13 +77,13 @@ class EqpMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'eqp'"))
-                    .isEqualTo(15L)   // 14 + V0014 measurement_trace(Step 9)
+                    .isEqualTo(17L)   // 14 + V0014 measurement_trace(Step 9) + V0064 flight_plan · flight_plan_event
                 assertThat(scalar(st, "SELECT count(*) FROM eqp.equipment_type")).isEqualTo(11L)
                 assertThat(scalar(st, "SELECT count(*) FROM eqp.calibration_rule")).isEqualTo(11L)
                 assertThat(scalar(st, "SELECT pre_use_check->'anvil'->>'target' FROM eqp.calibration_rule r JOIN " +
                     "eqp.equipment_type t ON t.id = r.type_id WHERE t.code = 'NDT-RH'")).isEqualTo("80")
                 assertThat(scalar(st, "SELECT count(*) FROM core.role_permission WHERE permission LIKE 'eqp:%' " +
-                    "AND split_part(permission, ':', 2) NOT IN ('equipment','checkout','setting')") as Long).isEqualTo(31L)
+                    "AND split_part(permission, ':', 2) NOT IN ('equipment','checkout','setting')") as Long).isEqualTo(41L)   // 31 + V0064 비행계획 10
                 assertThatThrownBy {
                     st.execute("INSERT INTO eqp.calibration_rule(id, type_id, interval_months, legal_basis, " +
                         "effective_from) VALUES (gen_random_uuid(), '" + RH_TYPE + "', 6, '합성', DATE '2026-01-01')")
@@ -175,6 +175,50 @@ class EqpMigrationTest {
                         "created_by, updated_by) VALUES (gen_random_uuid(), 'EQ-DUP-0001', '%s', 'SYN-1', " +
                         "decode(repeat('cd', 32), 'hex'), '%s', '%s')").format(RH_TYPE, ACTOR, ACTOR))
                 }.satisfies(state("23505"))
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("V0064 비행계획(DB): 관할 승인 없이 제출 · 승인 금지, 승인자 = 작성자 · 조종자 금지(4-eyes CHECK), 반려 사유 필수, 이력 append-only")
+    fun flightPlanConstraints() {
+        conn().use { c ->
+            c.createStatement().use { st ->
+                val drone = equipment(st)
+                val pilot = UUID.randomUUID()
+                val other = UUID.randomUUID()
+                st.execute(("INSERT INTO eqp.drone_profile(equipment_id, registration_no, mtow_kg, updated_by) VALUES " +
+                    "('%s', 'SYN-UAV-MIG-%d', 6.5, '%s')").format(drone, serial, ACTOR))
+                val plan = UUID.randomUUID()
+                st.execute(("INSERT INTO eqp.flight_plan(id, equipment_id, project_id, site_name, planned_from, planned_to, " +
+                    "max_alt_m, area, pilot_id, created_by) VALUES ('%s', '%s', '%s', '합성 현장', '2026-12-10T01:00:00Z', " +
+                    "'2026-12-10T02:00:00Z', 60, '[[127.0,37.5],[127.01,37.5],[127.01,37.51]]', '%s', '%s')")
+                    .format(plan, drone, project, pilot, ACTOR))
+                assertThatThrownBy { st.execute("UPDATE eqp.flight_plan SET status = 'SUBMITTED' WHERE id = '$plan'") }
+                    .hasMessageContaining("ck_fp_authority_required")
+                val approval = UUID.randomUUID()
+                st.execute(("INSERT INTO eqp.flight_approval(id, equipment_id, project_id, approval_no, area, max_alt_m, " +
+                    "valid_from, valid_to, created_by) VALUES ('%s', '%s', '%s', 'SYN-DOS-MIG', " +
+                    "'[[127.0,37.5],[127.01,37.5],[127.01,37.51]]', 60, '2026-12-09T00:00:00Z', '2026-12-11T00:00:00Z', '%s')")
+                    .format(approval, drone, project, ACTOR))
+                st.execute("UPDATE eqp.flight_plan SET status = 'SUBMITTED', flight_approval_id = '$approval' WHERE id = '$plan'")
+                assertThatThrownBy {
+                    st.execute("UPDATE eqp.flight_plan SET status = 'APPROVED', decided_by = '$ACTOR' WHERE id = '$plan'")
+                }.hasMessageContaining("ck_fp_4eyes")
+                assertThatThrownBy {
+                    st.execute("UPDATE eqp.flight_plan SET status = 'APPROVED', decided_by = '$pilot' WHERE id = '$plan'")
+                }.hasMessageContaining("ck_fp_4eyes")
+                assertThatThrownBy { st.execute("UPDATE eqp.flight_plan SET status = 'REJECTED', decided_by = '$other' WHERE id = '$plan'") }
+                    .hasMessageContaining("ck_fp_reject_reason")
+                st.execute("UPDATE eqp.flight_plan SET status = 'APPROVED', decided_by = '$other' WHERE id = '$plan'")
+                assertThatThrownBy { st.execute("UPDATE eqp.flight_plan SET status = 'COMPLETED' WHERE id = '$plan'") }
+                    .hasMessageContaining("ck_fp_completed_log")
+                st.execute(("INSERT INTO eqp.flight_plan_event(plan_id, action, to_status, actor_id) VALUES ('%s', 'CREATE', " +
+                    "'DRAFT', '%s')").format(plan, ACTOR))
+                assertThatThrownBy { st.execute("UPDATE eqp.flight_plan_event SET action = 'X' WHERE plan_id = '$plan'") }
+                    .hasMessageContaining("EQP-409-010")
+                assertThatThrownBy { st.execute("DELETE FROM eqp.flight_plan_event WHERE plan_id = '$plan'") }
+                    .hasMessageContaining("append-only")
             }
         }
     }

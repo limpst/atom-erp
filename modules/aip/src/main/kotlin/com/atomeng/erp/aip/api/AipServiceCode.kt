@@ -10,6 +10,8 @@ enum class AipServiceCode(private val vramBudgetMb: Int, private val defaultPrio
     REPORT_DRAFT(300, 2, true),
     REPORT_REVIEW(300, 2, true),
     KB_SEARCH(0, 2, true),
+    /** 드론 영상 프레임 추출(ffmpeg 워커, CPU · VRAM 0) — Notion 설계 아이디어 G, V0065 */
+    FRAME_EXTRACT(0, 3, true),
     STT(1100, 1, false),
     DRONE_INSPECT(1200, 3, false),
     SITE_HAZARD(1200, 3, false);

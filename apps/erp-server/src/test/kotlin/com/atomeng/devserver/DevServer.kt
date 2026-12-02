@@ -67,6 +67,10 @@ class DevServer private constructor() {
                     e.printStackTrace()
                 }
             }
+            // ATOM_DEV_AIP_ONLINE=true: 시드 뒤에도 AIP 워커 대역(합성 응답)을 켜 둔다 — Flutter "AI 균열 검토" 화면 연습용
+            if ("true".equals(System.getenv().getOrDefault("ATOM_DEV_AIP_ONLINE", "false"), ignoreCase = true)) {
+                DevAipWorker.online = true
+            }
             println("[dev-server] READY http://127.0.0.1:$port (local-noauth, embedded PostgreSQL)")
         }
     }

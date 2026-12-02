@@ -178,6 +178,8 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
         DevSeedRound4(this, today).run(client, project)
         // 20. 합성 도면 시트 1장(FAC 도면 그림) + 그 시트를 쓰는 FLD 구역 "1F-도면" — Flutter 현장 화면의 도면 핀
         DevSeedDrawing(this).run(project)
+        // 21. 결함 계보(지난 점검 2회 · 회차별 같은 균열 연결 · 진행 그래프) — 모두 API
+        DevSeedLineage(this, today).run(project)
         log("완료 — 프로젝트 " + signed.get("projectNo").asText() + " (" + project + ")")
     }
 

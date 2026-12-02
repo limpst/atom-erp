@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/labels.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
+import '../../widgets/csv_export.dart';
 import '../../widgets/download.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
@@ -214,7 +215,17 @@ class _FcdImportsPageState extends State<FcdImportsPage> {
         '가져오기 배치': (c) => Loader<List<Json>>(
               deps: [_v],
               load: () => api.imports(),
-              builder: (c, rows, _) => DataTableView<Json>(rows: rows, onTap: (b) async {
+              builder: (c, rows, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton.icon(
+                    key: const ValueKey('fcd-imports-csv'),
+                    onPressed: rows.isEmpty ? null : () => exportCsv(c, 'fcd-imports-${todayIso()}.csv', fcdImportCsvHeader, rows.map(fcdImportCsvRow)),
+                    icon: const Icon(Icons.download),
+                    label: const Text('목록 CSV'),
+                  ),
+                ),
+                DataTableView<Json>(rows: rows, onTap: (b) async {
                 final d = await api.importBatch('${b['id']}').catchError((_) => <String, dynamic>{});
                 if (c.mounted) await showJson(c, '배치 ${b['filename']}', d);
               }, columns: [
@@ -233,6 +244,7 @@ class _FcdImportsPageState extends State<FcdImportsPage> {
                   TextButton(onPressed: () => act(c, () => api.commitImport('${b['id']}'), ok: (r) => '확정 — ${lbl(fcdBatchStatusLabel, r['status'])}', then: _bump), child: const Text('확정')),
                   TextButton(onPressed: () => act(c, () => api.discardImport('${b['id']}'), ok: (_) => '폐기', then: _bump), child: const Text('폐기')),
                 ],
+              ]),
               ]),
             ),
         '중복 확인 큐': (c) => Loader<List<Json>>(
@@ -330,3 +342,10 @@ class FcdCardsPage extends StatelessWidget {
         ),
       ]);
 }
+
+/// 가져오기 배치 목록 CSV(erp-web FcdImportsPage 내보내기와 같은 칸)
+const fcdImportCsvHeader = ['id', '파일', '채널', '상태', '형식', '인코딩', '행', '오류', '프로파일', '업로드'];
+List<Object?> fcdImportCsvRow(Json b) => [
+      b['id'], b['filename'], b['channel'], lbl(fcdBatchStatusLabel, b['status']), b['file_kind'], b['detected_encoding'],
+      b['rows_total'], b['rows_error'], b['profile_code'], b['uploaded_at'],
+    ];

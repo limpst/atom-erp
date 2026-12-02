@@ -48,6 +48,9 @@ dependencies:
   image_picker: ^1.2.4
   # FLD 오프라인 사진 · 도면 원본을 앱 폴더에 보관(Android). web 은 IndexedDB(package:web) — 2026-12-03
   path_provider: ^2.1.6
+  # Android OIDC — AppAuth(Custom Tab · PKCE) · 토큰 안전 저장 — 2026-12-03
+  flutter_appauth: ^13.0.0
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

@@ -27,6 +27,9 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // OIDC custom scheme redirect(flutter_appauth): com.atomeng.erp:/oauth2redirect — lib/auth/oidc_native.dart ·
+        // deploy/keycloak/atom-internal-realm.json(field-app redirectUris)과 같은 값. 소문자만.
+        manifestPlaceholders["appAuthRedirectScheme"] = "com.atomeng.erp"
     }
 
     buildTypes {

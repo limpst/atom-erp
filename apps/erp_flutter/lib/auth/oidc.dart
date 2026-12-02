@@ -21,11 +21,19 @@ class OidcTokens {
         refreshToken: j['refresh_token'] as String?,
         expiresAt: j['expires_at'] == null ? null : DateTime.tryParse('${j['expires_at']}'),
       );
+
+  /// 토큰 끝점 응답(access_token · expires_in …) → 만료 시각을 [now] 기준으로 계산. refresh 응답에 refresh_token 이 없으면 이전 값.
+  factory OidcTokens.fromTokenResponse(Map<String, dynamic> j, DateTime now, {String? previousRefreshToken}) => OidcTokens(
+        accessToken: j['access_token'] as String,
+        idToken: j['id_token'] as String?,
+        refreshToken: (j['refresh_token'] as String?) ?? previousRefreshToken,
+        expiresAt: now.add(Duration(seconds: (j['expires_in'] as num?)?.toInt() ?? 300)),
+      );
 }
 
 /// Keycloak OIDC Authorization Code + PKCE(공개 클라이언트, 비밀값 없음) — erp-web oidc-client-ts 설정과 같은 값.
-/// web: 리다이렉트 흐름(redirect_uri = <origin>/auth/callback), 토큰은 sessionStorage.
-/// Android: 이 단계에서는 지원하지 않는다(dev 헤더 모드만) — README 참조.
+/// web: 리다이렉트 흐름(redirect_uri = `<origin>/auth/callback`), 토큰은 sessionStorage.
+/// Android 는 [NativeOidcClient](oidc_native.dart — custom scheme redirect · 안전 저장 · refresh)를 쓴다.
 class OidcClient {
   OidcClient({this.authority = kOidcAuthority, this.clientId = kOidcClientId, http.Client? httpClient})
       : _http = httpClient ?? http.Client();
@@ -103,7 +111,7 @@ class OidcClient {
     platform.redirect(Uri.parse('$authority/protocol/openid-connect/logout').replace(queryParameters: {
       'client_id': clientId,
       'post_logout_redirect_uri': '$_origin/',
-      if (idToken != null) 'id_token_hint': idToken,
+      'id_token_hint': ?idToken,
     }).toString());
   }
 }

@@ -42,3 +42,12 @@ ERP 포털은 이 `cid` 하나로 고객사 데이터(RLS)를 나눕니다. 따�
 - 클라이언트 비밀값은 `${…}` 자리표시자 — import 할 때 실제 값으로 치환(저장소에 커밋 금지).
 - `redirectUris` 의 `http://localhost:*` 는 개발용입니다. 운영 realm 에서는 지웁니다(보안 검토 CMN-06 후속).
 - ERP 를 `prod`/`production` 프로필로 띄우면 `atom.security.enabled=false`(헤더 인증)와 임시 폴더 증거 저장소는 **기동 거부**됩니다(CMN-04 · CMN-07).
+
+## 4. Android 앱 OIDC redirect (2026-12-03 추가)
+
+- Flutter 앱(`apps/erp_flutter`) Android 판은 공개 PKCE 클라이언트 **`field-app`** 으로 로그인한다(scope `openid profile offline_access`).
+- redirect URI **`com.atomeng.erp:/oauth2redirect`** 를 `field-app` 의 `redirectUris` 에 **추가만** 했다. 기존 `kr.atom.field:/oauth2redirect` 는 그대로 둔다.
+- 앱 쪽 같은 값: `android/app/build.gradle.kts` 의 `appAuthRedirectScheme = com.atomeng.erp`, `lib/auth/oidc_native.dart` 의 `kOidcNativeRedirect`.
+- 토큰은 기기의 `flutter_secure_storage`(Android Keystore 암호화)에 둔다. 만료 30초 전에 refresh token 으로 갱신한다. 로그아웃은 기기 토큰 삭제 + `/protocol/openid-connect/logout`(refresh token).
+- `field-app` 은 `atom.idempotency.required-clients` 에 있어 POST 에 Idempotency-Key 가 필수다. Flutter `ApiClient` 는 모든 POST 에 키를 붙인다.
+- **운영 Keycloak 반영은 사람 결정이다.** 이 저장소 export 만 바꿨다. 운영 realm 에 넣을 때 관리 콘솔 › Clients › field-app › Valid redirect URIs 에 같은 값을 더한다.

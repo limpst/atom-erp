@@ -2,7 +2,9 @@
     <!-- ERP API 호출(release 빌드에도 필요) -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- dev 서버 http://10.0.2.2:8081 (평문 HTTP). 운영은 https 주소를 dart-define ERP_API_BASE 로 준다 -->
+    <!-- allowBackup=false: OIDC 토큰(flutter_secure_storage, Keystore 암호화)이 다른 기기로 백업 · 복원되지 않게 -->
     <application
+        android:allowBackup="false"
         android:usesCleartextTraffic="true"
         android:label="에이톰 ERP"
         android:name="${applicationName}"

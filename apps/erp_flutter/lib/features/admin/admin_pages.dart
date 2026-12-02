@@ -216,6 +216,7 @@ class _LaborRatesPageState extends State<LaborRatesPage> {
               width: 220,
               child: DropdownButtonFormField<String>(
                 initialValue: _kind,
+                isExpanded: true, // 글자 200 % 에서 넘치지 않게(WCAG 1.4.4)
                 decoration: const InputDecoration(labelText: '요율 종류', isDense: true),
                 items: [for (final e in rateKindLabel.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
                 onChanged: (v) => setState(() => _kind = v ?? _kind),

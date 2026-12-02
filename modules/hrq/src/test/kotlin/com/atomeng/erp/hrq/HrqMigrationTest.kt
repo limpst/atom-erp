@@ -22,7 +22,7 @@ class HrqMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'hrq'") as Long)
-                    .isEqualTo(15L)
+                    .isEqualTo(18L)   // Step1 15 + V0069 표준사업장 지표 3(disability_profile · wage_month · standard_workplace_rule)
                 assertThat(scalar(st, "SELECT count(*) FROM hrq.registration_rule WHERE legal_reference NOT LIKE '%⚠️ 예시%'"))
                     .isEqualTo(0L)
                 assertThat(

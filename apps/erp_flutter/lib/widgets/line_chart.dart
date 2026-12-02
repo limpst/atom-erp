@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'a11y.dart';
+
 class Series {
   const Series(this.label, this.values, this.color);
   final String label;
@@ -9,7 +11,29 @@ class Series {
   final Color color;
 }
 
+/// 계열마다 다른 점 모양 — 색을 못 구분해도 계열을 구분한다(WCAG 1.4.1)
+enum Marker { circle, square, triangle, diamond, cross }
+
+Marker markerOf(int i) => Marker.values[i % Marker.values.length];
+
+/// 화면 낭독기용 차트 요약(1.1.1): 제목 · 가로 축 범위 · 계열별 값 개수 · 처음 · 마지막 · 최소 · 최대
+String chartSummary(String yTitle, List<String> xs, List<Series> series) {
+  String f(num v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(3).replaceAll(RegExp(r'0+$'), '');
+  final b = StringBuffer('꺾은선 차트${yTitle.isEmpty ? '' : ' — $yTitle'}.');
+  if (xs.isNotEmpty) b.write(' 가로 축 ${xs.first} ~ ${xs.last} (${xs.length}개).');
+  for (final s in series) {
+    final v = s.values.whereType<num>().toList();
+    if (v.isEmpty) {
+      b.write(' ${s.label}: 값 없음.');
+      continue;
+    }
+    b.write(' ${s.label}: ${v.length}개, 처음 ${f(v.first)}, 마지막 ${f(v.last)}, 최소 ${f(v.reduce(math.min))}, 최대 ${f(v.reduce(math.max))}.');
+  }
+  return b.toString();
+}
+
 /// 작은 꺾은선 차트(EVM 추이 · 등록요건 예측). x 축 = 라벨 순서, y 축 = 값.
+/// 접근성: 선 색은 배경 대비 3:1 이상으로 자동 보정(1.4.11), 계열마다 점 모양이 다르고(1.4.1), 요약 문장을 Semantics 로 준다(1.1.1).
 class LineChart extends StatelessWidget {
   const LineChart({super.key, required this.xLabels, required this.series, this.height = 220, this.yTitle = ''});
   final List<String> xLabels;
@@ -18,18 +42,80 @@ class LineChart extends StatelessWidget {
   final String yTitle;
 
   @override
-  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Wrap(spacing: 12, children: [
-          if (yTitle.isNotEmpty) Text(yTitle, style: Theme.of(context).textTheme.labelMedium),
-          for (final s in series)
-            Row(mainAxisSize: MainAxisSize.min, children: [Container(width: 12, height: 3, color: s.color), const SizedBox(width: 4), Text(s.label)]),
-        ]),
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final bg = theme.cardTheme.color ?? theme.colorScheme.surfaceContainerLow;
+    final shown = [for (final s in series) Series(s.label, s.values, ensureContrast(s.color, bg))];
+    return Semantics(
+      container: true,
+      label: chartSummary(yTitle, xLabels, series),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        ExcludeSemantics(
+          child: Wrap(spacing: 12, children: [
+            if (yTitle.isNotEmpty) Text(yTitle, style: theme.textTheme.labelMedium),
+            for (var i = 0; i < shown.length; i++)
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                SizedBox(width: 20, height: 12, child: CustomPaint(painter: _LegendPainter(shown[i].color, markerOf(i)))),
+                const SizedBox(width: 4),
+                Text(shown[i].label),
+              ]),
+          ]),
+        ),
         SizedBox(
           height: height,
           width: double.infinity,
-          child: CustomPaint(painter: _Painter(xLabels, series, Theme.of(context).colorScheme, Theme.of(context).textTheme.bodySmall!)),
+          child: CustomPaint(painter: _Painter(xLabels, shown, theme.colorScheme, theme.textTheme.bodySmall!)),
         ),
-      ]);
+      ]),
+    );
+  }
+}
+
+void _drawMarker(Canvas canvas, Offset o, Marker m, Color color, [double r = 3.5]) {
+  final p = Paint()..color = color;
+  switch (m) {
+    case Marker.circle:
+      canvas.drawCircle(o, r, p);
+    case Marker.square:
+      canvas.drawRect(Rect.fromCenter(center: o, width: r * 2, height: r * 2), p);
+    case Marker.triangle:
+      canvas.drawPath(Path()
+        ..moveTo(o.dx, o.dy - r * 1.2)
+        ..lineTo(o.dx + r * 1.2, o.dy + r)
+        ..lineTo(o.dx - r * 1.2, o.dy + r)
+        ..close(), p);
+    case Marker.diamond:
+      canvas.drawPath(Path()
+        ..moveTo(o.dx, o.dy - r * 1.3)
+        ..lineTo(o.dx + r * 1.3, o.dy)
+        ..lineTo(o.dx, o.dy + r * 1.3)
+        ..lineTo(o.dx - r * 1.3, o.dy)
+        ..close(), p);
+    case Marker.cross:
+      final s = Paint()
+        ..color = color
+        ..strokeWidth = 2;
+      canvas.drawLine(o + Offset(-r, -r), o + Offset(r, r), s);
+      canvas.drawLine(o + Offset(-r, r), o + Offset(r, -r), s);
+  }
+}
+
+class _LegendPainter extends CustomPainter {
+  _LegendPainter(this.color, this.marker);
+  final Color color;
+  final Marker marker;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height / 2;
+    canvas.drawLine(Offset(0, y), Offset(size.width, y), Paint()
+      ..color = color
+      ..strokeWidth = 2);
+    _drawMarker(canvas, Offset(size.width / 2, y), marker, color, 4);
+  }
+
+  @override
+  bool shouldRepaint(covariant _LegendPainter old) => old.color != color || old.marker != marker;
 }
 
 class _Painter extends CustomPainter {
@@ -65,7 +151,8 @@ class _Painter extends CustomPainter {
       final tp = TextPainter(text: TextSpan(text: xs[i], style: style), textDirection: TextDirection.ltr)..layout();
       tp.paint(canvas, Offset(px(i) - tp.width / 2, top + h + 4));
     }
-    for (final s in series) {
+    for (var si = 0; si < series.length; si++) {
+      final s = series[si];
       final p = Paint()
         ..color = s.color
         ..strokeWidth = 2
@@ -78,7 +165,7 @@ class _Painter extends CustomPainter {
         final o = Offset(px(i), py(v.toDouble()));
         started ? path.lineTo(o.dx, o.dy) : path.moveTo(o.dx, o.dy);
         started = true;
-        canvas.drawCircle(o, 2.5, Paint()..color = s.color);
+        _drawMarker(canvas, o, markerOf(si), s.color);
       }
       canvas.drawPath(path, p);
     }

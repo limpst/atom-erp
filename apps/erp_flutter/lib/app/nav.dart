@@ -33,6 +33,8 @@ const List<NavGroup> nav = [
     NavItem('AI Job · 모델 · 제안', 'AIP', path: '/aip', roles: ['EXEC', 'PM', 'ENG', 'QA', 'SYSADMIN', 'AUDITOR']),
     NavItem('AI 균열 검토', 'AIP', path: '/aip/crack-review', roles: ['PM', 'ENG']),
     NavItem('결함 진행 추적', 'FLD', path: '/defect-trend', roles: ['PM', 'ENG', 'QA', 'EXEC', 'AUDITOR']),
+    NavItem('균열 라벨링 작업', 'AIP', path: '/aip/labeling', roles: ['LABELER']),
+    NavItem('라벨 검수 · 할당', 'AIP', path: '/aip/label-review', roles: ['QA', 'SYSADMIN']),
   ]),
   NavGroup('G2', 'G2 진단 보고·표준', [
     NavItem('시설물', 'FAC', path: '/fac/buildings'),
@@ -59,6 +61,7 @@ const List<NavGroup> nav = [
     NavItem('인력 · 자격', 'HRQ', path: '/hrq/people', roles: ['EXEC', 'PM', 'QA', 'ADMIN', 'SYSADMIN', 'AUDITOR', 'ENG']),
     NavItem('등록요건 · 예측', 'HRQ', path: '/hrq/compliance', roles: ['EXEC', 'SALES', 'PM', 'QA', 'ADMIN', 'SYSADMIN']),
     NavItem('HRQ 월 마감', 'HRQ', path: '/hrq/month-close', roles: ['EXEC', 'PM', 'ADMIN', 'SYSADMIN']),
+    NavItem('표준사업장 고용 지표', 'HRQ', path: '/hrq/standard-workplace', roles: ['EXEC', 'ADMIN', 'AUDITOR']),
     NavItem('장비 · 교정', 'EQP', path: '/eqp/equipment'),
     NavItem('장비 예약 · 반출', 'EQP', path: '/eqp/reservations', roles: ['PM', 'ENG', 'ADMIN', 'EXEC']),
   ]),

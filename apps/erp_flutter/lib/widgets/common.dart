@@ -58,19 +58,22 @@ extension Ctx on BuildContext {
 
 enum Tone { ok, warn, danger, info, none }
 
-Color toneColor(BuildContext c, Tone t) {
-  final s = Theme.of(c).colorScheme;
+/// 상태 색. 밝은 · 어두운 테마 각각 배지 배경(12 % 같은 색) 위 글자 대비 4.5:1 이상(WCAG 1.4.3, 시험 a11y_wcag_test).
+Color toneColor(BuildContext c, Tone t) => toneColorOf(Theme.of(c).colorScheme, t);
+
+Color toneColorOf(ColorScheme s, Tone t) {
+  final dark = s.brightness == Brightness.dark;
   switch (t) {
     case Tone.ok:
-      return const Color(0xFF2E7D32);
+      return dark ? const Color(0xFF81C784) : const Color(0xFF1B5E20);
     case Tone.warn:
-      return const Color(0xFFB26A00);
+      return dark ? const Color(0xFFFFB74D) : const Color(0xFF8A4B00);
     case Tone.danger:
       return s.error;
     case Tone.info:
       return s.primary;
     case Tone.none:
-      return s.outline;
+      return s.onSurfaceVariant; // outline 은 그래픽용(3:1)이라 글자에는 모자람
   }
 }
 
@@ -120,7 +123,7 @@ class Section extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleMedium)), // 머리글(1.3.1 · 2.4.6)
               ...actions,
             ]),
             const SizedBox(height: 8),
@@ -140,7 +143,7 @@ class PageScaffold extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         children: [
           Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 12, runSpacing: 8, children: [
-            Text(title, style: Theme.of(context).textTheme.headlineSmall),
+            Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.headlineSmall)), // 화면 제목(1.3.1 · 2.4.6)
             ...actions,
           ]),
           const SizedBox(height: 12),
@@ -219,7 +222,7 @@ class KvList extends StatelessWidget {
   Widget build(BuildContext context) => Wrap(spacing: 24, runSpacing: 6, children: [
         for (final e in items.entries)
           Row(mainAxisSize: MainAxisSize.min, children: [
-            Text('${e.key}: ', style: Theme.of(context).textTheme.labelMedium),
+            Flexible(child: Text('${e.key}: ', style: Theme.of(context).textTheme.labelMedium)), // 320px · 글자 200 % 에서 넘침 방지(1.4.10)
             Flexible(child: SelectableText(e.value == null ? '—' : '${e.value}')),
           ]),
       ]);
@@ -230,6 +233,7 @@ class KvList extends StatelessWidget {
 /// 서버 호출 + 결과 알림(SnackBar). 성공하면 [then] 실행.
 Future<T?> act<T>(BuildContext context, Future<T> Function() fn, {String Function(T r)? ok, VoidCallback? then}) async {
   final m = ScaffoldMessenger.maybeOf(context);
+  final scheme = Theme.of(context).colorScheme;
   try {
     final r = await fn();
     m?.showSnackBar(SnackBar(content: Text(ok == null ? '완료' : ok(r))));
@@ -237,8 +241,8 @@ Future<T?> act<T>(BuildContext context, Future<T> Function() fn, {String Functio
     return r;
   } catch (e) {
     m?.showSnackBar(SnackBar(
-      backgroundColor: Colors.red.shade700,
-      content: Text(e is ProblemError ? (e.code == null ? e.detail : '${e.code} — ${e.detail}') : '$e'),
+      backgroundColor: scheme.error, // 글자 onError — 대비 4.5:1(1.4.3)
+      content: Text(e is ProblemError ? (e.code == null ? e.detail : '${e.code} — ${e.detail}') : '$e', style: TextStyle(color: scheme.onError)),
       duration: const Duration(seconds: 6),
     ));
     return null;
@@ -367,7 +371,8 @@ class _FormDialogState extends State<_FormDialog> {
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               if (widget.note != null) Text(widget.note!, style: Theme.of(context).textTheme.bodySmall),
               for (final f in widget.fields) Padding(padding: const EdgeInsets.only(bottom: 8), child: _field(f)),
-              if (_err != null) Text(_err!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              // 입력 오류는 글자로 알리고(3.3.1) 화면 낭독기가 바로 읽는다(4.1.3)
+              if (_err != null) Semantics(liveRegion: true, child: Text(_err!, style: TextStyle(color: Theme.of(context).colorScheme.error))),
             ]),
           ),
         ),

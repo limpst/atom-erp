@@ -1,6 +1,6 @@
 package com.atomeng.erp.rpt.domain.hwpx
 
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import com.fasterxml.jackson.databind.JsonNode
 import java.util.TreeSet
 import org.w3c.dom.Element

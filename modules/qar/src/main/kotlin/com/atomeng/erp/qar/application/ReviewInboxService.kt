@@ -16,7 +16,7 @@ class ReviewInboxService(private val jdbc: JdbcTemplate, private val access: Qar
 
     fun myAssignments(): List<Map<String, Any?>> {
         val me: UUID = AtomAuthentication.currentPrincipal().map { it.employeeId }.orElse(null) ?: return listOf()
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (r in jdbc.queryForList("""
                 SELECT a.id AS "assignmentId", a.step_code AS "stepCode", a.due_at AS "dueAt", a.created_at AS "assignedAt",
                        r.id AS "reviewId", r.report_id AS "reportId", r.project_id AS "projectId",

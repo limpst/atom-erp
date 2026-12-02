@@ -6,7 +6,7 @@ import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.erp.ptl.api.PtlEvents
 import com.atomeng.erp.ptl.domain.ServiceRequestKind
-import com.atomeng.erp.ptl.domain.jblank
+import com.atomeng.common.core.text.isBlankJava
 import java.sql.Timestamp
 import java.time.Clock
 import java.time.Duration
@@ -46,7 +46,7 @@ class ServiceRequestService(
         } catch (e: NullPointerException) {
             throw DomainException(PtlErrors.INVALID, "알 수 없는 요청 종류: " + cmd.kind)
         }
-        if (kind.requiresReason() && (cmd.reasonCode == null || cmd.reasonCode.jblank())) {
+        if (kind.requiresReason() && (cmd.reasonCode == null || cmd.reasonCode.isBlankJava())) {
             throw DomainException(PtlErrors.INVALID, "긴급점검 요청은 사유 코드(reasonCode)가 필요합니다")
         }
         if (cmd.facilityId != null) {
@@ -56,7 +56,7 @@ class ServiceRequestService(
         val now = clock.instant()
         val slaDue = if (kind == ServiceRequestKind.EMERGENCY)
             now.plus(Duration.ofHours(ServiceRequestKind.EMERGENCY_SLA_HOURS)) else null
-        val serviceType = if (cmd.serviceType == null || cmd.serviceType.jblank())
+        val serviceType = if (cmd.serviceType == null || cmd.serviceType.isBlankJava())
             kind.defaultServiceType() else cmd.serviceType
         val saved = rls.asCustomer(c.customerId) {
             jdbc.update("""
@@ -68,7 +68,7 @@ class ServiceRequestService(
                 if (slaDue == null) null else Timestamp.from(slaDue), c.actorId, Timestamp.from(now))
             find(id)
         }
-        val tag = kind.name + (if (cmd.reasonCode == null || cmd.reasonCode.jblank()) "" else "/" + cmd.reasonCode)
+        val tag = kind.name + (if (cmd.reasonCode == null || cmd.reasonCode.isBlankJava()) "" else "/" + cmd.reasonCode)
         outbox.publish(PtlEvents.ServiceRequestSubmitted(id, c.customerId, cmd.facilityId, serviceType,
             "[" + tag + "] " + cmd.description))
         audit.append("PTL", AuditLog.Action.CREATE, "ServiceRequest", id, null,
@@ -98,7 +98,7 @@ class ServiceRequestService(
     private companion object {
         fun view(raw: Map<String, Any?>): Map<String, Any?> {
             val r = PtlRows.normalize(raw)
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = r["id"]
             m["kind"] = r["kind"]
             m["facilityId"] = r["facility_id"]
@@ -111,6 +111,6 @@ class ServiceRequestService(
             return m
         }
 
-        fun blankToNull(s: String?): String? = if (s == null || s.jblank()) null else s
+        fun blankToNull(s: String?): String? = if (s == null || s.isBlankJava()) null else s
     }
 }

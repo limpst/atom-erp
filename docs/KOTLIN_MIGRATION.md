@@ -45,14 +45,15 @@
    - `@ConditionalOnProperty(name = "x")` 처럼 배열 인자는 `name = ["x"]`.
    - `"${...}"` 플레이스홀더는 Kotlin 문자열에서 `"\${...}"` 로 이스케이프.
 6. 경고 = 오류 (`allWarningsAsErrors`, javac `-Werror` 와 같음). 경고를 끄려면 그 줄에만 `@Suppress("…")` 를 붙이고 이유를 주석으로.
-7. 시험: JUnit 5 그대로. 메서드 이름 · `@DisplayName` · `@ParameterizedTest` 소스를 그대로 옮긴다. Mockito 는 그대로(`org.mockito.kotlin` 추가 금지 — 의존 늘리지 않음). `any()` 가 null 을 돌려 Kotlin non-null 인자에서 NPE 가 나면 작은 helper(`fun <T> anyK(): T = Mockito.any<T>() as T` 류)를 시험 파일 안에 둔다.
+7. 시험: JUnit 5 그대로. 메서드 이름 · `@DisplayName` · `@ParameterizedTest` 소스를 그대로 옮긴다. Mockito 는 그대로(`org.mockito.kotlin` 추가 금지 — 의존 늘리지 않음). `any()` 가 null 을 돌려 Kotlin non-null 인자에서 NPE 가 나면 common-testing 의 `com.atomeng.common.testing` 도우미(`anyK` · `eqK` · `captureK`, `MockitoKotlin.kt`)를 쓴다. 시험 파일 안에 새로 만들지 않는다(2026-12-03 통합).
 8. 금지: SQL 마이그레이션(`db/`) · `migration-baseline.txt` · 골든 파일 수정. 시험 삭제 · `@Disabled` 추가. 새 기능 추가.
 9. record 의 compact constructor 가 값을 고치면 `@JvmRecord` 로 옮길 수 없다. 그때는 일반 class + `@get:JvmName` 접근자로 이름을 같게 둔다(Properties 류).
 10. 모듈 사이 API 는 Java 판에서 null 이 올 수 있던 인자 · 필드를 nullable 로 둔다. 예: `ProjectScopeResolver.isMember(UUID?, UUID?, LocalDate?)` — null 이면 Java 판처럼 SQL 행 없음 → false. 소비하는 쪽은 Java 판이 바로 역참조하던 곳만 `!!`.
-11. Java `String.trim()` · `strip()` · `isBlank()` 는 Kotlin 기본 함수와 결과가 다르다(NBSP 등). 모듈마다 `JavaText.kt` 도우미를 쓴다.
+11. Java `String.trim()` · `strip()` · `isBlank()` 는 Kotlin 기본 함수와 결과가 다르다(NBSP 등). 공통 도우미 `com.atomeng.common.core.text`(`isBlankJava` · `trimJava` · `stripJava` · `stripLeadingJava` · `splitJava`, common-core `JavaText.kt`)를 쓴다. 모듈 안에 새로 만들지 않는다(2026-12-03 통합).
 12. KDoc 안의 `/**` (예: 경로 `/api/v1/x/**`)는 중첩 주석으로 읽혀 컴파일 오류가 난다.
 13. `@JvmRecord data class` 의 `toString` 은 `X(a=…)` 이다(Java record 는 `X[a=…]`). 문자열에 기대는 곳은 직접 맞춘다.
 14. 빌드는 `~/atom-erp-kt/kgradle.sh <인자>` 로만 돌린다(동시 2개 · 5G 상한). `./gradlew` 직접 호출 금지.
+15. 모듈 사이 api(`*/api/**`)의 nullability 는 `docs/NULLABILITY_CONTRACT.md` 표가 계약이다. 바꾸면 `ApiNullabilityContractTest` 가 깨진다. 의도한 변경이면 `tools/gen_nullability_contract.sh` 로 표를 다시 만들어 같은 commit 에 넣는다(2026-12-03).
 
 ## 근거 — 확인 방법
 - 모듈 시험: `~/atom-erp-kt/kgradle.sh :modules:<m>:test` → 전환 전 수와 같은지 `build/test-results` 로 센다.

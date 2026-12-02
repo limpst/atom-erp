@@ -46,11 +46,11 @@ class QarRuleSetService(private val qar: QarJdbc) {
     }
 
     private fun load(id: UUID?, version: String?): RuleSet {
-        val defs = ArrayList<RuleDef>()
+        val defs = mutableListOf<RuleDef>()
         for (d in qar.jdbc().queryForList("""
                 SELECT rule_id, default_severity, params::text AS params, enabled, applies_to
                   FROM qar.autocheck_rule_def WHERE rule_set_id = ? ORDER BY rule_id""".trimIndent(), id)) {
-            defs.add(RuleDef(QarJdbc.str(d, "rule_id")!!, Severity.valueOf(QarJdbc.str(d, "default_severity")!!),
+            defs.add(RuleDef(QarJdbc.str(d, "rule_id")!!, QarJdbc.enumOf<Severity>(d, "default_severity"),
                 RuleParams.of(QarJdbc.tree(d["params"])), d["enabled"] == true, strings(d["applies_to"])))
         }
         return RuleSet(id, version, defs.toList())
@@ -83,11 +83,11 @@ class QarRuleSetService(private val qar: QarJdbc) {
     fun versionsFor(round: Map<String, Any?>, reportType: String?, asOf: LocalDate): Map<String, String?> {
         val fixed = QarJdbc.map(round["rule_versions"])
         if (fixed != null) {
-            val m = LinkedHashMap<String, String?>()
+            val m = mutableMapOf<String, String?>()
             fixed.forEach { (k, v) -> m[k] = v.toString() }
             return m
         }
-        val m = LinkedHashMap<String, String?>()
+        val m = mutableMapOf<String, String?>()
         m["AUTOCHECK"] = ruleSetAsOf(asOf).version
         m["CHECKLIST"] = templateAsOf(reportType, asOf).label()
         return m
@@ -95,7 +95,7 @@ class QarRuleSetService(private val qar: QarJdbc) {
 
     private companion object {
         fun strings(pgArray: Any?): List<String> {
-            val out = ArrayList<String>()
+            val out = mutableListOf<String>()
             if (pgArray is java.sql.Array) {
                 try {
                     for (o in pgArray.array as Array<*>) {

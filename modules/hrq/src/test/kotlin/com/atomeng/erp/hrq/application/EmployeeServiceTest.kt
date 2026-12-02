@@ -3,6 +3,9 @@ package com.atomeng.erp.hrq.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.events.OutboxPublisher
+import com.atomeng.common.testing.anyK
+import com.atomeng.common.testing.captureK
+import com.atomeng.common.testing.eqK
 import com.atomeng.erp.core.api.EmployeeDirectoryApi
 import com.atomeng.erp.hrq.adapter.out.persistence.HrqJdbc
 import com.atomeng.erp.hrq.adapter.out.persistence.HrqJdbc.EmployeeRow
@@ -13,7 +16,6 @@ import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
 import org.mockito.ArgumentCaptor
-import org.mockito.ArgumentMatchers
 import org.mockito.Mockito.inOrder
 import org.mockito.Mockito.mock
 import org.mockito.Mockito.`when`
@@ -53,24 +55,5 @@ class EmployeeServiceTest {
         )
         order.verify(jdbc).insertGrade(id, "INTER", hired, null, admin)
         assertThat(rec.value).isEqualTo(EmployeeDirectoryApi.EmployeeRecord(id, "G-1", "합성기술자", hired))
-    }
-
-    private companion object {
-        // Mockito 매처는 null 을 돌려준다 — Kotlin non-null 인자 자리에서 NPE 가 나지 않게 매처만 등록하고
-        // 자리값(placeholder, 비교에 쓰이지 않음)을 돌려준다
-        fun <T> anyK(type: Class<T>, placeholder: T): T {
-            ArgumentMatchers.any(type)
-            return placeholder
-        }
-
-        fun <T> eqK(value: T): T {
-            ArgumentMatchers.eq(value)
-            return value
-        }
-
-        fun <T> captureK(captor: ArgumentCaptor<T>, placeholder: T): T {
-            captor.capture()
-            return placeholder
-        }
     }
 }

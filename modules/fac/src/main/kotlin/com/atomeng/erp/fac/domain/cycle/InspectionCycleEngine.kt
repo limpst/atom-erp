@@ -5,7 +5,6 @@ import com.atomeng.erp.fac.domain.model.FacTypes.InspectionType
 import com.atomeng.erp.fac.domain.model.FacTypes.SitbeopClass
 import java.time.LocalDate
 import java.util.Comparator
-import java.util.LinkedHashMap
 import java.util.Optional
 import java.util.UUID
 
@@ -67,7 +66,7 @@ class InspectionCycleEngine(private val rules: RuleSource) {
     )
 
     fun compute(b: BuildingSnapshot, today: LocalDate): List<DueCalculation> {
-        val out = ArrayList<DueCalculation>()
+        val out = mutableListOf<DueCalculation>()
         for (type in listOf(InspectionType.REGULAR, InspectionType.DETAILED, InspectionType.PRECISION_DIAG,
             InspectionType.BMA_CHECK)) {
             val law: String
@@ -128,7 +127,7 @@ class InspectionCycleEngine(private val rules: RuleSource) {
         } else {
             return Optional.empty() // 기준일 없음 → 수기 확인 필요(도래 미생성)
         }
-        val trace = LinkedHashMap<String, Any?>()
+        val trace = mutableMapOf<String, Any?>()
         trace["lawCode"] = law
         trace["facilityClass"] = cls
         trace["grade"] = b.latestGrade?.name

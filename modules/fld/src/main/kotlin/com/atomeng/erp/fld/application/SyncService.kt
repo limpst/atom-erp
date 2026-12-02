@@ -17,9 +17,9 @@ import com.atomeng.erp.fld.domain.DefectState
 import com.atomeng.erp.fld.domain.DefectTypes
 import com.atomeng.erp.fld.domain.Hlc
 import com.atomeng.erp.fld.domain.StoredEvent
-import com.atomeng.erp.fld.isBlankJava
-import com.atomeng.erp.fld.splitJava
-import com.atomeng.erp.fld.trimJava
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.splitJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import java.math.BigDecimal
@@ -100,12 +100,12 @@ class SyncService(
         val since: Long,
         val now: Instant,
     ) {
-        val states = LinkedHashMap<UUID, DefectState>()
-        val before = LinkedHashMap<UUID, Array<String?>>()   // [status, locationNodeId]
-        val results = LinkedHashMap<UUID, Map<String, Any?>>()   // opId → 첫 판정(배치 안 중복 판정용)
-        val ordered = ArrayList<Map<String, Any?>>()          // 요청 순서 그대로의 응답
-        val opRows = ArrayList<Array<Any?>>()
-        val touched = LinkedHashSet<UUID>()
+        val states = mutableMapOf<UUID, DefectState>()
+        val before = mutableMapOf<UUID, Array<String?>>()   // [status, locationNodeId]
+        val results = mutableMapOf<UUID, Map<String, Any?>>()   // opId → 첫 판정(배치 안 중복 판정용)
+        val ordered = mutableListOf<Map<String, Any?>>()          // 요청 순서 그대로의 응답
+        val opRows = mutableListOf<Array<Any?>>()
+        val touched = mutableSetOf<UUID>()
         var fromSeq = Long.MAX_VALUE
         var toSeq = -1L
         var accepted = 0
@@ -169,7 +169,7 @@ class SyncService(
         )
         insertOpRows(b, batchId)
         flush(b)
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["batchId"] = batchId
         out["results"] = b.ordered
         out["serverTime"] = OffsetDateTime.ofInstant(now, SEOUL)
@@ -180,7 +180,7 @@ class SyncService(
             """.trimIndent(),
             Boolean::class.javaObjectType, round.id, req.clientLastPulledSeq, req.deviceId,
         )
-        val warnings = ArrayList<String>()
+        val warnings = mutableListOf<String>()
         if (Math.abs(maxDrift) > props.sync().clockDriftWarn().toMillis()) {
             warnings.add("CLOCK_DRIFT")   // A8-5 · TC-FLD-015 — 증거 모드는 서버 · TSA 시각만 법적 기준
         }
@@ -335,7 +335,7 @@ class SyncService(
         if (afterLock) {
             server.put("lockOverrideReason", op.lockOverrideReason!!.trimJava())
         }
-        val extra = LinkedHashMap<String, Any?>()
+        val extra = mutableMapOf<String, Any?>()
         var after: () -> Unit = { }
         when (type) {
             "DefectCreated" -> {
@@ -760,7 +760,7 @@ class SyncService(
                 deviceId, roundId, last, Timestamp.from(now),
             )
         }
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["roundId"] = roundId
         out["events"] = events.map { eventView(it) }
         out["lastSeq"] = last
@@ -790,7 +790,7 @@ class SyncService(
 
     fun conflictView(id: UUID?): MutableMap<String, Any?> {
         val c = fld.one("충돌", "SELECT * FROM fld.sync_conflict WHERE id = ?", id)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = c["id"]
         m["roundId"] = c["round_id"]
         m["zoneId"] = c["zone_id"]
@@ -954,7 +954,7 @@ class SyncService(
         }
 
         private fun result(op: PushOp, status: String, seq: Long?): MutableMap<String, Any?> {
-            val r = LinkedHashMap<String, Any?>()
+            val r = mutableMapOf<String, Any?>()
             r["opId"] = op.opId
             r["defectId"] = op.defectId
             r["status"] = status
@@ -984,7 +984,7 @@ class SyncService(
             if (!setOf("Point", "LineString", "Polygon").contains(t) || !coords.isArray || coords.isEmpty) {
                 throw Reject("INVALID_GEOMETRY", "geomNorm 은 {type: Point|LineString|Polygon, coords: [[u,v]...]}")
             }
-            val pts = ArrayList<JsonNode>()
+            val pts = mutableListOf<JsonNode>()
             if ("Point" == t && coords.size() == 2 && coords.get(0).isNumber) {
                 pts.add(coords)
             } else {
@@ -1028,7 +1028,7 @@ class SyncService(
 
         @JvmStatic
         internal fun eventView(e: StoredEvent): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["seq"] = e.seq
             m["opId"] = e.opId
             m["defectId"] = e.defectId

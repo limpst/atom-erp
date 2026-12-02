@@ -11,7 +11,6 @@ import com.atomeng.erp.fac.domain.model.FacTypes.SitbeopClass
 import java.time.Clock
 import java.time.LocalDate
 import java.time.ZoneId
-import java.util.HashMap
 import java.util.UUID
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -42,7 +41,7 @@ class CycleRecomputeService(
     fun recompute(buildingId: UUID): List<DueCalculation> {
         val today = LocalDate.now(clock.withZone(SEOUL))
         val calcs = engine.compute(snapshot(buildingId), today)
-        val active = HashMap<String?, FacJdbc.DueRow>()
+        val active = hashMapOf<String?, FacJdbc.DueRow>()
         jdbc.activeDues(buildingId).forEach { d -> active[d.inspectionType] = d }
         for (c in calcs) {
             val existing = active.remove(c.type.name)

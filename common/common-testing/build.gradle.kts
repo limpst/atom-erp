@@ -8,4 +8,6 @@ dependencies {
     runtimeOnly("io.zonky.test.postgres:embedded-postgres-binaries-windows-amd64")
     runtimeOnly("io.zonky.test.postgres:embedded-postgres-binaries-linux-amd64")
     api("org.postgresql:postgresql")
+    // MockitoKotlin.kt(anyK · eqK · captureK) — Mockito 는 쓰는 쪽 시험 classpath(spring-boot-starter-test)에 이미 있다
+    compileOnly("org.mockito:mockito-core")
 }

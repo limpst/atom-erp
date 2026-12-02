@@ -16,7 +16,7 @@ import com.atomeng.erp.cst.domain.billing.BankLineClassifier
 import com.atomeng.erp.cst.domain.billing.BankStatementParser
 import com.atomeng.erp.cst.domain.billing.MatchScorer
 import com.atomeng.erp.cst.domain.shared.Money
-import com.atomeng.erp.cst.domain.shared.jIsBlank
+import com.atomeng.common.core.text.isBlankJava as jIsBlank
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.Comparator

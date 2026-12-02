@@ -10,7 +10,6 @@ import com.atomeng.erp.core.adapter.out.persistence.ClientRepository
 import com.atomeng.erp.core.adapter.out.persistence.DocNumberGenerator
 import com.atomeng.erp.core.domain.model.Client
 import com.atomeng.erp.core.domain.model.ClientType
-import java.util.LinkedHashMap
 import java.util.UUID
 import org.springframework.data.domain.Sort
 import org.springframework.stereotype.Service
@@ -66,7 +65,7 @@ class ClientService(
 
     private companion object {
         fun snapshot(c: Client): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["clientNo"] = c.clientNo
             // SEC-CORE-001: 개인 고객(INDIVIDUAL)은 이름 · 등록번호 · 주소가 개인정보 → 감사 로그에는 가린 값만 (설계 14-1)
             val individual = c.clientType == ClientType.INDIVIDUAL

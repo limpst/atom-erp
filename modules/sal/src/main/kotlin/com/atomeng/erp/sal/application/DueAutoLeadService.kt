@@ -110,9 +110,9 @@ class DueAutoLeadService(
                 runId, trigger, s.enabled, SalJdbc.d(today), SalJdbc.d(windowTo), s.lookaheadMonths,
                 Timestamp.from(clock.instant()), by)
         }
-        val counts = LinkedHashMap<Decision, Int>()
+        val counts = mutableMapOf<Decision, Int>()
         Decision.entries.forEach { counts[it] = 0 }
-        val items = ArrayList<Map<String, Any?>>()
+        val items = mutableListOf<Map<String, Any?>>()
         if (s.enabled || dryRun) {
             val allowed = s.inspectionTypes.toSet()
             for (d in fac.duesBetween(today, windowTo)) {
@@ -122,7 +122,7 @@ class DueAutoLeadService(
                 items.add(item)
             }
         }
-        val summary = LinkedHashMap<String, Any?>()
+        val summary = mutableMapOf<String, Any?>()
         summary["runId"] = runId
         summary["trigger"] = trigger
         summary["dryRun"] = dryRun
@@ -190,7 +190,7 @@ class DueAutoLeadService(
             d.latestGrade, d.cycleMonths, d.lawCode, d.facilityClass, d.ruleCode, d.dueBasis,
             d.atomPerformedCount, pastContracts))
 
-        val item = LinkedHashMap<String, Any?>()
+        val item = mutableMapOf<String, Any?>()
         item["decision"] = decision
         item["idempotencyKey"] = key
         item["buildingId"] = d.buildingId
@@ -267,7 +267,7 @@ class DueAutoLeadService(
 
     private fun evidence(d: DueOutlook, today: LocalDate, months: Int, daysLeft: Long, pastContracts: Int):
         Map<String, Any?> {
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["computedOn"] = today.toString()
         m["windowTo"] = DueLeadPolicy.windowEnd(today, months).toString()
         m["lookaheadMonths"] = months
@@ -313,7 +313,7 @@ class DueAutoLeadService(
         sal.get("opportunity", opportunityId)
         val r = sal.jdbc().queryForList("SELECT * FROM sal.due_auto_lead WHERE opportunity_id = ?", opportunityId)
             .firstOrNull() ?: throw DomainException(SalCodes.NOT_FOUND, "점검 도래 자동 등록 근거 없음: $opportunityId")
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["opportunityId"] = r["opportunity_id"]
         m["idempotencyKey"] = r["idempotency_key"]
         m["origin"] = r["origin"]
@@ -377,7 +377,7 @@ class DueAutoLeadService(
 
         @JvmStatic
         fun view(s: Settings): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["enabled"] = s.enabled
             m["lookaheadMonths"] = s.lookaheadMonths
             m["inspectionTypes"] = s.inspectionTypes

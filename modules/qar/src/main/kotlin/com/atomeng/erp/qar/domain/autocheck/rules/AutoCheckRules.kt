@@ -8,8 +8,8 @@ import com.atomeng.erp.qar.domain.autocheck.ReviewContext
 import com.atomeng.erp.qar.domain.autocheck.ReviewContext.Photo
 import com.atomeng.erp.qar.domain.autocheck.ReviewContext.QuantityRow
 import com.atomeng.erp.qar.domain.autocheck.RuleParams
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jstrip
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Block
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Defect
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Grade
@@ -36,7 +36,7 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-NUM-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val rows = ctx.quantityRows()
             val totalDefects = ctx.defects().size
             for (b in ctx.blocks()) {
@@ -143,7 +143,7 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-NUM-002"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val table = ctx.quantityTable()
             if (table.isEmpty) {
                 out.add(Finding.of(ctx.sectionAnchor(ReviewContext.QUANTITY_SECTION), null, "결함물량표", "없음",
@@ -166,7 +166,7 @@ class AutoCheckRules private constructor() {
                 acc[1] = acc[1].add(d.lengthM ?: BigDecimal.ZERO)
                 acc[2] = acc[2].add(d.areaM2 ?: BigDecimal.ZERO)
             }
-            val seen = HashSet<String>()
+            val seen = hashSetOf<String>()
             for (r in ctx.quantityRows()) {
                 seen.add(r.key())
                 val e = expected[r.key()]
@@ -206,14 +206,14 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-GRD-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val g: Grade? = ctx.content.grade
             val anchor = ctx.sectionAnchor("ch6.condition")
             if (g == null) {
                 out.add(Finding.of(anchor, null, "상태평가 결과", "없음", "등급 산정(compose) 전입니다"))
                 return out
             }
-            val byKey = HashMap<String, MemberRating>()
+            val byKey = hashMapOf<String, MemberRating>()
             g.members.forEach { m -> byKey[m.buildingCode + "/" + m.floorCode + "/" + m.memberType] = m }
             for (grp in ctx.content.memberGroups) {
                 val key = grp.buildingCode + "/" + grp.floorCode + "/" + grp.memberType
@@ -237,7 +237,7 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-GRD-002"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val g: Grade? = ctx.content.grade
             val anchor = ctx.sectionAnchor("ch6.condition")
             if (g == null || g.finalGrade == null) {
@@ -249,14 +249,14 @@ class AutoCheckRules private constructor() {
             if (!g.finalGrade!!.equals(g.computedGrade)) {
                 val min = params.integer("minReasonChars", 100)
                 val overrideReason = g.overrideReason   // 다른 모듈 property 라 smart cast 불가 → 지역 변수(같은 판정)
-                val reason = if (overrideReason == null) "" else overrideReason.jstrip()
+                val reason = if (overrideReason == null) "" else overrideReason.stripJava()
                 if (reason.codePointCount(0, reason.length) < min || g.overrideEvidence.isEmpty()) {
                     out.add(Finding.of(anchor, mapOf("kind" to "grade", "field" to "overrideReason"),
                         "사유 " + min + "자 이상 + 근거 결함 1건 이상", reason.length.toString() + "자 · 근거 " +
                             g.overrideEvidence.size,
                         "산정(%s)과 다른 최종 등급(%s)의 override 근거가 부족합니다".format(g.computedGrade, g.finalGrade)))
                 }
-                val known = HashSet<String?>()
+                val known = hashSetOf<String?>()
                 ctx.defects().forEach { d -> known.add(d.id) }
                 for (e in g.overrideEvidence) {
                     if (!known.contains(e)) {
@@ -297,11 +297,11 @@ class AutoCheckRules private constructor() {
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val photos: List<Photo> = ctx.evidence.photos ?: return listOf(Finding.unconnected("FLD 사진대지"))
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val required = HashSet(params.strings("requiredDefectTypes"))
-            val withPhoto = HashSet<String?>()
+            val withPhoto = hashSetOf<String?>()
             photos.forEach { ph -> withPhoto.add(ph.defectId) }
-            val defectIds = HashSet<String?>()
+            val defectIds = hashSetOf<String?>()
             for (d in ctx.defects()) {
                 defectIds.add(d.id)
                 if ((required.isEmpty() || required.contains(d.defectType)) && !withPhoto.contains(d.id)) {
@@ -323,11 +323,11 @@ class AutoCheckRules private constructor() {
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val photos: List<Photo> = ctx.evidence.photos ?: return listOf(Finding.unconnected("FLD 사진 EXIF"))
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             // Java 판 ctx.content().revision().inspectionDate() 를 바로 역참조 — null 이면 같은 NPE
             val insp: LocalDate = ctx.content.revision!!.inspectionDate!!
             val from = insp.minusDays(params.integer("maxSurveyDays", 90).toLong())
-            val bySha = LinkedHashMap<String, MutableSet<String?>>()
+            val bySha = mutableMapOf<String, MutableSet<String?>>()
             for (ph in photos) {
                 val taken = ph.takenOn
                 if (taken != null && (taken.isAfter(insp) || taken.isBefore(from))) {
@@ -355,10 +355,10 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-EQP-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             for (d in ctx.defects()) {
                 if (d.calibrationValid == false) {
-                    val src = LinkedHashMap<String, Any?>()
+                    val src = mutableMapOf<String, Any?>()
                     src["kind"] = "measurement"
                     src["defectId"] = d.id
                     src["module"] = "eqp"
@@ -392,10 +392,10 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-SEC-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             for (key in params.strings("requiredSections")) {
                 val s = ctx.section(key)
-                if (s.isEmpty || s.get().blocks.all { b -> b.text.let { t -> t == null || t.jblank() } }) {
+                if (s.isEmpty || s.get().blocks.all { b -> b.text.let { t -> t == null || t.isBlankJava() } }) {
                     out.add(Finding.of(ctx.sectionAnchor(key), mapOf("kind" to "manifest", "section" to key), "필수 섹션",
                         if (s.isEmpty) "없음" else "비어 있음", "필수 목차가 없거나 비어 있습니다: " + key))
                 }
@@ -417,7 +417,7 @@ class AutoCheckRules private constructor() {
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
             val tests = ctx.evidence.materialTests ?: return listOf(Finding.unconnected("FLD 재료시험"))
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val min = params.get("minTests")
             min.fieldNames().forEachRemaining { kind ->
                 val need = min.path(kind).asInt()
@@ -446,9 +446,9 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-TXT-002"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
-            val patterns = ArrayList<Pattern>()
-            val suggests = ArrayList<String>()
+            val out = mutableListOf<Finding>()
+            val patterns = mutableListOf<Pattern>()
+            val suggests = mutableListOf<String>()
             params.get("phrases").forEach { n ->
                 patterns.add(Pattern.compile(n.path("pattern").asText()))
                 suggests.add(n.path("suggest").asText())
@@ -475,10 +475,10 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-DRW-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             val perFloor = TreeMap<String, Int>()
             ctx.defects().forEach { d -> perFloor.merge(d.buildingCode + " " + d.floorCode, 1) { a, b -> a + b } }
-            val sheets = HashSet<String>()
+            val sheets = hashSetOf<String>()
             ctx.content.drawings.forEach { s -> sheets.add(s.buildingCode + " " + s.floorCode) }
             perFloor.forEach { (floor, _) ->
                 if (!sheets.contains(floor)) {
@@ -511,7 +511,7 @@ class AutoCheckRules private constructor() {
         override fun id(): String = "AC-DATE-001"
 
         override fun evaluate(ctx: ReviewContext, params: RuleParams): List<Finding> {
-            val out = ArrayList<Finding>()
+            val out = mutableListOf<Finding>()
             // Java 판 ctx.content().revision().inspectionDate() 를 바로 역참조 — null 이면 같은 NPE
             val insp: LocalDate = ctx.content.revision!!.inspectionDate!!
             if (insp.isAfter(ctx.asOf)) {

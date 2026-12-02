@@ -2,6 +2,7 @@ package com.atomeng.erp.fcd.application
 
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.fcd.domain.review.ReviewBudgetPolicy
 import com.atomeng.erp.fcd.domain.review.ReviewBudgetPolicy.Candidate
 import java.sql.Timestamp
@@ -63,7 +64,7 @@ class ReviewQueueService(
                     "FCD-13: 검토 파라미터(kPer1000 · minScore) 재정의는 AUDITOR 만 할 수 있습니다",
                 )
             }
-            if (reason == null || reason.all { Character.isWhitespace(it) }) {
+            if (reason == null || reason.isBlankJava()) {
                 throw DomainException(FcdErrors.REVIEW_PARAM_RANGE, "FCD-13: 파라미터 재정의 사유(reason) 필수")
             }
             overrideReason = reason
@@ -96,7 +97,7 @@ class ReviewQueueService(
             selected.size, min, "[" + selected.joinToString(",") { c -> "\"" + c.txnId + "\"" } + "]",
             actor, overrideReason, if (override) actor else null,
         )
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["period"] = ym.toString()
         out["policy"] = p
         out["kPer1000"] = k

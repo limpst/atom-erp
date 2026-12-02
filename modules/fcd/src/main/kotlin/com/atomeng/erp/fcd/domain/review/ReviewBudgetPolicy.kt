@@ -21,7 +21,7 @@ object ReviewBudgetPolicy {
         val sorted = ArrayList(monthTxns)
         sorted.sortWith(Comparator.comparingLong { c: Candidate -> c.order })                 // 원래 순서
         sorted.sortWith(Comparator.comparingInt { c: Candidate -> c.score }.reversed())       // 안정 정렬(동점은 원래 순서)
-        val out = ArrayList<Candidate>()
+        val out = mutableListOf<Candidate>()
         for (c in sorted) {
             if (out.size >= kk) {
                 break

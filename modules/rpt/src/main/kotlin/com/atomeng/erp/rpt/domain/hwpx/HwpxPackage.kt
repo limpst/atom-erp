@@ -2,7 +2,7 @@ package com.atomeng.erp.rpt.domain.hwpx
 
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.rpt.domain.RptCodes
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.IOException

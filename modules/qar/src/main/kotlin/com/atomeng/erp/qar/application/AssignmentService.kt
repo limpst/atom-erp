@@ -10,7 +10,6 @@ import com.atomeng.erp.qar.domain.QarCodes
 import com.atomeng.erp.qar.domain.ReviewStatus
 import java.time.Duration
 import java.time.Instant
-import java.util.Optional
 import java.util.Random
 import java.util.UUID
 import java.util.function.Function
@@ -35,7 +34,7 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
 
     /** SoD 로 제외되는 사람과 사유 */
     internal fun excluded(review: Map<String, Any?>, round: Map<String, Any?>, step: String?): Map<UUID?, String> {
-        val ex = LinkedHashMap<UUID?, String>()
+        val ex = mutableMapOf<UUID?, String>()
         ex[QarJdbc.uuid(review, "created_by")] = "AUTHOR"
         if (round["submitted_by"] != null) {
             ex.putIfAbsent(QarJdbc.uuid(round, "submitted_by"), "AUTHOR")
@@ -49,7 +48,7 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
     }
 
     /** 효과 ASSIGN_QA — 자동 배정(후보 없으면 보류) */
-    internal fun autoAssign(review: Map<String, Any?>, round: Map<String, Any?>, step: String, slaHours: Int?): Optional<UUID> {
+    internal fun autoAssign(review: Map<String, Any?>, round: Map<String, Any?>, step: String, slaHours: Int?): UUID? {
         val ex = excluded(review, round, step)
         val type = QarJdbc.str(review, "report_type")
         val cands: List<Map<String, Any?>> = qar.jdbc().queryForList("""
@@ -67,7 +66,7 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
             maxExpertise = Math.max(maxExpertise, QarJdbc.tree(c["expertise"])!!.path(type).asInt(0))
         }
         val jitter = Random(QarJdbc.uuid(round, "id")!!.mostSignificantBits)
-        val scored = ArrayList<Scored>()
+        val scored = mutableListOf<Scored>()
         for (c in cands) {
             val id = QarJdbc.uuid(c, "employee_id")
             val j = jitter.nextDouble()   // 후보 순서 고정 → 같은 라운드는 같은 지터
@@ -83,7 +82,7 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
             val capacity = 1.0 - open.toDouble() / max
             val continuity: Double = if (id == previous) 1.0 else 0.0
             val score = 0.45 * expertise + 0.35 * capacity + 0.10 * continuity + 0.10 * j
-            val d = LinkedHashMap<String, Any?>()
+            val d = mutableMapOf<String, Any?>()
             d["expertise"] = round4(expertise)
             d["capacity"] = round4(capacity)
             d["continuity"] = continuity
@@ -94,13 +93,14 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
         }
         val cmp: Comparator<Scored> = Comparator.comparingDouble<Scored> { it.score }
             .thenComparing(Function<Scored, Instant> { s -> s.lastAt ?: Instant.MIN }, Comparator.reverseOrder())
-        val best: Optional<Scored> = scored.stream().max(cmp)
-        if (best.isEmpty) {
+        // maxWithOrNull = Stream.max(cmp): 같은 점수면 먼저 나온 후보(둘 다 첫 최댓값을 남긴다)
+        val best: Scored? = scored.maxWithOrNull(cmp)
+        if (best == null) {
             log.info("QA 자동 배정 후보 없음(SoD · 부하) — 수동 배정 필요 round={}", round["id"])
-            return Optional.empty()
+            return null
         }
-        insert(review, round, step, best.get().id, "AUTO", best.get().detail, slaHours)
-        return Optional.of(best.get().id!!)
+        insert(review, round, step, best.id, "AUTO", best.detail, slaHours)
+        return best.id!!   // Java 판 Optional.of(id) — id 가 null 이면 NPE. 같은 동작으로 !!
     }
 
     private fun insert(review: Map<String, Any?>, round: Map<String, Any?>, step: String?, assignee: UUID?, by: String,
@@ -124,12 +124,12 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
             throw DomainException(QarCodes.INVALID, "수동 배정 단계는 QA_REVIEW 만 지원합니다")
         }
         if (QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no") ||
-            ReviewStatus.valueOf(QarJdbc.str(review, "status")!!) != ReviewStatus.QA_REVIEWING) {
+            QarJdbc.enumOf<ReviewStatus>(review, "status") != ReviewStatus.QA_REVIEWING) {
             throw DomainException(QarCodes.STATE, "QA 검토 중인 현재 라운드만 배정할 수 있습니다")
         }
         // 보안 검토 2026-10-19 QAR-03b: 12역할에 QA_LEAD 가 없어 배정 권한을 나누지 않고, 자기 배정을 금지한다(배정자 ≠ 새 담당자)
         if (sup.actorId() == assigneeId) {
-            val after = LinkedHashMap<String, Any?>()
+            val after = mutableMapOf<String, Any?>()
             after["violation"] = "QAR_SELF_ASSIGNMENT"
             after["assigneeId"] = assigneeId
             after["step"] = step
@@ -139,7 +139,7 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
         }
         val ex = excluded(review, round, step)
         if (ex.containsKey(assigneeId)) {
-            val after = LinkedHashMap<String, Any?>()
+            val after = mutableMapOf<String, Any?>()
             after["violation"] = "QAR_SOD_VIOLATION"
             after["reason"] = ex[assigneeId]
             after["assigneeId"] = assigneeId
@@ -167,10 +167,10 @@ class AssignmentService(private val sup: ReviewSupport, private val outbox: Outb
     }
 
     internal fun assignments(roundId: UUID?): List<Map<String, Any?>> {
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (a in qar.jdbc().queryForList(
             "SELECT * FROM qar.review_assignment WHERE round_id = ? ORDER BY created_at, id", roundId)) {
-            val v = LinkedHashMap<String, Any?>()
+            val v = mutableMapOf<String, Any?>()
             v["id"] = a["id"]
             v["step"] = a["step_code"]
             v["assigneeId"] = a["assignee_id"]

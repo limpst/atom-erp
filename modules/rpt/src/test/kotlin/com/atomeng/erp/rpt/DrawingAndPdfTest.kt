@@ -18,7 +18,7 @@ import com.github.tomakehurst.wiremock.client.WireMock.post
 import com.github.tomakehurst.wiremock.client.WireMock.postRequestedFor
 import com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import java.io.IOException
 import java.nio.charset.StandardCharsets
 import java.time.Duration

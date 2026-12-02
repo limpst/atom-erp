@@ -11,8 +11,8 @@ import com.atomeng.erp.fld.api.FldEvents
 import com.atomeng.erp.fld.domain.DefectState
 import com.atomeng.erp.fld.domain.Hlc
 import com.atomeng.erp.fld.domain.StoredEvent
-import com.atomeng.erp.fld.isBlankJava
-import com.atomeng.erp.fld.trimJava
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import com.fasterxml.jackson.databind.node.ObjectNode
 import java.math.BigDecimal
@@ -105,7 +105,7 @@ class AiSuggestionService(
         fld.upsertProjection(s)
         outbox.publish(FldEvents.DefectChanged(round.id, round.projectId, listOf(a.defectId!!), seq, seq, 1))
         val ratio = discrepancy.check(s, id, round.projectId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["suggestionId"] = id
         m["defectId"] = a.defectId
         m["seq"] = seq
@@ -126,7 +126,7 @@ class AiSuggestionService(
         if ("VERIFIED" != p["upload_state"] || p["defect_id"] == null) {
             throw DomainException(FldErrors.INVALID, "결함에 연결된 검증(VERIFIED) 사진만 분석할 수 있습니다")
         }
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["photoId"] = photoId
         if (!aip.enabled()) {
             m["status"] = "DISABLED"

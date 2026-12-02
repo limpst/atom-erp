@@ -20,7 +20,7 @@ class DemSecurityAudit(private val audit: AuditLog) {
 
     private companion object {
         fun withCode(detail: Map<String, Any?>): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["security"] = "EVIDENCE_HASH_MISMATCH"
             m.putAll(detail)
             return m

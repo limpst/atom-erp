@@ -1,6 +1,6 @@
 package com.atomeng.erp.rpt.application
 
-import com.atomeng.erp.rpt.domain.jblank
+import com.atomeng.common.core.text.isBlankJava as jblank
 import java.time.Duration
 import org.springframework.boot.context.properties.ConfigurationProperties
 

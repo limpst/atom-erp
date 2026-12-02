@@ -35,7 +35,7 @@ class AutoCheckService(
     @Transactional
     fun run(reviewId: UUID?): Map<String, Any?> {
         val review = sup.reviewFor(reviewId, "qar:author:update", true)
-        val st = ReviewStatus.valueOf(QarJdbc.str(review, "status")!!)
+        val st = QarJdbc.enumOf<ReviewStatus>(review, "status")
         if (st != ReviewStatus.SELF_CHECK) {
             throw DomainException(QarCodes.STATE, "AUTO-CHECK 는 자체검토(SELF_CHECK) 단계에서 실행합니다: $st")
         }
@@ -61,7 +61,7 @@ class AutoCheckService(
             QarJdbc.d(asOf), content.revision!!.contentHash, counts[Severity.BLOCKING],   // Java 판도 revision() 역참조(NPE 같음)
             counts[Severity.WARNING], counts[Severity.INFO],
             ((System.nanoTime() - t0) / 1_000_000).toInt(), by)
-        val nonInfo = HashMap<String, Int>()
+        val nonInfo = hashMapOf<String, Int>()
         for (r in results) {
             qar.jdbc().update("""
                     INSERT INTO qar.autocheck_result(id, round_id, run_id, rule_id, severity, report_anchor, source_ref,
@@ -109,7 +109,7 @@ class AutoCheckService(
 
     internal fun runView(runId: UUID?): Map<String, Any?> {
         val r: Map<String, Any?> = qar.jdbc().queryForMap("SELECT * FROM qar.autocheck_run WHERE id = ?", runId)
-        val v = LinkedHashMap<String, Any?>()
+        val v = mutableMapOf<String, Any?>()
         v["runId"] = runId
         v["roundId"] = r["round_id"]
         v["ruleVersion"] = r["rule_version"]
@@ -119,13 +119,13 @@ class AutoCheckService(
         v["warning"] = r["warning_count"]
         v["info"] = r["info_count"]
         v["durationMs"] = r["duration_ms"]
-        val results = ArrayList<Map<String, Any?>>()
+        val results = mutableListOf<Map<String, Any?>>()
         for (x in qar.jdbc().queryForList("""
                 SELECT r.*, w.status AS waiver_status FROM qar.autocheck_result r
                   LEFT JOIN qar.waiver w ON w.autocheck_result_id = r.id
                  WHERE r.run_id = ? ORDER BY CASE r.severity WHEN 'BLOCKING' THEN 0 WHEN 'WARNING' THEN 1 ELSE 2 END,
                        r.rule_id, r.created_at, r.id""".trimIndent(), runId)) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = x["id"]
             m["ruleId"] = x["rule_id"]
             m["severity"] = x["severity"]

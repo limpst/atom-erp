@@ -1,7 +1,7 @@
 package com.atomeng.erp.fac.domain.register
 
-import com.atomeng.erp.fac.domain.jIsBlank
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.Optional
@@ -37,7 +37,7 @@ class RegisterModels private constructor() {
                 Pnu(admCd + (if (mountain) "2" else "1") + pad4(mainNo) + pad4(subNo))
 
             private fun pad4(n: String?): String {
-                val d = if (n == null || n.jIsBlank()) "0" else n.jTrim()
+                val d = if (n == null || n.isBlankJava()) "0" else n.trimJava()
                 return "0".repeat(maxOf(0, 4 - d.length)) + d
             }
         }
@@ -87,7 +87,7 @@ class RegisterModels private constructor() {
             if (mgmBldrgstPk != null) {
                 return titles.stream().filter { t -> mgmBldrgstPk == t.mgmBldrgstPk }.findFirst()
             }
-            if (dongName != null && !dongName.jIsBlank()) {
+            if (dongName != null && !dongName.isBlankJava()) {
                 return titles.stream().filter { t -> dongName == t.dongName }.findFirst()
             }
             return if (titles.size == 1) Optional.of(titles[0]) else Optional.empty()

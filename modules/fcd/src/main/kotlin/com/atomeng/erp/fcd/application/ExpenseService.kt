@@ -3,6 +3,7 @@ package com.atomeng.erp.fcd.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.common.identity.authz.ProjectScopeResolver
 import com.atomeng.erp.fcd.api.FcdEvents
@@ -53,7 +54,7 @@ class ExpenseService(
      */
     internal fun checkProjectAssignment(owner: UUID?, projectId: UUID?, wbsCode: String?, txnDate: LocalDate) {
         if (projectId == null) {
-            if (wbsCode != null && !wbsCode.all { Character.isWhitespace(it) }) {
+            if (wbsCode != null && !wbsCode.isBlankJava()) {
                 throw DomainException(FcdErrors.WBS_WITHOUT_PROJECT, "WBS 는 프로젝트와 함께 지정해야 합니다")
             }
             return
@@ -233,8 +234,8 @@ class ExpenseService(
             """.trimIndent(),
             report,
         )
-        val posted = ArrayList<UUID>()
-        val skipped = ArrayList<UUID>()
+        val posted = mutableListOf<UUID>()
+        val skipped = mutableListOf<UUID>()
         for (l in lines) {
             val lineId = l["id"] as UUID
             if (l["misuse"] as Boolean) {

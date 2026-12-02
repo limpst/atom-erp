@@ -73,7 +73,7 @@ class FeeService(private val sal: SalJdbc, private val engine: FeeEngine, privat
     companion object {
         @JvmStatic
         fun view(r: FeeCalcResult): MutableMap<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["ruleSetId"] = r.ruleSetId
             m["ruleVersion"] = r.ruleVersion
             m["legalBasis"] = r.legalBasis
@@ -96,7 +96,7 @@ class FeeService(private val sal: SalJdbc, private val engine: FeeEngine, privat
 
         @JvmStatic
         internal fun lineView(l: FeeLine): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["lineType"] = l.lineType
             m["workItem"] = l.workItem
             m["grade"] = l.grade

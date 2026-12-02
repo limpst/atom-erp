@@ -3,6 +3,7 @@ package com.atomeng.erp.fcd.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.erp.fcd.api.FcdEvents
 import com.atomeng.erp.fcd.domain.casework.CaseMachine
@@ -45,8 +46,8 @@ class CaseService(
     /** 검토 대상 거래(점수 내림차순)로 케이스 생성 — 이미 케이스가 있는 거래는 제외 */
     @Transactional
     fun openFor(txnIds: List<UUID>, reasonPrefix: String?, auditSample: Boolean): List<UUID> {
-        val grouped = LinkedHashMap<String, MutableList<Map<String, Any?>>>()
-        val opened = ArrayList<UUID>()
+        val grouped = mutableMapOf<String, MutableList<Map<String, Any?>>>()
+        val opened = mutableListOf<UUID>()
         for (tid in txnIds) {
             val exists: Int? = jdbc.queryForObject(
                 "SELECT count(*) FROM fcd.case_txn WHERE txn_id = ?", Int::class.javaObjectType, tid,
@@ -72,7 +73,7 @@ class CaseService(
             val split = SPLIT_RULES.stream().anyMatch { code -> Objects.toString(r["hits"]).contains("\"" + code + "\"") }
             val grp = if (split) r["split_group"] as String? else null
             if (grp != null) {
-                grouped.computeIfAbsent(grp + "|" + r["employee_id"]) { ArrayList() }.add(r)
+                grouped.computeIfAbsent(grp + "|" + r["employee_id"]) { mutableListOf() }.add(r)
                 continue
             }
             opened.add(
@@ -168,7 +169,7 @@ class CaseService(
     fun requestExplanation(id: UUID, actor: UUID?): Map<String, Any?> {
         val c = lock(id)
         fire(c, "request", actor, null)
-        val push = LinkedHashMap<String, Any?>()
+        val push = mutableMapOf<String, Any?>()
         push["to"] = c.subject
         push["title"] = "법인카드 사용 확인 요청"
         push["body"] = "확인이 필요한 사용이 있습니다. 앱에서 소명해 주세요."
@@ -280,7 +281,7 @@ class CaseService(
             "SELECT id FROM fcd.fcd_case WHERE status = 'EXPLANATION_REQUESTED' AND due_on < ?",
             UUID_ROW, Date.valueOf(today),
         )
-        val overdue = ArrayList<String?>()
+        val overdue = mutableListOf<String?>()
         for (id in ids) {
             val c = lock(id)
             fire(c, "overdue", actor, "기한 초과")
@@ -345,7 +346,7 @@ class CaseService(
             } else {
                 BRACKETS.matcher(reasonsJson).replaceAll("").replace("\",\"", " / ").replace("\"", "")
             }
-            val body = if (r.all { Character.isWhitespace(it) }) "확인이 필요한 사용" else r
+            val body = if (r.isBlankJava()) "확인이 필요한 사용" else r
             return if (prefix == null) body else "$prefix — $body"
         }
 

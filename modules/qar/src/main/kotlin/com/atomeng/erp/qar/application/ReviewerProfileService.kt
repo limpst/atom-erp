@@ -7,8 +7,8 @@ import com.atomeng.common.web.http.IfMatch
 import com.atomeng.erp.core.api.EmployeeDirectoryApi
 import com.atomeng.erp.qar.adapter.out.persistence.QarJdbc
 import com.atomeng.erp.qar.domain.QarCodes
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jtrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.core.type.TypeReference
 import java.sql.ResultSet
 import java.time.Instant
@@ -178,7 +178,7 @@ class ReviewerProfileService(
             if (q == null) {
                 return listOf()
             }
-            val out = q.filterNotNull().filter { x -> !x.jblank() }.map { it.jtrim() }.distinct()
+            val out = q.filterNotNull().filter { x -> !x.isBlankJava() }.map { it.trimJava() }.distinct()
             if (out.size > 20 || out.any { x -> x.length > 100 }) {
                 throw DomainException(QarCodes.INVALID, "자격은 20개 이하, 각 100자 이하")
             }
@@ -205,7 +205,7 @@ class ReviewerProfileService(
         }
 
         private fun view(p: Profile): Map<String, Any?> {
-            val v = LinkedHashMap<String, Any?>()
+            val v = mutableMapOf<String, Any?>()
             v["employeeId"] = p.employeeId.toString()
             v["stepCode"] = p.stepCode
             v["active"] = p.active
@@ -217,6 +217,6 @@ class ReviewerProfileService(
             return v
         }
 
-        private fun blankToNull(s: String?): String? = if (s == null || s.jblank()) null else s.jtrim()
+        private fun blankToNull(s: String?): String? = if (s == null || s.isBlankJava()) null else s.trimJava()
     }
 }

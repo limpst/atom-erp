@@ -11,8 +11,8 @@ import com.atomeng.erp.fac.api.FacEvents
 import com.atomeng.erp.fac.application.port.RegisterPorts.AddressPort
 import com.atomeng.erp.fac.application.port.RegisterPorts.BuildingRegisterPort
 import com.atomeng.erp.fac.application.port.RegisterPorts.ExternalUnavailable
-import com.atomeng.erp.fac.domain.jIsBlank
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.fac.domain.model.Building
 import com.atomeng.erp.fac.domain.model.FacTypes.DataSource
 import com.atomeng.erp.fac.domain.model.FacTypes.SitbeopClass
@@ -21,7 +21,6 @@ import com.atomeng.erp.fac.domain.register.RegisterModels.BuildingCandidate
 import com.atomeng.erp.fac.domain.register.RegisterModels.NormalizedAddress
 import com.atomeng.erp.fac.domain.register.RegisterModels.RegisterLookupResult
 import java.time.Clock
-import java.util.LinkedHashMap
 import java.util.UUID
 import org.springframework.data.domain.Page
 import org.springframework.data.domain.Pageable
@@ -89,7 +88,7 @@ class BuildingService(
 
     private fun enrich(cmd: Register): Enriched {
         val s = cmd.spec
-        if (cmd.lookupAddress == null || cmd.lookupAddress.jIsBlank()) {
+        if (cmd.lookupAddress == null || cmd.lookupAddress.isBlankJava()) {
             return Enriched(s, null, cmd.siteName, null)
         }
         val v = lookup(cmd.lookupAddress)
@@ -125,12 +124,12 @@ class BuildingService(
     fun register(original: Register): Building {
         val en = enrich(original)
         val s = en.spec
-        if (s.name == null || s.name.jIsBlank()) {
+        if (s.name == null || s.name.isBlankJava()) {
             throw DomainException(INVALID, "건물명(name)이 필요합니다")
         }
         val cmd = Register(original.siteId, en.siteName, original.ownerClientId, s, original.force,
             original.forceReason, original.lookupAddress, original.mgmBldrgstPk)
-        val dong = if (s.dongName == null) "" else s.dongName.jTrim()
+        val dong = if (s.dongName == null) "" else s.dongName.trimJava()
         val dupes: List<Candidate> = buildings.findDuplicateCandidates(s.pnu, dong, s.name, s.roadAddress).stream()
             .map { c -> Candidate(c.id, c.name, c.nameSimilarity, c.matchedBy) }.toList()
         val pnuDong = dupes.stream().anyMatch { c -> "PNU_DONG" == c.matchedBy }
@@ -138,7 +137,7 @@ class BuildingService(
             // PNU+동 완전 일치는 유니크 인덱스(BR-FAC-002) 대상이라 force 로도 우회 불가
             throw DomainException(DUPLICATE, "중복 시설물 후보가 존재합니다").with("candidates", dupes)
         }
-        if (!dupes.isEmpty() && (cmd.forceReason == null || cmd.forceReason.jIsBlank())) {
+        if (!dupes.isEmpty() && (cmd.forceReason == null || cmd.forceReason.isBlankJava())) {
             throw DomainException(INVALID, "force 등록에는 사유(forceReason)가 필요합니다")
         }
         var siteId = cmd.siteId
@@ -177,7 +176,7 @@ class BuildingService(
 
     @Transactional(readOnly = true)
     fun search(q: String?, pageable: Pageable): Page<Building> =
-        buildings.search(if (q == null || q.jIsBlank()) null else q.jTrim(), pageable)
+        buildings.search(if (q == null || q.isBlankJava()) null else q.trimJava(), pageable)
 
     @Transactional
     fun change(id: UUID, expectedVersion: Long, spec: Building.Spec): Building {
@@ -215,7 +214,7 @@ class BuildingService(
         b.classify()
         buildings.saveAndFlush(b)
         jdbc.confirmClassification(id, cls!!, bmaTarget, ruleIds, evidence, actor)
-        val after = LinkedHashMap<String, Any?>()
+        val after = mutableMapOf<String, Any?>()
         after["sitbeopClass"] = cls.name
         after["bmaTarget"] = bmaTarget
         after["evidence"] = evidence
@@ -236,10 +235,10 @@ class BuildingService(
 
         private fun <T> or(a: T?, b: T?): T? = a ?: b
 
-        private fun blankToNull(s: String?): String? = if (s == null || s.jIsBlank()) null else s
+        private fun blankToNull(s: String?): String? = if (s == null || s.isBlankJava()) null else s
 
         private fun snapshot(b: Building): MutableMap<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["name"] = b.name
             m["dongName"] = b.dongName
             m["pnu"] = b.pnu

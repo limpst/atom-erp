@@ -1,7 +1,7 @@
 package com.atomeng.erp.fac.adapter.out.external
 
-import com.atomeng.erp.fac.domain.jIsBlank
-import com.atomeng.erp.fac.domain.jTrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.fac.domain.register.RegisterModels.BuildingCandidate
 import com.fasterxml.jackson.databind.JsonNode
 import java.math.BigDecimal
@@ -26,7 +26,7 @@ class RegisterTranslator private constructor() {
         @JvmStatic
         fun items(root: JsonNode): List<JsonNode> {
             val item = root.path("response").path("body").path("items").path("item")
-            val out = ArrayList<JsonNode>()
+            val out = mutableListOf<JsonNode>()
             if (item.isArray) {
                 item.forEach { out.add(it) }
             } else if (item.isObject) {
@@ -39,7 +39,7 @@ class RegisterTranslator private constructor() {
         fun toCandidate(t: JsonNode): BuildingCandidate = BuildingCandidate(
             text(t, "mgmBldrgstPk"),
             t.path("bldNm").asText(""),
-            t.path("dongNm").asText("").jTrim(),
+            t.path("dongNm").asText("").trimJava(),
             text(t, "mainPurpsCd"), text(t, "mainPurpsCdNm"),
             text(t, "strctCd"), text(t, "strctCdNm"),
             decimal(t, "totArea"),
@@ -49,21 +49,21 @@ class RegisterTranslator private constructor() {
 
         @JvmStatic
         internal fun parseYmd(s: String?): LocalDate? {
-            if (s == null || s.jIsBlank() || !EIGHT_DIGITS.matches(s.jTrim()) || s.jTrim() == "00000000") {
+            if (s == null || s.isBlankJava() || !EIGHT_DIGITS.matches(s.trimJava()) || s.trimJava() == "00000000") {
                 return null // 준공일 미상 — 오래된 건물에 흔함
             }
-            return LocalDate.parse(s.jTrim(), YMD)
+            return LocalDate.parse(s.trimJava(), YMD)
         }
 
         private fun text(t: JsonNode, f: String): String? {
             val v = t.path(f).asText("")
-            return if (v.jIsBlank()) null else v.jTrim()
+            return if (v.isBlankJava()) null else v.trimJava()
         }
 
         private fun decimal(t: JsonNode, f: String): BigDecimal? {
             val v = t.path(f).asText("")
             return try {
-                if (v.jIsBlank()) null else BigDecimal(v.jTrim())
+                if (v.isBlankJava()) null else BigDecimal(v.trimJava())
             } catch (e: NumberFormatException) {
                 null
             }
@@ -71,7 +71,7 @@ class RegisterTranslator private constructor() {
 
         private fun shortOrNull(t: JsonNode, f: String): Short? {
             val v = t.path(f).asText("")
-            return if (v.jIsBlank()) null else v.jTrim().toShort() // = Short.valueOf(parseShort)
+            return if (v.isBlankJava()) null else v.trimJava().toShort() // = Short.valueOf(parseShort)
         }
     }
 }

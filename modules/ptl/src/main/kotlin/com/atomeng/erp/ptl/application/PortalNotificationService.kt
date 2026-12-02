@@ -18,7 +18,6 @@ import java.time.Clock
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
-import java.util.Optional
 import java.util.UUID
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
@@ -87,13 +86,12 @@ class PortalNotificationService(
     /** rpt.report.superseded → 기존 공개본 SUPERSEDED(배너 · 다운로드 차단, BR-PTL-012) + 정정 알림 */
     @Transactional
     fun onReportSuperseded(e: RptEvents.ReportSuperseded) {
-        val customer: Optional<UUID> = rptDocs.publishedDocument(e.oldRevId)
-            .flatMap { d -> projects.clientOf(d.projectId) }
-        if (customer.isEmpty) {
+        val cid: UUID? = rptDocs.publishedDocument(e.oldRevId)
+            .flatMap { d -> projects.clientOf(d.projectId) }.orElse(null)
+        if (cid == null) {
             log.warn("PTL: 정정 이벤트의 고객사를 찾을 수 없음 oldRev={}", e.oldRevId)
             return
         }
-        val cid = customer.get()
         rls.runAsCustomer(cid) {
             val n = jdbc.update("""
                 UPDATE ptl.published_report
@@ -115,7 +113,7 @@ class PortalNotificationService(
 
     @Transactional
     fun onGradeRecorded(e: FacEvents.GradeRecorded) {
-        ownerOf(e.buildingId).ifPresent { b ->
+        ownerOf(e.buildingId)?.let { b ->
             rls.runAsCustomer(b.ownerClientId) {
                 notify(b.ownerClientId, "GRADE_RECORDED", "안전등급이 기록되었습니다",
                     "%s: %s등급(%s, %s)%s".format(b.name, e.grade, e.inspectionType, e.performedOn,
@@ -128,7 +126,7 @@ class PortalNotificationService(
 
     @Transactional
     fun onDueApproaching(e: FacEvents.InspectionDueApproaching) {
-        ownerOf(e.buildingId).ifPresent { b ->
+        ownerOf(e.buildingId)?.let { b ->
             rls.runAsCustomer(b.ownerClientId) {
                 notify(b.ownerClientId, "INSPECTION_DUE_APPROACHING", "법정점검 예정일이 다가옵니다",
                     "%s: %s 점검 예정일 %s (D-%d, %s)".format(b.name, e.inspectionType, e.dueDate,
@@ -142,7 +140,7 @@ class PortalNotificationService(
 
     @Transactional
     fun onOverdue(e: FacEvents.InspectionOverdue) {
-        ownerOf(e.buildingId).ifPresent { b ->
+        ownerOf(e.buildingId)?.let { b ->
             rls.runAsCustomer(b.ownerClientId) {
                 notify(b.ownerClientId, "INSPECTION_OVERDUE", "법정점검 예정일이 지났습니다",
                     "%s: %s 점검 예정일 %s 경과 — 법정 의무 미이행 위험".format(b.name, e.inspectionType,
@@ -262,9 +260,9 @@ class PortalNotificationService(
     }
 
     // fac 이벤트 buildingId 는 nullable. fac.building(UUID?) 가 null 을 받아 Java 판처럼 빈 결과(SQL 행 없음) → 알림 생략
-    private fun ownerOf(buildingId: UUID?): Optional<FacQueryApi.BuildingSummary> {
-        val b = fac.building(buildingId).filter { x -> x.ownerClientId != null }
-        if (b.isEmpty) {
+    private fun ownerOf(buildingId: UUID?): FacQueryApi.BuildingSummary? {
+        val b = fac.building(buildingId).filter { x -> x.ownerClientId != null }.orElse(null)
+        if (b == null) {
             log.debug("PTL: 소유 고객사 없는 시설물 — 알림 생략 building={}", buildingId)
         }
         return b

@@ -85,14 +85,14 @@ object RiskCombiner {
               ctx: Map<String, Any?>?, l3: Map<String, Any?>?, layers: Set<String>,
               weightOverrides: Map<String, Double>?): ScoreResult {
         val rs = registry.resolve(date)
-        val env = HashMap<String, Any?>()
+        val env = hashMapOf<String, Any?>()
         env["tx"] = tx
         env["ctx"] = ctx
         env["l3"] = l3 ?: java.util.Map.of<String, Any?>()
         env["params"] = rs.params()
         var hits: List<RuleHit> = rs.evaluate(env, date, layers, weightOverrides)
         if (PyOps.truthy(tx["cancelled"])) {   // 전액 취소 거래는 취소 후 규칙(R-320 등)만
-            val ok = HashSet<String>()
+            val ok = hashSetOf<String>()
             rs.rules().stream().filter { x -> PyOps.truthy(x.effect()["applies_to_cancelled"]) }
                 .forEach { x -> ok.add(x.ruleId()) }
             hits = hits.stream().filter { h -> ok.contains(h.ruleId) }.toList()
@@ -100,7 +100,7 @@ object RiskCombiner {
         val risk = ArrayList(hits.stream().filter { h -> h.kind == "risk" }.toList())
         val gateObj = rs.params()["l3_gate"]
         if (gateObj is Map<*, *> && !gateObj.isEmpty()) {
-            val gated = HashSet<String>()
+            val gated = hashSetOf<String>()
             val gateRules = gateObj["rules"]
             if (gateRules is List<*>) {
                 gateRules.forEach { x -> gated.add(x.toString()) }
@@ -117,7 +117,7 @@ object RiskCombiner {
         }
         val mits: List<RuleHit> = hits.stream().filter { h -> h.kind == "mitigation" }.toList()
         val flags: List<RuleHit> = hits.stream().filter { h -> h.kind == "flag" || h.reviewRequired }.toList()
-        val scope = HashSet<String>()
+        val scope = hashSetOf<String>()
         var global = false
         for (m in mits) {
             val lst = rs.rule(m.ruleId).effect()["mitigates"]
@@ -134,7 +134,7 @@ object RiskCombiner {
         var survIn = 1.0
         var survOut = 1.0
         var floor = 0
-        val parts = ArrayList<Contribution>()
+        val parts = mutableListOf<Contribution>()
         for (h in risk) {
             val ws = Math.min(0.999999, h.weight * h.strength)
             val hasFloor = h.floorScore != null && h.floorScore != 0
@@ -151,7 +151,7 @@ object RiskCombiner {
         val rm = if (!mits.isEmpty()) 1 - survOut * (1 - (1 - survIn) * mProd) else r
         val score = Math.max(PyOps.roundHalfEven(100 * rm).toInt(), floor)
         parts.sortWith(Comparator.comparingDouble { p: Contribution -> p.c }.reversed())   // 안정 정렬(동률은 적중 순서)
-        val reasons = ArrayList<String>()
+        val reasons = mutableListOf<String>()
         parts.stream().limit(3).forEach { p -> reasons.add(p.message) }
         if (layers.contains("L3") && l3 != null && PyOps.truthy(l3["top"])) {
             val s3: Any? = l3.getOrDefault("s3", 0L)
@@ -164,7 +164,7 @@ object RiskCombiner {
         if (!mits.isEmpty()) {
             reasons.add(mits[0].message)
         }
-        val sVec = LinkedHashMap<String, Double>()
+        val sVec = mutableMapOf<String, Double>()
         for (h in risk) {
             val hasFloor = h.floorScore != null && h.floorScore != 0
             val scoped = (global || scope.contains(h.ruleId)) && !hasFloor

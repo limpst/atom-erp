@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.features
 
+import com.atomeng.common.core.text.isBlankJava
 import com.fasterxml.jackson.databind.ObjectMapper
 import java.io.BufferedReader
 import java.io.IOException
@@ -31,13 +32,13 @@ class CategoryCatalog(names: Map<String, String>, hints: Map<String, String>) {
 
         @JvmStatic
         fun fromClasspath(): CategoryCatalog {
-            val names: MutableMap<String, String> = LinkedHashMap()
+            val names: MutableMap<String, String> = mutableMapOf()
             try {
                 Objects.requireNonNull(CategoryCatalog::class.java.getResourceAsStream("/fcd/categories.csv")).use { input ->
                     BufferedReader(InputStreamReader(input, StandardCharsets.UTF_8)).use { r ->
                         Objects.requireNonNull(CategoryCatalog::class.java.getResourceAsStream("/fcd/category-hints.json"))
                             .use { h ->
-                                r.lines().skip(1).filter { l -> !l.all { Character.isWhitespace(it) } }.forEach { l ->
+                                r.lines().skip(1).filter { l -> !l.isBlankJava() }.forEach { l ->
                                     val c = COMMA.split(l, -1)
                                     names[c[0]] = c[1]
                                 }

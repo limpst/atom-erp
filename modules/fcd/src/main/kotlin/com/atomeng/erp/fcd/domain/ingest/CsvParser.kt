@@ -9,8 +9,8 @@ class CsvParser private constructor() {
     companion object {
         @JvmStatic
         fun parse(text: String, delim: Char): List<List<String>> {
-            val rows: MutableList<List<String>> = ArrayList()
-            var row: MutableList<String> = ArrayList()
+            val rows: MutableList<List<String>> = mutableListOf()
+            var row: MutableList<String> = mutableListOf()
             val f = StringBuilder()
             val n = text.length
             var i = 0
@@ -54,7 +54,7 @@ class CsvParser private constructor() {
                         row.add(f.toString())
                     }
                     rows.add(row)
-                    row = ArrayList()
+                    row = mutableListOf()
                     f.setLength(0)
                     fieldStart = true
                     rowHasContent = false

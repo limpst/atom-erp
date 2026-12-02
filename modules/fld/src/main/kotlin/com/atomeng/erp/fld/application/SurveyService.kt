@@ -14,8 +14,8 @@ import com.atomeng.erp.fld.api.FldEvents
 import com.atomeng.erp.fld.domain.DefectState
 import com.atomeng.erp.fld.domain.Hlc
 import com.atomeng.erp.fld.domain.StoredEvent
-import com.atomeng.erp.fld.isBlankJava
-import com.atomeng.erp.fld.trimJava
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import java.nio.charset.StandardCharsets
 import java.sql.Date
@@ -153,7 +153,7 @@ class SurveyService(
              WHERE p.round_id = ? ORDER BY p.created_at, p.id
             """.trimIndent(), roundId,
         ).map { row ->
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["photoId"] = row["id"]
             m["defectId"] = row["defect_id"]
             m["defectCode"] = row["defect_code"]
@@ -174,7 +174,7 @@ class SurveyService(
 
     private fun roundView(id: UUID?): Map<String, Any?> {
         val r = fld.round(id)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = r.id
         m["projectId"] = r.projectId
         m["buildingId"] = r.buildingId
@@ -194,7 +194,7 @@ class SurveyService(
             return null
         }
         val s = drawings.sheet(sheetId).orElse(null) ?: return null
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["sheetId"] = s.sheetId
         m["title"] = s.title
         m["drawingKind"] = s.drawingKind
@@ -208,7 +208,7 @@ class SurveyService(
     }
 
     private fun zoneView(z: Zone): MutableMap<String, Any?> {
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = z.id
         m["roundId"] = z.roundId
         m["zoneName"] = z.name
@@ -234,7 +234,7 @@ class SurveyService(
 
     /** 잠금 검증 사유(모두 모아 한 번에): 필수값 누락(DRAFT) · 미해결 충돌 · 미결 AI 제안 · 사진 미검증(REJECTED) */
     fun lockIssues(zoneId: UUID?): List<Map<String, Any?>> {
-        val issues = ArrayList<Map<String, Any?>>()
+        val issues = mutableListOf<Map<String, Any?>>()
         fld.jdbc().queryForList(
             """
             SELECT id, code, type_code FROM fld.defect_current WHERE zone_id = ? AND status = 'DRAFT' ORDER BY code
@@ -408,7 +408,7 @@ class SurveyService(
 
     internal fun defectView(id: UUID?): Map<String, Any?> {
         val d = fld.defectRow(id).orElseThrow()
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = d["id"]
         m["roundId"] = d["round_id"]
         m["zoneId"] = d["zone_id"]
@@ -447,11 +447,11 @@ class SurveyService(
         access.requireProject("fld:defect:read", fld.round(all[0].roundId).projectId)
         val events = if (asOf == null) all else fld.eventsAsOf(defectId, asOf)
         val s = DefectState.replay(defectId, events)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["defectId"] = defectId
         m["asOf"] = asOf
         m["events"] = events.map { SyncService.eventView(it) }
-        val state = LinkedHashMap<String, Any?>()
+        val state = mutableMapOf<String, Any?>()
         state["exists"] = s.created()
         if (s.created()) {
             state["code"] = s.code()
@@ -490,12 +490,12 @@ class SurveyService(
             "fld.round:" + r.id)
         val before = projectionHash(roundId)
         val deleted = fld.jdbc().update("DELETE FROM fld.defect_current WHERE round_id = ?", roundId)
-        val byDefect = LinkedHashMap<UUID?, MutableList<StoredEvent>>()
+        val byDefect = mutableMapOf<UUID?, MutableList<StoredEvent>>()
         for (e in fld.roundEvents(roundId)) {
-            byDefect.computeIfAbsent(e.defectId) { ArrayList() }.add(e)
+            byDefect.computeIfAbsent(e.defectId) { mutableListOf() }.add(e)
         }
         byDefect.forEach { (id, ev) -> fld.upsertProjection(DefectState.replay(id, ev)) }
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["roundId"] = roundId
         m["deleted"] = deleted
         m["rebuilt"] = byDefect.size
@@ -516,7 +516,7 @@ class SurveyService(
             if (ts is Timestamp) ts.toInstant().toString() else ts?.toString()
 
         private fun issue(kind: String, defectId: Any?, code: String?, message: String): MutableMap<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["kind"] = kind
             m["defectId"] = defectId
             m["defectCode"] = code

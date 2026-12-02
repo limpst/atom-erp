@@ -1,6 +1,6 @@
 package com.atomeng.erp.aip.domain.measure
 
-import com.atomeng.erp.aip.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import java.util.Objects
 
 /**

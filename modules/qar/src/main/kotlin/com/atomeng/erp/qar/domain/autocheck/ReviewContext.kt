@@ -1,7 +1,7 @@
 package com.atomeng.erp.qar.domain.autocheck
 
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jtrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Block
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Defect
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionContent
@@ -67,7 +67,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
     fun sections(): List<Section> = content.sections
 
     fun blocks(): List<Block> {
-        val out = ArrayList<Block>()
+        val out = mutableListOf<Block>()
         content.sections.forEach { s -> out.addAll(s.blocks) }
         return out
     }
@@ -84,7 +84,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
         section(QUANTITY_SECTION).flatMap { s -> s.blocks.stream().filter { b -> "TABLE" == b.kind }.findFirst() }
 
     fun quantityRows(): List<QuantityRow> {
-        val out = ArrayList<QuantityRow>()
+        val out = mutableListOf<QuantityRow>()
         quantityTable().ifPresent { t ->
             var i = 0
             for (r in t.rows) {
@@ -99,7 +99,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
 
     /** 블록 전체 앵커(SECTION 단위보다 정밀, 텍스트 범위 없음) */
     fun blockAnchor(b: Block): Map<String, Any?> {
-        val a = LinkedHashMap<String, Any?>()
+        val a = mutableMapOf<String, Any?>()
         a["type"] = "BLOCK"
         a["revisionId"] = revisionId()
         a["sectionKey"] = b.sectionKey
@@ -108,7 +108,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
     }
 
     fun textAnchor(b: Block, start: Int, end: Int): Map<String, Any?> {
-        val a = LinkedHashMap<String, Any?>()
+        val a = mutableMapOf<String, Any?>()
         a["type"] = "TEXT_RANGE"
         a["revisionId"] = revisionId()
         a["sectionKey"] = b.sectionKey
@@ -120,7 +120,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
     }
 
     fun sectionAnchor(sectionKey: String?): Map<String, Any?> {
-        val a = LinkedHashMap<String, Any?>()
+        val a = mutableMapOf<String, Any?>()
         a["type"] = "SECTION"
         a["revisionId"] = revisionId()
         a["sectionKey"] = sectionKey
@@ -128,7 +128,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
     }
 
     fun quantityCellRef(r: QuantityRow, field: String): Map<String, Any?> {
-        val s = LinkedHashMap<String, Any?>()
+        val s = mutableMapOf<String, Any?>()
         s["kind"] = "quantityTable"
         s["row"] = r.index
         s["key"] = r.key()
@@ -141,7 +141,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
 
         @JvmStatic
         fun defectRef(defectId: String?): Map<String, Any?> {
-            val s = LinkedHashMap<String, Any?>()
+            val s = mutableMapOf<String, Any?>()
             s["kind"] = "defect"
             s["id"] = defectId
             return s
@@ -149,7 +149,7 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
 
         @JvmStatic
         fun num(s: String?): BigDecimal? = try {
-            if (s == null || s.jblank()) null else BigDecimal(s.jtrim())
+            if (s == null || s.isBlankJava()) null else BigDecimal(s.trimJava())
         } catch (e: NumberFormatException) {
             null
         }

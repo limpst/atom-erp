@@ -25,7 +25,7 @@ class PortalFacilityService(
     @Transactional(readOnly = true)
     fun buildings(c: PortalAccess.Customer): List<Map<String, Any?>> {
         val today = today()
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (b in fac.buildingsOwnedBy(c.customerId)) {
             val v = summary(b)
             fac.openDues(b.buildingId).stream().min(Comparator.comparing { d: FacQueryApi.InspectionDue -> d.dueDate })
@@ -55,7 +55,7 @@ class PortalFacilityService(
     @Transactional(readOnly = true)
     fun scheduleAll(c: PortalAccess.Customer): List<Map<String, Any?>> {
         val today = today()
-        val all = ArrayList<Map<String, Any?>>()
+        val all = mutableListOf<Map<String, Any?>>()
         for (b in fac.buildingsOwnedBy(c.customerId)) {
             all.addAll(schedule(b, today))
         }
@@ -75,7 +75,7 @@ class PortalFacilityService(
 
     private fun grades(b: FacQueryApi.BuildingSummary): List<Map<String, Any?>> =
         fac.gradeHistory(b.buildingId).map { g ->
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["grade"] = g.grade
             m["inspectionType"] = g.inspectionType
             m["performedOn"] = g.performedOn
@@ -93,7 +93,7 @@ class PortalFacilityService(
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
 
         fun due(d: FacQueryApi.InspectionDue, b: FacQueryApi.BuildingSummary, today: LocalDate): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["buildingId"] = b.buildingId
             m["buildingName"] = b.name
             m["inspectionType"] = d.inspectionType
@@ -105,7 +105,7 @@ class PortalFacilityService(
         }
 
         fun summary(b: FacQueryApi.BuildingSummary): MutableMap<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = b.buildingId
             m["name"] = b.name
             m["dongName"] = b.dongName

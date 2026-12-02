@@ -1,7 +1,7 @@
 package com.atomeng.erp.qar.domain.anchor
 
-import com.atomeng.erp.qar.domain.jblank
-import com.atomeng.erp.qar.domain.jtrim
+import com.atomeng.common.core.text.isBlankJava
+import com.atomeng.common.core.text.trimJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Block
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Section
 import java.util.Optional
@@ -143,9 +143,9 @@ class AnchorResolver private constructor() {
             if (o is Number) {
                 return o.toInt()
             }
-            if (o is String && !o.jblank()) {
+            if (o is String && !o.isBlankJava()) {
                 return try {
-                    Integer.parseInt(o.jtrim())
+                    Integer.parseInt(o.trimJava())
                 } catch (e: NumberFormatException) {
                     null
                 }

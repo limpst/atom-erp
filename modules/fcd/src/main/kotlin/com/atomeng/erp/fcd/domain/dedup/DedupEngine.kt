@@ -103,7 +103,7 @@ class DedupEngine private constructor() {
                     if (Math.abs(r.amountKrw - ref) > 0.02 * Math.max(ref, 1L)) {
                         continue
                     }
-                    val f: MutableMap<String, Any?> = LinkedHashMap()
+                    val f: MutableMap<String, Any?> = mutableMapOf()
                     val s = fuzzyScore(r, t, MerchantText.normalize(t.merchantName, true), f)
                     if (s > bestS) {
                         best = t

@@ -60,7 +60,7 @@ class AdjacentSurveyService(
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""".trimIndent(), UuidV7.next(), id, d.defectNo, d.floor,
                 d.memberRef, d.defectType, d.x, d.y, d.crackWidthMm, d.lengthMm, d.photoId)
         }
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = id
         m["projectId"] = projectId
         m["phase"] = s.phase
@@ -95,7 +95,7 @@ class AdjacentSurveyService(
         val building = if (pre["adjacent_building_id"] != null) pre["adjacent_building_id"].toString()
         else pre["adjacent_name"] as String?
         val result = AdjacentMatcher.compare(defects(preId, building), defects(postId, building), t)
-        val thresholds = LinkedHashMap<String, Any?>()
+        val thresholds = mutableMapOf<String, Any?>()
         thresholds["maxDistanceM"] = t.maxDistanceM
         thresholds["widthGrowthMm"] = t.widthGrowthMm
         thresholds["lengthGrowthPct"] = t.lengthGrowthPct
@@ -113,7 +113,7 @@ class AdjacentSurveyService(
                                                     result, result_sha256, created_by)
                 VALUES (?, ?, ?, ?, ?::jsonb, ?::jsonb, ?::jsonb, ?, ?)""".trimIndent(), id, projectId, preId, postId,
             dem.json(thresholds), dem.json(result.summary), resultJson, sha, actor.actorIdOrSystem())
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = id
         m["preSurveyId"] = preId
         m["postSurveyId"] = postId

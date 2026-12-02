@@ -2,7 +2,7 @@ package com.atomeng.erp.rpt.domain.grade
 
 import com.atomeng.common.core.error.DomainException
 import com.atomeng.erp.rpt.domain.RptCodes
-import com.atomeng.erp.rpt.domain.jblank
+import com.atomeng.common.core.text.isBlankJava as jblank
 import com.fasterxml.jackson.databind.JsonNode
 import java.math.BigDecimal
 import java.util.EnumMap

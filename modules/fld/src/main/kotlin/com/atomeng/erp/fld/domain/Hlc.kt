@@ -1,6 +1,6 @@
 package com.atomeng.erp.fld.domain
 
-import com.atomeng.erp.fld.isBlankJava
+import com.atomeng.common.core.text.isBlankJava
 import java.util.regex.Pattern
 
 /**

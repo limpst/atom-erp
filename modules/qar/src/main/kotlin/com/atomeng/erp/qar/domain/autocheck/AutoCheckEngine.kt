@@ -29,7 +29,7 @@ class AutoCheckEngine(rules: List<AutoCheckRule>, private val perRuleTimeout: Du
     @JvmRecord
     data class Result(val ruleId: String, val severity: Severity, val finding: Finding)
 
-    private val rules = LinkedHashMap<String, AutoCheckRule>()
+    private val rules = mutableMapOf<String, AutoCheckRule>()
 
     init {
         rules.forEach { r -> this.rules[r.id()] = r }
@@ -39,9 +39,9 @@ class AutoCheckEngine(rules: List<AutoCheckRule>, private val perRuleTimeout: Du
 
     fun run(ctx: ReviewContext, defs: List<RuleDef>): List<Result> {
         val active = defs.filter { it.applies(ctx.reportType()) }
-        val out = ArrayList<Result>()
+        val out = mutableListOf<Result>()
         Executors.newVirtualThreadPerTaskExecutor().use { exec ->
-            val futures = ArrayList<Future<List<Finding>>?>()
+            val futures = mutableListOf<Future<List<Finding>>?>()
             for (d in active) {
                 val rule = rules[d.ruleId]
                 futures.add(if (rule == null) null else exec.submit(Callable { rule.evaluate(ctx, d.params) }))
@@ -81,7 +81,7 @@ class AutoCheckEngine(rules: List<AutoCheckRule>, private val perRuleTimeout: Du
         /** 심각도별 개수 */
         @JvmStatic
         fun counts(results: List<Result>): Map<Severity, Int> {
-            val m = LinkedHashMap<Severity, Int>()
+            val m = mutableMapOf<Severity, Int>()
             for (s in Severity.entries) {
                 m[s] = 0
             }

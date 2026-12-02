@@ -60,7 +60,7 @@ class SupervisorService(
         dem.jdbc().queryForObject("SELECT 1 FROM (SELECT pg_advisory_xact_lock(hashtext(?))) l",
             Int::class.javaObjectType, "dem-supervisor:" + a.employeeId)
 
-        val snapshot = LinkedHashMap<String, Any?>()
+        val snapshot = mutableMapOf<String, Any?>()
         snapshot["checkedOn"] = a.validFrom!!.toString()
         val reasons = qualificationReasons(a.employeeId, a.validFrom, snapshot)
         if (!reasons.isEmpty()) {
@@ -120,20 +120,20 @@ class SupervisorService(
      * NO_VALID_QUALIFICATION. snapshot 에 판정 근거를 채운다.
      */
     internal fun qualificationReasons(employeeId: UUID?, on: LocalDate, snapshot: MutableMap<String, Any?>): List<String> {
-        val reasons = ArrayList<String>()
+        val reasons = mutableListOf<String>()
         val resigned = dem.jdbc().queryForList(
             "SELECT resigned_on FROM dem.hrq_employee_block WHERE employee_id = ?", java.sql.Date::class.java, employeeId)
             .stream().map { it.toLocalDate() }.toList()
         if (!resigned.isEmpty() && !resigned[0].isAfter(on)) {
             reasons.add("EMPLOYEE_TERMINATED")
         }
-        val required = HashSet<String>()
+        val required = hashSetOf<String>()
         val any = rules.get("SUPERVISOR_QUALIFICATION_CODES", on).path("any")
         any.forEach { n -> required.add(n.asText()) }
         val blocked = HashSet(dem.jdbc().queryForList(
             "SELECT credential_id FROM dem.hrq_credential_block WHERE employee_id = ?", UUID::class.java, employeeId))
         val creds = hrq.credentialsOf(employeeId)
-        val evaluated = ArrayList<Map<String, Any?>>()
+        val evaluated = mutableListOf<Map<String, Any?>>()
         var qualified = false
         var expiredQualifying = false
         for (c in creds) {
@@ -148,7 +148,7 @@ class SupervisorService(
                 c.expiresOn?.isBefore(on) == true) {
                 expiredQualifying = true
             }
-            val e = LinkedHashMap<String, Any?>()
+            val e = mutableMapOf<String, Any?>()
             e["credentialId"] = c.credentialId.toString()
             e["typeCode"] = c.typeCode
             e["status"] = c.status
@@ -197,7 +197,7 @@ class SupervisorService(
                 SELECT id, work_package_id, employee_id, role, valid_from, valid_to, status, release_reason,
                        hrq_check_snapshot::text AS snap, version FROM dem.supervisor_assignment WHERE id = ?""".trimIndent(),
             assignmentId)
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["id"] = r["id"]
         m["workPackageId"] = r["work_package_id"]
         m["employeeId"] = r["employee_id"]
@@ -245,7 +245,7 @@ class SupervisorService(
                 INSERT INTO dem.hrq_credential_block(credential_id, employee_id, credential_type, expired_on)
                 VALUES (?, ?, ?, ?) ON CONFLICT (credential_id) DO NOTHING""".trimIndent(),
             e.credentialId, e.employeeId, e.credentialType, DemJdbc.d(e.expiredOn))
-        val reasons = qualificationReasons(e.employeeId, e.expiredOn, LinkedHashMap())
+        val reasons = qualificationReasons(e.employeeId, e.expiredOn, mutableMapOf())
         if (reasons.isEmpty()) {
             return 0   // 다른 유효 자격이 있어 감리 계속 가능
         }
@@ -300,11 +300,11 @@ class SupervisorService(
     }
 
     fun alerts(workPackageId: UUID?): List<MutableMap<String, Any?>> {
-        val out = ArrayList<MutableMap<String, Any?>>()
+        val out = mutableListOf<MutableMap<String, Any?>>()
         for (r in dem.jdbc().queryForList("""
                 SELECT id, employee_id, kind, detail::text AS detail, created_at, resolved_at FROM dem.supervisor_alert
                  WHERE work_package_id = ? ORDER BY created_at, id""".trimIndent(), workPackageId)) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = r["id"]
             m["employeeId"] = r["employee_id"]
             m["kind"] = r["kind"]

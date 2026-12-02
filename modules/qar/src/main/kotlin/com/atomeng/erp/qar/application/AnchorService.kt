@@ -4,7 +4,6 @@ import com.atomeng.erp.qar.adapter.out.persistence.QarJdbc
 import com.atomeng.erp.rpt.api.RptRevisionQuery.AnchorSet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionContent
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionInfo
-import java.util.Optional
 import java.util.UUID
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -34,20 +33,20 @@ class AnchorService(private val sup: ReviewSupport) {
         if (ifNoneMatch != null && (ifNoneMatch == etag || ifNoneMatch == "W/$etag")) {
             return Result(etag, true, null)
         }
-        val set: Optional<AnchorSet> = sup.anchors(revisionId)
-        val body = LinkedHashMap<String, Any?>()
+        val set: AnchorSet? = sup.anchors(revisionId).orElse(null)
+        val body = mutableMapOf<String, Any?>()
         body["roundId"] = roundId
         body["revisionId"] = revisionId
         body["pdfSha256"] = pdfSha
-        if (set.isPresent) {
-            body["source"] = set.get().source
-            body["unit"] = set.get().unit
-            body["pageCount"] = set.get().pageCount
-            body["anchorsSha256"] = set.get().sha256
-            body["anchors"] = set.get().anchors
+        if (set != null) {
+            body["source"] = set.source
+            body["unit"] = set.unit
+            body["pageCount"] = set.pageCount
+            body["anchorsSha256"] = set.sha256
+            body["anchors"] = set.anchors
         } else {
             val content: RevisionContent = sup.content(revisionId)
-            val sections = ArrayList<Map<String, Any?>>()
+            val sections = mutableListOf<Map<String, Any?>>()
             content.sections.forEach { s ->
                 sections.add(mapOf("type" to "SECTION", "sectionKey" to s.sectionKey, "title" to s.title))
             }

@@ -89,7 +89,7 @@ class BidCollectService(
                     Long::class.javaObjectType, jobType, SalJdbc.ts(from), SalJdbc.ts(to), Timestamp.from(clock.instant()))
             }
             val id: Long = logId ?: -1
-            val items = ArrayList<NoticeItem>()
+            val items = mutableListOf<NoticeItem>()
             try {
                 var pageNo = 1
                 var page: BidNoticeSourcePort.Page
@@ -210,7 +210,7 @@ class BidCollectService(
 
         @JvmStatic
         fun view(r: CollectResult): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["logId"] = r.logId
             m["jobType"] = r.jobType
             m["from"] = r.from

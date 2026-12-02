@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.ingest
 
+import com.atomeng.common.core.text.stripJava
 import java.text.Normalizer
 import java.util.Locale
 import java.util.regex.Pattern
@@ -26,7 +27,7 @@ class MerchantText private constructor() {
             var s = Normalizer.normalize(name, Normalizer.Form.NFKC).lowercase(Locale.ROOT)
             s = CORP.matcher(s).replaceAll("")
             s = PUNCT.matcher(s).replaceAll(" ")
-            s = SPACE.matcher(s).replaceAll(" ").trim { Character.isWhitespace(it) }
+            s = SPACE.matcher(s).replaceAll(" ").stripJava()
             if (dropBranch) {
                 val toks: MutableList<String> = ArrayList(java.util.List.of(*SPACE1.split(s, -1)))
                 if (toks.size > 1 && toks[toks.size - 1].endsWith("점")) {

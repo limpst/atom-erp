@@ -1,7 +1,7 @@
 package com.atomeng.erp.sal.application
 
-import com.atomeng.erp.sal.domain.trimJava
-import com.atomeng.erp.sal.domain.isBlankJava
+import com.atomeng.common.core.text.trimJava
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
@@ -109,7 +109,7 @@ class SalesGroupService(
         }
 
         private fun view(m: Member): Map<String, Any?> {
-            val v = LinkedHashMap<String, Any?>()
+            val v = mutableMapOf<String, Any?>()
             v["employeeId"] = m.employeeId!!.toString()
             v["groupCode"] = m.groupCode
             v["active"] = m.active

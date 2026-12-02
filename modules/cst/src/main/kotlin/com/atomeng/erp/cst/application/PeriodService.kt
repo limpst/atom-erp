@@ -7,7 +7,7 @@ import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.api.CstEvents
 import com.atomeng.erp.cst.domain.shared.PeriodYm
-import com.atomeng.erp.cst.domain.shared.jIsBlank
+import com.atomeng.common.core.text.isBlankJava as jIsBlank
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional

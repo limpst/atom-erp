@@ -174,7 +174,7 @@ class OpportunityService(
      */
     fun moveIfAllowed(id: UUID?, to: OpportunityStage, note: String?): Boolean {
         val row = sal.lock("opportunity", id)
-        val from = OpportunityStage.valueOf(SalJdbc.str(row, "stage")!!)
+        val from = SalJdbc.enumOf<OpportunityStage>(row, "stage")
         if (from == to || !from.canMoveTo(to)) {
             log.info("opportunity {} 자동 전이 생략: {} → {}", SalJdbc.str(row, "opp_no"), from, to)
             return false
@@ -188,7 +188,7 @@ class OpportunityService(
 
     private fun transition(row: Map<String, Any?>, to: OpportunityStage, note: String?, lostReason: String?) {
         val id = SalJdbc.uuid(row, "id")
-        val from = OpportunityStage.valueOf(SalJdbc.str(row, "stage")!!)
+        val from = SalJdbc.enumOf<OpportunityStage>(row, "stage")
         if (!from.canMoveTo(to)) {
             throw DomainException(SalCodes.STAGE_TRANSITION, "기회 단계 전이 불가: %s → %s".format(from, to))
         }
@@ -329,7 +329,7 @@ class OpportunityService(
 
         @JvmStatic
         fun view(r: Map<String, Any?>): Map<String, Any?> {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = r["id"]
             m["oppNo"] = r["opp_no"]
             m["source"] = r["source"]

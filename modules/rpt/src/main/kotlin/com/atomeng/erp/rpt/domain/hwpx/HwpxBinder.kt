@@ -2,7 +2,7 @@ package com.atomeng.erp.rpt.domain.hwpx
 
 import com.atomeng.erp.rpt.domain.hwpx.RenderModel.Block
 import com.atomeng.erp.rpt.domain.hwpx.RenderModel.Image
-import com.atomeng.erp.rpt.domain.jstrip
+import com.atomeng.common.core.text.stripJava as jstrip
 import java.nio.charset.StandardCharsets
 import java.util.regex.Matcher
 import java.util.regex.Pattern

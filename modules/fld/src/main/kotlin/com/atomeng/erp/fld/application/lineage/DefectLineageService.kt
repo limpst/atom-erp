@@ -9,7 +9,7 @@ import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
 import com.atomeng.erp.fld.application.FldAccess
 import com.atomeng.erp.fld.application.FldErrors
 import com.atomeng.erp.fld.domain.lineage.DefectLineage
-import com.atomeng.erp.fld.trimJava
+import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
 import java.math.BigDecimal
 import java.sql.Timestamp
@@ -73,7 +73,7 @@ class DefectLineageService(
             .filter { it.point.defectId != defectId && !taken.contains(it.point.defectId) && "REMOVED" != it.status }
         val byId = earlier.associateBy { it.point.defectId }
         val list = DefectLineage.candidates(anchor.point, earlier.map { it.point }, Math.max(1, Math.min(limit, 20)))
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["defect"] = pointView(anchor)
         out["currentPrevDefectId"] = currentPrev
         out["thresholds"] = mapOf("strong" to DefectLineage.STRONG, "candidate" to DefectLineage.CANDIDATE,
@@ -103,7 +103,7 @@ class DefectLineageService(
         }
         val rows = buildingRows(buildingId).associateBy { it.point.defectId }
         val roots = links.map { it.prevDefectId }.toSet() - links.map { it.nextDefectId }.toSet()
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (root in roots.sortedBy { it.toString() }) {
             val ids = DefectLineage.chain(root, links)
             val pts = ids.mapNotNull { rows[it] }
@@ -116,7 +116,7 @@ class DefectLineageService(
             }
             val lastLink = links.firstOrNull { it.nextDefectId == latest.point.defectId }
             val points = pts.map { it.point }
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["rootDefectId"] = root
             m["latest"] = pointView(latest)
             m["points"] = pts.size
@@ -230,7 +230,7 @@ class DefectLineageService(
         val ids = DefectLineage.chain(anchor.point.defectId, links)
         val rows = if (ids.size == 1) listOf(anchor) else rowsOf(ids)
         val byNext = links.associateBy { it.nextDefectId }
-        val points = ArrayList<Map<String, Any?>>()
+        val points = mutableListOf<Map<String, Any?>>()
         for ((i, r) in rows.withIndex()) {
             val m = LinkedHashMap<String, Any?>(pointView(r))
             val l = byNext[r.point.defectId]
@@ -244,7 +244,7 @@ class DefectLineageService(
         }
         val pts = rows.map { it.point }
         val lastSuccession = byNext[rows.last().point.defectId]?.succession
-        val summary = LinkedHashMap<String, Any?>()
+        val summary = mutableMapOf<String, Any?>()
         summary["points"] = rows.size
         summary["firstObservedOn"] = pts.first().observedOn
         summary["lastObservedOn"] = pts.last().observedOn
@@ -256,7 +256,7 @@ class DefectLineageService(
         val chainIds = ids.toSet()
         val history = events(anchor.buildingId)
             .filter { chainIds.contains(it["prevDefectId"]) || chainIds.contains(it["nextDefectId"]) }
-        val out = LinkedHashMap<String, Any?>()
+        val out = mutableMapOf<String, Any?>()
         out["anchorDefectId"] = anchor.point.defectId
         out["buildingId"] = anchor.buildingId
         out["rootDefectId"] = ids.first()
@@ -267,7 +267,7 @@ class DefectLineageService(
     }
 
     private fun pointView(r: Row): Map<String, Any?> {
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["defectId"] = r.point.defectId
         m["code"] = r.code
         m["typeCode"] = r.point.typeCode
@@ -367,7 +367,7 @@ class DefectLineageService(
           FROM fld.defect_lineage_event WHERE building_id = ? ORDER BY seq
         """.trimIndent(), buildingId,
     ).map { e ->
-        val m = LinkedHashMap<String, Any?>()
+        val m = mutableMapOf<String, Any?>()
         m["seq"] = e["seq"]
         m["eventType"] = e["event_type"]
         m["prevDefectId"] = e["prev_defect_id"]
@@ -392,7 +392,7 @@ class DefectLineageService(
     private fun buildingRows(buildingId: UUID): List<Row> = rowsWhere("r.building_id = ?", buildingId)
 
     private fun rowsWhere(where: String, arg: Any): List<Row> {
-        val nodes = HashMap<UUID, FacQueryApi.LocationNode?>()
+        val nodes = hashMapOf<UUID, FacQueryApi.LocationNode?>()
         return fld.jdbc().queryForList(
             """
             SELECT d.id, d.round_id, d.code, d.type_code, d.subtype_code, d.location_node_id, d.geom_norm::text AS geom,
@@ -448,7 +448,7 @@ class DefectLineageService(
             if (!coords.isArray || coords.isEmpty) {
                 return Pair(null, null)
             }
-            val pts = ArrayList<JsonNode>()
+            val pts = mutableListOf<JsonNode>()
             if (coords.size() == 2 && coords.get(0).isNumber) {
                 pts.add(coords)
             } else {

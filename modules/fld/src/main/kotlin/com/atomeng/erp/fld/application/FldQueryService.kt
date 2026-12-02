@@ -45,8 +45,8 @@ class FldQueryService(private val fld: FldJdbc, private val fac: FacQueryApi) : 
 
     override fun export(roundId: UUID): SurveyExport {
         val round = round(roundId).orElseThrow { IllegalArgumentException("조사 회차 없음: $roundId") }
-        val nodes = HashMap<UUID, Optional<FacQueryApi.LocationNode>>()
-        val out = ArrayList<DefectExport>()
+        val nodes = hashMapOf<UUID, Optional<FacQueryApi.LocationNode>>()
+        val out = mutableListOf<DefectExport>()
         for (d in fld.jdbc().queryForList(
             """
             SELECT id, code, location_node_id, type_code, subtype_code, status, attrs::text AS attrs,

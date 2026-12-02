@@ -13,7 +13,7 @@ import com.atomeng.erp.qar.domain.QarCodes
 import com.atomeng.erp.qar.domain.ReviewStatus
 import com.atomeng.erp.qar.domain.ai.CitationGuard
 import com.atomeng.erp.qar.domain.autocheck.ReviewContext
-import com.atomeng.erp.qar.domain.jblank
+import com.atomeng.common.core.text.isBlankJava
 import com.atomeng.erp.rpt.api.RptRevisionQuery.AnchorSet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.RevisionContent
 import com.fasterxml.jackson.databind.JsonNode
@@ -156,7 +156,7 @@ class AiReviewService(
     /** 검토가 아직 이 라운드의 AI_REVIEWING 이면 AI_DONE / AI_TIMEOUT 명령 */
     private fun advance(round: Map<String, Any?>, cmd: Command, skipReason: String?) {
         val review = sup.review(QarJdbc.uuid(round, "review_id"), false)
-        if (ReviewStatus.valueOf(QarJdbc.str(review, "status")!!) != ReviewStatus.AI_REVIEWING ||
+        if (QarJdbc.enumOf<ReviewStatus>(review, "status") != ReviewStatus.AI_REVIEWING ||
             QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no")) {
             log.info("AI 결과 반영 생략 — 검토 상태 {} round {}", review["status"], round["round_no"])
             return
@@ -178,12 +178,12 @@ class AiReviewService(
     // ------------------------------------------------------------------ 요청 · 인용 검증 문맥
 
     internal fun request(round: Map<String, Any?>, content: RevisionContent): AtomAiCorePort.Request {
-        val sections = ArrayList<AtomAiCorePort.SectionIn>()
+        val sections = mutableListOf<AtomAiCorePort.SectionIn>()
         for (s in content.sections) {
-            val blocks = ArrayList<AtomAiCorePort.BlockIn>()
+            val blocks = mutableListOf<AtomAiCorePort.BlockIn>()
             for (b in s.blocks) {
                 val text = b.text   // 다른 모듈 property 라 smart cast 불가 → 지역 변수(같은 판정)
-                if (text != null && !text.jblank()) {
+                if (text != null && !text.isBlankJava()) {
                     blocks.add(AtomAiCorePort.BlockIn(b.blockId, text))
                 }
             }
@@ -196,12 +196,12 @@ class AiReviewService(
 
     private fun guardContext(content: RevisionContent, request: AtomAiCorePort.Request): CitationGuard.Context {
         // Java 판 HashMap · HashSet 은 null 키(blockId)를 그대로 담았다 → 키 형을 nullable 로 넓힘(CitationGuard.Context 도)
-        val texts = HashMap<UUID?, String?>()
+        val texts = hashMapOf<UUID?, String?>()
         content.sections.forEach { s -> s.blocks.forEach { b -> texts[b.blockId] = b.text } }
         // Java 판 content.revision().revisionId() — revision 이 null 이면 같은 NPE
         val anchors: Optional<AnchorSet> = sup.anchors(content.revision!!.revisionId)
         val anchorIds: Set<UUID?>? = anchors.map<Set<UUID?>> { a ->
-            val ids = HashSet<UUID?>()
+            val ids = hashSetOf<UUID?>()
             a.anchors.forEach { x -> ids.add(x.blockId) }
             ids
         }.orElse(null)
@@ -214,7 +214,7 @@ class AiReviewService(
     fun visibleFindings(roundId: UUID?): List<Map<String, Any?>> {
         val round = sup.round(roundId)
         sup.reviewOfRound(round, "qar:suggestion:read")
-        val out = ArrayList<Map<String, Any?>>()
+        val out = mutableListOf<Map<String, Any?>>()
         for (f in qar.jdbc().queryForList("""
                 SELECT * FROM qar.ai_finding WHERE round_id = ? AND guard_passed ORDER BY created_at, id""".trimIndent(),
             roundId)) {
@@ -224,7 +224,7 @@ class AiReviewService(
     }
 
     internal fun view(f: Map<String, Any?>): Map<String, Any?> {
-        val v = LinkedHashMap<String, Any?>()
+        val v = mutableMapOf<String, Any?>()
         v["id"] = f["id"]
         v["category"] = f["category"]
         v["severitySuggested"] = f["severity_suggested"]
@@ -249,7 +249,7 @@ class AiReviewService(
         }
         val round = sup.round(QarJdbc.uuid(f, "round_id"))
         val review = sup.reviewFor(QarJdbc.uuid(round, "review_id"), "qar:suggestion:decide", true)
-        if (ReviewStatus.valueOf(QarJdbc.str(review, "status")!!) != ReviewStatus.QA_REVIEWING ||
+        if (QarJdbc.enumOf<ReviewStatus>(review, "status") != ReviewStatus.QA_REVIEWING ||
             QarJdbc.integer(review, "current_round") != QarJdbc.integer(round, "round_no")) {
             throw DomainException(QarCodes.STATE, "AI 제안은 현재 라운드 QA 검토 중에만 결정합니다")
         }
@@ -303,7 +303,7 @@ class AiReviewService(
     private fun anchorFromCitations(cites: JsonNode?, round: Map<String, Any?>): Map<String, Any?> {
         for (c in cites!!) {
             if ("report".equals(c.path("kind").asText(), ignoreCase = true) && c.hasNonNull("blockId")) {
-                val a = LinkedHashMap<String, Any?>()
+                val a = mutableMapOf<String, Any?>()
                 a["type"] = "TEXT_RANGE"
                 a["revisionId"] = round["revision_id"]
                 a["blockId"] = c.path("blockId").asText()

@@ -1,7 +1,7 @@
 package com.atomeng.erp.cst.domain.billing
 
-import com.atomeng.erp.cst.domain.shared.jIsBlank
-import com.atomeng.erp.cst.domain.shared.jtrim
+import com.atomeng.common.core.text.isBlankJava as jIsBlank
+import com.atomeng.common.core.text.trimJava as jtrim
 import java.util.Optional
 import java.util.regex.Pattern
 

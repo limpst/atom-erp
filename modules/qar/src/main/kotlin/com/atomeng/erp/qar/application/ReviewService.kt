@@ -86,7 +86,7 @@ class ReviewService(private val sup: ReviewSupport, private val assignments: Ass
 
     internal fun view(reviewId: UUID?): Map<String, Any?> {
         val r = qar.get("review", reviewId)
-        val v = LinkedHashMap<String, Any?>()
+        val v = mutableMapOf<String, Any?>()
         v["id"] = reviewId
         v["reportId"] = r["report_id"]
         v["projectId"] = r["project_id"]
@@ -98,9 +98,9 @@ class ReviewService(private val sup: ReviewSupport, private val assignments: Ass
         v["approvedAt"] = QarJdbc.instant(r["approved_at"])
         v["approvedBy"] = r["approved_by"]
         v["version"] = QarJdbc.version(r)
-        val rounds = ArrayList<Map<String, Any?>>()
+        val rounds = mutableListOf<Map<String, Any?>>()
         for (x in qar.jdbc().queryForList("SELECT * FROM qar.review_round WHERE review_id = ? ORDER BY round_no", reviewId)) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = x["id"]
             m["roundNo"] = x["round_no"]
             m["revisionId"] = x["revision_id"]

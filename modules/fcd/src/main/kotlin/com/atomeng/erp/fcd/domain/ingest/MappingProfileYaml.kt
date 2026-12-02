@@ -73,7 +73,7 @@ class MappingProfileYaml private constructor() {
             if (cmRaw !is Map<*, *>) {
                 throw ProfileFormatException("column_map 은 매핑이어야 함")
             }
-            val columnMap: MutableMap<String?, String?> = LinkedHashMap()
+            val columnMap: MutableMap<String?, String?> = mutableMapOf()
             cmRaw.forEach { (k, v) -> columnMap[str(k)] = str(v) }
             val cancelValues: List<String> = if (d.containsKey("cancel_values") && d["cancel_values"] != null)
                 strList(d["cancel_values"]) else java.util.List.of("취소", "승인취소", "매입취소")

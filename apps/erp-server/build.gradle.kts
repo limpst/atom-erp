@@ -56,6 +56,12 @@ tasks.named<Test>("test") {
         systemProperty("atom.migration.baseline.update", "true")
         outputs.upToDateWhen { false }
     }
+    // api nullability 계약(architecture.ApiNullabilityContractTest): 문서가 바뀌면 시험 다시 실행. -PupdateNullabilityContract 이면 문서 표를 다시 쓴다
+    inputs.file(rootProject.file("docs/NULLABILITY_CONTRACT.md")).withPropertyName("nullabilityContract")
+    if (providers.gradleProperty("updateNullabilityContract").isPresent) {
+        systemProperty("atom.nullability.contract.update", "true")
+        outputs.upToDateWhen { false }
+    }
 }
 
 // 웹 개발 · E2E 용 로컬 백엔드: 내장 PostgreSQL + local-noauth + 합성 시드 (src/test/kotlin/com/atomeng/devserver).

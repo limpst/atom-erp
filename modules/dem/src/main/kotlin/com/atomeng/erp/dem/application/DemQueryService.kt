@@ -25,7 +25,7 @@ class DemQueryService(
 
     @Transactional(readOnly = true)
     fun projects(): List<MutableMap<String, Any?>> {
-        val out = ArrayList<MutableMap<String, Any?>>()
+        val out = mutableListOf<MutableMap<String, Any?>>()
         for (id in dem.jdbc().queryForList("SELECT project_id FROM dem.project ORDER BY created_at DESC, project_id",
             UUID::class.java)) {
             if (access.allows("dem:project:read", id)) {   // DEM-02: PROJECT 범위는 투입 프로젝트만
@@ -48,7 +48,7 @@ class DemQueryService(
         access.requireProject("dem:supervision-log:read", projectId) { emp ->
             supervisors.isActiveSupervisor(wpId, emp, today)
         }
-        val out = ArrayList<MutableMap<String, Any?>>()
+        val out = mutableListOf<MutableMap<String, Any?>>()
         for (r in dem.jdbc().queryForList("""
                 SELECT l.id, l.log_date, l.author_id, l.phase_code, l.progress_pct, l.workers_count, l.status,
                        l.late_sync, l.locked_at, l.content_sha256, l.version,
@@ -59,7 +59,7 @@ class DemQueryService(
                   FROM dem.daily_log l
                  WHERE l.work_package_id = ? AND l.deleted_at IS NULL
                  ORDER BY l.log_date DESC, l.author_id""".trimIndent(), wpId)) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = r["id"]
             m["workPackageId"] = wpId
             m["logDate"] = DemJdbc.ld(r["log_date"])!!.toString()
@@ -85,7 +85,7 @@ class DemQueryService(
     @Transactional(readOnly = true)
     fun documents(wpId: UUID?): List<MutableMap<String, Any?>> {
         access.requirePackage("dem:revision:read", wpId, false)
-        val out = ArrayList<MutableMap<String, Any?>>()
+        val out = mutableListOf<MutableMap<String, Any?>>()
         for (id in dem.jdbc().queryForList(
             "SELECT id FROM dem.document WHERE work_package_id = ? ORDER BY doc_no, id", UUID::class.java, wpId)) {
             out.add(structural.document(id))
@@ -97,24 +97,24 @@ class DemQueryService(
     @Transactional(readOnly = true)
     fun transmittals(wpId: UUID?): List<MutableMap<String, Any?>> {
         access.requirePackage("dem:revision:read", wpId, false)
-        val out = ArrayList<MutableMap<String, Any?>>()
+        val out = mutableListOf<MutableMap<String, Any?>>()
         for (t in dem.jdbc().queryForList("""
                 SELECT id, transmittal_no, purpose, recipient_name, issued_at, issued_by
                   FROM dem.transmittal WHERE work_package_id = ? ORDER BY issued_at DESC, transmittal_no DESC""".trimIndent(),
             wpId)) {
-            val m = LinkedHashMap<String, Any?>()
+            val m = mutableMapOf<String, Any?>()
             m["id"] = t["id"]
             m["transmittalNo"] = t["transmittal_no"]
             m["purpose"] = t["purpose"]
             m["recipientName"] = t["recipient_name"]
             m["issuedAt"] = DemJdbc.inst(t["issued_at"]).toString()
             m["issuedBy"] = t["issued_by"]
-            val revs = ArrayList<Map<String, Any?>>()
+            val revs = mutableListOf<Map<String, Any?>>()
             for (r in dem.jdbc().queryForList("""
                     SELECT r.id, d.doc_no, r.rev_code, r.issued_rev FROM dem.transmittal_item i
                       JOIN dem.document_revision r ON r.id = i.revision_id JOIN dem.document d ON d.id = r.document_id
                      WHERE i.transmittal_id = ? ORDER BY d.doc_no""".trimIndent(), t["id"])) {
-                val x = LinkedHashMap<String, Any?>()
+                val x = mutableMapOf<String, Any?>()
                 x["revisionId"] = r["id"]
                 x["docNo"] = r["doc_no"]
                 x["revCode"] = r["rev_code"]

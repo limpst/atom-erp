@@ -240,9 +240,9 @@ class LedgerStore(
 
     /** 사업자번호 → 정규화명 정확 일치(유일) → Jaro-Winkler ≥ 0.95 → 신규(UNKNOWN · PG). 배치 1건 동안 메모리 캐시 */
     inner class MerchantResolver internal constructor() {
-        private val byBiz = HashMap<String, UUID>()
-        private val byNorm = HashMap<String, MutableList<UUID>>()
-        private val pg = HashMap<UUID, Boolean>()
+        private val byBiz = hashMapOf<String, UUID>()
+        private val byNorm = hashMapOf<String, MutableList<UUID>>()
+        private val pg = hashMapOf<UUID, Boolean>()
 
         init {
             jdbc.query(
@@ -252,20 +252,22 @@ class LedgerStore(
                     if (rs.getString("biz_reg_no") != null) {
                         byBiz[rs.getString("biz_reg_no")] = id
                     }
-                    byNorm.computeIfAbsent(MerchantText.normalize(rs.getString("name_raw"), false)) { ArrayList() }.add(id)
+                    byNorm.computeIfAbsent(MerchantText.normalize(rs.getString("name_raw"), false)) { mutableListOf() }.add(id)
                     pg[id] = rs.getBoolean("is_pg")
                 },
             )
         }
 
         fun resolve(name: String?, biz: String?, hint: String?): Map.Entry<UUID, Boolean> {
-            if (biz != null && byBiz.containsKey(biz)) {
-                val id = byBiz[biz]!!
-                return java.util.Map.entry(id, pg[id]!!)
+            // 값이 non-null 인 map 이라 containsKey + get 은 get 하나와 같다
+            val bizId = if (biz != null) byBiz[biz] else null
+            if (bizId != null) {
+                return java.util.Map.entry(bizId, pg[bizId]!!)   // Java 판 Map.entry(id, null) — NPE 같음
             }
             val n = MerchantText.normalize(name, false)
-            if (byNorm.containsKey(n) && byNorm[n]!!.size == 1) {
-                val id = byNorm[n]!![0]
+            val sameName = byNorm[n]
+            if (sameName != null && sameName.size == 1) {
+                val id = sameName[0]
                 return java.util.Map.entry(id, pg[id]!!)
             }
             var best: UUID? = null
@@ -296,7 +298,7 @@ class LedgerStore(
             if (biz != null) {
                 byBiz[biz] = id
             }
-            byNorm.computeIfAbsent(n) { ArrayList() }.add(id)
+            byNorm.computeIfAbsent(n) { mutableListOf() }.add(id)
             pg[id] = isPg
             return java.util.Map.entry(id, isPg)
         }

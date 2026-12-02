@@ -7,7 +7,7 @@ import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.web.http.IfMatch
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc.RateRow
-import com.atomeng.erp.cst.domain.shared.jIsBlank
+import com.atomeng.common.core.text.isBlankJava as jIsBlank
 import java.math.BigDecimal
 import java.time.Clock
 import java.time.LocalDate

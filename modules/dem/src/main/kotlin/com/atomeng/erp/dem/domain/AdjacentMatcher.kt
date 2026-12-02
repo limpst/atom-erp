@@ -114,12 +114,12 @@ class AdjacentMatcher private constructor() {
             val keys = TreeMap<String, Boolean>()
             preByGroup.keys.forEach { k -> keys[k] = true }
             postByGroup.keys.forEach { k -> keys[k] = true }
-            val rows = ArrayList<Row>()
+            val rows = mutableListOf<Row>()
             for (g in keys.keys) {
                 rows.addAll(matchGroup(g, preByGroup.getOrDefault(g, java.util.List.of()),
                     postByGroup.getOrDefault(g, java.util.List.of()), t))
             }
-            val summary = LinkedHashMap<Kind, Int>()
+            val summary = mutableMapOf<Kind, Int>()
             for (k in Kind.entries) {
                 summary[k] = 0
             }
@@ -130,7 +130,7 @@ class AdjacentMatcher private constructor() {
         private fun group(ds: List<Defect>): Map<String, MutableList<Defect>> {
             val m: MutableMap<String, MutableList<Defect>> = TreeMap()
             for (d in ds) {
-                m.computeIfAbsent(d.groupKey()) { ArrayList() }.add(d)
+                m.computeIfAbsent(d.groupKey()) { mutableListOf() }.add(d)
             }
             m.values.forEach { l -> l.sortWith(Comparator.comparing { x: Defect -> x.defectNo!! }) }
             return m
@@ -157,7 +157,7 @@ class AdjacentMatcher private constructor() {
                     }
                 }
             }
-            val rows = ArrayList<Row>()
+            val rows = mutableListOf<Row>()
             val postMatched = BooleanArray(m)
             for (i in 0 until n) {
                 val a = pre[i]

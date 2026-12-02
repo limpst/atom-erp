@@ -1,5 +1,6 @@
 package com.atomeng.erp.fcd.domain.ingest
 
+import com.atomeng.common.core.text.stripJava
 import com.atomeng.erp.fcd.domain.ingest.HeaderDetector.HeaderMatch
 import com.atomeng.erp.fcd.domain.ingest.HeaderDetector.MappingProfile
 import com.fasterxml.jackson.core.JsonProcessingException
@@ -79,7 +80,7 @@ class FileParser private constructor() {
             }
             val v = row[i]
             if (v is String) {
-                val s = v.trim { Character.isWhitespace(it) }
+                val s = v.stripJava()
                 return if (s.isEmpty()) null else s
             }
             return v
@@ -126,9 +127,9 @@ class FileParser private constructor() {
             val footerPat = profile.footerStopPattern
             val footer: Pattern? = if (footerPat == null || footerPat.isEmpty()) null else Pattern.compile(footerPat)
             val headers = hm.headers
-            val occ: MutableMap<String, Int> = HashMap()
-            val out: MutableList<CanonicalRow> = ArrayList()
-            val errors: MutableList<RowError> = ArrayList()
+            val occ: MutableMap<String, Int> = hashMapOf()
+            val out: MutableList<CanonicalRow> = mutableListOf()
+            val errors: MutableList<RowError> = mutableListOf()
             var rowsTotal = 0
             for (idx in hm.dataStart() until src.rows.size) {
                 val row = src.rows[idx]
@@ -137,11 +138,11 @@ class FileParser private constructor() {
                     continue
                 }
                 val first = (cell(row, 0) ?: "").toString()
-                if (footer != null && footer.matcher(first.trim { Character.isWhitespace(it) }).matches()) {
+                if (footer != null && footer.matcher(first.stripJava()).matches()) {
                     break
                 }
                 rowsTotal++
-                val raw: MutableMap<String, Any?> = HashMap()
+                val raw: MutableMap<String, Any?> = hashMapOf()
                 var i = 0
                 while (i < row.size && i < headers.size) {
                     val v = row[i]
@@ -156,7 +157,7 @@ class FileParser private constructor() {
                     raw[key] = if (v is LocalDateTime) v.toString() else PanTools.maskPans(v.toString())
                     i++
                 }
-                val errs: MutableList<RowError> = ArrayList()
+                val errs: MutableList<RowError> = mutableListOf()
                 // 카드
                 val cardRaw = cell(row, col["card_ref"])
                 var cardId: UUID? = null
@@ -204,7 +205,7 @@ class FileParser private constructor() {
                 if (bizno != null && !MerchantText.validBizNo(bizno)) {
                     warnings.add("W-BIZNO row $rowNo")
                 }
-                val status = (str(cell(row, col["status"])) ?: "").trim { Character.isWhitespace(it) }
+                val status = (str(cell(row, col["status"])) ?: "").stripJava()
                 val note = str(cell(row, col["note"])) ?: ""
                 var kind: String = profile.kind
                 var cancelAmount: Long? = null
@@ -258,7 +259,7 @@ class FileParser private constructor() {
                     null
                 }
                 var appr = str(cell(row, col["approval_no"]))
-                appr = appr?.trim { Character.isWhitespace(it) }
+                appr = appr?.stripJava()
                 val cat = str(cell(row, col["category"]))
                 // 일시 오류가 없으면 whenAt 은 위 try 에서 반드시 채워진다(Java 원본도 null 이 될 수 없는 경로)
                 val cr = CanonicalRow(channel, kind, cardId, appr, whenAt!!, prec,

@@ -1,0 +1,217 @@
+package com.atomeng.erp
+
+import com.atomeng.common.events.OutboxRelay
+import com.atomeng.erp.support.IntegrationTestBase
+import com.atomeng.erp.support.RptFlow
+import com.fasterxml.jackson.databind.JsonNode
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.UUID
+import java.util.concurrent.atomic.AtomicInteger
+import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.jupiter.api.BeforeEach
+import org.junit.jupiter.api.DisplayName
+import org.junit.jupiter.api.Test
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.http.MediaType
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post
+
+/**
+ * 결함 계보(같은 균열을 회차마다 잇기) 통합 시험 — 회차 3개(730일 · 365일 전 · 오늘)에 같은 기둥 균열 + 방해 결함을 push 하고
+ * 후보 제안 → 연결(이벤트 누적) → 승계 상태 정정 · 멱등 → 진행 속도(mm/년) · 진행성 → 오류 규칙 → 해제 → 재구축 · 시설물 목록.
+ * 데이터는 전부 합성.
+ */
+class FldDefectLineageIntegrationTest : IntegrationTestBase() {
+
+    @Autowired
+    lateinit var relay: OutboxRelay
+
+    lateinit var flow: RptFlow
+
+    @BeforeEach
+    fun setUp() {
+        clock.reset()
+        flow = RptFlow(mvc, jdbc, objectMapper, relay)
+    }
+
+    private fun call(b: MockHttpServletRequestBuilder, actor: UUID, role: String, expect: Int): JsonNode =
+        flow.call(b, actor, role, expect)
+
+    private fun json(b: MockHttpServletRequestBuilder, body: String): MockHttpServletRequestBuilder =
+        b.contentType(MediaType.APPLICATION_JSON).content(body)
+
+    private fun today(): LocalDate = LocalDate.now(clock.withZone(SEOUL))
+
+    private fun building(): UUID {
+        val site = UUID.randomUUID()
+        val b = UUID.randomUUID()
+        val by = UUID.randomUUID()
+        jdbc.update("INSERT INTO fac.site(id, name, created_by, updated_by) VALUES (?, '합성 계보 단지', ?, ?)", site, by, by)
+        jdbc.update("INSERT INTO fac.building(id, site_id, name, status, data_source, created_by, updated_by) " +
+            "VALUES (?, ?, '합성 계보 본관', 'ACTIVE', 'MANUAL', ?, ?)", b, site, by, by)
+        return b
+    }
+
+    private fun node(building: UUID, parent: UUID?, type: String, memberType: String?, code: String): UUID {
+        val id = UUID.randomUUID()
+        val by = UUID.randomUUID()
+        val path = if (parent == null) "l" + SEQ.incrementAndGet() else
+            jdbc.queryForObject("SELECT path::text FROM fac.location_node WHERE id = ?", String::class.java, parent) +
+                ".l" + SEQ.incrementAndGet()
+        jdbc.update("""
+            INSERT INTO fac.location_node(id, building_id, parent_id, node_type, member_type, code, name, path, created_by, updated_by)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?::public.ltree, ?, ?)""".trimIndent(),
+            id, building, parent, type, memberType, code, "합성 $code", path, by, by)
+        return id
+    }
+
+    private data class Fx(val pm: UUID, val eng: UUID, val project: UUID, val building: UUID, val col1: UUID, val col2: UUID)
+
+    private fun fixture(): Fx {
+        val pm = flow.employee("LIN-PM")
+        val eng = flow.employee("LIN-ENG")
+        val project = flow.project(pm)
+        flow.member(project, eng, "PART")
+        val b = building()
+        val floor = node(b, null, "FLOOR", null, "1F")
+        return Fx(pm, eng, project, b, node(b, floor, "MEMBER", "COL", "1F-C1"), node(b, floor, "MEMBER", "COL", "1F-C2"))
+    }
+
+    /** 회차(시작일) + 구역(ENG 배정) → (회차, 구역) */
+    private fun round(f: Fx, no: Int, startedOn: LocalDate): Pair<UUID, UUID> {
+        val r = call(json(post("/api/v1/fld/rounds"), """{"projectId":"${f.project}","buildingId":"${f.building}",
+            "roundNo":$no,"surveyType":"PRECISE_INSPECTION","startedOn":"$startedOn"}"""), f.pm, "PM", 201)
+        val round = UUID.fromString(r.get("id").asText())
+        val z = call(json(post("/api/v1/fld/rounds/$round/zones"), """{"zoneName":"1F","assigneeId":"${f.eng}"}"""),
+            f.pm, "PM", 201)
+        return Pair(round, UUID.fromString(z.get("id").asText()))
+    }
+
+    /** 결함 1건(유형 · 부재 · 좌표 · 폭 · 길이, 측정일 = on) */
+    private fun defect(f: Fx, rz: Pair<UUID, UUID>, type: String, node: UUID, u: Double, w: String, l: String, on: LocalDate): UUID {
+        val d = UUID.randomUUID()
+        val at = on.atTime(10, 0).atZone(SEOUL).toOffsetDateTime().toString()
+        val ms = clock.instant().toEpochMilli()
+        val c = SEQ.incrementAndGet() % 9000
+        fun hlc(i: Int) = "%016d:%04d:lin".format(ms, c + i)
+        val item2 = if (type == "CRK") "length_m" else "area_m2"
+        val body = """
+            {"deviceId":"${UUID.randomUUID()}","roundId":"${rz.first}","clientLastPulledSeq":0,"ops":[
+             {"opId":"${UUID.randomUUID()}","defectId":"$d","eventType":"DefectCreated","hlc":"${hlc(0)}",
+              "payload":{"zoneId":"${rz.second}","typeCode":"$type","locationNodeId":"$node",
+                         "geomNorm":{"type":"LineString","coords":[[$u,0.30],[${u + 0.02},0.31]]}}},
+             {"opId":"${UUID.randomUUID()}","defectId":"$d","eventType":"DefectMeasured","hlc":"${hlc(1)}",
+              "payload":{"item":"width_mm","value":$w,"unit":"mm","method":"VISUAL","measuredAt":"$at"}},
+             {"opId":"${UUID.randomUUID()}","defectId":"$d","eventType":"DefectMeasured","hlc":"${hlc(2)}",
+              "payload":{"item":"$item2","value":$l,"unit":"m","method":"VISUAL","measuredAt":"$at"}}]}"""
+        val r = call(json(post("/api/v1/fld/sync/push"), body), f.eng, "ENG", 200)
+        assertThat(r.findValuesAsText("status")).containsOnly("ACCEPTED")
+        return d
+    }
+
+    private fun link(f: Fx, next: UUID, prev: UUID, succession: String, expect: Int): JsonNode =
+        call(json(post("/api/v1/fld/defects/$next/lineage"), """{"prevDefectId":"$prev","succession":"$succession"}"""),
+            f.eng, "ENG", expect)
+
+    @Test
+    @DisplayName("계보: 후보(같은 기둥 STRONG · 추천 PROGRESSED) → 연결 · 정정 · 멱등 → 0.075mm/년 PROGRESSING → 규칙 위반 422/409 → 해제 · 재구축 · 목록")
+    fun lineageLifecycle() {
+        val f = fixture()
+        val t = today()
+        val r1 = round(f, 1, t.minusDays(730))
+        val r2 = round(f, 2, t.minusDays(365))
+        val r3 = round(f, 3, t)
+        val d1 = defect(f, r1, "CRK", f.col1, 0.40, "0.20", "1.10", t.minusDays(730))
+        val d2 = defect(f, r2, "CRK", f.col1, 0.41, "0.25", "1.30", t.minusDays(365))
+        val d2b = defect(f, r2, "CRK", f.col2, 0.80, "0.10", "0.50", t.minusDays(365))   // 다른 기둥(방해)
+        val leak = defect(f, r2, "LEK", f.col1, 0.41, "0.10", "0.30", t.minusDays(365))   // 다른 유형
+        val d3 = defect(f, r3, "CRK", f.col1, 0.41, "0.35", "1.50", t)
+
+        // 후보: 같은 기둥 d2 가 1위(STRONG, 폭 +0.10 → PROGRESSED), 다른 기둥 d2b 는 낮은 점수, 다른 유형 · 같은 회차는 제외
+        val cand = call(get("/api/v1/fld/defects/$d3/lineage/candidates"), f.eng, "ENG", 200)
+        val ids = cand.get("candidates").map { it.get("defectId").asText() }
+        assertThat(ids.first()).isEqualTo(d2.toString())
+        assertThat(ids).doesNotContain(leak.toString(), d3.toString())
+        assertThat(cand.at("/candidates/0/level").asText()).isEqualTo("STRONG")
+        assertThat(cand.at("/candidates/0/suggestedSuccession").asText()).isEqualTo("PROGRESSED")
+        assertThat(cand.at("/candidates/0/memberCode").asText()).isEqualTo("1F-C1")
+        if (ids.contains(d2b.toString())) {
+            val i = ids.indexOf(d2b.toString())
+            assertThat(cand.get("candidates").get(i).get("score").decimalValue())
+                .isLessThan(cand.at("/candidates/0/score").decimalValue())
+        }
+
+        // 연결 d2 → d3, d1 → d2(처음 UNCHANGED → PROGRESSED 정정 = 새 이벤트), 같은 요청 반복은 replayed
+        link(f, d3, d2, "PROGRESSED", 200)
+        link(f, d2, d1, "UNCHANGED", 200)
+        link(f, d2, d1, "PROGRESSED", 200)
+        val again = link(f, d2, d1, "PROGRESSED", 200)
+        assertThat(again.get("replayed").asBoolean()).isTrue()
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM fld.defect_lineage_event WHERE building_id = ?",
+            Int::class.java, f.building)).isEqualTo(3)
+
+        // 사슬: 어느 결함에서 봐도 d1 → d2 → d3, 폭 0.20 → 0.35mm / 730일 = 0.075mm/년, 길이 400mm → 200.137mm/년
+        val tl = call(get("/api/v1/fld/defects/$d1/lineage"), f.eng, "ENG", 200)
+        assertThat(tl.get("points").map { it.get("defectId").asText() })
+            .containsExactly(d1.toString(), d2.toString(), d3.toString())
+        assertThat(tl.at("/summary/rates/widthMmPerYear").decimalValue()).isEqualByComparingTo("0.075")
+        assertThat(tl.at("/summary/rates/lengthMmPerYear").decimalValue()).isEqualByComparingTo("200.137")
+        assertThat(tl.at("/summary/rates/days").asInt()).isEqualTo(730)
+        assertThat(tl.at("/summary/assessment").asText()).isEqualTo("PROGRESSING")
+        assertThat(tl.at("/points/1/succession").asText()).isEqualTo("PROGRESSED")
+        assertThat(tl.at("/points/2/sincePrevious/widthMmPerYear").decimalValue()).isEqualByComparingTo("0.100")
+        assertThat(tl.at("/points/0/observedOn").asText()).isEqualTo(t.minusDays(730).toString())
+        assertThat(tl.get("events")).hasSize(3)
+
+        // 규칙: 나중 결함을 이전으로 422 · 다른 유형 422 · 이미 다른 이전 결함과 연결 409 · 이미 이어진 이전 결함 409 ·
+        //       잘못된 승계 상태 422 · 사유 없는 해제 422 · 범위 밖 기술자 403
+        link(f, d1, d3, "PROGRESSED", 422)
+        link(f, d3, leak, "PROGRESSED", 422)
+        assertThat(link(f, d3, d2b, "PROGRESSED", 409).get("code").asText()).isEqualTo("FLD-409-001")
+        link(f, d2b, d1, "PROGRESSED", 409)   // d1 은 이미 d2 로 이어짐(앞 · 뒤 1:1)
+        link(f, d3, d2, "SAME", 422)
+        call(json(post("/api/v1/fld/defects/$d3/lineage:unlink"), "{\"reason\":\"짧음\"}"), f.eng, "ENG", 422)
+        val outsider = flow.employee("LIN-OUT")
+        call(get("/api/v1/fld/defects/$d3/lineage"), outsider, "ENG", 403)
+        call(json(post("/api/v1/fld/defects/$d3/lineage"), """{"prevDefectId":"$d2","succession":"PROGRESSED"}"""),
+            outsider, "ENG", 403)
+
+        // 이벤트는 고칠 수 없다(append-only)
+        assertThatThrownBy { jdbc.update("UPDATE fld.defect_lineage_event SET succession = 'UNCHANGED' WHERE building_id = ?", f.building) }
+            .hasMessageContaining("append-only")
+
+        // 해제: d3 은 혼자, 이벤트는 남는다(LINKED 3 + UNLINKED 1)
+        val un = call(json(post("/api/v1/fld/defects/$d3/lineage:unlink"), "{\"reason\":\"(합성) 다른 균열로 재판정\"}"),
+            f.eng, "ENG", 200)
+        assertThat(un.get("points")).hasSize(1)
+        assertThat(un.at("/summary/assessment").asText()).isEqualTo("INSUFFICIENT")
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM fld.defect_lineage_event WHERE building_id = ?",
+            Int::class.java, f.building)).isEqualTo(4)
+
+        // 재구축: 이벤트 → 표가 같은 결과(연결 1: d1 → d2)
+        val snap = jdbc.queryForList("SELECT next_defect_id, prev_defect_id, succession, linked_seq FROM fld.defect_lineage " +
+            "WHERE building_id = ? ORDER BY next_defect_id", f.building)
+        val rb = call(post("/api/v1/fld/buildings/${f.building}/lineages:rebuild"), UUID.randomUUID(), "SYSADMIN", 200)
+        assertThat(rb.get("after").asInt()).isEqualTo(1)
+        assertThat(jdbc.queryForList("SELECT next_defect_id, prev_defect_id, succession, linked_seq FROM fld.defect_lineage " +
+            "WHERE building_id = ? ORDER BY next_defect_id", f.building)).isEqualTo(snap)
+        call(post("/api/v1/fld/buildings/${f.building}/lineages:rebuild"), f.pm, "PM", 403)
+
+        // 시설물 계보 목록: 사슬 1개(d1 → d2), 365일 · 폭 0.05mm/년 → PROGRESSING(기준 0.050 이상)
+        val list = call(get("/api/v1/fld/buildings/${f.building}/lineages"), f.pm, "PM", 200)
+        assertThat(list).hasSize(1)
+        assertThat(list.at("/0/rootDefectId").asText()).isEqualTo(d1.toString())
+        assertThat(list.at("/0/points").asInt()).isEqualTo(2)
+        assertThat(list.at("/0/latest/defectId").asText()).isEqualTo(d2.toString())
+        assertThat(call(get("/api/v1/fld/buildings/${f.building}/lineages"), outsider, "ENG", 200)).isEmpty()
+        call(get("/api/v1/fld/buildings/${UUID.randomUUID()}/lineages"), f.pm, "PM", 404)
+    }
+
+    private companion object {
+        val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
+        val SEQ = AtomicInteger()
+    }
+}

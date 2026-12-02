@@ -176,6 +176,8 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
         DevSeedRound3(this, today).run(project)
         // 16~19. 네 번째 화면 묶음(SAL 파이프라인 · 공고, 직무 분리 연습, 두 번째 계약 · 예산 초안, DEM 정정 대기) — 모두 API
         DevSeedRound4(this, today).run(client, project)
+        // 20. 결함 계보(지난 점검 2회 · 회차별 같은 균열 연결 · 진행 그래프) — 모두 API
+        DevSeedLineage(this, today).run(project)
         log("완료 — 프로젝트 " + signed.get("projectNo").asText() + " (" + project + ")")
     }
 

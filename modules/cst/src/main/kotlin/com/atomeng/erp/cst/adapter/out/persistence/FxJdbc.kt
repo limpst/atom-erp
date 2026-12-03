@@ -51,7 +51,7 @@ class FxJdbc(private val jdbc: JdbcTemplate) {
 
     /**
      * 원통화별 실적원가 — (통화, 원통화 합계, KRW 합계). KRW 행은 원통화 = KRW 기준 열(실단가 · 표준단가)이고,
-     * 외화 행은 orig_amount(외화 행은 인건비가 아니라 급여 역산 위험 없음).
+     * 외화 행은 orig_amount(외화 행은 인건비가 아니라 급여 역산 위험 없음). 외화환산손익 행(FX_REVAL, V0073)은 원가가 아니라 뺀다.
      */
     fun actualByCurrency(projectId: UUID?, realCost: Boolean, asOf: LocalDate?): List<Map<String, Any?>> {
         val col = if (realCost) "amount_krw" else "amount_std_krw"
@@ -60,7 +60,7 @@ class FxJdbc(private val jdbc: JdbcTemplate) {
                        sum(CASE WHEN orig_currency = 'KRW' THEN $col ELSE orig_amount END) AS orig_amount,
                        sum($col) AS amount_krw, count(*) AS row_count
                   FROM cst.cost_ledger_entry
-                 WHERE project_id = ? AND (?::date IS NULL OR posting_date <= ?)
+                 WHERE project_id = ? AND (?::date IS NULL OR posting_date <= ?) AND cost_element::text <> 'FX_REVAL'
                  GROUP BY orig_currency ORDER BY (orig_currency <> 'KRW'), orig_currency""".trimIndent(),
             projectId, asOf?.let { Date.valueOf(it) }, asOf?.let { Date.valueOf(it) })
     }

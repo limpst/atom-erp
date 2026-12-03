@@ -418,8 +418,24 @@ class CstJdbc(private val jdbc: JdbcTemplate) {
     fun actualCost(projectId: UUID?, asOf: LocalDate?): Array<BigDecimal> =
         jdbc.queryForObject("""
                 SELECT coalesce(sum(amount_krw), 0) AS a, coalesce(sum(amount_std_krw), 0) AS s
-                  FROM cst.cost_ledger_entry WHERE project_id = ? AND posting_date <= ?""".trimIndent(),
+                  FROM cst.cost_ledger_entry WHERE project_id = ? AND posting_date <= ?
+                   AND cost_element::text <> 'FX_REVAL'""".trimIndent(),
             RowMapper { rs, _ -> arrayOf(rs.getBigDecimal("a"), rs.getBigDecimal("s")) }, projectId, d(asOf))!!
+
+    /**
+     * 외화환산손익 누계(V0073) — posting_date ≤ asOf(null = 전체) FX_REVAL 행 합의 부호를 뒤집은 값: 이익(+) · 손실(−).
+     * AC · EVM 에는 넣지 않는 별도 칸.
+     */
+    fun fxRevaluationTotal(projectId: UUID?, asOf: LocalDate?): BigDecimal =
+        jdbc.queryForObject("""
+                SELECT coalesce(-sum(amount_krw), 0) FROM cst.cost_ledger_entry
+                 WHERE project_id = ? AND cost_element::text = 'FX_REVAL' AND (?::date IS NULL OR posting_date <= ?)""".trimIndent(),
+            BigDecimal::class.java, projectId, d(asOf), d(asOf))!!
+
+    /** 원장 행 1건(id · 귀속월) */
+    fun ledgerRow(id: UUID?, periodYm: String?): Optional<LedgerRow> =
+        jdbc.query("SELECT * FROM cst.cost_ledger_entry WHERE id = ? AND period_ym = ?", ledgerMapper, id, periodYm)
+            .stream().findFirst()
 
     /** WBS 별 원장 합 (wbs_id NULL 제외): wbsId → [실, 표준] */
     fun actualCostByWbs(projectId: UUID?, asOf: LocalDate?): Map<UUID?, Array<BigDecimal>> {
@@ -427,6 +443,7 @@ class CstJdbc(private val jdbc: JdbcTemplate) {
         jdbc.query("""
                 SELECT wbs_id, coalesce(sum(amount_krw), 0) AS a, coalesce(sum(amount_std_krw), 0) AS s
                   FROM cst.cost_ledger_entry WHERE project_id = ? AND posting_date <= ? AND wbs_id IS NOT NULL
+                   AND cost_element::text <> 'FX_REVAL'
                  GROUP BY wbs_id""".trimIndent(), RowCallbackHandler { rs ->
             out[rs.getObject("wbs_id", UUID::class.java)] = arrayOf(rs.getBigDecimal("a"), rs.getBigDecimal("s"))
         }, projectId, d(asOf))

@@ -20,6 +20,24 @@ class AipCodes private constructor() {
         const val IDEMPOTENCY_MISMATCH = "AIP-409-003"
         const val INVALID = "AIP-422-001"
 
+        /** 이어 올리기(tus, V0074): Upload-Offset ≠ 서버 수신 바이트 — currentOffset 부터 다시 */
+        const val UPLOAD_OFFSET_MISMATCH = "AIP-409-004"
+
+        /** 이어 올리기 세션이 열려 있지 않음(완료 · 거부 · 만료) */
+        const val UPLOAD_NOT_OPEN = "AIP-409-005"
+
+        /** 이어 올리기 세션 만료 — 새 세션으로 처음부터 */
+        const val UPLOAD_EXPIRED = "AIP-410-001"
+
+        /** 청크가 서버 상한(atom.aip.drone.upload.max-chunk-bytes)보다 큼 */
+        const val CHUNK_TOO_LARGE = "AIP-413-001"
+
+        /** 청크 Upload-Checksum 불일치 — 같은 청크를 다시 */
+        const val CHUNK_CHECKSUM = "AIP-422-003"
+
+        /** 사용자당 열린 이어 올리기 세션 상한 초과 */
+        const val TOO_MANY_UPLOADS = "AIP-429-001"
+
         /** 이번 단계 미지원 서비스(STT · 드론 · 위험요소) */
         const val UNSUPPORTED_SERVICE = "AIP-422-002"
 

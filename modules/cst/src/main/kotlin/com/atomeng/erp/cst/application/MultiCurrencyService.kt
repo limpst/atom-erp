@@ -1,6 +1,7 @@
 package com.atomeng.erp.cst.application
 
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.adapter.out.persistence.FxJdbc
 import com.atomeng.erp.cst.domain.fx.CurrencyRules
 import java.math.BigDecimal
@@ -28,6 +29,7 @@ class MultiCurrencyService(
     private val ledger: CostLedgerService,
     private val budgets: BudgetService,
     private val evm: EvmService,
+    private val cst: CstJdbc,
 ) {
 
     @Transactional
@@ -86,7 +88,20 @@ class MultiCurrencyService(
         krw["ac"] = prof["acKrw"]
         krw["margin"] = prof["marginKrw"]
         krw["marginPct"] = prof["marginPct"]
+        krw["fxRevaluation"] = prof["fxRevaluationKrw"]
+        krw["marginAfterFx"] = prof["marginAfterFxKrw"]
         v["profitabilityKrw"] = krw
+        // V0073 원장에 기록한 외화환산손익(asOf 까지, 이익 + · 손실 −)과 마지막 평가 기록
+        v["fxRevaluationKrw"] = cst.fxRevaluationTotal(projectId, asOf)
+        v["latestRevaluation"] = jdbc.queryForList("""
+                SELECT id, valuation_date, trigger_type, valuation_fx_rate, difference_krw, delta_krw, entry_id
+                  FROM cst.fx_revaluation WHERE project_id = ? AND valuation_date <= ?
+                 ORDER BY valuation_date DESC, created_at DESC LIMIT 1""".trimIndent(), projectId, Date.valueOf(asOf))
+            .firstOrNull()?.let { r ->
+                linkedMapOf("id" to r["id"], "valuationDate" to (r["valuation_date"] as Date?)?.toLocalDate(),
+                    "trigger" to r["trigger_type"], "valuationFxRate" to r["valuation_fx_rate"],
+                    "differenceKrw" to r["difference_krw"], "deltaKrw" to r["delta_krw"], "entryId" to r["entry_id"])
+            }
 
         var valuation: FxService.Rate? = null
         if (cur != CurrencyRules.KRW) {
@@ -119,7 +134,8 @@ class MultiCurrencyService(
                 val reval = CurrencyRules.toKrw(contractOrig, rate)
                 val fixed = contract["contract_amount_krw"] as BigDecimal
                 v["contractRevaluation"] = linkedMapOf("contractKrwAtValuation" to reval,
-                    "contractKrwAtContract" to fixed, "differenceKrw" to reval.subtract(fixed))
+                    "contractKrwAtContract" to fixed, "differenceKrw" to reval.subtract(fixed),
+                    "recordedKrw" to cst.fxRevaluationTotal(projectId, asOf))
             }
         }
 
@@ -130,7 +146,7 @@ class MultiCurrencyService(
                 "eac" to r.eac, "etc" to r.etc, "vac" to r.vac)
             val idx = linkedMapOf<String, Any?>("cpi" to r.cpi, "spi" to r.spi, "tcpi" to r.tcpi)
             v["evm"] = linkedMapOf("acBasis" to e.acBasis, "budgetRevNo" to e.budgetRevNo, "level" to e.assessment.level,
-                "krw" to money, "indices" to idx,
+                "krw" to money, "indices" to idx, "fxRevaluationKrw" to e.fxRevaluationKrw,
                 "orig" to when {
                     cur == CurrencyRules.KRW -> money
                     valuation != null -> money.mapValues { CurrencyRules.fromKrw(it.value, valuation.krwPerUnit, cur) }

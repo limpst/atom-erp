@@ -116,12 +116,15 @@ class AttachmentService(
             )
         }
         // 보안 검토 CORE-01(b)(c): 크기 상한 · MIME 허용 목록(실제 형식은 :complete 때 매직 바이트로 다시 확인)
-        if (c.sizeBytes > maxBytes) {
-            throw DomainException(CoreErrors.PAYLOAD_TOO_LARGE, "첨부 상한 $maxBytes 바이트 초과")
+        // 묶음 L(2026-12-03): 용도별 허용 목록 — 용도는 소유자로 정한다(EQP · FLIGHT_PLAN = 비행 로그: CSV · DAT 더 받음)
+        val purpose = MediaSniffer.purposeOf(c.ownerModule, c.ownerType)
+        val cap = capOf(purpose)
+        if (c.sizeBytes > cap) {
+            throw DomainException(CoreErrors.PAYLOAD_TOO_LARGE, "첨부 상한 $cap 바이트 초과")
         }
-        if (!MediaSniffer.allowed(c.mimeType)) {
+        if (!MediaSniffer.allowedFor(purpose, c.mimeType, c.fileName)) {
             throw DomainException(CoreErrors.ATTACHMENT_MEDIA_TYPE, "허용되지 않는 형식: " + c.mimeType)
-                .with("allowed", TreeSet(MediaSniffer.ALLOWED))
+                .with("allowed", TreeSet(MediaSniffer.allowedSet(purpose)))
         }
         requireOwner(c.ownerModule, c.ownerType, c.ownerId, c.chainScope)
         val uploadId = UuidV7.next()
@@ -157,7 +160,19 @@ class AttachmentService(
         if (!storage.exists(u.tempBucket, u.tempKey)) {
             throw DomainException(CoreErrors.UPLOAD_OBJECT_MISSING, "업로드된 파일이 없습니다")
         }
-        if (!MediaSniffer.matches(u.mimeType, MediaSniffer.head(storage.get(u.tempBucket, u.tempKey)))) {
+        val purpose = MediaSniffer.purposeOf(u.ownerModule, u.ownerType)
+        if (MediaSniffer.FLIGHT_LOG_EXTRA.contains(u.mimeType)) {
+            // 비행 로그 CSV · DAT: 매직 바이트가 없어 전체 내용을 본다(용도 상한 20 MiB 안) — 실행 파일 · 압축 · 숨은 HTML · 비텍스트 거부.
+            // CSV 는 수식으로 읽힐 칸이 없어야 한다(서버 경유 PUT log-file 이 무력화해 저장, 직접 올린 원본은 거부)
+            val all = storage.get(u.tempBucket, u.tempKey).use { it.readNBytes((capOf(purpose) + 1).toInt()) }
+            val v = MediaSniffer.inspect(purpose, u.mimeType, u.fileName, all)
+            val reason = v.reason ?: if (v.formulaCells > 0) "CSV_FORMULA" else null
+            if (reason != null) {
+                reject(u, "REJECTED", "비행 로그 내용 거부 $reason")
+                throw DomainException(CoreErrors.ATTACHMENT_MEDIA_TYPE, "파일 내용을 받을 수 없습니다($reason)")
+                    .with("reason", reason)
+            }
+        } else if (!MediaSniffer.matches(u.mimeType, MediaSniffer.head(storage.get(u.tempBucket, u.tempKey)))) {
             reject(u, "REJECTED", "MIME 불일치")
             throw DomainException(CoreErrors.ATTACHMENT_MEDIA_TYPE, "파일 내용이 신고한 형식(" + u.mimeType + ")이 아닙니다")
         }
@@ -167,9 +182,9 @@ class AttachmentService(
         } catch (e: IOException) {
             throw UncheckedIOException(e)
         }
-        if (counted.count > maxBytes) {
+        if (counted.count > capOf(purpose)) {
             reject(u, "REJECTED", "크기 상한 초과")
-            throw DomainException(CoreErrors.PAYLOAD_TOO_LARGE, "첨부 상한 $maxBytes 바이트 초과")
+            throw DomainException(CoreErrors.PAYLOAD_TOO_LARGE, "첨부 상한 ${capOf(purpose)} 바이트 초과")
         }
         // 실제 크기를 기록한다(클라이언트 신고값은 대략값일 수 있음 — 계약 유지)
         val sized = Upload(
@@ -353,6 +368,10 @@ class AttachmentService(
             return n
         }
     }
+
+    /** 용도별 크기 상한 — 비행 로그는 20 MiB 와 전체 상한 중 작은 값 */
+    private fun capOf(purpose: String): Long =
+        if (purpose == MediaSniffer.PURPOSE_EQP_FLIGHT_LOG) minOf(maxBytes, MediaSniffer.FLIGHT_LOG_MAX_BYTES) else maxBytes
 
     private fun reject(u: Upload, status: String, reason: String) {
         storage.delete(u.tempBucket, u.tempKey)

@@ -96,6 +96,52 @@ class CostLedgerService(
         return inserted.map { row }
     }
 
+    /**
+     * 외화환산손익(미실현) 1행 요청(V0073, 2026-12-03). differenceKrw = 누계 환산 차이(이익 +, 손실 −).
+     * sourceId = cst.fx_revaluation.id(평가 1회), rate = 평가 환율(근거를 ledger_fx 에 남김).
+     */
+    @JvmRecord
+    data class FxRevaluationPosting(val sourceId: UUID?, val projectId: UUID?, val postingDate: LocalDate?,
+                                    val currency: String?, val differenceKrw: BigDecimal?, val rate: FxService.Rate,
+                                    val sourceRef: String?)
+
+    /**
+     * 외화환산손익 원장 행(V0073) — source_type ADJUST · cost_element FX_REVAL · flags FX_REVAL, UNREALIZED.
+     * 원장 부호는 원가 기준: amount_krw = amount_std_krw = −differenceKrw(손실이면 양수). 원통화 칸은 KRW(환산 차이는 KRW 금액)이고,
+     * 평가 환율 근거(통화 · 환율 행 · 일자)는 cst.ledger_fx 에 남긴다. 차이 0 은 기록하지 않는다(호출자가 거름).
+     * 멱등: (ADJUST, sourceId) 가 이미 있으면 건너뜀. 정정은 [reverse] + 새 평가.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    fun postFxRevaluation(p: FxRevaluationPosting): Optional<LedgerRow> {
+        val cur = FxService.currency(p.currency)
+        if (cur == CurrencyRules.KRW || cur != p.rate.currency || p.rate.id == null) {
+            throw DomainException(FxService.FX_INVALID, "환산손익은 외화 통화와 그 통화 환율 행으로만: $cur")
+        }
+        val diff = p.differenceKrw
+        if (diff == null || diff.signum() == 0 || diff.stripTrailingZeros().scale() > 0) {
+            throw DomainException(CstErrors.INVALID, "환산 차이는 0 이 아닌 원 단위 금액이어야 합니다: $diff")
+        }
+        if (jdbc.findPosted("ADJUST", p.sourceId).isPresent) {
+            return Optional.empty()
+        }
+        val amount = diff.negate().setScale(0)
+        val requested = PeriodYm.of(p.postingDate!!)
+        val period = periods.attribution(requested)
+        val flags = ArrayList<String>(java.util.List.of(FLAG_FX_REVAL, FLAG_UNREALIZED))
+        if (period != requested) {
+            flags.add("PERIOD_SHIFTED")
+        }
+        val row = LedgerRow(UuidV7.next(), p.projectId, null, p.postingDate, period.value(), "ADJUST", p.sourceId,
+            FX_REVAL_ELEMENT, null, null, null, null, null, amount, amount, CurrencyRules.KRW, amount.setScale(2),
+            BigDecimal.ONE, null, p.sourceRef, flags, actor.actorIdOrSystem())
+        val inserted = jdbc.insertLedger(row)
+        inserted.ifPresent {
+            fxJdbc.insertLedgerFx(FxJdbc.LedgerFx(row.id, row.periodYm, cur, p.rate.id, p.rate.rateDate,
+                p.rate.krwPerUnit, p.rate.source))
+        }
+        return inserted.map { row }
+    }
+
     /** @return 새로 기록한 원장 행(이미 전기된 원천이면 empty) */
     @Transactional(propagation = Propagation.MANDATORY)
     fun postLabor(p: LaborPosting): Optional<LedgerRow> {
@@ -179,6 +225,13 @@ class CostLedgerService(
 
         /** 외화 수동 전기 표시(V0067) */
         const val FLAG_FX_MANUAL: String = "FX_MANUAL"
+
+        /** 외화환산손익 표시 · 원가요소 코드(V0073, ⚠️ 확인 필요: 더존 계정 매핑) — AC · EVM · 마진 합계에서 뺀다 */
+        const val FLAG_FX_REVAL: String = "FX_REVAL"
+        const val FX_REVAL_ELEMENT: String = "FX_REVAL"
+
+        /** 미실현 환산손익(설계에 실현 구분이 없어 미실현만) */
+        const val FLAG_UNREALIZED: String = "UNREALIZED"
 
         @JvmField
         val ELEMENTS: Set<String> = java.util.Set.of("LABOR", "TRAVEL", "LODGING", "VEHICLE", "EQUIP_USE",

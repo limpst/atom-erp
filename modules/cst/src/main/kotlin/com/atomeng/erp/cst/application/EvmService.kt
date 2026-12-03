@@ -37,7 +37,9 @@ class EvmService(
 
     @JvmRecord
     data class EvmView(val projectId: UUID?, val asOf: LocalDate?, val acBasis: String, val result: EvmResult,
-                       val assessment: Assessment, val budgetRevNo: Int)
+                       val assessment: Assessment, val budgetRevNo: Int,
+                       /** V0073 외화환산손익(미실현) 누계 asOf 까지 — 이익(+) · 손실(−). AC · CV · EAC 계산에는 넣지 않는다 */
+                       val fxRevaluationKrw: BigDecimal? = null)
 
     private val calc = EvmCalculator()
 
@@ -98,11 +100,11 @@ class EvmService(
         jdbc.upsertSnapshot(projectId, asOf, v, acStd.setScale(0, RoundingMode.HALF_UP),
             realA.level.name, json(realA.alerts))
         if (realCostVisible) {
-            return EvmView(projectId, asOf, "REAL", real, realA, input.revNo)
+            return EvmView(projectId, asOf, "REAL", real, realA, input.revNo, jdbc.fxRevaluationTotal(projectId, asOf))
         }
         val std = calc.compute(input.std)
         return EvmView(projectId, asOf, "STANDARD", std, calc.assess(std, input.std, AlertPolicy.defaults()),
-            input.revNo)
+            input.revNo, jdbc.fxRevaluationTotal(projectId, asOf))
     }
 
     /**
@@ -114,7 +116,7 @@ class EvmService(
         val basis = if (realCostVisible) input.real else input.std
         val r = calc.compute(basis)
         return EvmView(projectId, asOf, if (realCostVisible) "REAL" else "STANDARD", r,
-            calc.assess(r, basis, AlertPolicy.defaults()), input.revNo)
+            calc.assess(r, basis, AlertPolicy.defaults()), input.revNo, jdbc.fxRevaluationTotal(projectId, asOf))
     }
 
     /** 진척률 수동 보정 (FR-CST-009, BR-CST-013: 직전 대비 ±15%p 초과는 EXEC 만). 사유 필수 */

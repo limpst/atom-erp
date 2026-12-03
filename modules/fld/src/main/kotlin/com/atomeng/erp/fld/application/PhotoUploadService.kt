@@ -3,30 +3,22 @@ package com.atomeng.erp.fld.application
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
-import com.atomeng.common.core.util.Hashing
 import com.atomeng.common.events.OutboxPublisher
-import com.atomeng.common.evidence.Buckets
 import com.atomeng.common.evidence.HashChain
 import com.atomeng.common.evidence.MediaSniffer
 import com.atomeng.common.evidence.ObjectStorage
+import com.atomeng.common.evidence.ResumableChunks
 import com.atomeng.erp.core.api.AttachmentIngestApi
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
 import com.atomeng.erp.fld.api.FldEvents
 import com.atomeng.common.core.text.isBlankJava
-import com.atomeng.common.core.text.splitJava
 import com.atomeng.common.core.text.trimJava
 import com.fasterxml.jackson.databind.JsonNode
-import java.io.ByteArrayInputStream
 import java.io.IOException
-import java.io.InputStream
-import java.io.SequenceInputStream
 import java.io.UncheckedIOException
 import java.sql.Timestamp
 import java.time.Clock
 import java.time.Instant
-import java.util.Base64
-import java.util.Collections
-import java.util.HexFormat
 import java.util.Locale
 import java.util.UUID
 import java.util.function.Supplier
@@ -47,6 +39,8 @@ import org.springframework.transaction.support.TransactionTemplate
  *       VERIFIED + `fld.photo.verified`</li>
  * </ol>
  * 청크는 temp-upload 버킷 `fld/{uploadId}/{offset}` 객체로 둔다(완료 · 거부 시 삭제).
+ * 청크 검사 순서 · 키 · 조립은 공용 [ResumableChunks](common-evidence, 2026-12-03 일반화 — AIP 드론 영상도 같은 규칙)를 쓰고,
+ * 경로 · 머리 · 오류 코드(FLD-409-002 …)는 예전 그대로다.
  */
 @Service
 class PhotoUploadService(
@@ -75,6 +69,7 @@ class PhotoUploadService(
     )
 
     private val tx: TransactionTemplate = TransactionTemplate(txManager)
+    private val chunks = ResumableChunks(storage, "fld")
 
     fun maxChunkBytes(): Int = props.upload().maxChunkBytes()!!
 
@@ -208,54 +203,33 @@ class PhotoUploadService(
     fun append(uploadId: UUID, offset: Long, chunk: ByteArray?, checksum: String?): UploadState {
         val before = state(uploadId, false)
         access.requireProject("fld:photo:upload", projectOfPhoto(before.photoId))
-        if (chunk == null || chunk.isEmpty()) {
-            throw DomainException(FldErrors.INVALID, "빈 청크")
+        val chunkSha = try {
+            chunks.precheck(chunk, props.upload().maxChunkBytes()!!, checksum, before.offset)
+        } catch (r: ResumableChunks.Rejected) {
+            throw fldError(r, offset, null, 0)
         }
-        if (chunk.size > props.upload().maxChunkBytes()!!) {
-            throw DomainException(FldErrors.CHUNK_TOO_LARGE, "청크 상한 " + props.upload().maxChunkBytes() + " 바이트 초과")
-        }
-        val chunkSha = Hashing.sha256Hex(chunk)
-        if (checksum != null && !checksum.isBlankJava()) {
-            val parts = checksum.trimJava().splitJava("\\s+")
-            if (parts.size != 2 || !"sha256".equals(parts[0], ignoreCase = true) ||
-                HexFormat.of().formatHex(Base64.getDecoder().decode(parts[1])) != chunkSha
-            ) {
-                throw DomainException(FldErrors.CHUNK_CHECKSUM, "청크 체크섬 불일치 — 이 청크를 다시 보내세요")
-                    .with("offset", before.offset)
-            }
-        }
+        val body = chunk!!
         val after: UploadState = tx.execute {
             val u = fld.one("업로드 세션", "SELECT received_bytes, total_bytes, status, expires_at " +
                 "FROM fld.upload_session WHERE id = ? FOR UPDATE", uploadId)
             val received = (u["received_bytes"] as Number).toLong()
             val total = (u["total_bytes"] as Number).toLong()
-            if ("OPEN" != u["status"]) {
-                throw DomainException(FldErrors.UPLOAD_NOT_OPEN, "열린 업로드 세션이 아닙니다(" + u["status"] + ")")
-                    .with("status", u["status"])
+            try {
+                chunks.accept(ResumableChunks.Session(u["status"] as String?, received, total, FldJdbc.inst(u["expires_at"])),
+                    offset, body.size, clock.instant())
+            } catch (r: ResumableChunks.Rejected) {
+                throw fldError(r, offset, u["status"], total)
             }
-            if (!FldJdbc.inst(u["expires_at"])!!.isAfter(clock.instant())) {
-                // 보안 검토 FLD-02: 만료 세션에는 청크를 더 받지 않는다(정리는 expireSessions)
-                throw DomainException(FldErrors.UPLOAD_EXPIRED, "업로드 세션이 만료되었습니다 — 새 세션으로 다시 올리세요")
-                    .with("reupload", true)
-            }
-            if (offset != received) {
-                throw DomainException(FldErrors.OFFSET_MISMATCH, "Upload-Offset " + offset + " ≠ 서버 수신 " + received +
-                    " — HEAD 로 확인 후 이어서 보내세요").with("currentOffset", received)
-            }
-            if (received + chunk.size > total) {
-                throw DomainException(FldErrors.INVALID, "선언 크기($total)를 넘는 청크")
-            }
-            val key = "fld/%s/%015d".format(uploadId, offset)
-            storage.put(Buckets.TEMP_UPLOAD, key, ByteArrayInputStream(chunk), "application/octet-stream")
+            val key = chunks.store(uploadId, offset, body)
             val now = clock.instant()
             fld.jdbc().update(
                 """
                 INSERT INTO fld.upload_chunk(session_id, offset_bytes, length, object_key, sha256, received_at)
                 VALUES (?, ?, ?, ?, ?, ?)
-                """.trimIndent(), uploadId, offset, chunk.size, key, chunkSha, Timestamp.from(now),
+                """.trimIndent(), uploadId, offset, body.size, key, chunkSha, Timestamp.from(now),
             )
             fld.jdbc().update("UPDATE fld.upload_session SET received_bytes = ?, updated_at = ? WHERE id = ?",
-                received + chunk.size, Timestamp.from(now), uploadId)
+                received + body.size, Timestamp.from(now), uploadId)
             state(uploadId, false)
         }!!
         if (after.offset == after.length) {
@@ -263,6 +237,27 @@ class PhotoUploadService(
         }
         return after
     }
+
+    /** 공용 청크 규칙 위반 → 예전 FLD 오류 코드 · 문구 · 속성 그대로 */
+    private fun fldError(r: ResumableChunks.Rejected, offset: Long, status: Any?, total: Long): DomainException =
+        when (r.violation) {
+            ResumableChunks.Violation.EMPTY_CHUNK -> DomainException(FldErrors.INVALID, "빈 청크")
+            ResumableChunks.Violation.CHUNK_TOO_LARGE ->
+                DomainException(FldErrors.CHUNK_TOO_LARGE, "청크 상한 " + props.upload().maxChunkBytes() + " 바이트 초과")
+            ResumableChunks.Violation.CHECKSUM_MISMATCH ->
+                DomainException(FldErrors.CHUNK_CHECKSUM, "청크 체크섬 불일치 — 이 청크를 다시 보내세요")
+                    .with("offset", r.currentOffset)
+            ResumableChunks.Violation.NOT_OPEN ->
+                DomainException(FldErrors.UPLOAD_NOT_OPEN, "열린 업로드 세션이 아닙니다($status)").with("status", status)
+            // 보안 검토 FLD-02: 만료 세션에는 청크를 더 받지 않는다(정리는 expireSessions)
+            ResumableChunks.Violation.EXPIRED ->
+                DomainException(FldErrors.UPLOAD_EXPIRED, "업로드 세션이 만료되었습니다 — 새 세션으로 다시 올리세요")
+                    .with("reupload", true)
+            ResumableChunks.Violation.OFFSET_MISMATCH ->
+                DomainException(FldErrors.OFFSET_MISMATCH, "Upload-Offset " + offset + " ≠ 서버 수신 " + r.currentOffset +
+                    " — HEAD 로 확인 후 이어서 보내세요").with("currentOffset", r.currentOffset)
+            ResumableChunks.Violation.EXCEEDS_LENGTH -> DomainException(FldErrors.INVALID, "선언 크기($total)를 넘는 청크")
+        }
 
     // ------------------------------------------------------------------ 완료: SHA-256 검증 → core 첨부
 
@@ -279,13 +274,13 @@ class PhotoUploadService(
         val keys: List<String> = fld.jdbc().queryForList(
             "SELECT object_key FROM fld.upload_chunk WHERE session_id = ? ORDER BY offset_bytes", String::class.java, uploadId)
         // 보안 검토 FLD-02/05: 신고 MIME 을 믿지 않는다 — 조립한 원본의 매직 바이트가 신고 형식과 같아야 한다
-        if (!MediaSniffer.matches(u["mime_type"] as String?, MediaSniffer.head(concat(keys)))) {
+        if (!MediaSniffer.matches(u["mime_type"] as String?, MediaSniffer.head(chunks.open(keys)))) {
             reject(uploadId, photoId, "MIME_MISMATCH", keys)
             throw DomainException(FldErrors.MEDIA_TYPE, "사진 내용이 신고한 형식(" + u["mime_type"] + ")이 아닙니다")
                 .with("reason", "MIME_MISMATCH").with("photoId", photoId).with("reupload", true)
         }
         val actual: String = try {
-            concat(keys).use { input -> HashChain.sha256(input) }
+            chunks.open(keys).use { input -> HashChain.sha256(input) }
         } catch (e: IOException) {
             throw UncheckedIOException(e)
         }
@@ -304,7 +299,7 @@ class PhotoUploadService(
         val stored: AttachmentIngestApi.Ingested = try {
             attachments.ingest(AttachmentIngestApi.IngestCommand(actual + ".jpg",
                 u["mime_type"] as String?, (u["total_bytes"] as Number).toLong(), actual, captured, "FLD",
-                "PHOTO", photoId, roundId), Supplier { concat(keys) })
+                "PHOTO", photoId, roundId), Supplier { chunks.open(keys) })
         } catch (e: DomainException) {
             reject(uploadId, photoId, "CORE_REJECTED", keys)
             throw DomainException(FldErrors.PHOTO_HASH_MISMATCH, "core 첨부 검증 실패: " + e.message)
@@ -326,7 +321,7 @@ class PhotoUploadService(
             outbox.publish(FldEvents.PhotoVerified(photoId, roundId, projectId, defectId, stored.attachmentId,
                 stored.sha256, stored.chainHash))
         }
-        keys.forEach { k -> storage.delete(Buckets.TEMP_UPLOAD, k) }
+        chunks.discard(keys)
         return state(uploadId, false)
     }
 
@@ -361,7 +356,7 @@ class PhotoUploadService(
                 k
             }
             if (keys != null) {
-                keys.forEach { k -> storage.delete(Buckets.TEMP_UPLOAD, k) }
+                chunks.discard(keys)
                 n++
             }
         }
@@ -369,11 +364,6 @@ class PhotoUploadService(
             log.info("fld 업로드 세션 만료 정리 {}건", n)
         }
         return n
-    }
-
-    private fun concat(keys: List<String>): InputStream {
-        val parts: List<InputStream> = keys.map { k -> storage.get(Buckets.TEMP_UPLOAD, k) }
-        return SequenceInputStream(Collections.enumeration(parts))
     }
 
     private fun reject(uploadId: UUID, photoId: UUID?, reason: String, keys: List<String>) {
@@ -384,7 +374,7 @@ class PhotoUploadService(
             fld.jdbc().update("UPDATE fld.photo SET upload_state = 'REJECTED', reject_reason = ?, " +
                 "reject_count = reject_count + 1 WHERE id = ?", reason, photoId)
         }
-        keys.forEach { k -> storage.delete(Buckets.TEMP_UPLOAD, k) }
+        chunks.discard(keys)
     }
 
     // ------------------------------------------------------------------ 사진 원본 재검증

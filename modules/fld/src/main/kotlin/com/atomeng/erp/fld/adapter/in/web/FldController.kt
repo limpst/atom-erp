@@ -4,6 +4,7 @@ import com.atomeng.common.core.error.DomainException
 import com.atomeng.common.identity.authz.RequirePermission
 import com.atomeng.erp.fld.application.AiSuggestionService
 import com.atomeng.erp.fld.application.FldErrors
+import com.atomeng.common.evidence.TusProtocol
 import com.atomeng.erp.fld.application.PhotoUploadService
 import com.atomeng.erp.fld.application.SurveyService
 import com.atomeng.erp.fld.application.SyncService
@@ -205,6 +206,7 @@ internal class FldController(
         val h = tus(s)
         h.location = URI.create("/api/v1/fld/uploads/" + s.uploadId)
         h.set("Fld-Max-Chunk-Bytes", uploads.maxChunkBytes().toString())
+        h.set(TusProtocol.MAX_CHUNK, uploads.maxChunkBytes().toString())   // 공용 머리(2026-12-03 tus 일반화) — 예전 머리도 유지
         return ResponseEntity.status(if (s.created) HttpStatus.CREATED else HttpStatus.OK).headers(h).body(view(s))
     }
 
@@ -258,14 +260,12 @@ internal class FldController(
             r.widthMm, r.confidence, r.result))
 
     companion object {
-        internal const val TUS_VERSION = "1.0.0"
-        internal const val OFFSET_OCTET_STREAM = "application/offset+octet-stream"
+        internal const val TUS_VERSION = TusProtocol.VERSION
+        internal const val OFFSET_OCTET_STREAM = TusProtocol.CONTENT_TYPE
 
         private fun tus(s: PhotoUploadService.UploadState): HttpHeaders {
             val h = HttpHeaders()
-            h.set("Tus-Resumable", TUS_VERSION)
-            h.set("Upload-Offset", s.offset.toString())
-            h.set("Upload-Length", s.length.toString())
+            TusProtocol.headers(s.offset, s.length).forEach { (k, v) -> h.set(k, v) }
             h.setCacheControl("no-store")
             return h
         }

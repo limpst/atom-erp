@@ -37,6 +37,35 @@ class CstFxApi {
       asJson(await c.post('/cst/projects/$projectId/ledger/foreign-costs', body));
   Future<Json> currencyView(String projectId, {String? asOf}) =>
       c.obj('/cst/projects/$projectId/currency-view', {'asOf': asOf});
+
+  /// 외화환산손익(미실현) 평가 실행(재무 · 경영지원) — body {valuationDate, projectId?, currency?, note?}.
+  /// 응답 {valuationDate, trigger, posted, results[{projectId, projectNo, currency, status, message?, revaluation?}]}
+  Future<Json> runRevaluation(Json body) async => asJson(await c.post('/cst/fx-revaluations:run', body));
+
+  /// 평가 기록 전체(EXEC · FIN · ADMIN · AUDITOR · SYSADMIN)
+  Future<List<Json>> revaluations({String? projectId, String? currency, String? from, String? to}) =>
+      c.list('/cst/fx-revaluations', {'projectId': projectId, 'currency': currency, 'from': from, 'to': to});
+
+  /// 프로젝트 평가 기록(PM 은 투입 프로젝트만 읽기)
+  Future<List<Json>> projectRevaluations(String projectId) => c.list('/cst/projects/$projectId/fx-revaluations');
+}
+
+/// 평가 실행 결과 상태 → 한국어
+const revaluationStatusLabel = <String, String>{
+  'POSTED': '기록',
+  'UNCHANGED': '이미 평가(같은 날)',
+  'SKIPPED_EARLIER': '건너뜀(이전 평가일보다 이름)',
+  'SKIPPED_NO_RATE': '건너뜀(환율 없음)',
+  'NOT_FOREIGN': '외화 계약 아님',
+};
+
+/// 평가 실행 결과 요약 한 줄 — "기록 2 · 이미 평가 1 · 건너뜀 1"
+String revaluationSummary(Json r) {
+  final results = (r['results'] as List? ?? const []).whereType<Map>().toList();
+  final posted = results.where((x) => x['status'] == 'POSTED').length;
+  final same = results.where((x) => x['status'] == 'UNCHANGED').length;
+  final skipped = results.length - posted - same;
+  return '평가일 ${r['valuationDate']} — 기록 $posted · 이미 평가 $same · 건너뜀 $skipped';
 }
 
 /// ISO 4217 소수 자릿수(서버 /cst/currencies 와 같은 값 — 화면 형식용). 모르는 통화는 2.

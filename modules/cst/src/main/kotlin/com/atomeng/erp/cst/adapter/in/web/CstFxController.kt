@@ -7,6 +7,7 @@ import com.atomeng.common.web.http.IfMatch
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.adapter.out.persistence.FxJdbc
 import com.atomeng.erp.cst.application.BudgetService
+import com.atomeng.erp.cst.application.FxRevaluationService
 import com.atomeng.erp.cst.application.FxService
 import com.atomeng.erp.cst.application.MultiCurrencyService
 import jakarta.validation.Valid
@@ -37,6 +38,7 @@ import org.springframework.web.bind.annotation.RestController
  * - 통화 목록 · 환율 조회(cst:fx:read) · 환율 수동 입력(cst:fx:write, 재무 · 경영지원) — 외부 환율 API 호출 없음
  * - 실행예산 계약 통화 지정(cst:budget:update, PM 은 PROJECT) · 외화 원가 전기(cst:ledger:post-foreign)
  * - 수익성 · EVM 의 KRW · 원통화 두 벌(cst:evm:read, PM 은 PROJECT) — 실단가 권한이 없으면 표준단가 기준(기존 규칙)
+ * - 외화환산손익(미실현) 평가 실행(cst:fx-reval:run, 재무 · 경영지원) · 기록 조회(cst:fx-reval:read 전체, 프로젝트별은 cst:ledger:read) — V0073
  * 기존 CstController 는 바꾸지 않고 따로 둔다.
  */
 @RestController
@@ -49,6 +51,7 @@ internal class CstFxController(
     private val fxJdbc: FxJdbc,
     private val registry: PermissionRegistry,
     private val clock: Clock,
+    private val revaluations: FxRevaluationService,
 ) {
 
     @JvmRecord
@@ -78,6 +81,14 @@ internal class CstFxController(
         @field:NotNull val origAmount: BigDecimal?,
         val fxDate: LocalDate?,
         @field:Size(max = 100) val memo: String?,
+    )
+
+    @JvmRecord
+    internal data class FxRevaluationRunRequest(
+        @field:NotNull val valuationDate: LocalDate?,
+        val projectId: UUID?,
+        @field:Pattern(regexp = "[A-Za-z]{3}") val currency: String?,
+        @field:Size(max = 500) val note: String?,
     )
 
     private fun today(): LocalDate = LocalDate.now(clock.withZone(SEOUL))
@@ -166,6 +177,28 @@ internal class CstFxController(
     fun currencyView(@PathVariable projectId: UUID,
                      @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) asOf: LocalDate?):
         Map<String, Any?> = multi.currencyView(projectId, asOf ?: today(), realCostVisible())
+
+    // ------------------------------------------------------------------ 외화환산손익(V0073)
+
+    /** 평가 실행 — 평가일 이전 마지막 환율로 계약 원통화 재환산 → 누계 차이를 원장에(직전 평가 역분개 + 재기록). 같은 평가일은 멱등 */
+    @PostMapping("/fx-revaluations:run")
+    @RequirePermission("cst:fx-reval:run")
+    fun runRevaluation(@Valid @RequestBody r: FxRevaluationRunRequest): Map<String, Any?> =
+        revaluations.run(r.valuationDate, r.projectId, r.currency, r.note)
+
+    @GetMapping("/fx-revaluations")
+    @RequirePermission("cst:fx-reval:read")
+    fun revaluations(@RequestParam(required = false) projectId: UUID?,
+                     @RequestParam(required = false) currency: String?,
+                     @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) from: LocalDate?,
+                     @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) to: LocalDate?):
+        List<Map<String, Any?>> = revaluations.list(projectId, currency, from, to)
+
+    /** 프로젝트의 평가 기록 — PM 은 투입 프로젝트만 읽기(cst:ledger:read PROJECT) */
+    @GetMapping("/projects/{projectId}/fx-revaluations")
+    @RequirePermission(value = "cst:ledger:read", projectIdParam = "projectId")
+    fun projectRevaluations(@PathVariable projectId: UUID): List<Map<String, Any?>> =
+        revaluations.list(projectId, null, null, null)
 
     companion object {
         private val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")

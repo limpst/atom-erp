@@ -97,7 +97,69 @@ class _CstFxPageState extends State<CstFxPage> {
         actions: [ProjectPicker(value: _pid, onChanged: (v) => setState(() => _pid = v))],
         child: _pid == null ? const Text('프로젝트를 고르세요') : ProjectCurrencyPanel(projectId: _pid!, v: _v, onChanged: _bump),
       ),
+      FxRevaluationSection(projectId: _pid, v: _v, onChanged: _bump),
     ]);
+  }
+}
+
+/// 외화환산손익(미실현) 평가 — 실행(재무 · 경영지원) · 기록 보기. 원장에는 직전 평가 역분개 + 새 누계로 남는다(V0073).
+class FxRevaluationSection extends StatelessWidget {
+  const FxRevaluationSection({super.key, required this.projectId, required this.v, required this.onChanged});
+  final String? projectId;
+  final int v;
+  final VoidCallback onChanged;
+
+  Future<void> _run(BuildContext context) async {
+    final f = await formDialog(context, '외화환산손익 평가 실행 (재무/경영지원)', [
+      FSpec('valuationDate', '평가일', kind: FKind.date, initial: todayIso(), required: true),
+      const FSpec('currency', '통화(비우면 전체)', kind: FKind.select, options: {'': '전체', 'USD': 'USD', 'VND': 'VND', 'KGS': 'KGS', 'EUR': 'EUR', 'JPY': 'JPY'}, initial: ''),
+      if (projectId != null) const FSpec('onlyProject', '고른 프로젝트만', kind: FKind.check, initial: true),
+      const FSpec('note', '메모'),
+    ], submit: '평가', note: '계약 원통화를 평가일 이전 마지막 환율로 다시 환산한 KRW 와 계약 때 고정한 KRW 의 차이(미실현)를 원장에 남깁니다. '
+        '같은 평가일은 한 번만 기록되고, 이전 평가일보다 이른 날은 건너뜁니다. 월 마감 때는 그 달 말일로 자동 평가합니다.');
+    if (f == null || !context.mounted) return;
+    final body = <String, dynamic>{
+      'valuationDate': f['valuationDate'],
+      if ('${f['currency'] ?? ''}'.isNotEmpty) 'currency': f['currency'],
+      if (f['onlyProject'] == true && projectId != null) 'projectId': projectId,
+      if ('${f['note'] ?? ''}'.trim().isNotEmpty) 'note': f['note'],
+    };
+    await act(context, () => CstFxApi(context.api.client).runRevaluation(body), ok: revaluationSummary, then: onChanged);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final canRun = context.hasRole(['FIN', 'ADMIN']);
+    final canReadAll = context.hasRole(['EXEC', 'FIN', 'ADMIN', 'AUDITOR', 'SYSADMIN']);
+    final api = CstFxApi(context.api.client);
+    return Section(
+      title: '외화환산손익 (미실현) 평가 기록',
+      actions: [
+        if (canRun) FilledButton(key: const ValueKey('fx-reval-run'), onPressed: () => _run(context), child: const Text('평가 실행')),
+      ],
+      child: !canReadAll && projectId == null
+          ? const Text('프로젝트를 고르면 그 프로젝트의 평가 기록을 봅니다')
+          : Loader<List<Json>>(
+              deps: [projectId, v],
+              load: () => canReadAll ? api.revaluations(projectId: projectId) : api.projectRevaluations(projectId!),
+              builder: (context, rows, _) => DataTableView<Json>(
+                tableKey: const ValueKey('fx-revaluations'),
+                rows: rows,
+                empty: '평가 기록이 없습니다',
+                columns: [
+                  jc('평가일', 'valuationDate'),
+                  jc('프로젝트', 'projectNo'),
+                  jc('통화', 'currency'),
+                  Col('계약(원통화)', (r) => r['contractAmountOrig'], text: (r) => fmtCurrency(r['contractAmountOrig'], '${r['currency']}'), numeric: true),
+                  Col('계약 KRW(고정)', (r) => r['contractAmountKrw'], text: (r) => fmtCurrency(r['contractAmountKrw'], 'KRW'), numeric: true),
+                  Col('평가 환율', (r) => r['valuationFxRate'], text: (r) => '${r['valuationFxRate']} (${r['valuationRateDate']})'),
+                  Col('환산 차이 누계', (r) => r['differenceKrw'], text: (r) => fmtCurrency(r['differenceKrw'], 'KRW'), numeric: true),
+                  Col('이번 변화', (r) => r['deltaKrw'], text: (r) => fmtCurrency(r['deltaKrw'], 'KRW'), numeric: true),
+                  Col('실행', (r) => r['trigger'], text: (r) => r['trigger'] == 'PERIOD_CLOSE' ? '월 마감' : '수동'),
+                ],
+              ),
+            ),
+    );
   }
 }
 
@@ -198,6 +260,9 @@ class CurrencyViewCard extends StatelessWidget {
     final rows = <Json>[
       for (final k in const ['contract', 'bac', 'ac', 'margin']) {'metric': k, 'krw': krw[k], 'orig': orig[k]},
       {'metric': 'marginPct', 'krw': krw['marginPct'], 'orig': orig['marginPct'], 'pct': true},
+      // 원장에 기록한 외화환산손익(이익 + · 손실 −)과 그것을 더한 마진 — AC · 마진 칸은 그대로
+      if (krw.containsKey('fxRevaluation')) {'metric': 'fxRevaluation', 'krw': krw['fxRevaluation']},
+      if (krw.containsKey('marginAfterFx')) {'metric': 'marginAfterFx', 'krw': krw['marginAfterFx']},
     ];
     return Section(
       title: '수익성 · EVM — KRW 와 원통화($cur)',
@@ -222,6 +287,7 @@ class CurrencyViewCard extends StatelessWidget {
             '계약 KRW(계약 환율)': fmtCurrency(reval['contractKrwAtContract'], 'KRW'),
             '계약 KRW(평가 환율)': fmtCurrency(reval['contractKrwAtValuation'], 'KRW'),
             '환산 차이': fmtCurrency(reval['differenceKrw'], 'KRW'),
+            if (reval.containsKey('recordedKrw')) '원장 기록 환산손익(누계)': fmtCurrency(reval['recordedKrw'], 'KRW'),
           }),
         const SizedBox(height: 8),
         Text('원통화별 실적원가', style: Theme.of(context).textTheme.titleSmall),

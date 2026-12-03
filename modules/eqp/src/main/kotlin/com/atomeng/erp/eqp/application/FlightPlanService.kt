@@ -3,7 +3,11 @@ package com.atomeng.erp.eqp.application
 import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
+import com.atomeng.common.core.error.CoreErrors
 import com.atomeng.common.core.error.DomainException
+import com.atomeng.common.core.util.Hashing
+import com.atomeng.common.evidence.CsvSafety
+import com.atomeng.common.evidence.MediaSniffer
 import com.atomeng.common.events.OutboxPublisher
 import com.atomeng.erp.core.api.AttachmentIngestApi
 import com.atomeng.erp.core.api.AttachmentReadApi
@@ -302,8 +306,12 @@ class FlightPlanService(
     }
 
     /**
-     * 비행 로그 파일(PDF · 이미지) 서버 경유 적재 — core 첨부 파이프라인(해시 재계산 · 형식 확인 · WORM · 체인 = 계획).
+     * 비행 로그 파일(PDF · 이미지 · CSV · DAT) 서버 경유 적재 — core 첨부 파이프라인(해시 재계산 · 형식 확인 · WORM · 체인 = 계획).
      * dev 저장소의 presign URL 은 local:// 라 화면이 직접 PUT 할 수 없어서 둔 경로. 트랜잭션 밖에서 부른다(core 규칙).
+     *
+     * CSV(2026-12-03 묶음 L): 화면이 보낸 원본 해시를 먼저 확인한 뒤 UTF-8 · CP949 를 판별해 UTF-8 로 바꾸고, 수식으로 읽힐 칸
+     * (= + - @ 로 시작, 숫자 제외)에 작은따옴표를 붙여 저장한다([CsvSafety]). 저장본 해시는 서버가 다시 계산하고, 원본 해시 · 문자셋 ·
+     * 바꾼 칸 수를 응답에 남긴다. DAT 는 확장자 .dat · 20 MiB 상한 · 실행 파일 · 압축 · 숨은 HTML 거부(core 가 검사)로 그대로 저장한다.
      */
     fun attachLog(id: UUID?, fileName: String?, mimeType: String?, sha256: String?, bytes: ByteArray): Map<String, Any?> {
         val p = row(id, false)
@@ -315,11 +323,36 @@ class FlightPlanService(
         if (bytes.isEmpty() || bytes.size > LOG_MAX_BYTES) {
             throw DomainException(EqpErrors.INVALID, "비행 로그 파일은 1 ~ $LOG_MAX_BYTES 바이트")
         }
-        val r = ingest.ingest(AttachmentIngestApi.IngestCommand(fileName ?: "flight-log", mimeType, bytes.size.toLong(),
-            sha256?.lowercase(), null, EqpAttachmentOwnerResolver.MODULE, EqpAttachmentOwnerResolver.OWNER_TYPE, id, id)) {
-            java.io.ByteArrayInputStream(bytes)
+        var body = bytes
+        var claimed = sha256?.lowercase()
+        val csv = linkedMapOf<String, Any?>()
+        if (MediaSniffer.normalize(mimeType) == MediaSniffer.CSV) {
+            if (!MediaSniffer.allowedFor(MediaSniffer.PURPOSE_EQP_FLIGHT_LOG, mimeType, fileName)) {
+                throw DomainException(CoreErrors.ATTACHMENT_MEDIA_TYPE, "CSV 비행 로그는 확장자가 .csv 여야 합니다")
+                    .with("reason", "NOT_ALLOWED")
+            }
+            val original = Hashing.sha256Hex(bytes)
+            if (original != claimed) {
+                throw DomainException(CoreErrors.ATTACHMENT_HASH_MISMATCH, "서버 재계산 SHA-256 이 화면 해시와 다릅니다(전송 손상 의심)")
+            }
+            val text = MediaSniffer.decodeText(bytes)
+                ?: throw DomainException(CoreErrors.ATTACHMENT_MEDIA_TYPE, "CSV 가 텍스트(UTF-8 · CP949)가 아닙니다")
+                    .with("reason", "NOT_TEXT")
+            val safe = CsvSafety.neutralize(text.second)
+            body = safe.text.toByteArray(Charsets.UTF_8)
+            claimed = Hashing.sha256Hex(body)
+            csv["originalSha256"] = original
+            csv["charset"] = text.first
+            csv["neutralizedCells"] = safe.cells
         }
-        return linkedMapOf("attachmentId" to r.attachmentId, "sha256" to r.sha256, "sizeBytes" to bytes.size)
+        val stored = body
+        val r = ingest.ingest(AttachmentIngestApi.IngestCommand(fileName ?: "flight-log", mimeType, stored.size.toLong(),
+            claimed, null, EqpAttachmentOwnerResolver.MODULE, EqpAttachmentOwnerResolver.OWNER_TYPE, id, id)) {
+            java.io.ByteArrayInputStream(stored)
+        }
+        val out = linkedMapOf<String, Any?>("attachmentId" to r.attachmentId, "sha256" to r.sha256, "sizeBytes" to stored.size)
+        out.putAll(csv)
+        return out
     }
 
     // ------------------------------------------------------------------ 내부

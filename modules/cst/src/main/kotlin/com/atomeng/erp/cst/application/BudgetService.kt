@@ -203,18 +203,23 @@ class BudgetService(
             .orElseThrow { DomainException(CstErrors.NOT_FOUND, "프로젝트 없음: $projectId") }
         val col = if (realCost) "amount_krw" else "amount_std_krw"
         val byElement = LinkedHashMap<String, Any?>()
+        // 외화환산손익(FX_REVAL, V0073)은 원가가 아니라 AC · 원가요소별 · 원천별 · 마진에서 빼고 fxRevaluationKrw 로 따로 보인다
         jdbc.query("SELECT cost_element::text AS k, sum(" + col + ") AS v FROM cst.cost_ledger_entry WHERE project_id = ? " +
-            "GROUP BY 1 ORDER BY 1", RowCallbackHandler { rs ->
+            "AND cost_element::text <> 'FX_REVAL' GROUP BY 1 ORDER BY 1", RowCallbackHandler { rs ->
             byElement[rs.getString("k")] = rs.getBigDecimal("v")
         }, projectId)
         val bySource = LinkedHashMap<String, Any?>()
         jdbc.query("SELECT source_type AS k, sum(" + col + ") AS v FROM cst.cost_ledger_entry WHERE project_id = ? " +
-            "GROUP BY 1 ORDER BY 1", RowCallbackHandler { rs ->
+            "AND cost_element::text <> 'FX_REVAL' GROUP BY 1 ORDER BY 1", RowCallbackHandler { rs ->
             bySource[rs.getString("k")] = rs.getBigDecimal("v")
         }, projectId)
         val tot = jdbc.queryForMap("""
                 SELECT coalesce(sum(%s), 0) AS ac, coalesce(sum(qty) FILTER (WHERE cost_element = 'LABOR'), 0) AS mandays
-                  FROM cst.cost_ledger_entry WHERE project_id = ?""".trimIndent().format(col), projectId)
+                  FROM cst.cost_ledger_entry WHERE project_id = ? AND cost_element::text <> 'FX_REVAL'""".trimIndent().format(col),
+            projectId)
+        val fxReval: BigDecimal = jdbc.queryForObject("""
+                SELECT coalesce(-sum(amount_krw), 0) FROM cst.cost_ledger_entry
+                 WHERE project_id = ? AND cost_element::text = 'FX_REVAL'""".trimIndent(), BigDecimal::class.java, projectId)!!
         val contract = p["contract_amount_krw"] as BigDecimal?
         val ac = tot["ac"] as BigDecimal?
         val out = LinkedHashMap<String, Any?>()
@@ -231,6 +236,9 @@ class BudgetService(
         out["marginKrw"] = contract?.subtract(ac)
         out["marginPct"] = if (contract == null || contract.signum() == 0) null
         else contract.subtract(ac).multiply(BigDecimal.valueOf(100)).divide(contract, 2, RoundingMode.HALF_UP)
+        // V0073 외화환산손익(미실현) 누계 — 이익(+) · 손실(−). 기존 칸은 그대로 두고 칸만 더한다
+        out["fxRevaluationKrw"] = fxReval
+        out["marginAfterFxKrw"] = contract?.subtract(ac)?.add(fxReval)
         return out
     }
 

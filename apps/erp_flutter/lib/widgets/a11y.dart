@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
+
 /// 접근성(WCAG 2.2 AA) 공용 부품 — 대비 계산 · 대비 보정 · 본문 건너뛰기 링크.
 /// 점검 결과와 기준 항목 표: docs/ACCESSIBILITY_WCAG.md
 
@@ -48,9 +50,11 @@ Color onColor(Color bg) {
 /// 첫 Tab 에 "본문으로 건너뛰기" 버튼이 보이고(focus 를 받을 때만 보임), Enter · Space 로 본문 첫 칸에 focus 를 옮긴다.
 /// 본문은 [builder] 가 받은 함수로 감싼다: `builder: (content) => Row(children: [nav, Expanded(child: content(page))])`.
 class SkipLinkFrame extends StatefulWidget {
-  const SkipLinkFrame({super.key, required this.builder, this.label = '본문으로 건너뛰기'});
+  const SkipLinkFrame({super.key, required this.builder, this.label});
   final Widget Function(Widget Function(Widget page) content) builder;
-  final String label;
+
+  /// 버튼 글자. 없으면 "본문으로 건너뛰기"(현재 언어).
+  final String? label;
 
   @override
   State<SkipLinkFrame> createState() => _SkipLinkFrameState();
@@ -100,7 +104,7 @@ class _SkipLinkFrameState extends State<SkipLinkFrame> {
                 ignoring: !_shown,
                 child: Opacity(
                   opacity: _shown ? 1 : 0,
-                  child: FilledButton(key: const ValueKey('skip-to-content'), focusNode: _link, onPressed: _skip, child: Text(widget.label)),
+                  child: FilledButton(key: const ValueKey('skip-to-content'), focusNode: _link, onPressed: _skip, child: Text(widget.label ?? context.l10n.skipToContent)),
                 ),
               ),
             ),

@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
+import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import 'a11y.dart';
 
 class Series {
@@ -16,20 +18,30 @@ enum Marker { circle, square, triangle, diamond, cross }
 
 Marker markerOf(int i) => Marker.values[i % Marker.values.length];
 
-/// 화면 낭독기용 차트 요약(1.1.1): 제목 · 가로 축 범위 · 계열별 값 개수 · 처음 · 마지막 · 최소 · 최대
-String chartSummary(String yTitle, List<String> xs, List<Series> series) {
+/// 화면 낭독기용 차트 요약(1.1.1): 제목 · 가로 축 범위 · 계열별 값 개수 · 처음 · 마지막 · 최소 · 최대. [t] 가 없으면 ko.
+String chartSummary(String yTitle, List<String> xs, List<Series> series, [AppLocalizations? t]) {
+  final tr = t ?? koStrings;
   String f(num v) => v == v.roundToDouble() ? v.toInt().toString() : v.toStringAsFixed(3).replaceAll(RegExp(r'0+$'), '');
-  final b = StringBuffer('꺾은선 차트${yTitle.isEmpty ? '' : ' — $yTitle'}.');
-  if (xs.isNotEmpty) b.write(' 가로 축 ${xs.first} ~ ${xs.last} (${xs.length}개).');
+  final b = StringBuffer('${tr.chartLine}${yTitle.isEmpty ? '' : ' — $yTitle'}.');
+  if (xs.isNotEmpty) b.write(' ${tr.chartXAxis(xs.first, xs.last, xs.length)}');
   for (final s in series) {
     final v = s.values.whereType<num>().toList();
     if (v.isEmpty) {
-      b.write(' ${s.label}: 값 없음.');
+      b.write(' ${tr.chartSeriesEmpty(s.label)}');
       continue;
     }
-    b.write(' ${s.label}: ${v.length}개, 처음 ${f(v.first)}, 마지막 ${f(v.last)}, 최소 ${f(v.reduce(math.min))}, 최대 ${f(v.reduce(math.max))}.');
+    b.write(' ${tr.chartSeries(s.label, v.length, f(v.first), f(v.last), f(v.reduce(math.min)), f(v.reduce(math.max)))}');
   }
   return b.toString();
+}
+
+/// 세로 축 눈금 글자. ko 는 억 · 만, 그 밖의 언어는 intl compact(1.2M · 35K · vi "1,2 Tr").
+String axisNumber(double v, String languageCode) {
+  if (languageCode == 'ko') {
+    return v.abs() >= 1e8 ? '${(v / 1e8).toStringAsFixed(1)}억' : (v.abs() >= 1e4 ? '${(v / 1e4).toStringAsFixed(0)}만' : v.toStringAsFixed(v.abs() < 10 ? 2 : 0));
+  }
+  if (v.abs() >= 1e4) return intl.NumberFormat.compact(locale: languageCode).format(v);
+  return v.toStringAsFixed(v.abs() < 10 ? 2 : 0);
 }
 
 /// 작은 꺾은선 차트(EVM 추이 · 등록요건 예측). x 축 = 라벨 순서, y 축 = 값.
@@ -48,7 +60,7 @@ class LineChart extends StatelessWidget {
     final shown = [for (final s in series) Series(s.label, s.values, ensureContrast(s.color, bg))];
     return Semantics(
       container: true,
-      label: chartSummary(yTitle, xLabels, series),
+      label: chartSummary(yTitle, xLabels, series, context.l10n),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         ExcludeSemantics(
           child: Wrap(spacing: 12, children: [
@@ -64,7 +76,7 @@ class LineChart extends StatelessWidget {
         SizedBox(
           height: height,
           width: double.infinity,
-          child: CustomPaint(painter: _Painter(xLabels, shown, theme.colorScheme, theme.textTheme.bodySmall!)),
+          child: CustomPaint(painter: _Painter(xLabels, shown, theme.colorScheme, theme.textTheme.bodySmall!, context.l10n.localeName)),
         ),
       ]),
     );
@@ -119,11 +131,12 @@ class _LegendPainter extends CustomPainter {
 }
 
 class _Painter extends CustomPainter {
-  _Painter(this.xs, this.series, this.scheme, this.style);
+  _Painter(this.xs, this.series, this.scheme, this.style, this.languageCode);
   final List<String> xs;
   final List<Series> series;
   final ColorScheme scheme;
   final TextStyle style;
+  final String languageCode;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -171,7 +184,7 @@ class _Painter extends CustomPainter {
     }
   }
 
-  static String _fmt(double v) => v.abs() >= 1e8 ? '${(v / 1e8).toStringAsFixed(1)}억' : (v.abs() >= 1e4 ? '${(v / 1e4).toStringAsFixed(0)}만' : v.toStringAsFixed(v.abs() < 10 ? 2 : 0));
+  String _fmt(double v) => axisNumber(v, languageCode);
 
   @override
   bool shouldRepaint(covariant _Painter old) => true;

@@ -2,15 +2,18 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api/labels.dart';
 import '../api/models.dart';
+import '../l10n/l10n.dart';
 import 'common.dart';
 import 'loader.dart';
 
 /// 프로젝트 선택(대부분의 모듈 화면 맨 위). 처음 목록을 받으면 첫 프로젝트를 고른다.
 class ProjectPicker extends StatelessWidget {
-  const ProjectPicker({super.key, required this.value, required this.onChanged, this.label = '프로젝트'});
+  const ProjectPicker({super.key, required this.value, required this.onChanged, this.label});
   final String? value;
   final ValueChanged<String?> onChanged;
-  final String label;
+
+  /// 칸 이름. 없으면 "프로젝트"(현재 언어).
+  final String? label;
   @override
   Widget build(BuildContext context) => Loader<List<Project>>(
         load: () => context.api.core.projects(),
@@ -24,7 +27,7 @@ class ProjectPicker extends StatelessWidget {
               key: const ValueKey('project-picker'),
               initialValue: list.any((p) => p.id == value) ? value : null,
               isExpanded: true,
-              decoration: InputDecoration(labelText: label, isDense: true),
+              decoration: InputDecoration(labelText: label ?? context.l10n.projectPickerLabel, isDense: true),
               items: [
                 for (final p in list)
                   DropdownMenuItem(value: p.id, child: Text('${p.projectNo} ${p.name} (${lbl(coreProjectStatusLabel, p.status)})', overflow: TextOverflow.ellipsis)),

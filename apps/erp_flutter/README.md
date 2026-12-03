@@ -16,6 +16,7 @@
 | 오프라인 | FLD 결함 기록 큐 · 사진 이어 올리기(tus) · pull(다른 기기 변경) · 도면 그림 기기 저장 · DEM 감리일지 초안 |
 | 시험 | `flutter test` 107개 통과 · skip 6(실제 서버 연동, `ERP_LIVE_BASE` 있을 때만) — 2026-12-03 A–D merge 뒤 |
 | 빌드 | `flutter build web --release` · `flutter build apk --release`(debug 키 서명) 성공 |
+| 화면 언어 | ko(원본) · en · vi 틀 — 앱 바 KO/EN/VI 메뉴, 기기 로컬 저장. 공용 부품 · 셸 · nav · 로그인만 옮김, 업무 화면은 다음 단계 — `docs/I18N.md`(2026-12-03 묶음 N) |
 | 남은 것 | 파일 저장(Android) · 음성 메모 · 도면 타일(큰 도면) — 아래 "남은 문제" · erp-web 대조 `docs/ERP_WEB_TO_FLUTTER.md` |
 
 ## 용어 정리

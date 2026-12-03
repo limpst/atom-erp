@@ -51,6 +51,10 @@ dependencies:
   # Android OIDC — AppAuth(Custom Tab · PKCE) · 토큰 안전 저장 — 2026-12-03
   flutter_appauth: ^13.0.0
   flutter_secure_storage: ^11.2.0
+  # 화면 다국어 틀(ko 원본 · en · vi, gen-l10n) — 2026-12-03 묶음 N. docs/I18N.md
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
 
 dev_dependencies:
   flutter_test:
@@ -74,6 +78,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # lib/l10n/*.arb → app_localizations*.dart 생성(gen-l10n, l10n.yaml) — 2026-12-03 묶음 N
+  generate: true
+
   # 한글 글꼴 앱 내장(2026-12-03): web 이 Google Fonts 를 인터넷에서 받지 않게 Noto Sans KR Regular · Bold(SIL OFL 1.1)
   # 라이선스 assets/fonts/OFL.txt (앱 라이선스 화면에도 등록 — lib/app/fonts.dart)
   fonts:
@@ -82,8 +89,15 @@ flutter:
         - asset: assets/fonts/NotoSansKR-Regular.otf
         - asset: assets/fonts/NotoSansKR-Bold.otf
           weight: 700
+    # 베트남어 글자(ơ · ư · ạ · ế …)는 Noto Sans KR 에 없다 → Noto Sans(SIL OFL 1.1)를 함께 내장(lib/app/theme.dart) — 2026-12-03 묶음 N
+    - family: NotoSans
+      fonts:
+        - asset: assets/fonts/NotoSans-Regular.ttf
+        - asset: assets/fonts/NotoSans-Bold.ttf
+          weight: 700
   assets:
     - assets/fonts/OFL.txt
+    - assets/fonts/OFL-NotoSans.txt
 
   # To add assets to your application, add an assets section, like this:
   # assets:

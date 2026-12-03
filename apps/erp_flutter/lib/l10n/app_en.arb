@@ -1,0 +1,440 @@
+{
+  "@@locale": "en",
+  "@@x-source": "app_ko.arb 를 기계 번역. 키마다 @key.x-review = NEEDS_REVIEW — 사람이 확인하면 REVIEWED 로 바꾼다.",
+  "appTitle": "Atom ERP",
+  "@appTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "pageTitleWithMenu": "{menu} — Atom ERP",
+  "@pageTitleWithMenu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authChecking": "Checking sign-in…",
+  "@authChecking": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginOidcRequired": "Keycloak (OIDC) sign-in is required.",
+  "@loginOidcRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginPickDevUser": "Select a user (dev header authentication).",
+  "@loginPickDevUser": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginButton": "Sign in",
+  "@loginButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "logoutButton": "Sign out",
+  "@logoutButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalCustomerOnly": "The customer portal is for CUSTOMER accounts only",
+  "@portalCustomerOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "pageNotFound": "Page not found",
+  "@pageNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "devAuthBadge": "DEV header auth",
+  "@devAuthBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "devAuthTooltip": "Development mode: authenticated by X-Actor-Id · X-Roles (· X-Client-Org-Id) headers (local-noauth)",
+  "@devAuthTooltip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "userPickerHint": "Select user",
+  "@userPickerHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "clientOrgNotFound": "Client \"{clientName}\" was not found (check the dev seed)",
+  "@clientOrgNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "themeToggle": "Toggle theme",
+  "@themeToggle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageMenu": "Language",
+  "@languageMenu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageKo": "한국어",
+  "@languageKo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageEn": "English",
+  "@languageEn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageVi": "Tiếng Việt",
+  "@languageVi": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "skipToContent": "Skip to main content",
+  "@skipToContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonError": "Error",
+  "@commonError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonDone": "Done",
+  "@commonDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonSave": "Save",
+  "@commonSave": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonCancel": "Cancel",
+  "@commonCancel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonOk": "OK",
+  "@commonOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonClose": "Close",
+  "@commonClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "formRequired": "Enter {label}",
+  "@formRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "formNumber": "{label} must be a number",
+  "@formNumber": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableEmpty": "No data",
+  "@tableEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSearchHint": "Search (all columns)",
+  "@tableSearchHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableCount": "{shown} / {total} rows",
+  "@tableCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSelectColumn": "Select",
+  "@tableSelectColumn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableActionsColumn": "Actions",
+  "@tableActionsColumn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableColumnSemantics": "{label} column",
+  "@tableColumnSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortNone": "Not sorted",
+  "@tableSortNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortAsc": "Sorted ascending",
+  "@tableSortAsc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortDesc": "Sorted descending",
+  "@tableSortDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortHint": "Tap: ascending → descending → original order",
+  "@tableSortHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "csvSaved": "Saved {filename} ({rows} rows)",
+  "@csvSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fileSaveUnsupported": "File saving is not supported on this device — download it on the web",
+  "@fileSaveUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "downloadSaved": "Saved {name} ({bytes} bytes)",
+  "@downloadSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "downloadNotSaved": "{name} {bytes} bytes (saving is not supported on this device — download it on the web)",
+  "@downloadNotSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "projectPickerLabel": "Project",
+  "@projectPickerLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "roleGateThisScreen": "This screen",
+  "@roleGateThisScreen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "roleGateDenied": "{what} is available only to the {roles} roles",
+  "@roleGateDenied": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartLine": "Line chart",
+  "@chartLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartXAxis": "X axis {first} to {last} ({count} points).",
+  "@chartXAxis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartSeriesEmpty": "{label}: no values.",
+  "@chartSeriesEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartSeries": "{label}: {count} points, first {first}, last {last}, min {min}, max {max}.",
+  "@chartSeries": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errNetworkTitle": "Cannot reach the server",
+  "@errNetworkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errNetworkDetail": "Could not connect to the backend. Check that the server is running and the network is up.",
+  "@errNetworkDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus400": "The request is not valid",
+  "@errStatus400": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus401": "Sign-in required (session expired)",
+  "@errStatus401": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus403": "You do not have permission for this action",
+  "@errStatus403": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus404": "The item was not found",
+  "@errStatus404": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus409": "The state does not match or someone changed it first. Reload and try again",
+  "@errStatus409": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus412": "Version (ETag) mismatch. Reload and try again",
+  "@errStatus412": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus422": "This breaks a business rule",
+  "@errStatus422": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus428": "A version (If-Match) is required",
+  "@errStatus428": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus429": "Too many requests. Try again shortly",
+  "@errStatus429": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus5xx": "Server error. Try again shortly",
+  "@errStatus5xx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errServerTextNote": "Details are the server's original message",
+  "@errServerTextNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupCommon": "Common",
+  "@navGroupCommon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG1": "G1 Field · vision AI",
+  "@navGroupG1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG2": "G2 Diagnostic reports · standards",
+  "@navGroupG2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG3": "G3 Finance · accounting · audit",
+  "@navGroupG3": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG4": "G4 Sales · estimates · customers",
+  "@navGroupG4": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG5": "G5 People · resources",
+  "@navGroupG5": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG6": "G6 Supervision · demolition",
+  "@navGroupG6": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHome": "Dashboard",
+  "@navHome": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navInbox": "My tasks",
+  "@navInbox": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navProjects": "Projects",
+  "@navProjects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminSalesGroup": "Admin › Sales lead group",
+  "@navAdminSalesGroup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminQaReviewers": "Admin › QA reviewers",
+  "@navAdminQaReviewers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminLaborRates": "Admin › Standard labor rates",
+  "@navAdminLaborRates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFld": "Field survey (admin)",
+  "@navFld": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFldField": "Field survey log (offline)",
+  "@navFldField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFldSetup": "Survey rounds · zone setup",
+  "@navFldSetup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAip": "AI jobs · models · proposals",
+  "@navAip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipCrackReview": "AI crack review",
+  "@navAipCrackReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDefectTrend": "Defect progression tracking",
+  "@navDefectTrend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipLabeling": "Crack labeling tasks",
+  "@navAipLabeling": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipLabelReview": "Label review · assignment",
+  "@navAipLabelReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDrone": "Drone inspection · flight plans",
+  "@navDrone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFacBuildings": "Facilities",
+  "@navFacBuildings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFacDues": "Inspections due",
+  "@navFacDues": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navReports": "Reports · QAR review",
+  "@navReports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navQarAiReview": "AI review results (QA)",
+  "@navQarAiReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navRptGlossary": "Report glossary (multilingual)",
+  "@navRptGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdCases": "Corporate card review queue",
+  "@navFcdCases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdImports": "Corporate card import · duplicates",
+  "@navFcdImports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdRulesets": "Detection rulesets (4-eyes)",
+  "@navFcdRulesets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdCards": "Corporate cards",
+  "@navFcdCards": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstPeriods": "Cost accounting periods · reconciliation",
+  "@navCstPeriods": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstLedger": "Cost ledger · EVM",
+  "@navCstLedger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstFxRates": "Multi-currency cost · FX rates",
+  "@navCstFxRates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalPipeline": "Sales pipeline · tenders",
+  "@navSalPipeline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalEstimates": "Opportunities · estimates",
+  "@navSalEstimates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalDueLeads": "Auto leads from due inspections",
+  "@navSalDueLeads": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navPortal": "Customer portal (customers only, /portal)",
+  "@navPortal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqTimesheets": "Timesheets",
+  "@navHrqTimesheets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqPeople": "Staff · qualifications",
+  "@navHrqPeople": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqCompliance": "Registration requirements · forecast",
+  "@navHrqCompliance": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqMonthClose": "HRQ month-end close",
+  "@navHrqMonthClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqStandardWorkplace": "Standard workplace employment metrics",
+  "@navHrqStandardWorkplace": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navEqpEquipment": "Equipment · calibration",
+  "@navEqpEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navEqpReservations": "Equipment reservation · checkout",
+  "@navEqpReservations": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDem": "Demolition · supervision",
+  "@navDem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDemLogs": "Supervision log · corrections",
+  "@navDemLogs": {
+    "x-review": "NEEDS_REVIEW"
+  }
+}

@@ -44,6 +44,13 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
             }
             call("POST", "/api/v1/hrq/employees", b, ADMIN, "ADMIN", null)
         }
+        // 묶음 O(2026-12-03): 계약 서명은 등급별 투입 여력이 모자라면 409(SAL-409-020, atom.sal.feasibility.block-on-shortage 기본 true).
+        // dev 계정 기술자만으로는 4차 시드의 두 번째 · 세 번째 계약 때 MASTER(특급) 여력이 0 이 되므로 로그인 없는 합성 기술자를 더 둔다.
+        for ((i, g) in listOf("MASTER", "MASTER", "SENIOR").withIndex()) {
+            call("POST", "/api/v1/hrq/employees", map("id", user(4001 + i), "empNo", "D-4%02d".format(i + 1),
+                "name", "(합성) 투입여력${i + 1}", "field", "STRUCT", "employmentType", "FULLTIME", "registeredField", false,
+                "hiredOn", "2020-03-02", "initialGrade", g, "gradeFrom", "2020-03-02"), ADMIN, "ADMIN", null)
+        }
         // 영업팀장 그룹(할인 한도 10%) · QA 검토자 프로필 — ADMIN 관리 API(V0036 · V0037)
         call("POST", "/api/v1/sal/sales-group-members", map("employeeId", SALES_LEAD, "groupCode", "SALES_LEAD",
             "note", "(합성) 영업1팀장"), ADMIN, "ADMIN", null)
@@ -68,6 +75,11 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
         call("POST", "/api/v1/sal/estimates/$estId:issue", map(), SALES, "SALES", null)
         call("POST", "/api/v1/sal/estimates/$estId:send", map(), SALES, "SALES", null)
         call("POST", "/api/v1/sal/estimates/$estId:accept", map(), SALES, "SALES", null)
+        // 제안 기술자(V0078, 묶음 O) — 서명 때 HRQ 지명 기술자 검사가 실제로 돈다. 합성 직원(PM 책임 50% · ENG 참여 100%)
+        call("PUT", "/api/v1/sal/opportunities/$oppId/planned-engineers", map("engineers", java.util.List.of(
+            map("employeeId", PM, "role", "RESPONSIBLE", "grade", "ADVANCED", "ratio", 0.5, "note", "(합성) 책임기술자"),
+            map("employeeId", ENG, "role", "PARTICIPANT", "grade", "INTERMEDIATE", "ratio", 1.0, "note", "(합성) 참여기술자"))),
+            SALES, "SALES", "\"v0\"")
         val contract = call("POST", "/api/v1/sal/contracts", map("opportunityId", oppId, "estimateId", estId,
             "title", "(합성) 한빛타워 정밀안전진단 용역", "contractMethod", "PRIVATE_SECTOR",
             "amount", est.get("offerAmount").decimalValue(), "signDate", today.toString(),

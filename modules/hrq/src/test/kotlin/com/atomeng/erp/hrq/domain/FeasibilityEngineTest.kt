@@ -83,4 +83,40 @@ class FeasibilityEngineTest {
         val up = FeasibilityEngine.evaluate(from, to, listOf(), listOf(Demand(Grade.JUNIOR, BigDecimal("20"))), staff, listOf(), conc)
         assertThat(up.soft).isEmpty()
     }
+
+    @Test
+    @DisplayName("SAL 제안 기술자(2026-12-03): 제안 등급 MASTER 인데 HRQ 등급 INTER → SOFT R-GRADE(ok=true), 같거나 높으면 통과")
+    fun proposedGrade() {
+        val low = FeasibilityEngine.evaluate(from, to, listOf(Planned(b, "PARTICIPANT", BigDecimal("0.5"), Grade.MASTER)), listOf(),
+            staff, listOf(), conc)
+        assertThat(low.ok).isTrue()
+        assertThat(low.soft.map { it.code }).containsExactly("R-GRADE")
+        assertThat(low.soft[0].employeeId).isEqualTo(b)
+        val same = FeasibilityEngine.evaluate(from, to, listOf(Planned(a, "PARTICIPANT", BigDecimal("0.5"), Grade.SENIOR)), listOf(),
+            staff, listOf(), conc)
+        assertThat(same.soft).isEmpty()
+        val noGrade = mapOf(b to Staff(b, null, LocalDate.of(2020, 1, 1), null))
+        assertThat(FeasibilityEngine.evaluate(from, to, listOf(Planned(b, "PARTICIPANT", BigDecimal.ONE, Grade.JUNIOR)), listOf(),
+            noGrade, listOf(), conc).soft.map { it.code }).containsExactly("R-GRADE")
+    }
+
+    @Test
+    @DisplayName("SAL 제안 기술자: 기술자 기간이 따로 있으면 그 기간으로 검사 — 기간 밖 퇴사 · 투입은 영향 없음, 끝 < 시작은 HARD R-INPUT")
+    fun perEngineerPeriod() {
+        // 퇴사 예정 3/10, 요청 기간 3/2~3/13 이지만 기술자 기간 3/2~3/6 → 통과
+        val leaving = mapOf(b to Staff(b, Grade.INTER, LocalDate.of(2020, 1, 1), LocalDate.of(2026, 3, 10)))
+        val early = Planned(b, "PARTICIPANT", BigDecimal("0.5"), null, from, LocalDate.of(2026, 3, 6))
+        assertThat(FeasibilityEngine.evaluate(from, to, listOf(early), listOf(), leaving, listOf(), conc).ok).isTrue()
+        // 기존 투입 1.0 이 3/9~3/13 에만 있으면 기술자 기간 3/2~3/6 의 투입률 합은 0.5 → 통과
+        val late = listOf(Load(b, "PARTICIPANT", LocalDate.of(2026, 3, 9), to, BigDecimal.ONE))
+        val r = FeasibilityEngine.evaluate(from, to, listOf(early), listOf(), staff, late, conc)
+        assertThat(r.hard).isEmpty()
+        assertThat(r.soft).isEmpty()
+        // 요청 기간 전체로 보면 1.5 → SOFT
+        val whole = FeasibilityEngine.evaluate(from, to, listOf(Planned(b, "PARTICIPANT", BigDecimal("0.5"))), listOf(), staff, late, conc)
+        assertThat(whole.soft.map { it.code }).containsExactly("R-LOAD-100")
+        val bad = Planned(b, "PARTICIPANT", BigDecimal("0.5"), null, to, from)
+        assertThat(FeasibilityEngine.evaluate(from, to, listOf(bad), listOf(), staff, listOf(), conc).hard.map { it.code })
+            .containsExactly("R-INPUT")
+    }
 }

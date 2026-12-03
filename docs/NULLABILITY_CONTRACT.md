@@ -36,7 +36,8 @@
 "반환 · 형" 은 함수의 반환 형 또는 속성의 형이다. 형 이름에서 패키지는 뺐다.
 
 <!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->
-형 286개 · 멤버 550개 · 인자 · 필드 975개 중 null 허용 739개
+형 308개 · 멤버 587개 · 인자 · 필드 1059개 중 null 허용 784개
+그중 common 공개 port · SPI: 라이브러리 5개 · 형 15개 · 멤버 28개
 
 ### aip
 
@@ -87,6 +88,8 @@
 | `AipServiceCode` | fun | `defaultPriority` | — | `Int` |
 | `AipServiceCode` | fun | `supported` | — | `Boolean` |
 | `AipServiceCode` | fun | `vramBudgetMb` | — | `Int` |
+| `AipSubscriptionContracts.EqpFlightPlanCompleted` | constructor | `<init>` | `planId: UUID?`, `flightLogId: UUID?`, `projectId: UUID?`, `equipmentId: UUID?`, `pilotId: UUID?`, `siteName: String?`, `facilityName: String?`, `startedAt: Instant?`, `endedAt: Instant?`, `maxAltM: BigDecimal?`, `track: List<DoubleArray>?` | — |
+| `AipSubscriptionContracts.EqpFlightPlanCompleted.Companion` | val | `TYPE` | — | `String` |
 
 ### core
 
@@ -300,6 +303,11 @@
 | `EqpEvents.FlightLogged` | fun | `aggregateType` | — | `String` |
 | `EqpEvents.FlightLogged` | fun | `eventType` | — | `String` |
 | `EqpEvents.FlightLogged.Companion` | val | `TYPE` | — | `String` |
+| `FlightPlanEvents.FlightPlanCompleted` | constructor | `<init>` | `planId: UUID?`, `flightLogId: UUID?`, `projectId: UUID?`, `equipmentId: UUID?`, `pilotId: UUID?`, `siteName: String?`, `facilityName: String?`, `startedAt: Instant?`, `endedAt: Instant?`, `maxAltM: BigDecimal?`, `track: List<DoubleArray>?` | — |
+| `FlightPlanEvents.FlightPlanCompleted` | fun | `aggregateId` | — | `UUID?` |
+| `FlightPlanEvents.FlightPlanCompleted` | fun | `aggregateType` | — | `String` |
+| `FlightPlanEvents.FlightPlanCompleted` | fun | `eventType` | — | `String` |
+| `FlightPlanEvents.FlightPlanCompleted.Companion` | val | `TYPE` | — | `String` |
 | `MeasurementTracePort` | fun | `recordTrace` | `cmd: MeasurementTracePort.TraceCommand` | `MeasurementTracePort.Trace` |
 | `MeasurementTracePort.Trace` | constructor | `<init>` | `traceId: UUID?`, `basis: String?`, `calibrationId: UUID?`, `overrideId: UUID?`, `certNo: String?`, `validUntil: LocalDate?`, `replayed: Boolean` | — |
 | `MeasurementTracePort.TraceCommand` | constructor | `<init>` | `equipmentId: UUID?`, `projectId: UUID?`, `measuredOn: LocalDate?`, `sourceModule: String?`, `sourceType: String?`, `sourceId: UUID?`, `item: String?`, `value: BigDecimal?`, `unit: String?` | — |
@@ -468,11 +476,13 @@
 
 | 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
 |---|---|---|---|---|
+| `AssignmentFeasibilityQuery` | fun | `candidates` | `on: LocalDate` | `List<AssignmentFeasibilityQuery.Candidate>` |
 | `AssignmentFeasibilityQuery` | fun | `check` | `request: AssignmentFeasibilityQuery.Request` | `AssignmentFeasibilityQuery.Feasibility` |
+| `AssignmentFeasibilityQuery.Candidate` | constructor | `<init>` | `employeeId: UUID`, `empNo: String`, `name: String`, `field: String`, `grade: String`, `lastDay: LocalDate?` | — |
 | `AssignmentFeasibilityQuery.Conflict` | constructor | `<init>` | `code: String`, `severity: String`, `employeeId: UUID?`, `grade: String?`, `reason: String` | — |
 | `AssignmentFeasibilityQuery.Feasibility` | constructor | `<init>` | `ok: Boolean`, `conflicts: List<AssignmentFeasibilityQuery.Conflict>`, `warnings: List<AssignmentFeasibilityQuery.Conflict>` | — |
 | `AssignmentFeasibilityQuery.GradeDemand` | constructor | `<init>` | `grade: String?`, `manDays: BigDecimal?` | — |
-| `AssignmentFeasibilityQuery.PlannedEngineer` | constructor | `<init>` | `employeeId: UUID?`, `role: String?`, `ratio: BigDecimal?` | — |
+| `AssignmentFeasibilityQuery.PlannedEngineer` | constructor | `<init>` | `employeeId: UUID?`, `role: String?`, `ratio: BigDecimal?`, `grade: String?`, `from: LocalDate?`, `to: LocalDate?` | — |
 | `AssignmentFeasibilityQuery.Request` | constructor | `<init>` | `from: LocalDate?`, `to: LocalDate?`, `plannedEngineers: List<AssignmentFeasibilityQuery.PlannedEngineer>`, `gradeDemands: List<AssignmentFeasibilityQuery.GradeDemand>`, `excludeProjectId: UUID?` | — |
 | `HrqEvents.CredentialExpired` | constructor | `<init>` | `employeeId: UUID`, `credentialId: UUID`, `credentialType: String`, `expiredOn: LocalDate` | — |
 | `HrqEvents.CredentialExpired` | fun | `aggregateId` | — | `UUID` |
@@ -652,6 +662,59 @@
 | `SalQueryApi` | fun | `clientOfOpportunity` | `opportunityId: UUID?` | `Optional<UUID>` |
 | `SalSubscriptionContracts.PtlServiceRequestSubmitted` | constructor | `<init>` | `serviceRequestId: UUID?`, `clientId: UUID?`, `facilityId: UUID?`, `requestType: String?`, `message: String?` | — |
 | `SalSubscriptionContracts.PtlServiceRequestSubmitted.Companion` | val | `TYPE` | — | `String` |
+
+### common-core
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `CurrentActor` | fun | `actorIdOrSystem` | — | `UUID` |
+| `CurrentActor` | fun | `current` | — | `Optional<CurrentActor.Actor>` |
+| `CurrentActor.Actor` | constructor | `<init>` | `actorId: UUID`, `clientId: String?` | — |
+| `CurrentActor.Companion` | val | `SYSTEM` | — | `UUID` |
+
+### common-events
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `DomainEvent` | fun | `aggregateId` | — | `UUID?` |
+| `DomainEvent` | fun | `aggregateType` | — | `String` |
+| `DomainEvent` | fun | `eventType` | — | `String` |
+| `DomainEvent` | fun | `eventVersion` | — | `Int` |
+| `EventEnvelope` | constructor | `<init>` | `eventId: UUID`, `eventType: String`, `eventVersion: Int`, `occurredAt: OffsetDateTime`, `aggregateType: String`, `aggregateId: UUID`, `actorId: UUID?`, `traceId: String?`, `payload: JsonNode` | — |
+
+### common-evidence
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `ObjectStorage` | fun | `delete` | `bucket: String`, `key: String` | `Unit` |
+| `ObjectStorage` | fun | `exists` | `bucket: String`, `key: String` | `Boolean` |
+| `ObjectStorage` | fun | `get` | `bucket: String`, `key: String` | `InputStream` |
+| `ObjectStorage` | fun | `presignPut` | `bucket: String`, `key: String`, `ttl: Duration` | `ObjectStorage.PresignedUpload` |
+| `ObjectStorage` | fun | `put` | `bucket: String`, `key: String`, `content: InputStream`, `contentType: String?` | `Unit` |
+| `ObjectStorage` | fun | `size` | `bucket: String`, `key: String` | `Long` |
+| `ObjectStorage.PresignedUpload` | constructor | `<init>` | `url: URI`, `expiresAt: Instant` | — |
+
+### common-identity
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `AtomPrincipal` | constructor | `<init>` | `subject: String?`, `employeeId: UUID?`, `clientOrgId: UUID?`, `roles: Set<Role>`, `realm: Role.Realm`, `clientId: String?` | — |
+| `AtomPrincipal` | fun | `actorId` | — | `UUID` |
+| `AtomPrincipal` | fun | `has` | `role: Role` | `Boolean` |
+| `ProjectScopeResolver` | fun | `clientOf` | `projectId: UUID?` | `Optional<UUID>` |
+| `ProjectScopeResolver` | fun | `isMember` | `employeeId: UUID?`, `projectId: UUID?`, `asOf: LocalDate?` | `Boolean` |
+| `ScopeResolver` | fun | `resolve` | `resourceKey: Any?` | `Optional<ScopeResolver.ScopeTarget>` |
+| `ScopeResolver.None` | fun | `resolve` | `resourceKey: Any?` | `Optional<ScopeResolver.ScopeTarget>` |
+| `ScopeResolver.ScopeTarget` | constructor | `<init>` | `projectId: UUID?`, `ownerEmployeeId: UUID?`, `clientOrgId: UUID?` | — |
+| `ScopeResolver.ScopeTarget.Companion` | fun | `owner` | `ownerEmployeeId: UUID?` | `ScopeResolver.ScopeTarget` |
+| `ScopeResolver.ScopeTarget.Companion` | fun | `project` | `projectId: UUID?` | `ScopeResolver.ScopeTarget` |
+
+### common-web
+
+| 형 | 종류 | 멤버 | 인자 · 필드 (`?` = null 허용) | 반환 · 형 |
+|---|---|---|---|---|
+| `PageResponse` | constructor | `<init>` | `content: List<T>`, `page: Int`, `size: Int`, `totalElements: Long`, `totalPages: Int` | — |
+| `PageResponse.Companion` | fun | `<T> of` | `p: Page<T>` | `PageResponse<T>` |
 <!-- nullability-contract:end -->
 
 ## 한 줄 요약

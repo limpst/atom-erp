@@ -2,9 +2,8 @@ package com.atomeng.erp.sal.adapter.out.hrq
 
 import com.atomeng.common.identity.ProductionGuards
 import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort
+import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort.Request
 import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort.Result
-import java.time.LocalDate
-import java.util.UUID
 import org.slf4j.LoggerFactory
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.core.env.Environment
@@ -28,8 +27,9 @@ class StubAssignmentFeasibilityAdapter(env: Environment) : AssignmentFeasibility
         }
     }
 
-    override fun check(contractId: UUID?, estimateId: UUID?, from: LocalDate?, to: LocalDate?): Result {
-        log.warn("BR-SAL-011 HRQ 투입 가능성 검사 스텁(항상 OK): contract={} {}~{}", contractId, from, to)
+    override fun check(request: Request): Result {
+        log.warn("BR-SAL-011 HRQ 투입 가능성 검사 스텁(항상 OK): contract={} {}~{} 제안 기술자 {}명", request.contractId, request.from,
+            request.to, request.plannedEngineers.size)
         return Result.okResult()
     }
 

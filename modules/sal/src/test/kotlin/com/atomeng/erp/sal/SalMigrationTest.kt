@@ -22,7 +22,7 @@ internal class SalMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'sal' " +
-                        "AND table_type = 'BASE TABLE'")).isEqualTo(21L)   // 18 + V0062 점검 도래 자동 등록 3개
+                        "AND table_type = 'BASE TABLE'")).isEqualTo(23L)   // 18 + V0062 점검 도래 자동 등록 3개 + V0078 제안 기술자 2개
                 assertThat(scalar(st, "SELECT string_agg(rule_version, ',' ORDER BY valid_from) FROM sal.fee_rule_set " +
                         "WHERE status = 'ACTIVE'")).isEqualTo("2025.1,2026.1")
                 assertThat(scalar(st, "SELECT body->'laborUnitPrices'->>'SPECIAL' FROM sal.fee_rule_set " +
@@ -143,6 +143,41 @@ internal class SalMigrationTest {
                             "DATE '2026-10-01', DATE '2026-10-02', DATE '2026-12-31', '%s', '%s')")
                         .format(UUID.randomUUID(), client, ACTOR, ACTOR))
                 }.hasMessageContaining("ck_negotiated")
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("V0078 제안 기술자: 책임기술자 기회당 1명 · 같은 직원 중복 · 투입률 0 · 150% 초과 · 기간 한쪽만 거부, 권한 시드 SALES · PM 쓰기")
+    fun plannedEngineerConstraints() {
+        conn().use { c ->
+            c.createStatement().use { st ->
+                val e1 = UUID.randomUUID()
+                val e2 = UUID.randomUUID()
+                for (e in listOf(e1, e2)) {
+                    st.execute(("INSERT INTO core.employee(id, emp_no, name, hire_date, created_by, updated_by) VALUES " +
+                            "('%s', 'PE-%s', '합성기술자', DATE '2020-01-01', '%s', '%s')").format(e, e.toString().substring(0, 8), ACTOR, ACTOR))
+                }
+                st.execute("INSERT INTO sal.staffing_plan(opportunity_id, updated_by) VALUES ('$opp', '$ACTOR')")
+                val ins = "INSERT INTO sal.planned_engineer(id, opportunity_id, seq, employee_id, role, grade, ratio, from_date, to_date) " +
+                        "VALUES ('%s', '" + opp + "', %d, '%s', '%s', 'ADVANCED', %s, %s, %s)"
+                st.execute(ins.format(UUID.randomUUID(), 1, e1, "RESPONSIBLE", "0.50", "NULL", "NULL"))
+                assertThatThrownBy { st.execute(ins.format(UUID.randomUUID(), 2, e2, "RESPONSIBLE", "0.50", "NULL", "NULL")) }
+                    .hasMessageContaining("ux_planned_engineer_resp")
+                assertThatThrownBy { st.execute(ins.format(UUID.randomUUID(), 2, e1, "PARTICIPANT", "0.50", "NULL", "NULL")) }
+                    .hasMessageContaining("ux_planned_engineer_emp")
+                assertThatThrownBy { st.execute(ins.format(UUID.randomUUID(), 2, e2, "PARTICIPANT", "1.51", "NULL", "NULL")) }
+                    .hasMessageContaining("planned_engineer_ratio_check")
+                assertThatThrownBy { st.execute(ins.format(UUID.randomUUID(), 2, e2, "PARTICIPANT", "0", "NULL", "NULL")) }
+                    .hasMessageContaining("planned_engineer_ratio_check")
+                assertThatThrownBy { st.execute(ins.format(UUID.randomUUID(), 2, e2, "PARTICIPANT", "1.00", "DATE '2031-01-01'", "NULL")) }
+                    .hasMessageContaining("ck_planned_engineer_period")
+                st.execute(ins.format(UUID.randomUUID(), 2, e2, "PARTICIPANT", "1.50", "DATE '2031-01-01'", "DATE '2031-01-31'"))
+                assertThat(scalar(st, "SELECT string_agg(role, ',' ORDER BY role) FROM core.role_permission " +
+                        "WHERE permission = 'sal:planned-engineer:write'")).isEqualTo("PM,SALES")
+                // 명단 행을 지우면 줄도 함께 지워진다(ON DELETE CASCADE)
+                st.execute("DELETE FROM sal.staffing_plan WHERE opportunity_id = '$opp'")
+                assertThat(scalar(st, "SELECT count(*) FROM sal.planned_engineer WHERE opportunity_id = '$opp'")).isEqualTo(0L)
             }
         }
     }

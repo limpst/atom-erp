@@ -14,6 +14,8 @@ import java.util.UUID
  *    - R-RESIGNED(HARD): 기간 안에 퇴사(예정)일이 있다(퇴사일 다음날부터 투입 불가 — staffAt 과 같은 "당일까지 재직").
  *    - 동시 수행(concurrency_rule): 같은 역할의 기존 투입을 일자별로 세어 최댓값 + 1 > max_concurrent 면 위반, 강도는 규칙 행(HARD/SOFT).
  *    - LoadRule: 일자별 기존 투입률 합 + 이번 투입률이 1.5 초과 R-LOAD-150(HARD), 1.0 초과 R-LOAD-100(SOFT).
+ *    - R-GRADE(SOFT, 2026-12-03): 제안 등급이 있으면 HRQ 등급(요청 기간 시작일)이 그 이상인지. 등급 이력 없음도 R-GRADE.
+ *    - 기술자마다 기간(from · to)을 따로 줄 수 있다. 없으면 요청 기간. 위 검사는 그 기술자 기간으로 한다.
  * 2. 등급별 수요(R-CAPACITY, SOFT): 필요 인원 = 인·일 ÷ 기간 평일 수. 여력 = 그 등급 이상 재직자(기간 전체 재직)의 1.0 − 기간 중 최대 투입률 합.
  *    높은 등급 수요부터, 가장 낮은 적격 등급의 여력부터 쓴다(ComplianceEngine 과 같은 그리디).
  *
@@ -26,6 +28,7 @@ object FeasibilityEngine {
     const val LOAD_SOFT = "R-LOAD-100"
     const val CAPACITY = "R-CAPACITY"
     const val INPUT = "R-INPUT"
+    const val GRADE = "R-GRADE"
 
     @JvmField
     val LOAD_SOFT_LIMIT: BigDecimal = BigDecimal("1.00")
@@ -33,7 +36,15 @@ object FeasibilityEngine {
     @JvmField
     val LOAD_HARD_LIMIT: BigDecimal = BigDecimal("1.50")
 
-    data class Planned(val employeeId: UUID, val role: String, val ratio: BigDecimal)
+    /** 지명 기술자. grade = 제안 등급(null 이면 대조 안 함), from · to = 이 기술자 기간(null 이면 요청 기간) */
+    data class Planned(
+        val employeeId: UUID,
+        val role: String,
+        val ratio: BigDecimal,
+        val grade: Grade? = null,
+        val from: LocalDate? = null,
+        val to: LocalDate? = null,
+    )
 
     data class Demand(val grade: Grade, val manDays: BigDecimal)
 
@@ -67,21 +78,31 @@ object FeasibilityEngine {
                 out.add(Violation(INPUT, "HARD", p.employeeId, null, "HRQ 직원이 아니거나 삭제된 직원"))
                 continue
             }
-            if (s.lastDay != null && s.lastDay < to) {
-                out.add(Violation(RESIGNED, "HARD", p.employeeId, s.grade?.name, "퇴사(예정)일 ${s.lastDay} 이후 기간(~$to)에 투입 불가"))
+            val pFrom = p.from ?: from
+            val pTo = p.to ?: to
+            if (pTo < pFrom) {
+                out.add(Violation(INPUT, "HARD", p.employeeId, s.grade?.name, "기술자 기간 끝($pTo)이 시작($pFrom)보다 앞섬"))
+                continue
             }
-            if (s.hiredOn > from) {
-                out.add(Violation(INPUT, "HARD", p.employeeId, s.grade?.name, "입사일 ${s.hiredOn} 전 기간($from~)에 투입 불가"))
+            if (s.lastDay != null && s.lastDay < pTo) {
+                out.add(Violation(RESIGNED, "HARD", p.employeeId, s.grade?.name, "퇴사(예정)일 ${s.lastDay} 이후 기간(~$pTo)에 투입 불가"))
             }
-            val mine = loads.filter { it.employeeId == p.employeeId && it.start <= to && it.end >= from }
+            if (s.hiredOn > pFrom) {
+                out.add(Violation(INPUT, "HARD", p.employeeId, s.grade?.name, "입사일 ${s.hiredOn} 전 기간($pFrom~)에 투입 불가"))
+            }
+            if (p.grade != null && (s.grade == null || !s.grade.atLeast(p.grade))) {
+                out.add(Violation(GRADE, "SOFT", p.employeeId, s.grade?.name,
+                    "제안 등급 ${p.grade} > HRQ 등급 ${s.grade?.name ?: "없음"}($from 기준)"))
+            }
+            val mine = loads.filter { it.employeeId == p.employeeId && it.start <= pTo && it.end >= pFrom }
             for (c in concurrency.filter { it.role == p.role }) {
-                val peak = peakCount(mine.filter { it.role == c.role }, from, to)
+                val peak = peakCount(mine.filter { it.role == c.role }, pFrom, pTo)
                 if (peak + 1 > c.maxConcurrent) {
                     out.add(Violation(c.code, c.severity, p.employeeId, s.grade?.name,
                         "${c.role} 동시 수행 ${peak + 1}건 > 한도 ${c.maxConcurrent}건(${c.code})"))
                 }
             }
-            val total = peakRatio(mine, from, to).add(p.ratio)
+            val total = peakRatio(mine, pFrom, pTo).add(p.ratio)
             if (total > LOAD_HARD_LIMIT) {
                 out.add(Violation(LOAD_HARD, "HARD", p.employeeId, s.grade?.name, "일자별 투입률 합 최대 ${pct(total)} > 150%"))
             } else if (total > LOAD_SOFT_LIMIT) {

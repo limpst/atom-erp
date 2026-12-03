@@ -5,6 +5,7 @@ import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
 import '../projects/projects_page.dart' show serviceTypes;
+import 'planned_engineers.dart';
 import 'sal_pipeline_page.dart' show moveOpportunity;
 
 Tone estimateTone(Object? s) => switch ('$s') {
@@ -146,6 +147,8 @@ class _EstimatesPageState extends State<EstimatesPage> {
             if (context.hasRole(['SALES'])) FilledButton(onPressed: () => _calc(opp, create: true), child: const Text('견적 버전 만들기')),
           ]),
         ),
+        PlannedEngineersSection(key: ValueKey('pe-${opp['id']}'), opp: opp),
+        ContractsSection(opp: opp, onChanged: _bump),
         if (_preview != null)
           Section(
             title: '대가 산정 — ${_preview!['ruleVersion']} (${_preview!['legalBasis']})',

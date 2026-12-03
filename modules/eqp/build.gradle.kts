@@ -8,6 +8,7 @@ dependencies {
     implementation(project(":common:common-identity"))
     implementation(project(":common:common-events"))
     implementation(project(":common:common-audit"))
+    implementation(project(":common:common-evidence"))   // 비행 로그 CSV 판별 · 수식 무력화(MediaSniffer · CsvSafety, 2026-12-03)
     implementation(project(":modules:core"))   // core::api — 첨부 소유자 해석(비행 로그 파일) · 첨부 조회. Modulith 가 api 외 참조 차단
     implementation(project(":modules:hrq"))   // hrq::api(PilotQualificationQuery) — 2026-12-03 조종자 자격 실제 어댑터
     implementation("org.springframework.boot:spring-boot-starter-jdbc")

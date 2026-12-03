@@ -18,7 +18,7 @@ import 'drone_logic.dart';
 typedef FileChooser = Future<(String, Uint8List)?> Function({required bool video});
 
 Future<(String, Uint8List)?> chooseFile({required bool video}) async {
-  final f = await pickFile(accept: video ? 'video/mp4,video/quicktime,.mp4,.mov' : 'application/pdf,image/png,image/jpeg');
+  final f = await pickFile(accept: video ? 'video/mp4,video/quicktime,.mp4,.mov' : flightLogAccept);
   if (f != null || kIsWeb) return f;
   final x = video ? await ImagePicker().pickVideo(source: ImageSource.gallery) : await ImagePicker().pickImage(source: ImageSource.gallery);
   return x == null ? null : (x.name, await x.readAsBytes());
@@ -193,7 +193,7 @@ class _DronePlanDetailPageState extends State<DronePlanDetailPage> {
       FSpec('to', '착륙 (HH:mm)', required: true, initial: fmtKst(p['plannedTo']).split(' ').last),
       const FSpec('track', '비행 경로 (경도,위도,고도; …)', kind: FKind.multiline, required: true),
       const FSpec('maxAltM', '최대 고도(m, 비우면 경로 최댓값)', kind: FKind.number),
-      const FSpec('withLog', '로그 파일(PDF · 이미지) 첨부', kind: FKind.check, initial: true),
+      const FSpec('withLog', '로그 파일(PDF · 이미지 · CSV · DAT) 첨부', kind: FKind.check, initial: true),
     ], submit: '기록', note: '조종자 본인만 기록할 수 있습니다. 구역 밖 · 승인 기간 밖 비행은 경고로 남습니다.');
     if (f == null || !mounted) return;
     final start = kstToUtcIso(f['date'] as String?, f['from'] as String?);

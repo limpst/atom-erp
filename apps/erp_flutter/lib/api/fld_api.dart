@@ -1,11 +1,9 @@
-import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:crypto/crypto.dart';
-
 import 'http_client.dart';
+import 'tus_client.dart';
 
-const String tusVersion = '1.0.0';
+const String tusVersion = kTusVersion;
 
 /// 서버 업로드 세션 상태(FldController.view)
 class UploadSession {
@@ -174,29 +172,18 @@ class FldApi {
   /// 응답 body {uploadId, photoId, offset, length, status, photoState} + 머리 Fld-Max-Chunk-Bytes(서버 청크 상한)
   Future<UploadSession> createUpload(Json body, {String? idempotencyKey}) async {
     final r = await c.request('POST', '/fld/uploads', body: body, idempotencyKey: idempotencyKey);
-    return UploadSession.fromJson(asJson(r.data), maxChunk: int.tryParse(r.headers['fld-max-chunk-bytes'] ?? ''));
+    return UploadSession.fromJson(asJson(r.data), maxChunk: maxChunkOf(r.headers));
   }
+
+  /// 공용 이어 올리기 클라이언트(2026-12-03 일반화 — AIP 드론 영상도 같은 것을 쓴다)
+  TusClient get tus => TusClient(c, '/fld/uploads');
 
   /// HEAD /fld/uploads/{id} — 서버가 받은 바이트 수(Upload-Offset). 끊긴 뒤 여기서부터 이어 보낸다.
-  Future<int> uploadOffset(String uploadId) async {
-    final r = await c.request('HEAD', '/fld/uploads/$uploadId', extraHeaders: const {'Tus-Resumable': tusVersion});
-    final v = int.tryParse(r.headers['upload-offset'] ?? '');
-    if (v == null) throw ProblemError({'status': 502, 'code': 'TUS', 'detail': 'Upload-Offset 머리가 없습니다'});
-    return v;
-  }
+  Future<int> uploadOffset(String uploadId) => tus.offset(uploadId);
 
   /// PATCH /fld/uploads/{id} — offset 이 서버 값과 같을 때만 저장. 체크섬 = "sha256 base64(청크 SHA-256)"
-  Future<UploadSession> uploadChunk(String uploadId, int offset, Uint8List chunk) async {
-    final r = await c.request('PATCH', '/fld/uploads/$uploadId',
-        rawBody: chunk,
-        contentType: 'application/offset+octet-stream',
-        extraHeaders: {
-          'Tus-Resumable': tusVersion,
-          'Upload-Offset': '$offset',
-          'Upload-Checksum': 'sha256 ${base64.encode(sha256.convert(chunk).bytes)}',
-        });
-    return UploadSession.fromJson(asJson(r.data));
-  }
+  Future<UploadSession> uploadChunk(String uploadId, int offset, Uint8List chunk) async =>
+      UploadSession.fromJson(await tus.patch(uploadId, offset, chunk));
 
   /// REMOVE_WINS(삭제 우선) 충돌은 서버 값 유지만 가능
   static List<String> allowedResolutions(Json c) =>

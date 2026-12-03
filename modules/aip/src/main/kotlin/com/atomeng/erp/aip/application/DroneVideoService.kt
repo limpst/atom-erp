@@ -32,6 +32,7 @@ import org.springframework.stereotype.Service
  *   <li>프레임 추출: aip Job FRAME_EXTRACT(워커 = ffmpeg, 서버 JVM 은 디코딩하지 않음) — 실행은 [DroneFrameStep]</li>
  *   <li>추출이 끝나면 프레임마다 CRACK_DETECT Job(구독 [com.atomeng.erp.aip.adapter.in.event.DroneEventListener])</li>
  * </ol>
+ * 큰 영상은 이어 올리기(tus, [DroneVideoUploadService] · V0074)로 올린다 — 한 번 PUT 은 작은 파일용으로 남긴다.
  * 영상은 core 첨부(이미지 · PDF 만 허용)가 아니라 같은 증거 저장소에 aip 가 직접 보관한다. 프레임은 core 첨부(소유자 AIP · VIDEO_FRAME).
  * 범위: PM · ENG = 투입 프로젝트만([AipAccess]), 업로드는 등록한 사람만.
  */
@@ -94,7 +95,10 @@ class DroneVideoService(
      * 영상 본문 업로드(트랜잭션 밖 — 큰 파일 스트리밍). 같은 영상은 한 번만 STORED, 등록한 사람만 올릴 수 있다.
      * 해시 · 형식 · 크기 불일치는 REJECTED + 422(temp 삭제, 보관 안 함).
      */
-    fun upload(id: UUID, content: InputStream): Map<String, Any?> {
+    fun upload(id: UUID, content: InputStream): Map<String, Any?> = store(id, requireUploadable(id), content)
+
+    /** 올릴 수 있는 영상인지(프로젝트 범위 · 등록한 사람 · UPLOADING) — 이어 올리기([DroneVideoUploadService])도 같은 규칙 */
+    fun requireUploadable(id: UUID): Map<String, Any?> {
         val v = video(id)
         access.requireProject(WRITE, AipJdbc.uuid(v, "project_id"))
         if (AipJdbc.uuid(v, "uploaded_by") != actor.actorIdOrSystem()) {
@@ -104,6 +108,14 @@ class DroneVideoService(
             throw DomainException(AipCodes.INVALID_TRANSITION, "이미 처리된 영상입니다(${AipJdbc.str(v, "status")})")
                 .with("status", AipJdbc.str(v, "status"))
         }
+        return v
+    }
+
+    /**
+     * 본문(한 번 PUT 또는 이어 올린 청크를 이은 스트림) → temp 에 쓰며 SHA-256 · 크기 재계산 → 앞 바이트 형식 → WORM 복사 → STORED.
+     * 불일치는 REJECTED + 422(reason).
+     */
+    fun store(id: UUID, v: Map<String, Any?>, content: InputStream): Map<String, Any?> {
         val declared = (v["declared_size"] as Number).toLong()
         val tempKey = "aip-video/$id"
         val hashing = HashingInput(content, Math.min(declared, maxBytes))
@@ -320,6 +332,7 @@ class DroneVideoService(
         m["uploadedBy"] = r["uploaded_by"]
         m["createdAt"] = r["created_at"]
         m["uploadPath"] = "/api/v1/aip/drone-videos/${r["id"]}/content"
+        m["resumableUploadPath"] = "/api/v1/aip/drone-videos/${r["id"]}/uploads"   // tus 이어 올리기 세션 생성(2026-12-03)
         return m
     }
 

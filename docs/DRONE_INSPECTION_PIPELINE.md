@@ -62,10 +62,11 @@ DB 에도 같은 규칙을 둔다: 관할 승인 없이 제출 · 승인 금지,
 | `POST /{id}/authority-approval` | write | 관할 기관 승인번호 · 기간 → `eqp.flight_approval` 1행 |
 | `POST /{id}:submit` · `:cancel` | write | 검사 BLOCK 실패면 409 `EQP-409-013`(+ checks) |
 | `POST /{id}:approve` · `:reject` | `eqp:flight-plan:approve` (PM PROJECT, ADMIN ALL) | 작성자 · 조종자 승인 403 `EQP-403-006` |
-| `PUT /{id}/log-file?fileName` (헤더 `X-Content-Sha256`) | write | 로그 파일(PDF · JPEG · PNG, 20 MB) → core 첨부(소유자 EQP · FLIGHT_PLAN) |
+| `PUT /{id}/log-file?fileName` (헤더 `X-Content-Sha256`) | write | 로그 파일(PDF · JPEG · PNG · CSV · DAT, 20 MB) → core 첨부(소유자 EQP · FLIGHT_PLAN). 2026-12-03: CSV 는 UTF-8 · CP949 판별 → UTF-8 · 수식 칸 무력화본 저장(응답 `originalSha256` · `charset` · `neutralizedCells`), DAT 는 확장자 `.dat` 만. 실행 파일 · 압축 · 숨은 HTML 은 422(`reason`). CSV · DAT 는 이 용도(비행 로그)에서만 받는다 |
 | `POST /{id}/flight-record` | write | 기존 `DroneService.logFlight`(조종자 = 요청자) → COMPLETED + `eqp.flight-plan.completed` |
 | `POST /api/v1/aip/drone-videos` | `aip:drone-video:write` (PM · ENG PROJECT, ADMIN ALL) | 영상 등록(mp4 · mov, 크기 · SHA-256 · 비행계획 · 촬영 시각) |
-| `PUT /api/v1/aip/drone-videos/{id}/content` | write | 본문 스트리밍 → 재해시 · 형식 확인 → WORM. 불일치 422(reason) · REJECTED |
+| `PUT /api/v1/aip/drone-videos/{id}/content` | write | 본문 스트리밍 → 재해시 · 형식 확인 → WORM. 불일치 422(reason) · REJECTED. 작은 파일용(화면은 4 MiB 이하만) |
+| `POST /api/v1/aip/drone-videos/{id}/uploads` → `HEAD · GET · PATCH /api/v1/aip/uploads/{uploadId}` | write | 이어 올리기(tus 1.0 core 의미, `V0074`, 2026-12-03). FLD `/fld/uploads` 와 같은 머리(Tus-Resumable · Upload-Offset · Upload-Length · Upload-Checksum · Upload-Max-Chunk-Bytes)와 공용 규칙(common-evidence `ResumableChunks`). 마지막 청크에서 한 번 PUT 과 같은 검증. 오류 `AIP-409-004` offset · `AIP-409-005` 닫힘 · `AIP-410-001` 만료 · `AIP-413-001` 청크 상한 · `AIP-422-003` 체크섬 · `AIP-429-001` 열린 세션 상한 |
 | `POST /api/v1/aip/drone-videos/{id}:extract` | write | FRAME_EXTRACT Job(우선순위 3), 진행 중이면 같은 Job |
 | `GET /api/v1/aip/drone-videos` · `/{id}` · `/{id}/frames` · `GET /api/v1/aip/drone-frames/{attachmentId}` | `aip:drone-video:read` | 프레임 위치 · 균열 Job · 제안 수 · 메모 |
 

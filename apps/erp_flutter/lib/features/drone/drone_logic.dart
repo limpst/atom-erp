@@ -11,13 +11,19 @@ String sha256Hex(Uint8List bytes) => crypto.sha256.convert(bytes).toString();
 /// 영상 파일 이름 → 서버가 받는 MIME(mp4 · mov). 그 밖은 mp4 로 신고(서버가 앞 바이트로 다시 확인)
 String videoMimeOf(String fileName) => fileName.toLowerCase().endsWith('.mov') ? 'video/quicktime' : 'video/mp4';
 
-/// 비행 로그 파일 이름 → MIME(core 첨부 허용: PDF · JPEG · PNG)
+/// 비행 로그 파일 이름 → MIME(core 첨부 비행 로그 용도 허용: PDF · JPEG · PNG · CSV · DAT).
+/// CSV 는 서버가 UTF-8 · 수식 무력화본으로 저장하고, DAT(DJI 등 바이너리)는 확장자 .dat · 20 MiB 까지만 받는다.
 String logMimeOf(String fileName) {
   final f = fileName.toLowerCase();
   if (f.endsWith('.png')) return 'image/png';
   if (f.endsWith('.jpg') || f.endsWith('.jpeg')) return 'image/jpeg';
+  if (f.endsWith('.csv')) return 'text/csv';
+  if (f.endsWith('.dat')) return 'application/octet-stream';
   return 'application/pdf';
 }
+
+/// 비행 로그 파일 고르기 accept(웹 파일 선택)
+const flightLogAccept = 'application/pdf,image/png,image/jpeg,text/csv,.csv,.dat';
 
 /// "yyyy-MM-dd" + "HH:mm"(KST) → UTC ISO-8601. 형식이 틀리면 null
 String? kstToUtcIso(String? date, String? hhmm) {

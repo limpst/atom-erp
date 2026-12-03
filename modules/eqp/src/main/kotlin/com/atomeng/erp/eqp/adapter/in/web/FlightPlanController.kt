@@ -122,7 +122,10 @@ internal class FlightPlanController(private val plans: FlightPlanService) {
     fun cancel(@PathVariable id: UUID, @Valid @RequestBody(required = false) r: ReasonRequest?): Map<String, Any?> =
         plans.cancel(id, r?.reason)
 
-    /** 비행 로그 파일 본문(PDF · JPEG · PNG, 최대 20MB) → core 첨부. 헤더 X-Content-Sha256 = 화면이 계산한 SHA-256 */
+    /**
+     * 비행 로그 파일 본문(PDF · JPEG · PNG · CSV · DAT, 최대 20MB) → core 첨부. 헤더 X-Content-Sha256 = 화면이 계산한 SHA-256.
+     * CSV 는 서버가 UTF-8 · 수식 무력화본으로 저장한다(응답 originalSha256 · charset · neutralizedCells, 2026-12-03)
+     */
     @PutMapping("/{id}/log-file")
     @RequirePermission(value = FlightPlanService.WRITE, scopeCheckedInService = true)
     fun logFile(@PathVariable id: UUID, @RequestParam fileName: String,

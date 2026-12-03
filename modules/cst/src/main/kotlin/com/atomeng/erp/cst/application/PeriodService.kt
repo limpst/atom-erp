@@ -8,6 +8,7 @@ import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
 import com.atomeng.erp.cst.api.CstEvents
 import com.atomeng.erp.cst.domain.shared.PeriodYm
 import com.atomeng.common.core.text.isBlankJava as jIsBlank
+import org.springframework.beans.factory.ObjectProvider
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation
 import org.springframework.transaction.annotation.Transactional
@@ -22,10 +23,14 @@ class PeriodService(
     private val outbox: OutboxPublisher,
     private val audit: AuditLog,
     private val actor: CurrentActor,
+    /** 월 마감 외화환산 평가(V0073) — FxRevaluationService → CostLedgerService → PeriodService 순환을 피하려고 늦게 꺼낸다 */
+    private val fxRevaluation: ObjectProvider<FxRevaluationService>,
 ) {
 
+    /** fxRevaluations = 마감 때 그 달 말일로 평가한 외화 계약 프로젝트 결과(V0073, 마감 못 하면 빈 목록) */
     @JvmRecord
-    data class CloseResult(val periodYm: String, val closed: Boolean, val blockers: List<String>)
+    data class CloseResult(val periodYm: String, val closed: Boolean, val blockers: List<String>,
+                           val fxRevaluations: List<Map<String, Any?>> = java.util.List.of())
 
     /** 귀속월: requested 부터 CLOSED 가 아닌 첫 월 (월 파티션·기간 행 보장 포함) */
     @Transactional(propagation = Propagation.MANDATORY)
@@ -61,6 +66,8 @@ class PeriodService(
         if (blockers.isNotEmpty()) {
             return CloseResult(p.value(), false, java.util.List.copyOf(blockers))
         }
+        // V0073: 마감 직전(아직 OPEN) 그 달 말일 기준 외화환산손익을 그 달에 기록한다. 환율이 없는 통화는 건너뛰고 결과에 남긴다
+        val fxResults: List<Map<String, Any?>> = fxRevaluation.getIfAvailable()?.revalueForPeriodClose(p) ?: java.util.List.of()
         jdbc.closePeriod(p.value(), actor.actorIdOrSystem())
         jdbc.ensurePartition(p.next().value())
         outbox.publish(CstEvents.PeriodClosed(p.value()))
@@ -68,7 +75,7 @@ class PeriodService(
         after["periodYm"] = p.value()
         after["status"] = "CLOSED"
         audit.append("CST", AuditLog.Action.APPROVE, "AccountingPeriod", null, java.util.Map.of("status", status), after)
-        return CloseResult(p.value(), true, java.util.List.of())
+        return CloseResult(p.value(), true, java.util.List.of(), fxResults)
     }
 
     @Transactional

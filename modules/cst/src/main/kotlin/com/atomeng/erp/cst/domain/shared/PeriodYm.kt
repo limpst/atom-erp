@@ -13,6 +13,9 @@ data class PeriodYm(val month: YearMonth) : Comparable<PeriodYm> {
 
     fun firstDay(): LocalDate = month.atDay(1)
 
+    /** 그 달 말일(월 마감 외화환산 평가일, V0073) */
+    fun lastDay(): LocalDate = month.atEndOfMonth()
+
     fun value(): String = month.format(YM)
 
     override fun compareTo(other: PeriodYm): Int = month.compareTo(other.month)

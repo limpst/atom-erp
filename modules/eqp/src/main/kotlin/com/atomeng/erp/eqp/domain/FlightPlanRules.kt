@@ -28,7 +28,8 @@ class FlightPlanRules private constructor() {
         val plannedFrom: Instant,
         val plannedTo: Instant,
         val maxAltM: BigDecimal,
-        val altitudeLimitM: BigDecimal,
+        /** 비행승인 고도 기준(V0076 ALTITUDE_APPROVAL_M). null = 그 날짜에 규칙 없음 → Fail-closed */
+        val altitudeLimitM: BigDecimal?,
         /** 조종자 자격 조회 결과: VALID · INVALID · UNAVAILABLE(조회 장애 = Fail-closed) */
         val pilotStatus: String,
         val pilotDetail: String?,
@@ -48,6 +49,10 @@ class FlightPlanRules private constructor() {
         val reservationDetail: String?,
         /** 이 프로젝트로 반출 중인가(정보) */
         val checkedOut: Boolean,
+        /** 고도 기준의 조문(검사 문구에 붙인다) */
+        val altitudeRuleRef: String? = null,
+        /** 고도 기준이 법령 원문과 대조된 행인가. false 면 "⚠️ 확인 필요" */
+        val altitudeRuleVerified: Boolean = false,
     )
 
     companion object {
@@ -80,9 +85,7 @@ class FlightPlanRules private constructor() {
             out.add(Check("DRONE_INSURANCE", Level.BLOCK, i.insuranceCovers == true, i.insuranceDetail))
             out.add(Check("DRONE_CALIBRATION", Level.BLOCK, i.calibrationValid, i.calibrationDetail))
             out.add(authority(i))
-            out.add(Check("ALTITUDE_LIMIT", Level.BLOCK, i.maxAltM.compareTo(i.altitudeLimitM) <= 0,
-                "계획 최대 고도 ${i.maxAltM.stripTrailingZeros().toPlainString()} m / 상한 " +
-                    "${i.altitudeLimitM.stripTrailingZeros().toPlainString()} m(⚠️ 예시 규칙)"))
+            out.add(altitude(i))
             out.add(if (i.reservationLinked) {
                 Check("RESERVATION", Level.BLOCK, i.reservationOk, i.reservationDetail ?: "")
             } else {
@@ -91,6 +94,25 @@ class FlightPlanRules private constructor() {
             out.add(Check("CHECKOUT", Level.WARN, i.checkedOut,
                 if (i.checkedOut) "이 프로젝트로 반출 중" else "아직 반출 전 — 비행 전에 QR 반출 필요"))
             return out
+        }
+
+        /**
+         * 고도: 항공안전법 제127조제3항제1호 · 시행규칙 제308조제5항 — 기준 고도 "이상" 비행은 비행승인 대상.
+         * 기준 미만이면 통과. 이상이면 막는다: 관할 기관 승인번호는 입력받지만 승인된 고도 범위는 시스템이 확인하지 못한다
+         * (사람 결정 — docs/DRONE_FLIGHT_RULES.md). 규칙이 없으면 Fail-closed.
+         */
+        private fun altitude(i: Inputs): Check {
+            val plan = i.maxAltM.stripTrailingZeros().toPlainString()
+            val limit = i.altitudeLimitM
+                ?: return Check("ALTITUDE_LIMIT", Level.BLOCK, false,
+                    "계획 최대 고도 $plan m — 이 날짜에 유효한 고도 규칙 없음(안전을 위해 차단, Fail-closed)")
+            val lim = limit.stripTrailingZeros().toPlainString()
+            val ref = (i.altitudeRuleRef ?: "고도 규칙") + if (i.altitudeRuleVerified) " · 원문 확인" else " · ⚠️ 확인 필요"
+            val ok = i.maxAltM < limit
+            return Check("ALTITUDE_LIMIT", Level.BLOCK, ok,
+                if (ok) "계획 최대 고도 $plan m < 비행승인 기준 $lim m ($ref)"
+                else "계획 최대 고도 $plan m ≥ 비행승인 기준 $lim m — 이 고도 이상은 비행승인 대상($ref). " +
+                    "승인 고도 범위를 시스템이 확인하지 못해 막는다")
         }
 
         private fun authority(i: Inputs): Check {

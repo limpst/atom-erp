@@ -74,10 +74,29 @@ class FlightPlanRulesTest {
         assertThat(failed(ok().copy(authorityTo = to.minusSeconds(1)))).containsExactly("AUTHORITY_APPROVAL")
         // 경계: 승인 기간 = 계획 기간이면 통과
         assertThat(failed(ok().copy(authorityFrom = from, authorityTo = to))).isEmpty()
-        assertThat(failed(ok().copy(maxAltM = BigDecimal("150.0")))).isEmpty()
+        // 잣대 변경(V0076): 항공안전법 제127조제3항제1호 "그 고도 이상" 비행이 비행승인 대상 → 150.0 m 도 막는다
+        assertThat(failed(ok().copy(maxAltM = BigDecimal("149.9")))).isEmpty()
+        assertThat(failed(ok().copy(maxAltM = BigDecimal("150.0")))).containsExactly("ALTITUDE_LIMIT")
         assertThat(failed(ok().copy(maxAltM = BigDecimal("150.1")))).containsExactly("ALTITUDE_LIMIT")
         assertThat(failed(ok().copy(reservationLinked = true, reservationOk = false, reservationDetail = "REQUESTED")))
             .containsExactly("RESERVATION")
         assertThat(failed(ok().copy(reservationLinked = true, reservationOk = true, reservationDetail = "CONFIRMED"))).isEmpty()
+    }
+
+    @Test
+    @DisplayName("고도 규칙(V0076): 규칙 없음 = Fail-closed, 문구에 조문 · 원문 확인 여부, 미확인 행은 ⚠️ 확인 필요")
+    fun altitudeRule() {
+        val none = FlightPlanRules.evaluate(ok().copy(altitudeLimitM = null)).first { it.code == "ALTITUDE_LIMIT" }
+        assertThat(none.ok).isFalse()
+        assertThat(none.level).isEqualTo(Level.BLOCK)
+        assertThat(none.detail).contains("Fail-closed")
+        val verified = FlightPlanRules.evaluate(ok().copy(altitudeRuleRef = "항공안전법 제127조제3항제1호 · 시행규칙 제308조제5항",
+            altitudeRuleVerified = true)).first { it.code == "ALTITUDE_LIMIT" }
+        assertThat(verified.ok).isTrue()
+        assertThat(verified.detail).contains("60 m < 비행승인 기준 150 m").contains("제308조제5항 · 원문 확인")
+            .doesNotContain("예시")
+        val unverified = FlightPlanRules.evaluate(ok().copy(maxAltM = BigDecimal("200"))).first { it.code == "ALTITUDE_LIMIT" }
+        assertThat(unverified.ok).isFalse()
+        assertThat(unverified.detail).contains("200 m ≥ 비행승인 기준 150 m").contains("⚠️ 확인 필요")
     }
 }

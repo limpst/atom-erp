@@ -77,7 +77,7 @@ class EqpMigrationTest {
         conn().use { c ->
             c.createStatement().use { st ->
                 assertThat(scalar(st, "SELECT count(*) FROM information_schema.tables WHERE table_schema = 'eqp'"))
-                    .isEqualTo(17L)   // 14 + V0014 measurement_trace(Step 9) + V0064 flight_plan · flight_plan_event
+                    .isEqualTo(18L)   // 14 + V0014 measurement_trace(Step 9) + V0064 flight_plan · flight_plan_event + V0076 flight_rule
                 assertThat(scalar(st, "SELECT count(*) FROM eqp.equipment_type")).isEqualTo(11L)
                 assertThat(scalar(st, "SELECT count(*) FROM eqp.calibration_rule")).isEqualTo(11L)
                 assertThat(scalar(st, "SELECT pre_use_check->'anvil'->>'target' FROM eqp.calibration_rule r JOIN " +
@@ -219,6 +219,27 @@ class EqpMigrationTest {
                     .hasMessageContaining("EQP-409-010")
                 assertThatThrownBy { st.execute("DELETE FROM eqp.flight_plan_event WHERE plan_id = '$plan'") }
                     .hasMessageContaining("append-only")
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("V0076 비행 법령 기준값: 5행 모두 원문 대조(출처 URL · 조문 · 확인일), 고도 150 m(2020-02-28~), 같은 규칙 기간 겹침 거부")
+    fun flightRules() {
+        conn().use { c ->
+            c.createStatement().use { st ->
+                assertThat(scalar(st, "SELECT count(*) FROM eqp.flight_rule WHERE verified AND source_url LIKE " +
+                    "'https://www.law.go.kr/%' AND verified_on = DATE '2026-12-03'")).isEqualTo(5L)
+                assertThat(scalar(st, "SELECT value_num::text || unit || '@' || effective_from FROM eqp.flight_rule " +
+                    "WHERE rule_code = 'ALTITUDE_APPROVAL_M'")).isEqualTo("150.00m@2020-02-28")
+                assertThatThrownBy {
+                    st.execute("INSERT INTO eqp.flight_rule(id, rule_code, value_num, unit, description, effective_from) " +
+                        "VALUES (gen_random_uuid(), 'ALTITUDE_APPROVAL_M', 120, 'm', '합성', DATE '2027-01-01')")
+                }.hasMessageContaining("flight_rule_excl")
+                assertThatThrownBy {
+                    st.execute("INSERT INTO eqp.flight_rule(id, rule_code, description, effective_from, verified) " +
+                        "VALUES (gen_random_uuid(), 'SYN', '합성', DATE '2027-01-01', true)")
+                }.hasMessageContaining("ck_flight_rule_verified")
             }
         }
     }

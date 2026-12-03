@@ -37,6 +37,7 @@ internal class FacDueOutlookService(private val jdbc: JdbcTemplate) : FacDueOutl
                        d.inspection_type, d.due_date, d.status, d.base_date,
                        d.calc_trace->>'basisFrom' AS basis_from, d.calc_trace->>'dueBasis' AS due_basis,
                        r.law_code, r.facility_class, r.rule_code, r.cycle_months, r.legal_reference,
+                       r.verified AS rule_verified, r.source_url AS rule_source_url,
                        g.grade, g.performed_on AS grade_on,
                        g.inspection_type AS last_type, g.performed_on AS last_on,
                        coalesce(a.cnt, 0) AS atom_cnt, a.last_on AS atom_last_on
@@ -68,7 +69,8 @@ internal class FacDueOutlookService(private val jdbc: JdbcTemplate) : FacDueOutl
                 rs.getString("due_basis"), rs.getString("law_code"), rs.getString("facility_class"),
                 rs.getString("rule_code"), intOrNull(rs, "cycle_months"), rs.getString("legal_reference"),
                 rs.getString("grade"), date(rs, "grade_on"), date(rs, "last_on"), rs.getString("last_type"),
-                rs.getInt("atom_cnt"), date(rs, "atom_last_on"))
+                rs.getInt("atom_cnt"), date(rs, "atom_last_on"), rs.getBoolean("rule_verified"),
+                rs.getString("rule_source_url"))
         }
 
         fun intOrNull(rs: ResultSet, col: String): Int? {

@@ -46,6 +46,8 @@ class DueLeadPolicy private constructor() {
         val dueBasis: String?,
         val atomPerformedCount: Int,
         val pastContracts: Int,
+        /** 적용 주기 규칙이 법령 원문과 대조된 행인가(FAC V0075). null = 정보 없음(문장에 넣지 않음) */
+        val ruleVerified: Boolean? = null,
     )
 
     companion object {
@@ -137,6 +139,11 @@ class DueLeadPolicy private constructor() {
                 }
             }
             sb.append(" · 자사 수행 ").append(b.atomPerformedCount).append("건 · 과거 계약 ").append(b.pastContracts).append("건")
+            when (b.ruleVerified) {
+                true -> sb.append(" · 주기 규칙 법령 원문 대조됨")
+                false -> sb.append(" · ⚠️ 주기 규칙 확인 필요")
+                null -> {}
+            }
             return sb.toString()
         }
     }

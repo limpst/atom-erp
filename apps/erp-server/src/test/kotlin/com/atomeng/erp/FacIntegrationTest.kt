@@ -3,6 +3,7 @@ package com.atomeng.erp
 import com.atomeng.common.events.EventEnvelope
 import com.atomeng.common.events.OutboxRelay
 import com.atomeng.erp.fac.adapter.`in`.event.ReportPublishedListener
+import com.atomeng.erp.fac.application.CycleRecomputeService
 import com.atomeng.erp.fac.application.DueScanService
 import com.atomeng.erp.support.IntegrationTestBase
 import com.atomeng.erp.support.RptFlow
@@ -41,6 +42,9 @@ class FacIntegrationTest : IntegrationTestBase() {
     lateinit var dueScan: DueScanService
 
     @Autowired
+    lateinit var cycle: CycleRecomputeService
+
+    @Autowired
     lateinit var events: ApplicationEventPublisher
 
     @Autowired
@@ -61,6 +65,13 @@ class FacIntegrationTest : IntegrationTestBase() {
     fun reset() {
         clock.reset()
     }
+
+    /** V0075 정밀점검 도래일: 비고 8 시행(2026-08-28) 뒤 수행이면 수행한 달 말일 기준 */
+    private val BIGO8: LocalDate = LocalDate.of(2026, 8, 28)
+
+    private fun detDue(performed: LocalDate, months: Long): LocalDate =
+        if (performed.isBefore(BIGO8)) performed.plusMonths(months)
+        else java.time.YearMonth.from(performed).plusMonths(months).atEndOfMonth()
 
     private fun today(): LocalDate {
         return LocalDate.now(clock.withZone(ZoneId.of("Asia/Seoul")))
@@ -170,7 +181,7 @@ class FacIntegrationTest : IntegrationTestBase() {
         publishReport(b, "B", "DETAILED", p1)
         assertThat(relay.pollOnce().published).isGreaterThanOrEqualTo(1)
         mvc.perform(`as`(get("/api/v1/fac/buildings/" + b + "/dues"), pm, "PM"))
-                .andExpect(jsonPath("$[?(@.inspectionType == 'DETAILED')].dueDate").value(p1.plusMonths(36).toString()))
+                .andExpect(jsonPath("$[?(@.inspectionType == 'DETAILED')].dueDate").value(detDue(p1, 36).toString()))
 
         publishReport(b, "D", "DETAILED", p2)
         relay.pollOnce()
@@ -180,10 +191,11 @@ class FacIntegrationTest : IntegrationTestBase() {
                 .andExpect(jsonPath("$[0].grade").value("D"))
                 .andExpect(jsonPath("$[1].grade").value("B"))
         mvc.perform(`as`(get("/api/v1/fac/buildings/" + b + "/dues"), pm, "PM"))
-                .andExpect(jsonPath("$[?(@.inspectionType == 'DETAILED')].dueDate").value(p2.plusMonths(24).toString()))
+                // V0075: 2026-08-28 부터 정밀점검 주기는 완료한 달의 마지막 날 기준(별표 3 비고 8)
+                .andExpect(jsonPath("$[?(@.inspectionType == 'DETAILED')].dueDate").value(detDue(p2, 24).toString()))
                 .andExpect(jsonPath("$[?(@.inspectionType == 'DETAILED')].calcTrace.ruleCode")
-                        .value("SITBEOP-CLASS1-DET-D-v2018"))
-                // 정밀점검이 정기점검을 갈음 → 정기점검 기준일 = 정밀점검 수행일, D 등급 4개월(⚠️ 예시 규칙)
+                        .value(if (p2.isBefore(BIGO8)) "SITBEOP-CLASS1-DET-D-L2018" else "SITBEOP-CLASS1-DET-D-L2026"))
+                // 정밀점검이 정기점검을 갈음 → 정기점검 기준일 = 정밀점검 수행일, D 등급 1년에 3회 → 4개월(엔진 근사)
                 .andExpect(jsonPath("$[?(@.inspectionType == 'REGULAR')].dueDate").value(p2.plusMonths(4).toString()))
         assertThat(jdbc.queryForObject("SELECT count(*) FROM fac.inspection_due WHERE building_id = ? "
                 + "AND inspection_type = 'DETAILED' AND status = 'DONE'", Int::class.java, b))
@@ -275,6 +287,30 @@ class FacIntegrationTest : IntegrationTestBase() {
         }
         mvc.perform(`as`(get("/api/v1/fac/buildings"), actor(), "ENG")).andExpect(status().isOk())
         assertThat(java.util.Map.of<Any, Any>()).isEmpty()
+    }
+
+    @Test
+    @DisplayName("V0075: 폐기된 규칙을 가리키는 도래는 recomputeRetiredRules 가 원문 대조 규칙으로 다시 계산(최초 정밀점검 사용승인 + 48개월), 두 번째는 0건")
+    fun recomputeDuesOnRetiredRules() {
+        val b = register(pnu(), "합성 규칙 교체 청사", "")
+        classify(b, "CLASS2")
+        val active = jdbc.queryForMap("SELECT d.id, d.due_date, r.rule_code, r.verified FROM fac.inspection_due d " +
+            "JOIN fac.inspection_cycle_rule r ON r.id = d.rule_id WHERE d.building_id = ? AND d.inspection_type = 'DETAILED' " +
+            "AND d.status NOT IN ('DONE','LOST','CANCELLED')", b)
+        assertThat(active["rule_code"]).isEqualTo("SITBEOP-CLASS2-DET-NG-L2026")   // 이력 없음 → 오늘 시점 규칙
+        assertThat(active["verified"]).isEqualTo(true)
+        assertThat(active["due_date"].toString()).isEqualTo("1999-06-30")          // 1995-06-30 + 48개월(별표 3 비고 5)
+        // 옛 예시 규칙(V0006, 폐기)으로 계산된 것처럼 되돌린다
+        jdbc.update("UPDATE fac.inspection_due SET rule_id = (SELECT id FROM fac.inspection_cycle_rule " +
+            "WHERE rule_code = 'SITBEOP-CLASS2-DET-NG-v2018'), due_date = DATE '1998-06-30' WHERE id = ?", active["id"])
+        assertThat(cycle.recomputeRetiredRules(500)).isGreaterThanOrEqualTo(1)
+        assertThat(jdbc.queryForObject("SELECT d.due_date::text || '/' || r.rule_code FROM fac.inspection_due d " +
+            "JOIN fac.inspection_cycle_rule r ON r.id = d.rule_id WHERE d.building_id = ? AND d.inspection_type = 'DETAILED' " +
+            "AND d.status NOT IN ('DONE','LOST','CANCELLED')", String::class.java, b))
+            .isEqualTo("1999-06-30/SITBEOP-CLASS2-DET-NG-L2026")
+        assertThat(jdbc.queryForObject("SELECT status FROM fac.inspection_due WHERE id = ?", String::class.java,
+            active["id"])).isEqualTo("CANCELLED")
+        assertThat(cycle.recomputeRetiredRules(500)).isEqualTo(0)
     }
 
     companion object {

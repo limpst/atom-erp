@@ -1,13 +1,32 @@
 // 결함 진행 추적 화면의 순수 계산 — 그래프 계열 · 표시 문구(서버 GET /fld/defects/{id}/lineage 응답 기준).
 import '../../api/http_client.dart';
 
-/// 승계 상태(⚠️ 05 FSD 원문 확인 전 4종 — 신규는 연결 없음)
+/// 승계 상태 5종(05 FSD BR-FLD-005 원문) + 옛 값 RECURRED(V0061, 표시만). 신규는 이전 결함이 없어 여기 없다.
 const successionLabel = <String, String>{
   'PROGRESSED': '진전',
   'UNCHANGED': '동일',
   'REPAIRED': '보수',
-  'RECURRED': '보수 후 재발',
+  'DISAPPEARED': '미발견',
+  'INACCESSIBLE': '접근 불가',
+  'RECURRED': '보수 후 재발(이전 값 · 설계 5종 밖)',
 };
+
+/// 이전 결함 → 다음 결함 연결에 고르는 상태(서버 LINK_SUCCESSIONS)
+const linkSuccessionLabel = <String, String>{
+  'PROGRESSED': '진전',
+  'UNCHANGED': '동일',
+  'REPAIRED': '보수',
+};
+
+/// 다음 결함이 없는 상태(회차 단위 carry, 서버 CARRY_STATUSES). 접근 불가는 사유 5자 이상
+const carryStatusLabel = <String, String>{
+  'REPAIRED': '보수되어 없음',
+  'DISAPPEARED': '미발견',
+  'INACCESSIBLE': '접근 불가',
+};
+
+/// 승계 상태 표시 문구 — 모르는 값은 그대로, 없으면 "—"
+String successionText(Object? v) => v == null ? '—' : (successionLabel['$v'] ?? '$v');
 
 /// 진행성 판단(서버 DefectLineage.assess)
 const assessmentLabel = <String, String>{

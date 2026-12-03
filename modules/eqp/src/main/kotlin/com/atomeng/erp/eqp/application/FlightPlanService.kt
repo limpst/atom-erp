@@ -26,7 +26,6 @@ import java.sql.Timestamp
 import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
-import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 
@@ -51,7 +50,7 @@ class FlightPlanService(
     private val actor: CurrentActor,
     private val om: ObjectMapper,
     private val access: EqpAccess,
-    @param:Value("\${atom.eqp.drone.altitude-limit-m:150}") private val altitudeLimitM: BigDecimal,
+    private val flightRules: FlightRuleService,
 ) {
 
     @JvmRecord
@@ -401,10 +400,11 @@ class FlightPlanService(
         val out: Int = eqp.jdbc().queryForObject(
             "SELECT count(*) FROM eqp.checkout WHERE equipment_id = ? AND project_id = ? AND in_at IS NULL",
             Int::class.java, equipmentId, projectId) ?: 0
-        return FlightPlanRules.evaluate(FlightPlanRules.Inputs(from, to, p["max_alt_m"] as BigDecimal, altitudeLimitM,
+        val alt = flightRules.find(FlightRuleService.ALTITUDE_APPROVAL_M, fromDay)   // 계획 시작일(KST)에 유효한 행
+        return FlightPlanRules.evaluate(FlightPlanRules.Inputs(from, to, p["max_alt_m"] as BigDecimal, alt?.valueNum,
             pilotStatus, pilotDetail, insCovers, insDetail, calOk, calDetail, p["authority_approval_no"] as String?,
             (p["authority_valid_from"] as Timestamp?)?.toInstant(), (p["authority_valid_to"] as Timestamp?)?.toInstant(),
-            reservationId != null, resOk, resDetail, out > 0))
+            reservationId != null, resOk, resDetail, out > 0, alt?.sourceArticle, alt?.verified == true))
     }
 
     private fun requirePass(p: Map<String, Any?>): List<FlightPlanRules.Check> {

@@ -85,6 +85,64 @@ internal class InspectionCycleEngineTest {
         assertThat(d.trace["cycleMonths"]).isEqualTo(36)
     }
 
+    @Test
+    @DisplayName("비고 8(2026-08-28~): basis_month_end 규칙은 완료한 달의 마지막 날 기준 — 1/15 · 1/31 완료 모두 같은 달 말일 도래")
+    fun monthEndBasis() {
+        val rule = CycleRule(UUID.randomUUID(), "ME", "SITBEOP", "CLASS2", Grade.B, InspectionType.DETAILED, 36, null, null,
+            listOf(InspectionType.REGULAR), LocalDate.parse("2026-08-28"), null, "합성 비고 8", basisMonthEnd = true)
+        val engine = InspectionCycleEngine(InspectionCycleEngine.inMemory(listOf(rule)))
+        val mid = due(engine.compute(snap(SitbeopClass.CLASS2, Grade.B, null, last(InspectionType.DETAILED, "2027-01-15")),
+            TODAY), InspectionType.DETAILED)
+        val end = due(engine.compute(snap(SitbeopClass.CLASS2, Grade.B, null, last(InspectionType.DETAILED, "2027-01-31")),
+            TODAY), InspectionType.DETAILED)
+        assertThat(mid.dueDate).isEqualTo(LocalDate.of(2030, 1, 31)).isEqualTo(end.dueDate)
+        assertThat(mid.trace["basisMonthEnd"]).isEqualTo(true)
+        // 달 단위로 센 뒤 그 달 말일(2027-02 + 36개월 = 2030-02 → 28일)
+        val feb = due(engine.compute(snap(SitbeopClass.CLASS2, Grade.B, null, last(InspectionType.DETAILED, "2027-02-10")),
+            TODAY), InspectionType.DETAILED)
+        assertThat(feb.dueDate).isEqualTo(LocalDate.of(2030, 2, 28))
+    }
+
+    @Test
+    @DisplayName("비고 5의2: 제3종 D 등급 최초 정밀안전점검 = 등급을 정한 정기안전점검 완료일 + 12개월(first_due_basis LAST_PERFORMED)")
+    fun class3FirstDetailedFromLatestInspection() {
+        val det = CycleRule(UUID.randomUUID(), "C3-DET-D", "SITBEOP", "CLASS3", Grade.D, InspectionType.DETAILED, 24,
+            "LAST_PERFORMED", 12, listOf(InspectionType.REGULAR), LocalDate.parse("2023-05-16"), null, "합성 5의2")
+        val engine = InspectionCycleEngine(InspectionCycleEngine.inMemory(listOf(det)))
+        val d = due(engine.compute(snap(SitbeopClass.CLASS3, Grade.D, LocalDate.of(1995, 1, 1),
+            last(InspectionType.REGULAR, "2026-05-20")), TODAY), InspectionType.DETAILED)
+        assertThat(d.baseDate).isNull()
+        assertThat(d.dueDate).isEqualTo(LocalDate.of(2027, 5, 20))
+        assertThat(d.trace["dueBasis"]).isEqualTo("LATEST_INSPECTION")
+        assertThat(d.trace["basis"]).isEqualTo("2026-05-20")
+        // B 등급(규칙 없음) → 제3종 정밀안전점검 대상 아님
+        assertThat(engine.compute(snap(SitbeopClass.CLASS3, Grade.B, null, last(InspectionType.REGULAR, "2026-05-20")), TODAY))
+            .noneMatch { c -> c.type == InspectionType.DETAILED }
+        // 그 뒤 정밀점검을 했으면 주기 24개월
+        val m: MutableMap<InspectionType, LocalDate?> = EnumMap(InspectionType::class.java)
+        m[InspectionType.REGULAR] = LocalDate.of(2026, 5, 20)
+        m[InspectionType.DETAILED] = LocalDate.of(2027, 3, 2)
+        assertThat(due(engine.compute(snap(SitbeopClass.CLASS3, Grade.D, null, m), TODAY), InspectionType.DETAILED).dueDate)
+            .isEqualTo(LocalDate.of(2029, 3, 2))
+    }
+
+    @Test
+    @DisplayName("건축물관리법 제13조제3항: 3년마다 '기준일과 같은 날 전날까지' — due_offset_days -1, 최초는 사용승인 + 60개월")
+    fun bmaOffsetAndFirstDue() {
+        val bma = CycleRule(UUID.randomUUID(), "BMA", "BMA", "BMA", null, InspectionType.BMA_CHECK, 36, "APPROVAL_DATE", 60,
+            listOf(), LocalDate.parse("2020-05-01"), null, "합성 건축물관리법", dueOffsetDays = -1, verified = true,
+            sourceUrl = "https://www.law.go.kr/x")
+        val engine = InspectionCycleEngine(InspectionCycleEngine.inMemory(listOf(bma)))
+        fun s(last: Map<InspectionType, LocalDate?>) =
+            BuildingSnapshot(UUID.randomUUID(), SitbeopClass.NONE, true, LocalDate.of(2022, 3, 10), null, last)
+        val first = due(engine.compute(s(java.util.Map.of()), TODAY), InspectionType.BMA_CHECK)
+        assertThat(first.dueDate).isEqualTo(LocalDate.of(2027, 3, 10))
+        val next = due(engine.compute(s(last(InspectionType.BMA_CHECK, "2026-04-01")), TODAY), InspectionType.BMA_CHECK)
+        assertThat(next.dueDate).isEqualTo(LocalDate.of(2029, 3, 31))
+        assertThat(next.trace["ruleVerified"]).isEqualTo(true)
+        assertThat(next.trace["sourceUrl"]).isEqualTo("https://www.law.go.kr/x")
+    }
+
     companion object {
         @JvmField
         val TODAY: LocalDate = LocalDate.of(2027, 1, 1)

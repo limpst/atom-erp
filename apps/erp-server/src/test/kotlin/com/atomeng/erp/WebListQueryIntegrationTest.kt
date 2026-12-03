@@ -61,7 +61,8 @@ class WebListQueryIntegrationTest : IntegrationTestBase() {
         val id = b.get("id").asText()
         call(
             put("/api/v1/fac/buildings/$id/classification").contentType(MediaType.APPLICATION_JSON)
-                .content("{\"sitbeopClass\":\"CLASS3\",\"bmaTarget\":false,\"evidence\":{\"note\":\"합성\"}}"),
+                // V0075: 제3종 정밀안전점검은 D · E 등급만 → 등급 없는 새 시설물은 도래가 없다. 2종이면 최초 정밀점검(사용승인 + 48개월)
+                .content("{\"sitbeopClass\":\"CLASS2\",\"bmaTarget\":false,\"evidence\":{\"note\":\"합성\"}}"),
             pm, "PM", 200,
         )
         val all = call(get("/api/v1/fac/dues"), pm, "PM", 200)

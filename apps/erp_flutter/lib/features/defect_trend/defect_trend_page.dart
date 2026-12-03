@@ -37,7 +37,8 @@ class _DefectTrendPageState extends State<DefectTrendPage> {
   @override
   Widget build(BuildContext context) => PageScaffold(title: '결함 진행 추적', children: [
         const Banner2('같은 균열을 점검 회차마다 이어(계보) 균열폭 · 길이 변화와 진행 속도(mm/년)를 봅니다. '
-            '연결은 기술자가 확인한 것만 저장됩니다(자동 매칭은 후보 제안). 판단 기준은 ⚠️ 예시 값입니다.'),
+            '연결은 기술자가 확인한 것만 저장됩니다(자동 매칭은 후보 제안). 승계 상태 5종 · 매칭 임계값은 설계(05 FSD) 원문 값, '
+            '점수 가중치 · 연 단위 진행 기준은 ⚠️ 확인 전 값입니다.'),
         Loader<List<Json>>(
           load: () => _api.buildings(),
           builder: (context, list, _) => JsonDropdown(
@@ -93,7 +94,8 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
 
   Future<void> _confirm(BuildContext context, String next, Json c) async {
     final f = await formDialog(context, '이전 회차 결함과 연결', [
-      FSpec('succession', '승계 상태', kind: FKind.select, options: successionLabel, initial: c['suggestedSuccession'] ?? 'UNCHANGED'),
+      FSpec('succession', '승계 상태', kind: FKind.select, options: linkSuccessionLabel,
+          initial: linkSuccessionLabel.containsKey(c['suggestedSuccession']) ? c['suggestedSuccession'] : 'UNCHANGED'),
     ], submit: '연결 확인', note: '${c['code']} (${c['observedOn']} · ${c['roundNo']}회차 · 폭 ${fmtNum(c['widthMm'], 2)}mm) → 이 결함. '
         '점수 ${fmtNum(c['score'], 3)}(${candidateLevelLabel['${c['level']}'] ?? c['level']}). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.');
     if (f == null || !context.mounted) return;
@@ -107,6 +109,15 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
     ], submit: '연결 끊기', note: '끊어도 옛 연결 기록은 남습니다(해제 이벤트가 더해짐).');
     if (f == null || !context.mounted) return;
     await act(context, () => _api.unlink('${p['defectId']}', '${f['reason']}'), ok: (_) => '연결 끊음', then: _bump);
+  }
+
+  Future<void> _clearCarry(BuildContext context, Json c) async {
+    final f = await formDialog(context, '확인 상태 지우기 — ${successionText(c['status'])}', [
+      const FSpec('reason', '사유(5자 이상)', kind: FKind.multiline, required: true),
+    ], submit: '지우기', note: '지워도 옛 지정 기록은 남습니다(해제 이벤트가 더해짐).');
+    if (f == null || !context.mounted) return;
+    await act(context, () => _api.clearCarry('${c['roundId']}', '${c['prevDefectId']}', '${f['reason']}'),
+        ok: (_) => '확인 상태 지움', then: _bump);
   }
 
   @override
@@ -155,7 +166,7 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
                 Col('부재', (p) => p['memberCode'] ?? p['floorCode']),
                 jc('폭(mm)', 'widthMm', fmt: (v) => fmtNum(v, 2), numeric: true),
                 jc('길이(m)', 'lengthM', fmt: (v) => fmtNum(v, 2), numeric: true),
-                Col('승계', (p) => p['succession'], text: (p) => p['succession'] == null ? '—' : (successionLabel['${p['succession']}'] ?? '${p['succession']}')),
+                Col('승계', (p) => p['succession'], text: (p) => successionText(p['succession'])),
                 Col('직전 대비 폭 속도', (p) => asJson(p['sincePrevious'])['widthMmPerYear'], text: (p) => rateText(asJson(p['sincePrevious'])['widthMmPerYear']), numeric: true),
               ], actions: (p) => [
                 if ('${p['defectId']}' != widget.id) TextButton(onPressed: () => context.go('/defect-trend/defects/${p['defectId']}'), child: const Text('보기')),
@@ -163,6 +174,19 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
                   TextButton(key: ValueKey('trend-unlink-${p['defectId']}'), onPressed: () => _unlink(context, p), child: const Text('연결 끊기…')),
               ]),
             ),
+            if (asList(t['carries']).isNotEmpty)
+              Section(
+                title: '다음 회차 확인 상태 (다음 결함 없음)',
+                child: DataTableView<Json>(rows: asList(t['carries']), searchable: false, columns: [
+                  Col('이전 결함', (c) => pts.firstWhere((p) => p['defectId'] == c['prevDefectId'], orElse: () => <String, dynamic>{})['code'] ?? short('${c['prevDefectId']}')),
+                  Col('상태', (c) => c['status'], text: (c) => carryStatusLabel['${c['status']}'] ?? successionText(c['status'])),
+                  jc('사유', 'reason'),
+                  jc('지정 시각', 'setAt', fmt: fmtDateTime),
+                ], actions: (c) => [
+                  if (canLink)
+                    TextButton(key: ValueKey('trend-carry-clear-${c['prevDefectId']}'), onPressed: () => _clearCarry(context, c), child: const Text('지우기…')),
+                ]),
+              ),
             if (pts.isNotEmpty) _candidates(context, '${t['rootDefectId'] ?? pts.first['defectId']}', canLink),
             if (asList(t['events']).isNotEmpty)
               Section(
@@ -170,7 +194,7 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
                 child: DataTableView<Json>(rows: asList(t['events']), searchable: false, columns: [
                   jc('seq', 'seq', numeric: true),
                   jc('종류', 'eventType'),
-                  Col('승계', (e) => e['succession'], text: (e) => e['succession'] == null ? '—' : (successionLabel['${e['succession']}'] ?? '${e['succession']}')),
+                  Col('승계', (e) => e['succession'], text: (e) => successionText(e['succession'])),
                   jc('점수', 'matchScore', fmt: (v) => fmtNum(v, 3), numeric: true),
                   jc('사유', 'reason'),
                   jc('시각', 'at', fmt: fmtDateTime),
@@ -190,7 +214,7 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
           return Section(
             title: '이전 회차 연결 후보 — ${d['code'] ?? short(root)} (${fmtDate(d['observedOn'])}) 기준',
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('점수 = 위치(같은 부재 · 층) 0.5 + 도면 좌표 0.3 + 크기 0.2. 강 ≥ ${asJson(c['thresholds'])['strong']}, '
+              Text('점수 = 위치(같은 부재 · 층) 0.5 + 도면 좌표 0.3 + 크기 0.2(⚠️ 설계 4항과 다름). 강 ≥ ${asJson(c['thresholds'])['strong']}, '
                   '후보 ≥ ${asJson(c['thresholds'])['candidate']} — ${asJson(c['thresholds'])['note'] ?? ''}',
                   style: Theme.of(context).textTheme.bodySmall),
               DataTableView<Json>(rows: rows, searchable: false, empty: '이전 회차에 같은 유형 후보가 없습니다', columns: [
@@ -201,7 +225,7 @@ class _DefectTrendDetailPageState extends State<DefectTrendDetailPage> {
                 jc('폭(mm)', 'widthMm', fmt: (v) => fmtNum(v, 2), numeric: true),
                 jc('점수', 'score', fmt: (v) => fmtNum(v, 3), numeric: true),
                 Col('등급', (r) => r['level'], text: (r) => candidateLevelLabel['${r['level']}'] ?? '${r['level']}'),
-                Col('추천 승계', (r) => r['suggestedSuccession'], text: (r) => successionLabel['${r['suggestedSuccession']}'] ?? '—'),
+                Col('추천 승계', (r) => r['suggestedSuccession'], text: (r) => successionText(r['suggestedSuccession'])),
                 Col('폭 속도', (r) => asJson(r['rates'])['widthMmPerYear'], text: (r) => rateText(asJson(r['rates'])['widthMmPerYear']), numeric: true),
               ], actions: (r) => [
                 if (r['current'] == true)

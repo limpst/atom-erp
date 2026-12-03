@@ -7,7 +7,7 @@ import java.util.UUID
  * FAC 점검 도래 전망 조회 (Notion 설계 차별화 C — 점검 주기 기반 자동 영업, 2026-12-03).
  * SAL 이 "N개월 안에 점검이 도래하는 시설물"을 영업기회로 자동 등록할 때 근거를 함께 받는다.
  * 도래일은 FAC 점검주기 엔진(CycleRecomputeService · InspectionCycleEngine)이 이미 계산한 `fac.inspection_due` 값만 돌려준다.
- * SAL 은 다시 계산하지 않는다(⚠️ 주기 규칙 시드는 예시 — 법령 최신본 확인 필요).
+ * SAL 은 다시 계산하지 않는다. 주기 규칙은 V0075 에서 법령 원문과 대조했다(ruleVerified · ruleSourceUrl, 최종 확인은 사람).
  * 의존 방향: sal → fac::api (FAC 는 SAL 을 모른다).
  */
 interface FacDueOutlookApi {
@@ -21,6 +21,7 @@ interface FacDueOutlookApi {
      *  - latestGrade · gradePerformedOn: 최신 안전등급(정정 포함, 수행일 역순 첫 행)
      *  - lastPerformedOn · lastPerformedType: 종류와 상관없는 마지막 점검
      *  - atomPerformedCount · lastAtomPerformedOn: 자사(ATOM) 수행 실적(등급 이력 performer = ATOM)
+     *  - ruleVerified · ruleSourceUrl: 적용 규칙이 법령 원문과 대조된 행인가 · 원문 URL(false 면 "⚠️ 확인 필요")
      */
     @JvmRecord
     data class DueOutlook(
@@ -47,6 +48,8 @@ interface FacDueOutlookApi {
         val lastPerformedType: String?,
         val atomPerformedCount: Int,
         val lastAtomPerformedOn: LocalDate?,
+        val ruleVerified: Boolean = false,
+        val ruleSourceUrl: String? = null,
     )
 
     /**

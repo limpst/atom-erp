@@ -188,7 +188,7 @@ class DueAutoLeadService(
         val reason = DueLeadPolicy.reason(DueLeadPolicy.Basis(d.inspectionType, dueDate, daysLeft,
             d.baseDate ?: d.lastPerformedOn, if (d.baseDate != null) d.basisFrom ?: d.inspectionType else d.lastPerformedType,
             d.latestGrade, d.cycleMonths, d.lawCode, d.facilityClass, d.ruleCode, d.dueBasis,
-            d.atomPerformedCount, pastContracts))
+            d.atomPerformedCount, pastContracts, d.ruleVerified))
 
         val item = mutableMapOf<String, Any?>()
         item["decision"] = decision
@@ -283,6 +283,8 @@ class DueAutoLeadService(
         m["ruleCode"] = d.ruleCode
         m["cycleMonths"] = d.cycleMonths
         m["legalReference"] = d.legalReference
+        m["ruleVerified"] = d.ruleVerified
+        m["ruleSourceUrl"] = d.ruleSourceUrl
         m["latestGrade"] = d.latestGrade
         m["gradePerformedOn"] = d.gradePerformedOn?.toString()
         m["lastPerformedOn"] = d.lastPerformedOn?.toString()

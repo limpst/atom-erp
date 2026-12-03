@@ -26,6 +26,9 @@ import org.springframework.transaction.annotation.Transactional
  *   <li>원천은 fld.defect_lineage_event(append-only). fld.defect_lineage 는 이벤트를 다시 읽어 만든 프로젝션이며
  *       이 서비스는 이벤트를 쓴 같은 트랜잭션에서 도메인 [DefectLineage.project] 결과로 프로젝션 행을 맞춘다</li>
  *   <li>연결 규칙: 같은 시설물 · 다른 회차 · 같은 유형, 이전 결함 관측일 &lt; 다음 결함 관측일, 앞 · 뒤 각 1개(1:1)</li>
+ *   <li>승계 상태 5종(05 FSD BR-FLD-005): 연결은 PROGRESSED · UNCHANGED · REPAIRED, 다음 결함이 없는 상태(carry)는
+ *       REPAIRED · DISAPPEARED · INACCESSIBLE — carry 원천은 fld.defect_carry_event(V0077), 프로젝션 fld.defect_carry.
+ *       V0061 의 RECURRED 는 옛 값으로 읽기만 한다</li>
  *   <li>권한: 조회 fld:defect:read · 연결 fld:lineage:link — 기준(다음) 결함 회차의 프로젝트 범위.
  *       계보에 이어진 이전 회차 결함(다른 프로젝트일 수 있음)은 같은 시설물의 점검 이력으로 함께 보여 준다</li>
  * </ul>
@@ -88,7 +91,7 @@ class DefectLineageService(
         out["currentPrevDefectId"] = currentPrev
         out["proposedPrevDefectId"] = proposed
         out["thresholds"] = mapOf("strong" to DefectLineage.STRONG, "candidate" to DefectLineage.CANDIDATE,
-            "listFloor" to DefectLineage.LIST_FLOOR, "note" to "⚠️ 예시 기준(05-IMPL 초기안) — 05 FSD 원문 확인 전")
+            "listFloor" to DefectLineage.LIST_FLOOR, "note" to THRESHOLD_NOTE)
         out["candidates"] = list.map { c ->
             val r = byId.getValue(c.defectId)
             val m = LinkedHashMap<String, Any?>(pointView(r))
@@ -131,10 +134,13 @@ class DefectLineageService(
         val byId = all.associateBy { it.point.defectId }
         val inRound = all.filter { it.point.roundId == roundId }
         val next = inRound.filter { !linkedNext.containsKey(it.point.defectId) }
-        val prev = all.filter {
+        val carryHere = carries(buildingId).values.filter { it.roundId == roundId }.associateBy { it.prevDefectId }
+        val prevAll = all.filter {
             it.point.roundId != roundId && !taken.contains(it.point.defectId) &&
                 (prevRoundId == null || it.point.roundId == prevRoundId)
         }
+        // 이번 회차에 carry(보수 · 미발견 · 접근 불가)를 지정한 이전 결함은 매칭에서 빼고 확인 대상 목록에 상태와 함께 둔다
+        val prev = prevAll.filter { !carryHere.containsKey(it.point.defectId) }
         val m = DefectLineage.matchRounds(prev.map { it.point }, next.map { it.point })
         val out = mutableMapOf<String, Any?>()
         out["roundId"] = roundId
@@ -142,7 +148,7 @@ class DefectLineageService(
         out["prevRoundId"] = prevRoundId
         out["method"] = "HUNGARIAN"
         out["thresholds"] = mapOf("minScore" to DefectLineage.CANDIDATE, "strong" to DefectLineage.STRONG,
-            "note" to "⚠️ 예시 기준(05-IMPL 초기안) — 05 FSD 원문 확인 전. 결과는 제안이고 연결은 사람이 확정한다")
+            "note" to "$THRESHOLD_NOTE 결과는 제안이고 연결은 사람이 확정한다")
         out["totalScore"] = m.totalScore
         out["proposals"] = m.pairs.map { p ->
             val pr = byId.getValue(p.prevDefectId)
@@ -159,7 +165,20 @@ class DefectLineageService(
             v
         }
         out["unmatchedNext"] = m.unmatchedNext.map { pointView(byId.getValue(it)) }
-        out["unmatchedPrev"] = m.unmatchedPrev.map { pointView(byId.getValue(it)) }
+        // BR-FLD-005: 이전 결함은 이번 회차에서 5종 중 하나를 가져야 한다 — 연결 안 된 이전 결함은 carry 상태(없으면 null = 지정 대기)
+        val unmatchedPrev = (m.unmatchedPrev + prevAll.map { it.point.defectId }.filter { carryHere.containsKey(it) })
+            .distinct().sortedBy { it.toString() }
+        out["unmatchedPrev"] = unmatchedPrev.map { id ->
+            val v = LinkedHashMap<String, Any?>(pointView(byId.getValue(id)))
+            val c = carryHere[id]
+            v["carryStatus"] = c?.status
+            v["carryReason"] = c?.reason
+            v["carrySetAt"] = c?.setAt
+            v
+        }
+        out["carryPending"] = unmatchedPrev.count { !carryHere.containsKey(it) }
+        out["successions"] = mapOf("all" to DefectLineage.SUCCESSIONS, "link" to DefectLineage.LINK_SUCCESSIONS,
+            "carry" to DefectLineage.CARRY_STATUSES)
         out["alreadyLinked"] = inRound.mapNotNull { r ->
             linkedNext[r.point.defectId]?.let { l ->
                 mapOf("nextDefectId" to l.nextDefectId, "prevDefectId" to l.prevDefectId, "succession" to l.succession)
@@ -222,8 +241,9 @@ class DefectLineageService(
         val next = row(nextDefectId)
         access.requireProject("fld:lineage:link", next.projectId)
         val st = succession?.trimJava()?.uppercase()
-        if (st == null || !DefectLineage.SUCCESSIONS.contains(st)) {
-            throw DomainException(FldErrors.INVALID, "succession 은 " + DefectLineage.SUCCESSIONS + " 중 하나")
+        val bad = DefectLineage.rejectReason(st, false, null)
+        if (bad != null) {
+            throw DomainException(FldErrors.INVALID, bad)
         }
         if (score != null && (score.signum() < 0 || score > BigDecimal.ONE)) {
             throw DomainException(FldErrors.INVALID, "matchScore 는 0~1")
@@ -258,6 +278,12 @@ class DefectLineageService(
             throw DomainException(FldErrors.IMMUTABLE, "이전 결함이 이미 다른 결함으로 이어져 있습니다")
                 .with("nextDefectId", taken.nextDefectId.toString())
         }
+        val carried = carries(next.buildingId)[Pair(next.point.roundId, prevDefectId)]
+        if (carried != null) {
+            throw DomainException(FldErrors.IMMUTABLE, "이 회차에서 이전 결함의 승계 상태가 " + carried.status +
+                "(다음 결함 없음)로 지정되어 있습니다 — 먼저 사유와 함께 carry 를 지우세요")
+                .with("carryStatus", carried.status)
+        }
         val replayed = cur != null && cur.succession == st
         if (!replayed) {
             append("LINKED", next.buildingId, prevDefectId, nextDefectId, st, score, null)
@@ -285,18 +311,93 @@ class DefectLineageService(
         return timelineView(next)
     }
 
-    /** 프로젝션 재구축(이벤트 → 표). 재구축 전후 연결 수를 돌려준다 */
+    /**
+     * 이번 회차에서 이전 결함의 승계 상태 지정(다음 결함 없음 — REPAIRED · DISAPPEARED · INACCESSIBLE, BR-FLD-005).
+     * 같은 상태 · 같은 사유면 새 이벤트 없이 그대로(replayed=true), 다르면 새 SET 이벤트(정정 — 옛 이벤트는 남는다).
+     * 이전 결함은 같은 시설물 · 다른 회차 · 이 회차 시작 전에 관측된 결함이어야 한다. 이 회차에 이미 다음 결함으로 이어졌으면 409.
+     */
+    @Transactional
+    fun setCarry(roundId: UUID, prevDefectId: UUID?, status: String?, reason: String?): Map<String, Any?> {
+        if (prevDefectId == null) {
+            throw DomainException(FldErrors.INVALID, "prevDefectId 필수")
+        }
+        val round = roundInfo(roundId)
+        access.requireProject("fld:lineage:link", round.second)
+        val st = status?.trimJava()?.uppercase()
+        val why = reason?.trimJava()?.ifEmpty { null }
+        val bad = DefectLineage.rejectReason(st, true, why)
+        if (bad != null) {
+            throw DomainException(FldErrors.INVALID, bad)
+        }
+        val prev = row(prevDefectId)
+        if (prev.buildingId != round.first) {
+            throw DomainException(FldErrors.INVALID, "같은 시설물의 이전 결함만 지정할 수 있습니다")
+        }
+        if (prev.point.roundId == roundId) {
+            throw DomainException(FldErrors.INVALID, "이번 회차의 결함은 이전 결함이 아닙니다")
+        }
+        val roundOn = roundDate(roundId)
+        if (!prev.point.observedOn.isBefore(roundOn)) {
+            throw DomainException(FldErrors.INVALID, "이전 결함은 이 회차(" + roundOn + ") 전에 관측된 결함이어야 합니다(" +
+                prev.point.observedOn + ")")
+        }
+        if ("REMOVED" == prev.status) {
+            throw DomainException(FldErrors.INVALID, "삭제(REMOVED)된 결함에는 승계 상태를 지정하지 않습니다")
+        }
+        lock(round.first)
+        val linkedHere = links(round.first).firstOrNull { l ->
+            l.prevDefectId == prevDefectId && roundOf(l.nextDefectId) == roundId
+        }
+        if (linkedHere != null) {
+            throw DomainException(FldErrors.IMMUTABLE, "이 회차에서 이전 결함이 이미 다음 결함으로 이어져 있습니다 — 먼저 연결을 끊으세요")
+                .with("nextDefectId", linkedHere.nextDefectId.toString())
+        }
+        val cur = carries(round.first)[Pair(roundId, prevDefectId)]
+        val replayed = cur != null && cur.status == st && cur.reason == why
+        if (!replayed) {
+            appendCarry("SET", round.first, roundId, prevDefectId, st, why)
+            reprojectCarry(round.first)
+        }
+        val out = carryView(roundId, prevDefectId)
+        out["replayed"] = replayed
+        return out
+    }
+
+    /** 이번 회차의 carry 지우기(사유 5자 이상) — CLEARED 이벤트를 더하고 프로젝션에서 뺀다. 옛 SET 이벤트는 남는다 */
+    @Transactional
+    fun clearCarry(roundId: UUID, prevDefectId: UUID?, reason: String?): Map<String, Any?> {
+        if (prevDefectId == null) {
+            throw DomainException(FldErrors.INVALID, "prevDefectId 필수")
+        }
+        val round = roundInfo(roundId)
+        access.requireProject("fld:lineage:link", round.second)
+        val why = reason?.trimJava() ?: ""
+        if (why.length < DefectLineage.MIN_REASON) {
+            throw DomainException(FldErrors.INVALID, "carry 를 지우는 사유(" + DefectLineage.MIN_REASON + "자 이상)가 필요합니다")
+        }
+        lock(round.first)
+        carries(round.first)[Pair(roundId, prevDefectId)]
+            ?: throw DomainException(FldErrors.NOT_FOUND, "이 회차에 이 이전 결함의 carry 가 없습니다")
+        appendCarry("CLEARED", round.first, roundId, prevDefectId, null, why)
+        reprojectCarry(round.first)
+        return carryView(roundId, prevDefectId)
+    }
+
+    /** 프로젝션 재구축(이벤트 → 표). 재구축 전후 연결 수 · carry 수를 돌려준다 */
     @Transactional
     fun rebuild(buildingId: UUID): Map<String, Any?> {
         lock(buildingId)
-        val before: Int = fld.jdbc().queryForObject("SELECT count(*) FROM fld.defect_lineage WHERE building_id = ?",
-            Int::class.javaObjectType, buildingId)!!
+        val before: Int = count("SELECT count(*) FROM fld.defect_lineage WHERE building_id = ?", buildingId)
+        val carryBefore: Int = count("SELECT count(*) FROM fld.defect_carry WHERE building_id = ?", buildingId)
         fld.jdbc().update("DELETE FROM fld.defect_lineage WHERE building_id = ?", buildingId)
+        fld.jdbc().update("DELETE FROM fld.defect_carry WHERE building_id = ?", buildingId)
         reproject(buildingId)
-        val after: Int = fld.jdbc().queryForObject("SELECT count(*) FROM fld.defect_lineage WHERE building_id = ?",
-            Int::class.javaObjectType, buildingId)!!
+        reprojectCarry(buildingId)
+        val after: Int = count("SELECT count(*) FROM fld.defect_lineage WHERE building_id = ?", buildingId)
+        val carryAfter: Int = count("SELECT count(*) FROM fld.defect_carry WHERE building_id = ?", buildingId)
         return mapOf("buildingId" to buildingId, "before" to before, "after" to after,
-            "events" to events(buildingId).size)
+            "events" to events(buildingId).size, "carryBefore" to carryBefore, "carryAfter" to carryAfter,
+            "carryEvents" to count("SELECT count(*) FROM fld.defect_carry_event WHERE building_id = ?", buildingId))
     }
 
     // ------------------------------------------------------------------ 내부
@@ -328,7 +429,7 @@ class DefectLineageService(
         summary["assessment"] = DefectLineage.assess(pts, lastSuccession)
         summary["criteria"] = mapOf("widthMmPerYear" to DefectLineage.PROGRESSIVE_WIDTH_MM_PER_YEAR,
             "lengthMmPerYear" to DefectLineage.PROGRESSIVE_LENGTH_MM_PER_YEAR,
-            "note" to "⚠️ 예시 기준 — 세부지침 · 05 FSD 원문 확인 전. 판단은 책임기술자가 한다")
+            "note" to "⚠️ 미확인 기준 — 05 FSD · 세부지침 원문에 연 단위 값이 없다(docs/DEFECT_LINEAGE_RULES.md). 판단은 책임기술자가 한다")
         val chainIds = ids.toSet()
         val history = events(anchor.buildingId)
             .filter { chainIds.contains(it["prevDefectId"]) || chainIds.contains(it["nextDefectId"]) }
@@ -339,6 +440,42 @@ class DefectLineageService(
         out["points"] = points
         out["summary"] = summary
         out["events"] = history
+        out["carries"] = carries(anchor.buildingId).values.filter { chainIds.contains(it.prevDefectId) }
+            .sortedBy { it.setSeq }.map { carryMap(it) }
+        return out
+    }
+
+    private fun carryMap(c: DefectLineage.Carry): Map<String, Any?> {
+        val m = mutableMapOf<String, Any?>()
+        m["roundId"] = c.roundId
+        m["prevDefectId"] = c.prevDefectId
+        m["status"] = c.status
+        m["reason"] = c.reason
+        m["setSeq"] = c.setSeq
+        m["setBy"] = c.setBy
+        m["setAt"] = c.setAt
+        return m
+    }
+
+    /** carry 1건(없으면 status null) + 그 (회차, 이전 결함) 이벤트 이력 */
+    private fun carryView(roundId: UUID, prevDefectId: UUID): MutableMap<String, Any?> {
+        val building = roundInfo(roundId).first
+        val c = carries(building)[Pair(roundId, prevDefectId)]
+        val out = mutableMapOf<String, Any?>()
+        out["roundId"] = roundId
+        out["prevDefectId"] = prevDefectId
+        out["status"] = c?.status
+        out["reason"] = c?.reason
+        out["setAt"] = c?.setAt
+        out["events"] = fld.jdbc().queryForList(
+            """
+            SELECT seq, event_type, status, reason, actor_id, at FROM fld.defect_carry_event
+             WHERE round_id = ? AND prev_defect_id = ? ORDER BY seq
+            """.trimIndent(), roundId, prevDefectId,
+        ).map { e ->
+            mapOf("seq" to e["seq"], "eventType" to e["event_type"], "status" to e["status"], "reason" to e["reason"],
+                "actorId" to e["actor_id"], "at" to (e["at"] as Timestamp).toInstant())
+        }
         return out
     }
 
@@ -423,6 +560,71 @@ class DefectLineageService(
             )
         }
     }
+
+    private fun appendCarry(type: String, building: UUID, roundId: UUID, prev: UUID, status: String?, reason: String?) {
+        fld.jdbc().update(
+            """
+            INSERT INTO fld.defect_carry_event(event_id, event_type, building_id, round_id, prev_defect_id, status, reason,
+                                               actor_id, at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """.trimIndent(), UuidV7.next(), type, building, roundId, prev, status, reason,
+            actor.actorIdOrSystem(), Timestamp.from(clock.instant()),
+        )
+    }
+
+    private fun carryEvents(buildingId: UUID): List<DefectLineage.CarryEvent> = fld.jdbc().query(
+        """
+        SELECT seq, event_type, round_id, prev_defect_id, status, reason, actor_id, at
+          FROM fld.defect_carry_event WHERE building_id = ? ORDER BY seq
+        """.trimIndent(),
+        { rs, _ ->
+            DefectLineage.CarryEvent(rs.getLong("seq"), rs.getString("event_type"), rs.getObject("round_id", UUID::class.java),
+                rs.getObject("prev_defect_id", UUID::class.java), rs.getString("status"), rs.getString("reason"),
+                rs.getObject("actor_id", UUID::class.java), rs.getTimestamp("at").toInstant())
+        }, buildingId,
+    )
+
+    /** carry 이벤트를 다시 읽어 프로젝션을 맞춘다(삭제 후 삽입) */
+    private fun reprojectCarry(buildingId: UUID) {
+        val proj = DefectLineage.projectCarry(carryEvents(buildingId))
+        fld.jdbc().update("DELETE FROM fld.defect_carry WHERE building_id = ?", buildingId)
+        for (c in proj.values) {
+            fld.jdbc().update(
+                """
+                INSERT INTO fld.defect_carry(round_id, prev_defect_id, building_id, status, reason, set_seq, set_by, set_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """.trimIndent(), c.roundId, c.prevDefectId, buildingId, c.status, c.reason, c.setSeq, c.setBy,
+                Timestamp.from(c.setAt),
+            )
+        }
+    }
+
+    private fun carries(buildingId: UUID): Map<Pair<UUID, UUID>, DefectLineage.Carry> = fld.jdbc().query(
+        """
+        SELECT round_id, prev_defect_id, status, reason, set_seq, set_by, set_at
+          FROM fld.defect_carry WHERE building_id = ? ORDER BY set_seq
+        """.trimIndent(),
+        { rs, _ ->
+            DefectLineage.Carry(rs.getObject("round_id", UUID::class.java), rs.getObject("prev_defect_id", UUID::class.java),
+                rs.getString("status"), rs.getString("reason"), rs.getLong("set_seq"),
+                rs.getObject("set_by", UUID::class.java), rs.getTimestamp("set_at").toInstant())
+        }, buildingId,
+    ).associateBy { Pair(it.roundId, it.prevDefectId) }
+
+    private fun count(sql: String, arg: Any): Int = fld.jdbc().queryForObject(sql, Int::class.javaObjectType, arg)!!
+
+    /** 결함 → 회차 id(없으면 null) */
+    private fun roundOf(defectId: UUID): UUID? = fld.jdbc().queryForList(
+        "SELECT round_id FROM fld.defect_current WHERE id = ?", UUID::class.java, defectId,
+    ).firstOrNull()
+
+    /** 회차 기준일 = 시작일 → 없으면 생성일(KST). 이전 결함 관측일과 비교한다 */
+    private fun roundDate(roundId: UUID): LocalDate = fld.jdbc().query(
+        "SELECT started_on, created_at FROM fld.survey_round WHERE id = ?",
+        { rs, _ ->
+            rs.getDate("started_on")?.toLocalDate() ?: rs.getTimestamp("created_at").toInstant().atZone(SEOUL).toLocalDate()
+        }, roundId,
+    ).first()
 
     private fun links(buildingId: UUID): List<DefectLineage.Link> = fld.jdbc().query(
         """
@@ -515,6 +717,9 @@ class DefectLineageService(
 
     private companion object {
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
+
+        /** 임계값 출처 문구(화면 · 응답) */
+        const val THRESHOLD_NOTE = "임계값 0.800 · 0.550 = 05 FSD B7.4 원문(확인 2026-12-03). ⚠️ 점수 가중치는 설계(4항)와 다름 — 사람 결정."
 
         fun dec(attrs: JsonNode?, key: String): BigDecimal? {
             val n = attrs?.get(key) ?: return null

@@ -8,6 +8,7 @@ import com.atomeng.erp.support.IntegrationTestBase
 import com.fasterxml.jackson.databind.JsonNode
 import java.time.Duration
 import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
 import java.util.UUID
 import org.assertj.core.api.Assertions.assertThat
@@ -65,9 +66,18 @@ class SalDueAutoLeadIntegrationTest : IntegrationTestBase() {
     private fun today(): LocalDate = LocalDate.now(clock.withZone(ZoneId.of("Asia/Seoul")))
 
     /**
-     * 시특법 2종 · 등급 B 시설물 + 정밀안전점검 수행 이력(자사) → FAC 주기 엔진 재계산(⚠️ 예시 규칙 DET-B 36개월).
-     * 정밀안전점검 도래일 = performedOn + 36개월. 정기안전점검은 정밀점검이 갈음해 기준일이 같다(6개월 → 이미 지남).
+     * 시특법 2종 · 등급 B 시설물 + 정밀안전점검 수행 이력(자사) → FAC 주기 엔진 재계산(V0075 원문 대조 규칙 DET-B 36개월).
+     * 정밀안전점검 도래일 = [detDue] (2026-08-28 부터 별표 3 비고 8 "완료한 달의 마지막 날" 기준).
+     * 정기안전점검은 정밀점검이 갈음해 기준일이 같다(6개월 → 이미 지남).
      */
+    /** 2종 B 정밀안전점검 도래일(V0075): 2026-08-28 이후 수행이면 수행한 달 말일 + 36개월의 말일, 그 전이면 수행일 + 36개월 */
+    private fun detDue(performed: LocalDate): LocalDate =
+        if (performed.isBefore(LocalDate.of(2026, 8, 28))) performed.plusMonths(36)
+        else YearMonth.from(performed).plusMonths(36).atEndOfMonth()
+
+    private fun detRuleCode(performed: LocalDate): String =
+        if (performed.isBefore(LocalDate.of(2026, 8, 28))) "SITBEOP-CLASS2-DET-B-L2018" else "SITBEOP-CLASS2-DET-B-L2026"
+
     private fun building(name: String, performedOn: LocalDate, owner: UUID? = client): UUID {
         val site = UUID.randomUUID()
         val b = UUID.randomUUID()
@@ -111,7 +121,7 @@ class SalDueAutoLeadIntegrationTest : IntegrationTestBase() {
         val performed = today().plusDays(60).minusMonths(36)        // 정밀점검 도래 = 오늘 + 약 60일
         val near = building("합성 도래 청사", performed)
         val far = building("합성 먼 청사", today().plusMonths(9).minusMonths(36)) // 9개월 뒤 → 구간 밖
-        val due = performed.plusMonths(36)
+        val due = detDue(performed)
 
         val preview = body(call(post("/api/v1/sal/due-auto-lead:preview"), "SALES").andExpect(status().isOk()))
         assertThat(preview.get("dryRun").asBoolean()).isTrue()
@@ -155,10 +165,14 @@ class SalDueAutoLeadIntegrationTest : IntegrationTestBase() {
         assertThat(ev.get("lastInspectedOn").asText()).isEqualTo(performed.toString())
         assertThat(ev.get("grade").asText()).isEqualTo("B")
         assertThat(ev.get("cycleMonths").asInt()).isEqualTo(36)
-        assertThat(ev.get("ruleCode").asText()).isEqualTo("SITBEOP-CLASS2-DET-B-v2018")
+        assertThat(ev.get("ruleCode").asText()).isEqualTo(detRuleCode(performed))
         assertThat(ev.get("atomPerformedCount").asInt()).isEqualTo(1)
         assertThat(ev.get("clientId").asText()).isEqualTo(client.toString())
-        assertThat(ev.get("evidence").get("legalReference").asText()).contains("예시")
+        // V0075: 규칙이 법령 원문과 대조된 행 — 근거에 조문 · 대조 여부 · 원문 URL, 사유 문장 끝에 대조 표시
+        assertThat(ev.get("evidence").get("legalReference").asText()).contains("별표 3").doesNotContain("예시")
+        assertThat(ev.get("evidence").get("ruleVerified").asBoolean()).isTrue()
+        assertThat(ev.get("evidence").get("ruleSourceUrl").asText()).startsWith("https://www.law.go.kr/")
+        assertThat(item.get("reason").asText()).endsWith(" · 주기 규칙 법령 원문 대조됨")
 
         // 다시 실행 → 같은 키는 SKIP_DUPLICATE, 기회 1건 그대로
         val again = body(call(post("/api/v1/sal/due-auto-lead:run"), "EXEC").andExpect(status().isOk()))
@@ -222,7 +236,7 @@ class SalDueAutoLeadIntegrationTest : IntegrationTestBase() {
     fun enrichesExistingEventLead() {
         val performed = today().plusDays(150).minusMonths(36)
         val b = building("합성 보강 청사", performed)
-        val due = performed.plusMonths(36)
+        val due = detDue(performed)
         val leadId = opportunities.onDueApproaching(
             FacEvents.InspectionDueApproaching(b, "DETAILED", due, 180, "$b:DETAILED:$due:180"))
         assertThat(leadId).isNotNull()

@@ -8,6 +8,7 @@ import java.math.BigDecimal
 import java.time.LocalDate
 import java.util.UUID
 import org.springframework.beans.factory.annotation.Value
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty
 import org.springframework.core.env.Environment
 import org.springframework.stereotype.Component
 
@@ -19,6 +20,7 @@ import org.springframework.stereotype.Component
  * 보안 검토 EQP-03 · SAL-08: 운영 프로필(prod · production)에서 이 스텁이 만들어지면 기동 실패(조종 자격 미검증 방지).
  */
 @Component
+@ConditionalOnProperty(prefix = "atom.hrq", name = ["ports"], havingValue = "stub") // 2026-12-03: 기본은 HrqPilotQualificationAdapter
 class StubPilotQualificationAdapter(
     @Value("\${atom.eqp.drone.hrq-check:false}") hrqCheck: Boolean,
     env: Environment,

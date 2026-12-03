@@ -24,8 +24,9 @@ extension StandardWorkplaceApiCtx on BuildContext {
 
 const swCheckLabels = <String, String>{
   'MIN_DISABLED_COUNT': '장애인 근로자 수',
-  'MIN_DISABLED_RATIO': '장애인 비율(재직자 중)',
+  'MIN_DISABLED_RATIO': '장애인 비율(상시근로자 중)',
   'MIN_SEVERE_SHARE': '중증 비율(장애인 중)',
+  'MIN_SEVERE_COUNT_RATIO': '중증장애인 수(상시근로자 대비)',
   'MIN_WAGE_HOURLY': '최저임금 미만 지급 인원',
 };
 const swStatusLabels = <String, String>{'PASS': '충족', 'FAIL': '미달', 'UNKNOWN': '판단 불가', 'EXEMPT': '적용 제외'};
@@ -46,9 +47,25 @@ String swPct(Object? v) {
 /// 검사 한 줄 값(인원 · 비율 · 미만 인원)
 String swCheckValue(Json c) {
   final code = '${c['code']}';
+  final required = c['required'];
+  // V0072(법령 대조): 비율 기준은 필요 인원 = ⌊상시근로자 × 비율⌋(+ 가산 인원)으로 판정 — 서버가 required 를 준다
+  if (code == 'MIN_DISABLED_RATIO' && required != null) {
+    return '${swPct(c['actual'])} · 필요 $required명 (기준 ${swPct(c['threshold'])}, 소수점 버림)';
+  }
+  if (code == 'MIN_SEVERE_COUNT_RATIO') {
+    return '${c['actual'] ?? '—'}명 (필요 ${required ?? '—'}명 · 상시근로자 × ${swPct(c['threshold'])} + 구간 가산)';
+  }
   if (code == 'MIN_DISABLED_RATIO' || code == 'MIN_SEVERE_SHARE') return '${swPct(c['actual'])} (기준 ${swPct(c['threshold'])} 이상)';
   if (code == 'MIN_WAGE_HOURLY') return '${c['actual'] ?? '—'}명 (시간급 기준 ${fmtMoney(c['threshold'])}원)';
   return '${c['actual'] ?? '—'}명 (기준 ${c['threshold'] ?? '—'}명 이상)';
+}
+
+/// 규칙 행의 상시근로자 구간(V0072 중증 구간) — "100~299명", 구간 없는 행은 빈칸
+String swHeadcountBand(Json r) {
+  final min = r['headcountMin'] as num?;
+  final max = r['headcountMax'] as num?;
+  if ((min == null || min == 0) && max == null) return '';
+  return max == null ? '$min명 이상' : '$min~${max - 1}명';
 }
 
 /// 장애인 표준사업장 고용 지표 대시보드(EXEC · ADMIN · AUDITOR). 개인별 명단은 ADMIN · AUDITOR 만, 누를 때마다 감사 기록.
@@ -91,7 +108,7 @@ class _StandardWorkplacePageState extends State<StandardWorkplacePage> {
                     spacing: 12,
                     runSpacing: 12,
                     children: [
-                      Kpi('재직자', '${last['headcount']}명'),
+                      Kpi('상시근로자', '${last['headcount']}명'),
                       Kpi('장애인 근로자', '${last['disabledCount']}명 · ${swPct(last['disabledRatio'])}'),
                       Kpi('중증', '${last['severeCount']}명 · ${swPct(last['severeShare'])}'),
                       Kpi(
@@ -175,9 +192,12 @@ class _StandardWorkplacePageState extends State<StandardWorkplacePage> {
                     columns: [
                       Col('항목', (r) => swCheckLabels['${r['code']}'] ?? r['code']),
                       Col('시행일', (r) => r['effectiveFrom']),
+                      Col('상시 구간', swHeadcountBand),
                       Col('값', (r) => r['value']),
+                      Col('가산', (r) => (r['plusPersons'] as num? ?? 0) > 0 ? '+${r['plusPersons']}명' : ''),
                       Col('단위', (r) => r['unit']),
-                      Col('확인', (r) => r['verified'] == true ? '확인됨' : '⚠️ 확인 필요'),
+                      Col('확인', (r) => r['verified'] == true ? '확인됨 ${r['checkedOn'] ?? ''}'.trim() : '⚠️ 확인 필요'),
+                      Col('조문', (r) => r['article'] ?? ''),
                       Col('근거 메모', (r) => r['sourceNote']),
                     ],
                   ),

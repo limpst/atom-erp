@@ -40,6 +40,7 @@ class ProdPreflightScriptTest {
             "ATOM_EVIDENCE_S3_ACCESS_KEY" to S3_AK, "ATOM_EVIDENCE_S3_SECRET_KEY" to S3_SK,
             "ATOM_EVIDENCE_S3_BUCKET_PREFIX" to "atom-prod-",
             "ATOM_FCD_TOKEN_HMAC_V1" to HMAC,
+            "ATOM_PII_KEY_V1" to PII_KEY,
             "GOTENBERG_URL" to "http://gotenberg.internal:3000",
         )
         write("ext.out", "ext:ltree::true\next:pg_trgm:1.6:true\next:btree_gist::true\next:postgis::false\nsuper:false\ndbcreate:true\nserver:160004\n")
@@ -84,6 +85,9 @@ class ProdPreflightScriptTest {
             mapOf("PG_APP_PASSWORD" to "atom_app_local") to "CMN-13",
             mapOf("ATOM_FCD_TOKEN_HMAC_V1" to "short") to "FCD-01",
             mapOf("ATOM_FCD_TOKEN_HMAC_V1" to "") to "ATOM_FCD_TOKEN_HMAC_V1 가 비어 있다",
+            mapOf("ATOM_PII_KEY_V1" to "") to "ATOM_PII_KEY_V1 가 비어 있다",
+            mapOf("ATOM_PII_KEY_V1" to "YXRvbS1kZXYtdGVzdC1vbmx5LXBpaS1rZXktMDAwMSE=") to "BR-HRQ-010",
+            mapOf("ATOM_PII_KEY_V1" to "c2hvcnQ=") to "BR-HRQ-010",
             mapOf("KEYCLOAK_URL" to "http://kc.example.test") to "https://",
             mapOf("ATOM_SECURITY_ENABLED" to "false") to "CMN-04",
             mapOf("ATOM_EVIDENCE_STORE" to "local") to "CMN-07",
@@ -215,7 +219,9 @@ class ProdPreflightScriptTest {
         const val S3_AK = "synthetic-ak-91c2"
         const val S3_SK = "synthetic-sk-44d8e0"
         const val HMAC = "synthetic-hmac-key-0123456789abcdef-55aa"
-        val SECRETS: List<String> = listOf(DB_PW, S3_AK, S3_SK, HMAC)
+        /** 합성 민감정보 키(base64 32바이트 "synthetic-pii-key-0123456789abcd") */
+        const val PII_KEY = "c3ludGhldGljLXBpaS1rZXktMDEyMzQ1Njc4OWFiY2Q="
+        val SECRETS: List<String> = listOf(DB_PW, S3_AK, S3_SK, HMAC, PII_KEY)
         val BUCKETS: List<String> = listOf("field-original", "field-derived", "drawings", "reports", "ai-datasets", "temp-upload")
         val WORM: List<String> = listOf("field-original", "drawings", "reports")
     }

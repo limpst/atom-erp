@@ -4,5 +4,5 @@
  * 일일 검교정 스캔({@code eqp.calibration.due-soon} / {@code eqp.calibration.expired}).
  * 다른 업무 모듈에는 {@code core::api} 공개 타입으로만 의존한다(CST 와는 {@code eqp.equipment.returned} 이벤트 계약만).
  */
-@org.springframework.modulith.ApplicationModule(displayName = "EQP 장비 관리", allowedDependencies = {"core::api"})
+@org.springframework.modulith.ApplicationModule(displayName = "EQP 장비 관리", allowedDependencies = {"core::api", "hrq::api"})
 package com.atomeng.erp.eqp;

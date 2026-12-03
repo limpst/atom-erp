@@ -34,7 +34,7 @@ class ModularityTests {
         // fcd 는 core::api · hrq::api 공개 타입만 참조(CST 와는 이벤트 계약으로만 연결) — 위반 시 verify() 실패
         val fcd = module("fcd")
         assertThat(fcd.namedInterfaces.getByName("api")).isPresent()
-        // eqp 는 core::api 만 허용(allowedDependencies) — CST 와는 eqp.equipment.returned 이벤트 계약만
+        // eqp 는 core::api · hrq::api(조종자 자격, 2026-12-03) 만 허용(allowedDependencies) — CST 와는 eqp.equipment.returned 이벤트 계약만
         val eqp = module("eqp")
         assertThat(eqp.namedInterfaces.getByName("api")).isPresent()
         val core = module("core")
@@ -42,7 +42,7 @@ class ModularityTests {
     }
 
     @Test
-    @DisplayName("TC-EQP-012: 다른 업무 모듈 → eqp 내부(api 외) 패키지 직접 참조 0건, eqp → 다른 업무 모듈(core::api 외) 참조 0건")
+    @DisplayName("TC-EQP-012: 다른 업무 모듈 → eqp 내부(api 외) 패키지 직접 참조 0건, eqp → 다른 업무 모듈(core::api · hrq::api 외) 참조 0건")
     fun eqpBoundary() {
         val classes = productionClasses()
         ArchRuleDefinition.noClasses()
@@ -54,8 +54,10 @@ class ModularityTests {
             .check(classes)
         ArchRuleDefinition.noClasses()
             .that().resideInAPackage("com.atomeng.erp.eqp..")
+            // 2026-12-03: 조종자 자격은 hrq::api(PilotQualificationQuery)로만 — hrq 내부는 계속 금지
             .should().dependOnClassesThat().resideInAnyPackage(
-                "com.atomeng.erp.fac..", "com.atomeng.erp.hrq..",
+                "com.atomeng.erp.fac..", "com.atomeng.erp.hrq.application..", "com.atomeng.erp.hrq.domain..",
+                "com.atomeng.erp.hrq.adapter..",
                 "com.atomeng.erp.cst..", "com.atomeng.erp.fcd..", "com.atomeng.erp.core.application..",
                 "com.atomeng.erp.core.domain..", "com.atomeng.erp.core.adapter..",
             )

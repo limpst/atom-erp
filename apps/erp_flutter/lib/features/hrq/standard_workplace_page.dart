@@ -82,8 +82,15 @@ class _StandardWorkplacePageState extends State<StandardWorkplacePage> {
   Widget build(BuildContext context) {
     final api = context.standardWorkplace;
     final canRoster = context.hasRole(['ADMIN', 'AUDITOR']);
+    final canWrite = context.hasRole(['ADMIN']);
     return PageScaffold(
       title: '표준사업장 고용 지표',
+      // 입력 화면으로(2026-12-03 묶음 Q) — 장애 정보 · 월 임금 조회는 ADMIN · AUDITOR, 입력 · CSV 는 ADMIN
+      actions: [
+        if (canRoster) TextButton(key: const ValueKey('sw-go-disability'), onPressed: () => context.go('/hrq/disability'), child: const Text('장애 정보 입력')),
+        if (canRoster) TextButton(key: const ValueKey('sw-go-wages'), onPressed: () => context.go('/hrq/wages'), child: const Text('월 임금 입력')),
+        if (canWrite) TextButton(key: const ValueKey('sw-go-imports'), onPressed: () => context.go('/hrq/imports'), child: const Text('CSV 일괄 업로드')),
+      ],
       children: [
         Loader<Json>(
           load: () => api.metrics(),

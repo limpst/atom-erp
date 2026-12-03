@@ -35,7 +35,8 @@ class HrqOpsReadinessMigrationTest {
                     "VALUES ('$legacy', 'SEVERE', DATE '2020-01-01', '$actor', '$actor')")
             }
         }
-        assertThat(flyway(url, null).migrate().success).isTrue()
+        // V0080(평문 칸 제거)은 남은 평문 행이 있으면 실패하도록 막혀 있다 — 이 시험은 V0071 · V0072 직후 상태를 본다(V0080 은 HrqInputMigrationTest)
+        assertThat(flyway(url, "0072").migrate().success).isTrue()
         DriverManager.getConnection(url, EmbeddedPg.user(), EmbeddedPg.password()).use { c ->
             c.createStatement().use { st ->
                 val rs = st.executeQuery("SELECT severity, severity_enc FROM hrq.disability_profile WHERE employee_id = '$legacy'")

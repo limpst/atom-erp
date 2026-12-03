@@ -152,30 +152,24 @@ class HrqStandardWorkplaceIntegrationTest : IntegrationTestBase() {
     }
 
     @Test
-    @DisplayName("BR-HRQ-010: 장애 정도는 암호문(pii:v1:…)만 저장 · 평문 칸 비움, V0071 전 평문 행은 이전 · 키 회전(v2) 뒤에도 지표 같음")
+    @DisplayName("BR-HRQ-010: 장애 정도는 암호문(pii:v1:…)만 저장 · 평문 칸 없음(V0080), 키 회전(v2) 뒤에도 지표 같음")
     fun disabilityEncryptedAtRest() {
         val rows = jdbc.queryForList(
             """
-            SELECT d.severity, d.severity_enc, d.pii_key_version FROM hrq.disability_profile d
+            SELECT d.severity_enc, d.pii_key_version FROM hrq.disability_profile d
               JOIN hrq.employee e ON e.id = d.employee_id WHERE e.emp_no LIKE 'SW90-%'
             """.trimIndent(),
         )
         assertThat(rows).hasSize(14)   // 중증 6 · 경증 6 · 6월 퇴사 중증 1 · 7월 입사 중증 1
-        assertThat(rows.map { it["severity"] }).containsOnlyNulls()
         assertThat(rows.map { it["severity_enc"].toString() }).allMatch { it.startsWith("pii:v1:") && !it.contains("SEVERE") && !it.contains("MILD") }
 
-        // V0071 전 평문 행(직접 SQL) → 기동 이전 작업과 같은 메서드로 암호화
-        val legacy = UUID.randomUUID()
-        jdbc.update("INSERT INTO core.employee(id, emp_no, name, hire_date, created_by, updated_by) VALUES (?, 'SW95-L1', '합성이전', DATE '1995-01-01', ?, ?)",
-            legacy, legacy, legacy)
-        jdbc.update("INSERT INTO hrq.employee(id, emp_no, name, field, employment_type, status, hired_on, created_by, updated_by) " +
-            "VALUES (?, 'SW95-L1', '합성이전', 'OTHER', 'FULLTIME', 'ACTIVE', DATE '1995-01-01', ?, ?)", legacy, legacy, legacy)
-        jdbc.update("INSERT INTO hrq.disability_profile(employee_id, severity, recognized_on, created_by, updated_by) " +
-            "VALUES (?, 'SEVERE', DATE '1995-01-01', ?, ?)", legacy, legacy, legacy)
-        assertThat(profiles.encryptLegacyAndRotate().encrypted).isGreaterThanOrEqualTo(1)
-        val after = jdbc.queryForMap("SELECT severity, severity_enc FROM hrq.disability_profile WHERE employee_id = ?", legacy)
-        assertThat(after["severity"]).isNull()
-        assertThat(after["severity_enc"].toString()).startsWith("pii:v1:")
+        // V0071 전 평문 행 이전은 V0080 이 칸을 지운 뒤에는 생길 수 없다 — 이전 · 안전장치 시험은 hrq HrqInputMigrationTest(2026-12-03 묶음 Q)
+        assertThat(profiles.hasLegacyColumn()).isFalse()
+        assertThat(profiles.encryptLegacyAndRotate().encrypted).isZero()
+        val legacy = jdbc.queryForObject(
+            "SELECT d.employee_id FROM hrq.disability_profile d JOIN hrq.employee e ON e.id = d.employee_id WHERE e.emp_no = 'SW90-01'",
+            UUID::class.java,
+        )!!
         assertThat(profiles.all()[legacy]!!.severity).isEqualTo(Severity.SEVERE)
 
         // 키 회전: v2(합성 키) 활성 → 모든 행 v2, 지표 그대로 → 다시 v1 로 돌려 다른 시험에 영향 없게
@@ -184,7 +178,7 @@ class HrqStandardWorkplaceIntegrationTest : IntegrationTestBase() {
         val before = call(get("/api/v1/hrq/standard-workplace/metrics").param("from", "199006").param("to", "199006"), "EXEC", 200)
         val v2 = DisabilityProfileService(jdbc, PiiCipher(mapOf(1 to k1, 2 to k2), 2))
         try {
-            assertThat(v2.encryptLegacyAndRotate().rotated).isGreaterThanOrEqualTo(15)
+            assertThat(v2.encryptLegacyAndRotate().rotated).isGreaterThanOrEqualTo(14)
             assertThat(jdbc.queryForObject("SELECT count(*) FROM hrq.disability_profile WHERE pii_key_version <> 2", Int::class.javaObjectType))
                 .isZero()
             assertThat(v2.all()[legacy]!!.severity).isEqualTo(Severity.SEVERE)

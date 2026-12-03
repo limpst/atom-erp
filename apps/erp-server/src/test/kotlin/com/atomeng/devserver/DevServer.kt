@@ -71,6 +71,11 @@ class DevServer private constructor() {
                 } catch (e: Exception) {
                     System.err.println("[dev-seed] 표준사업장 시드 실패: $e")
                 }
+                try {
+                    DevSeedHrqInput(ctx).run()   // 장애 정보 · 월 임금 입력 화면 이력 예시(2026-12-03 묶음 Q)
+                } catch (e: Exception) {
+                    System.err.println("[dev-seed] 입력 화면 시드 실패: $e")
+                }
             }
             // ATOM_DEV_AIP_ONLINE=true: 시드 뒤에도 AIP 워커 대역(합성 응답)을 켜 둔다 — Flutter "AI 균열 검토" 화면 연습용
             if ("true".equals(System.getenv().getOrDefault("ATOM_DEV_AIP_ONLINE", "false"), ignoreCase = true)) {

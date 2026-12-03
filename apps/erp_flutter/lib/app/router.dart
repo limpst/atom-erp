@@ -30,6 +30,9 @@ import '../features/qar/ai_review_page.dart';
 import '../features/labeling/labeling_page.dart';
 import '../features/labeling/label_review_page.dart';
 import '../features/hrq/standard_workplace_page.dart';
+import '../features/hrq/disability_input_page.dart';
+import '../features/hrq/hrq_import_page.dart';
+import '../features/hrq/wage_input_page.dart';
 
 class RouteArgs {
   RouteArgs(this.params, this.query);
@@ -108,6 +111,9 @@ final List<RouteDef> routes = [
   RouteDef('/aip/labeling', (a) => const LabelingPage()),
   RouteDef('/aip/label-review', (a) => const LabelReviewPage()),
   RouteDef('/hrq/standard-workplace', (a) => const StandardWorkplacePage()),
+  RouteDef('/hrq/disability', (a) => const DisabilityInputPage()),
+  RouteDef('/hrq/wages', (a) => WageInputPage(initialYm: a.query['ym'])),
+  RouteDef('/hrq/imports', (a) => HrqImportPage(initialKind: a.query['kind'])),
   RouteDef('/drone', (a) => DronePlansPage(initialProject: a.query['project'])),
   RouteDef('/drone/plans/:id', (a) => DronePlanDetailPage(id: a['id'])),
   RouteDef('/drone/videos/:id', (a) => DroneVideoPage(id: a['id'])),

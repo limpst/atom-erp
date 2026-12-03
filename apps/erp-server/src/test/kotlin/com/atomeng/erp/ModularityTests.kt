@@ -1,6 +1,6 @@
 package com.atomeng.erp
 
-import com.tngtech.archunit.core.importer.ClassFileImporter
+import com.atomeng.erp.architecture.ProductionClasses
 import com.tngtech.archunit.core.importer.ImportOption
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition
 import org.assertj.core.api.Assertions.assertThat
@@ -292,8 +292,11 @@ class ModularityTests {
         private fun module(name: String): ApplicationModule =
             modules.stream().filter { m -> m.identifier.toString() == name }.findFirst().orElseThrow()
 
-        /** 원본의 `new ClassFileImporter().withImportOption(DO_NOT_INCLUDE_TESTS).importPackages("com.atomeng.erp")` 와 같다. */
-        private fun productionClasses() =
-            ClassFileImporter().withImportOption(ImportOption.Predefined.DO_NOT_INCLUDE_TESTS).importPackages("com.atomeng.erp")
+        /**
+         * 운영 클래스 그래프(시험 제외). 예전에는 시험마다 `ClassFileImporter().importPackages("com.atomeng.erp")` 로 새로 읽었다(8회).
+         * 묶음 U(2026-12-03): 시험 JVM 공유 그래프 [ProductionClasses](erp + common, 한 번 읽기)를 쓴다. common 은 erp 에 의존하지
+         * 않으므로 아래 erp 패키지 규칙의 결과는 같다.
+         */
+        private fun productionClasses() = ProductionClasses.get()
     }
 }

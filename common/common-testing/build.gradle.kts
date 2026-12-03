@@ -10,4 +10,6 @@ dependencies {
     api("org.postgresql:postgresql")
     // MockitoKotlin.kt(anyK · eqK · captureK) — Mockito 는 쓰는 쪽 시험 classpath(spring-boot-starter-test)에 이미 있다
     compileOnly("org.mockito:mockito-core")
+    // HeapPeakListener(시험 JVM 힙 peak 측정) — JUnit Platform launcher 는 쓰는 쪽 시험 런타임(junit-platform-launcher)에 이미 있다
+    compileOnly("org.junit.platform:junit-platform-launcher")
 }

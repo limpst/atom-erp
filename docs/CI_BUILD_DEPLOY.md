@@ -58,3 +58,138 @@
 
 ## 한 줄 요약
 push 마다 서버 · Flutter · erp-web 시험과 데모 이미지 빌드를 돌리고, 서버는 Flutter web 을 같은 주소로 서빙할 수 있으며, Android 도 Keycloak 으로 로그인한다.
+
+---
+
+# 묶음 U — 전체 시험 안정화 · 시험 힙 측정 · CI 시간 · 교차 모듈 시험 (2026-12-03)
+
+## 배경
+- fac `RegisterAclWireMockTest`(Step3 "배열 2건")가 기계 부하가 높을 때(load 100+) 가끔 실패했다. 다시 돌리면 통과했다.
+- erp-server 시험 JVM 은 ArchUnit 클래스 그래프를 여러 시험이 따로 읽었다. 힙 2g 에서 OOM 위험이 있었다.
+- CI 의 Gradle job 이 가장 오래 걸린다.
+- 모듈마다 통합 시험은 있다. 새 기능(제안 기술자 · 도면 핀 · AI 제안 · 계보 · 언어 · AI 검토 · 외화 · 드론)을 한 흐름으로 잇는 시험은 없었다.
+- 범위: 시험 · 빌드 · CI 만. 운영 코드 동작은 바꾸지 않았다. 마이그레이션 없음.
+
+## 현황
+| 항목 | 상태 |
+|---|---|
+| fac 부하 실패 | 원인 확인 · 시험 쪽 수정 끝. 부하 반복 400회 실패 0 |
+| ArchUnit 그래프 공유 | 끝. 3개 시험 묶음 힙 peak(GC 직후) 973 → 803 MB |
+| 시험 힙 측정 도구 | 끝. `HeapPeakListener`(common-testing), 모든 모듈 시험 JVM 에서 자동 |
+| CI 시간 | `--parallel` 적용(4코어 · 16GB runner 에서만). 나머지는 근거와 함께 미적용 |
+| 교차 모듈 시험 | `CrossModuleScenarioTest` 1개 추가 · 통과(약 21 s) |
+| 전체 시험 | 1,275개 · 실패 1(기준점부터 있던 계약 문서 차이, 아래) · 건너뜀 5 |
+
+## 용어 정리
+| 용어 | 쉬운 뜻 | 어떻게 읽나 |
+|---|---|---|
+| read timeout | 응답을 기다리는 최대 시간. 넘으면 연결을 끊는다 | 리드 타임아웃 |
+| WireMock | 외부 HTTP API 대신 정해 둔 응답을 주는 시험용 서버 | 와이어목 |
+| ArchUnit class graph | 컴파일된 클래스와 의존 관계를 메모리에 읽어 둔 것. 구조 규칙 검사에 쓴다 | 아크유닛 클래스 그래프 |
+| SoftReference | 힙이 모자라면 GC 가 지울 수 있는 참조 | 소프트 레퍼런스 |
+| peak after GC | GC 직후 힙 사용량의 최댓값. 살아 있는 객체 크기의 근사(상한) | 피크 애프터 지씨 |
+| `--parallel` | Gradle 이 서로 다른 모듈의 task 를 동시에 돌리는 옵션 | 패러렐 |
+| `maxParallelForks` | 한 모듈의 시험을 여러 JVM 으로 나누는 Gradle 설정 | 맥스 패러렐 포크스 |
+| configuration cache | Gradle 설정 단계 결과를 저장해 다음 실행에서 다시 쓰는 기능 | 컨피규레이션 캐시 |
+| matrix | GitHub Actions 에서 같은 job 을 값만 바꿔 여러 개로 나눠 돌리는 것 | 매트릭스 |
+| outbox · Relay | 모듈 이벤트를 DB 표에 먼저 쓰고, Relay 가 구독 모듈에 전달하는 방식 | 아웃박스 · 릴레이 |
+
+## 결론
+1. **fac 부하 실패의 원인은 시험의 read timeout 250 ms 다.**
+   - Spring 6.2 `JdkClientHttpRequestFactory` 의 read timeout 은 "요청 전송부터 본문을 다 읽을 때까지" 하나의 타이머다.
+   - 부하로 응답이 250 ms 를 넘기면 두 가지가 생긴다. 헤더 전이면 `TIMEOUT`(unavailable). 본문을 읽는 중이면 타이머가 본문 stream 을 닫아 `IOException: closed` → `RestClientException`.
+   - 운영 `Retry` 는 `ResourceAccessException` · 5xx 만 다시 한다. 그래서 두 번째 경우가 시험 밖으로 나왔다.
+   - 고친 것: 타임아웃을 보는 시험 1개만 250 ms. 나머지는 10 s. 운영 설정 · 클라이언트는 그대로.
+2. **ArchUnit 그래프를 시험 JVM 안에서 한 번만 읽는다.** `architecture/ProductionClasses`(erp + common, SoftReference). ArchitectureRulesTest · ModularityTests · ApiNullabilityContractTest 가 같이 쓴다. 시험 수는 그대로(6 · 12 · 3).
+3. **erp-server 시험 JVM 힙 peak = GC 직후 915 MB, 100 ms 표본 1,369 MB / 상한 2,048 MB.** 2g 에 GC 직후 기준 약 1.1 GB 여유가 있다. 지금 2g 를 유지한다.
+4. **CI 는 `--parallel` 만 켠다.** 4코어 · 16GB 이상 runner 에서만 켜고 Gradle 힙을 4g 로 올린다. 작은 runner 는 예전 그대로다.
+5. **`CrossModuleScenarioTest` 가 12개 모듈을 한 흐름으로 잇는다.** 단계마다 다음 모듈에 도착한 결과와 권한(403 · 404 · 409)을 단언한다.
+6. **발견 1건(사람 결정 필요)**: en 리비전을 QAR 에 올리면 자동검사 `AC-NUM-002` 가 BLOCKING 2건을 낸다(아래 근거 4).
+
+## 근거
+### 1. fac 부하 재현 (시험 전용 임시 코드, commit 안 함)
+- 방법: WireMock 1대 · 32 스레드 × 400회 조회 · 코어 수만큼 CPU 부하 스레드. `stress-ng` 없이 같은 JVM 에서.
+
+| read timeout | 성공 | `TIMEOUT`(unavailable) | `RestClientException: IOException closed` |
+|---|---|---|---|
+| 250 ms (예전 시험 값) | 360 | 32 | 8 |
+| 10 s (고친 값) | 400 | 0 | 0 |
+
+- 고친 시험 메서드(배열 2건 · 단건 · 도로명주소)를 같은 조건으로 400회 반복: 400 성공 · 실패 0.
+- 그래서 무엇을 하나: 운영 `Retry` 가 본문 읽기 중 끊김(`RestClientException`)을 다시 하지 않는 것은 운영 동작이다. 바꿀지는 사람이 정한다(남은 일).
+
+### 2. ArchUnit 3개 시험 힙 · 시간 (같은 PC, 21개 시험, `--tests` 3개 클래스)
+| | 예전(시험마다 import) | 지금(공유 1회) |
+|---|---|---|
+| peak after GC | 973 MB | 803 MB |
+| peak 100 ms 표본 | 1,377 MB | 941 MB |
+| GC 횟수 | 122 | 57 |
+| ModularityTests 시간 | 23.9 s | 7.7 s |
+| 시험 JVM 시간 | 32 s | 15 s |
+
+- 출처: `apps/erp-server/build/test-heap/heap-peak-<pid>.properties`, `build/test-results/test/*.xml`. 부하 상태가 같은 실행 두 번 비교라 1회 값이다(잡음 폭 미측정).
+
+### 3. 시험 JVM 힙 측정 방법
+- `common/common-testing` 의 `HeapPeakListener` 를 JUnit Platform 이 ServiceLoader 로 자동 등록한다. GC 로그 · heap dump 를 쓰지 않는다.
+- 남기는 값: `peakAfterGcMb`(GC 알림의 GC 직후 힙 합의 최댓값) · `peakSampledMb`(100 ms 마다 `MemoryMXBean` 사용량 최댓값) · `peakPoolSumMb`(pool 별 peak 합, 실제보다 큼) · pool 별 peak · `gcCount`.
+- 파일: 각 모듈 `build/test-heap/heap-peak-<pid>.properties`. 끄기: `-Datom.test.heapReport=false`(시험 JVM 속성).
+- `tests` 값은 시험 계획 시점 수다. 동적 · parameterized 시험은 빠져 XML 수보다 작다(erp-server 385 vs 536).
+- CI 의 "시험 수 · 모듈별 시간 · 시험 JVM 힙 peak 요약" 단계가 모듈마다 한 줄로 찍는다. 실패 때 올리는 artifact 에도 들어간다.
+
+전체 시험 1회(2026-12-04 00:16~00:20 KST, load 7~10, kgradle 상한 5G · workers 2) 측정값:
+
+| 모듈 | 시험 수(XML) | 시험 시간 합 | 힙 상한 | peak after GC | peak 표본 |
+|---|---|---|---|---|---|
+| apps/erp-server | 536 | 80.6 s | 2,048 MB | 915 MB | 1,369 MB |
+| modules/fcd | 37 | 3.6 s | 512 MB | 115 MB | 151 MB |
+| modules/rpt | 151 | 5.6 s | 512 MB | 61 MB | 72 MB |
+| modules/cst | 62 | 7.0 s | 512 MB | 35 MB | 57 MB |
+| 나머지 업무 모듈 9개 | — | 각 1.7~5.4 s | 512 MB | 13~35 MB | 31~61 MB |
+
+- 그래서 무엇을 하나: 모듈 시험은 기본 512 MB 로 충분하다. erp-server 2g 는 유지한다.
+
+### 4. CI 시간 — 검토한 것과 정한 것
+| 후보 | 결정 | 이유 |
+|---|---|---|
+| `gradle/actions/setup-gradle` 캐시 | 이미 있음 · 그대로 | 배포판 · 의존성(zonky 바이너리 포함) 캐시. 기본 브랜치만 저장 |
+| `--parallel` | **적용** (4코어 · 16GB 이상) | 모듈 13개 · common 6개 컴파일과 모듈 시험이 서로 독립. 저장소가 공개라 표준 runner = 4 vCPU · 16 GB. Kotlin in-process 컴파일이 겹쳐 Gradle 힙 3g → 4g |
+| configuration cache | 미적용 | CI 사이에 저장하려면 setup-gradle 암호화 키(비밀값)가 필요하다. 비밀값은 쓰지 않는다. 한 번 실행 안에서는 이득 없음 |
+| erp-server `maxParallelForks=2` | 미적용 | 시험 시간 합 80.6 s. 나누면 Spring context · 내장 PostgreSQL 을 한 벌 더 띄우고 힙 2g 가 더 든다. 줄일 몫(최대 약 40 s)이 작다. 2 JVM 동작 자체는 확인했다(4개 클래스 · 11개 시험 통과) |
+| erp-server 시험 matrix 분할 | 미적용 | job 마다 전체 컴파일을 다시 한다. 시간 대부분이 컴파일이라 오히려 늘 수 있다 |
+
+- `--parallel` 확인(이 PC, workers 2 · 상한 5G, 컴파일은 끝난 상태에서 `cleanTest test --continue`, 2026-12-04 00:20~00:26 KST, load 5~8):
+  순차 178 s → `--parallel` 104 s. 두 실행 모두 1,275개 · 실패 1(같은 계약 문서 차이). 1회씩이라 잡음 폭은 재지 않았다. CI 는 4 workers 라 몫이 더 클 수 있다.
+- 로컬 기본값은 그대로다(`kgradle.sh` 상한 5G · workers 2). 병렬은 CI 의 runner 크기 검사가 켤 때만 쓴다.
+- CI 실제 단축 폭은 첫 CI 실행에서 확인한다(남은 일).
+
+### 5. `CrossModuleScenarioTest` 단계별 단언
+| 단계 | 모듈 사이 결과(이벤트 · 읽기) | 권한 · 규칙 단언 |
+|---|---|---|
+| SAL 기회 · 제안 기술자 · 견적 · 계약 | 서명 때 HRQ 투입 가능 판정 port 에 제안 기술자 2명 · 견적 전달, `sal.contract.ready-to-sign` · `sal.contract.signed` 1건, CST 예산 초안(계약금액 = 견적 제시액) | ENG 명단 쓰기 403, 계약 뒤 명단 잠금 |
+| 인력 배정 · 타임시트 | HRQ 승인 → CST 원장 인건비 1행(표준 단가 × 8h ÷ 8) | 비투입 PM 배정 403 · 승인 403 |
+| FAC 도면 | `fac.drawing.version-published` 1건, FLD 구역에 시트 크기 · 그림 경로 | — |
+| FLD 핀 · tus | 도면 핀 결함(Point 좌표) · 사진 청크 3개 → `fld.photo.verified` 1건 | — |
+| AI 균열 제안 | FLD → AIP 동기 Job 1건(워커 대역 0.3 mm) → 수락 op → `fld.ai-suggestion.decided` 1건 | 범위 밖 ENG 분석 요청 403 |
+| 결함 계보 | 지난 회차(365일 전) 균열이 후보 1위 · PROGRESSED 연결 · 0.100 mm/년, 구역 잠금 → `fld.survey.completed` 1건 | 범위 밖 ENG 연결 403 |
+| RPT 언어 | 스냅샷 결함 1건(fld::api), en 미리보기 · 리비전 en ↔ ko 다시 compose, HWPX 유효 | HRQ 자격 없으면 등급 결정 403(RPT-403-002) → 자격 승인 뒤 200, QAR 전 발행 409 |
+| QAR AI 검토 · 승인 | 대역 AI 지적 1건(인용 검사 통과) → 기각 → `qar.ai-finding.decided` 1건 → 승인 → RPT 발행 → FAC 등급 1건 · `fac.grade.recorded` | 작성자 PM AI 검토 화면 403, 작성자 승인 409(QAR_SOD_VIOLATION) |
+| CST 외화 · 청구 | 계약 SGD 100,000.00 × 1,000.50 = 100,050,000원, 외화 원가 SGD 2,000.00 = 2,001,000원, 환산손익 +1,000,000원(AC 밖), 청구 → 입금 → 배분 확정 → `cst.invoice.issued` · `cst.invoice.settled` 1건 | PM 외화 원가 · 평가 403, ENG 청구 403, 재무 배분 확정 403 |
+| PTL | 고객 보고서 1건 · 등급 · 알림(견적 · 납품 · 등급) | 다른 고객 404(PTL-404-001) |
+| 드론 | 비행계획 승인 → 비행 기록 → `eqp.flight-plan.completed` 1건 → 영상 STORED → 프레임 3장(경로 보간) → 균열 Job 3건 → 제안 수락 → `aip.suggestion.decided` 1건 | 작성자 승인 403(EQP-403-006), 범위 밖 ENG 영상 403 |
+| 최종 | 미전달 outbox 0 · DLQ 0 · 이벤트 낸 모듈 sal · fac · fld · rpt · qar · cst · eqp · aip, 감사 해시 체인 정상 | — |
+
+- 데이터는 모두 합성값이다. 외화는 다른 시험과 겹치지 않게 SGD · 2033년 날짜만 쓴다(환율 표는 시험 JVM 안에서 공유).
+- **발견(사람 결정 필요)**: en 리비전으로 QAR 자동검사를 돌리면 `AC-NUM-002` BLOCKING 2건이 나온다. 보고서 물량표 행은 현지화 라벨(`B01/1F/Column/Crack`), 스냅샷 키는 코드(`B01/1F/COLUMN/CRACK`)라 서로 다르다고 본다. 그래서 en 보고서는 지금 QAR 자동검사를 통과하지 못한다. 시험은 리비전을 ko 로 되돌린 뒤 QAR 로 간다. QAR(또는 RPT 물량표 키)을 고치면 이 되돌림을 빼고 `opf:language en` 을 확인한다.
+
+### 6. 전체 시험 결과
+- 명령: `~/atom-erp-kt/kgradle.sh test --continue`. 1,275개 · 실패 1 · 오류 0 · 건너뜀 5. 이번 묶음 전 1,274개(+ CrossModuleScenarioTest 1).
+- 실패 1 = `ApiNullabilityContractTest`(기준점 a6cf3f1 에서도 같은 실패). `FacDueOutlookApi.DueOutlook` 에 `ruleVerified` · `ruleSourceUrl` 이 생겼는데 `docs/NULLABILITY_CONTRACT.md` 를 다시 만들지 않았다. 이 묶음 범위 밖 파일이라 고치지 않았다. 고치는 명령: `GRADLE=~/atom-erp-kt/kgradle.sh tools/gen_nullability_contract.sh`.
+
+## 남은 일 · 사람 결정
+- en 보고서 QAR 자동검사(`AC-NUM-002`) 수정 — 사람 결정(QAR 또는 RPT 담당 묶음).
+- `docs/NULLABILITY_CONTRACT.md` 재생성 — fac api 를 바꾼 묶음 담당.
+- 운영 `Retry`(fac 건축HUB)가 본문 읽기 중 끊김(`RestClientException`)도 다시 할지 — 사람 결정.
+- CI 첫 실행에서 `--parallel` 적용 뒤 Gradle job 시간을 이전 실행과 비교한다.
+
+## 한 줄 요약
+fac 부하 실패는 시험의 250 ms 타이머가 원인이라 시험만 고쳤고, ArchUnit 그래프는 한 번만 읽어 힙을 줄였으며, CI 는 큰 runner 에서 모듈 병렬만 켜고, 12개 모듈을 잇는 교차 시나리오 시험을 더했다.

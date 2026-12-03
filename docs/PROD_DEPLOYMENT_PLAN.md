@@ -75,7 +75,7 @@
 | A-5 | `render.prod.yaml` plan 이름 새 ID 확인 | 지금 표기 `standard`(web · pserv) · `basic-1gb` · `basic-256mb`(Postgres). 가격표(2026-12-03)는 `1c-2g` 같은 새 ID 를 쓴다. Render Blueprint 문서로 맞는 ID 를 확인해 바꾸고 `RenderProdBlueprintTest` 를 다시 돌린다 | 운영 | ☐ |
 | A-6 | Flutter web 빌드 인자 | Render 가 환경변수(`ERP_OIDC_AUTHORITY`)를 Docker build arg 로 넘기는지 확인. 안 넘기면 `Dockerfile.prod` 기본값 규칙을 정한다 | 운영 | ☐ |
 | A-7 | Gotenberg 이미지 | H2Orestart(HWP) 확장이 든 이미지를 만들어 `atom-gotenberg` 의 `image.url` 을 바꾼다(세 안 공통) | 개발 | ☐ |
-| A-8 | 기동 차단 · 보관 | ① HRQ 실제 어댑터 2개(없으면 `prod` 기동 거부 — 세 안 공통) ② Render PITR 은 7일 → 월 1회 `pg_dump` 를 Object Lock 버킷(별도 접두어)에 5년 보관하는 스크립트 ③ Workspace Pro($25/월, PITR 7일) 가입 ④ Keycloak 도메인(`KC_HOSTNAME` = `KEYCLOAK_URL`) | 개발 + 사람(비용) | ☐ |
+| A-8 | 기동 차단 · 보관 | ① HRQ 실제 어댑터 2개(없으면 `prod` 기동 거부 — 세 안 공통) ② Render PITR 은 7일 → 월 1회 `pg_dump` 를 Object Lock 버킷에 5년 보관 — **스크립트 있음(2026-12-03)**: `deploy/prod/backup/pg-dump-monthly.sh`(custom 덤프 → age 암호화 → COMPLIANCE 업로드 → 매니페스트) · `restore-test.sh`(분기 복원 시험: sha256 · Flyway · `core.audit_verify_chain()`) · 대역 시험 `ProdDbBackupScriptTest` · Render cron 초안은 `render.prod.yaml` 끝 주석. **실물 확인 대기**: 보관 버킷(Object Lock) · 쓰기 전용 키 · age 키 쌍(개인키 오프라인) · 백업 이미지 · 첫 실행 · 첫 분기 복원 시험(절차 `deploy/prod/backup/README.md`) ③ Workspace Pro($25/월, PITR 7일) 가입 ④ Keycloak 도메인(`KC_HOSTNAME` = `KEYCLOAK_URL`) | 개발 + 사람(비용) | ◐ ② 스크립트 있음 · 실물 확인 대기 |
 
 - 순서: A-3 · A-4(법무) 와 A-1 · A-2(저장소)를 먼저 한다. A-5 · A-6 은 첫 배포 직전. A-8 ①이 없으면 어느 단계에서도 기동하지 않는다.
 - 끝 조건: 체크리스트 8개 ☑ → Render Blueprints 에서 `deploy/render/render.prod.yaml` 적용 → `preflight.sh` 5묶음 PASS → `run-erp.sh`.
@@ -149,7 +149,7 @@
 | 개인정보 위치 | 국외에 두면 처리방침 공개 등(개인정보 보호법 제28조의8, 2026-09-11 시행판) | 안 B · C 는 국내 | 안 A 면 처리방침에 국외 이전(싱가포르 등) 공개 — 법무 확인 |
 | 접속기록 | 1년 이상, 5만 명 이상 · 민감정보 · 고유식별정보면 2년 이상(안전성 확보조치 기준 제8조①) | 감사 로그는 DB(common-audit) · AIP 감사 파티션 | DB 백업 보관을 2년 이상으로. 원문 대조 필요(조사는 2차 출처) |
 | 증거 · 보고서 5년 | 지우거나 바꿀 수 없어야 함 | Object Lock COMPLIANCE, 기본 3650일. preflight 는 1825일 미만이면 FAIL | 버킷 3개는 Object Lock 을 켜고 새로 만든다(나중에 못 켬) |
-| DB 백업 | 장애 복구 + 장기 보관 | 관리형 PITR(Render 7일 · RDS · NCP 설정값) | 월 1회 `pg_dump` 를 Object Lock 버킷(별도 접두어)에 5년 — 스크립트 미작성 |
+| DB 백업 | 장애 복구 + 장기 보관 | 관리형 PITR(Render 7일 · RDS · NCP 설정값) | 월 1회 `pg_dump` 를 Object Lock 버킷에 5년 — 스크립트 있음 · 실물 확인 대기(`deploy/prod/backup/`, A-8 ②) |
 | 비밀값 | 저장소 · 이미지에 없음 | `sync: false` · 환경 파일 600 · S3 키는 환경변수만(CMN-07) · preflight 는 값을 출력하지 않음 | 비밀 보관소(Vault 등) 도입 여부 — 사람 결정 |
 | 전송 구간 | TLS | preflight 가 Keycloak · S3 주소 https 를 요구 | DB 연결 TLS(sslmode) 는 JDBC URL 에 아직 없음 — 내부망 전제 |
 

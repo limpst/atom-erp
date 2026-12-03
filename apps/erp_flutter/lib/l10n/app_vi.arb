@@ -436,5 +436,529 @@
   "navDemLogs": "Nhật ký giám sát · đính chính",
   "@navDemLogs": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "navCstReceivables": "Công nợ phải thu · đối chiếu ngân hàng",
+  "@navCstReceivables": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstDunning": "Thông báo nhắc nợ (4-eyes)",
+  "@navCstDunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingA": "A 0–30 ngày",
+  "@cstAgingA": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingB": "B 31–60 ngày",
+  "@cstAgingB": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingC": "C 61–90 ngày",
+  "@cstAgingC": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingD": "D 91–180 ngày",
+  "@cstAgingD": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingE": "E từ 181 ngày",
+  "@cstAgingE": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstEok": "{amount} × 100 triệu KRW",
+  "@cstEok": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAsOf": "Ngày chốt số liệu",
+  "@cstAsOf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstApply": "Tải",
+  "@cstApply": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCsvExport": "Tải CSV",
+  "@cstCsvExport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstConflictReloaded": "Người khác đã xử lý trước — danh sách đã được tải lại. ({detail})",
+  "@cstConflictReloaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvTitle": "Công nợ phải thu · đối chiếu ngân hàng (CST)",
+  "@cstRcvTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvWhat": "Công nợ phải thu",
+  "@cstRcvWhat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvBanner": "Số liệu tính đến {asOf}. Khoản thu sau ngày chốt không được tính. Nhóm: A 0–30 · B 31–60 · C 61–90 · D 91–180 · E từ 181 ngày (D · E là đối tượng nhắc nợ).",
+  "@cstRcvBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvAgingTitle": "aging công nợ (số ngày từ khi phát hành)",
+  "@cstRcvAgingTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiTotal": "Tổng còn phải thu",
+  "@cstRcvKpiTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiOverdue": "Quá 90 ngày (D·E) — đối tượng nhắc nợ",
+  "@cstRcvKpiOverdue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiCount": "Số hóa đơn",
+  "@cstRcvKpiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColBucket": "Nhóm",
+  "@cstColBucket": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColCount": "Số lượng",
+  "@cstColCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOpenKrw": "Còn phải thu (KRW)",
+  "@cstColOpenKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColBar": "Thanh",
+  "@cstColBar": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvOpenTitle": "Hóa đơn còn phải thu ({count})",
+  "@cstRcvOpenTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColClient": "Chủ đầu tư",
+  "@cstColClient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColInvoiceNo": "Số hóa đơn",
+  "@cstColInvoiceNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColIssueDate": "Ngày phát hành",
+  "@cstColIssueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColTotal": "Tổng",
+  "@cstColTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAllocated": "Đã thu",
+  "@cstColAllocated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOpen": "Còn phải thu",
+  "@cstColOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAge": "Số ngày",
+  "@cstColAge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvCandTitle": "Ứng viên ghép tiền về ↔ hóa đơn (điểm = số tiền 50 + tên 30 + ngày 20)",
+  "@cstRcvCandTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvMinScore": "Điểm tối thiểu",
+  "@cstRcvMinScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvCandEmpty": "Không có ứng viên — không còn khoản tiền về chưa phân bổ hoặc điểm thấp hơn ngưỡng.",
+  "@cstRcvCandEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColScore": "Điểm",
+  "@cstColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColClientInvoice": "Chủ đầu tư · hóa đơn",
+  "@cstColClientInvoice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColPayer": "Tiền về (nội dung)",
+  "@cstColPayer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColValueDate": "Ngày tiền về",
+  "@cstColValueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColRemaining": "Số dư tiền về",
+  "@cstColRemaining": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvScoreTip": "số tiền {amount} + tên {name} + ngày {date}",
+  "@cstRcvScoreTip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPropose": "Đề xuất",
+  "@cstRcvPropose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvProposed": "Đã đăng ký đề xuất — điểm {score}. Người khác (quản trị · lãnh đạo) sẽ xác nhận.",
+  "@cstRcvProposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPendingTitle": "Đề xuất chờ xác nhận ({count}) — đề xuất của chính bạn bị loại khỏi danh sách",
+  "@cstRcvPendingTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPendingEmpty": "Không có đề xuất cần xác nhận.",
+  "@cstRcvPendingEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAllocAmount": "Số tiền phân bổ",
+  "@cstColAllocAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvConfirm": "Xác nhận",
+  "@cstRcvConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvReject": "Từ chối",
+  "@cstRcvReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvRejectReason": "Lý do từ chối",
+  "@cstRcvRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvConfirmed": "Đã xác nhận phân bổ — công nợ đã giảm",
+  "@cstRcvConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvRejected": "Đã từ chối",
+  "@cstRcvRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpTitle": "Tải lên sao kê ngân hàng (CSV · XLSX)",
+  "@cstUpTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpNote": "Chỉ nhập bí danh tài khoản (không nhận số tài khoản gốc). Tải lại cùng tệp thì mỗi dòng chỉ lưu một lần. Dòng tiền vào thành ứng viên ghép; dòng tiền ra vào mục \"Xác nhận tài khoản chi\" bên dưới.",
+  "@cstUpNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccount": "Bí danh tài khoản",
+  "@cstUpAccount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccountHint": "vd: IBK-vanhanh",
+  "@cstUpAccountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPick": "Chọn tệp",
+  "@cstUpPick": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPickUnsupported": "Thiết bị này chưa hỗ trợ chọn tệp — hãy tải lên từ web.",
+  "@cstUpPickUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccountRequired": "Hãy nhập bí danh tài khoản trước",
+  "@cstUpAccountRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpTooBig": "Không thể tải lên tệp lớn hơn 50 MB",
+  "@cstUpTooBig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewTitle": "Xem trước — {name} · {size} · tài khoản {account}",
+  "@cstUpPreviewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewCsv": "{rows} dòng đầu của CSV. Chưa gửi lên máy chủ; bấm Xác nhận để lưu.",
+  "@cstUpPreviewCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewXlsx": "XLSX do máy chủ đọc — bản xem trước chỉ hiện tên và dung lượng tệp. Bấm Xác nhận để lưu.",
+  "@cstUpPreviewXlsx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewNotUtf8": "Không đọc được bằng UTF-8 (có thể là EUC-KR). Máy chủ sẽ nhận diện bảng mã.",
+  "@cstUpPreviewNotUtf8": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpConfirm": "Xác nhận — tải lên",
+  "@cstUpConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpDiscard": "Chọn lại",
+  "@cstUpDiscard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpDone": "Đã lưu {lines} dòng sao kê · đăng ký {registered} khoản tiền về ({replayed} dòng tải lại)",
+  "@cstUpDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpRows": "Dòng đã đọc",
+  "@cstUpRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpInflow": "Dòng tiền vào · đã đăng ký",
+  "@cstUpInflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpOutflow": "Dòng tiền ra",
+  "@cstUpOutflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAuto": "Tự xác nhận (chuyển nội bộ)",
+  "@cstUpAuto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpNeedsReview": "Cần người kiểm tra",
+  "@cstUpNeedsReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpMeta": "Định dạng {kind} · bảng mã {encoding} · dòng tiêu đề {header} · tải lại {replayed} · bỏ qua {skipped}",
+  "@cstUpMeta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpMismatch": "{count} dòng lệch số dư (số dòng {rows}). Sao kê có thể bị đảo thứ tự hoặc thiếu dòng. Dữ liệu vẫn đã được lưu.",
+  "@cstUpMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlTitle": "Xác nhận tài khoản chi",
+  "@cstBlTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlNote": "Người dùng xác nhận tài khoản do quy tắc đề xuất. Chuyển khoản nội bộ đã tự xác nhận nên không có ở đây. Đổi dòng đã xác nhận cần lý do.",
+  "@cstBlNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlFrom": "Từ ngày",
+  "@cstBlFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlOnlyOpen": "Chỉ dòng chưa xác nhận",
+  "@cstBlOnlyOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlSummary": "{count} dòng · {amount}",
+  "@cstBlSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlEmpty": "Không có dòng tiền ra trong kỳ này.",
+  "@cstBlEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColTxDate": "Ngày giao dịch",
+  "@cstColTxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAccount": "Tài khoản",
+  "@cstColAccount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColMemo": "Nội dung",
+  "@cstColMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOutflow": "Tiền ra (KRW)",
+  "@cstColOutflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColSuggested": "Tài khoản đề xuất",
+  "@cstColSuggested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColConfirmedAcct": "Tài khoản đã xác nhận",
+  "@cstColConfirmedAcct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlNoSuggestion": "Không có đề xuất",
+  "@cstBlNoSuggestion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlUnconfirmed": "Chưa xác nhận",
+  "@cstBlUnconfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlPickAcct": "Tài khoản",
+  "@cstBlPickAcct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlConfirmed": "Đã xác nhận là '{acct}'",
+  "@cstBlConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlChange": "Đổi",
+  "@cstBlChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceTitle": "Đổi dòng đã xác nhận — {memo}",
+  "@cstBlForceTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceNote": "Dòng này đã được xác nhận là '{acct}'. Để đổi, hãy nhập lý do và xác nhận lại (ghi vào nhật ký kiểm toán).",
+  "@cstBlForceNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceReason": "Lý do",
+  "@cstBlForceReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceSubmit": "Xác nhận lại kèm lý do",
+  "@cstBlForceSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunTitle": "Thông báo nhắc nợ (CST · 4-eyes)",
+  "@cstDunTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunWhat": "Thông báo nhắc nợ",
+  "@cstDunWhat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBanner": "Cấp: L0 nhắc từ 31 ngày · L1 thông báo người phụ trách từ 61 ngày · L2 công văn từ 91 ngày (lãnh đạo duyệt). Tài chính tạo bản nháp; lãnh đạo hoặc quản trị khác người tạo sẽ duyệt. Không gửi tự động. Sau khi gửi, ghi nhận là \"Đã gửi\".",
+  "@cstDunBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL0": "L0 nhắc (31+ ngày)",
+  "@cstDunL0": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL1": "L1 thông báo người phụ trách (61+ ngày)",
+  "@cstDunL1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL2": "L2 công văn (91+ ngày, lãnh đạo duyệt)",
+  "@cstDunL2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunDraft": "Bản nháp",
+  "@cstDunDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApproved": "Đã duyệt",
+  "@cstDunApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunSent": "Đã gửi",
+  "@cstDunSent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunCancelled": "Đã hủy (đã thanh toán)",
+  "@cstDunCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiDraft": "Bản nháp (chờ duyệt)",
+  "@cstDunKpiDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiApproved": "Đã duyệt (cần gửi)",
+  "@cstDunKpiApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiValue": "{count} · {amount} KRW",
+  "@cstDunKpiValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunStatus": "Trạng thái",
+  "@cstDunStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunLevel": "Cấp",
+  "@cstDunLevel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunAll": "Tất cả",
+  "@cstDunAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunRun": "Tạo bản nháp (theo ngày chốt)",
+  "@cstDunRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunRunDone": "Ngày chốt {asOf}: tạo {created} bản nháp · hủy {cancelled} · bỏ qua {skipped} (đang tạm hoãn)",
+  "@cstDunRunDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunListTitle": "Danh sách thông báo",
+  "@cstDunListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunEmpty": "Không có thông báo. Khi tài chính bấm \"Tạo bản nháp\", mỗi khoản phải thu quá 31 ngày tại ngày chốt sẽ có một bản nháp.",
+  "@cstDunEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunColAge": "Số ngày",
+  "@cstDunColAge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunColOpen": "Còn phải thu (KRW)",
+  "@cstDunColOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBody": "Nội dung",
+  "@cstDunBody": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApprove": "Duyệt",
+  "@cstDunApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunOwnDraft": "Bản nháp của bạn",
+  "@cstDunOwnDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunMarkSent": "Ghi nhận đã gửi",
+  "@cstDunMarkSent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHold": "Tạm hoãn",
+  "@cstDunHold": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApprovedMsg": "Đã duyệt — có thể gửi",
+  "@cstDunApprovedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunSentMsg": "Đã ghi nhận là đã gửi",
+  "@cstDunSentMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldTitle": "Tạm hoãn nhắc nợ — {client} · {invoice}",
+  "@cstDunHoldTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldNote": "Nhập lý do (tranh chấp, thương lượng lỗi, v.v.). Khi tạm hoãn, không tạo bản nháp mới cho hóa đơn này. Việc bỏ tạm hoãn cũng được ghi lại.",
+  "@cstDunHoldNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldReason": "Lý do tạm hoãn",
+  "@cstDunHoldReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldSubmit": "Xác nhận tạm hoãn",
+  "@cstDunHoldSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHeldMsg": "Đã tạm hoãn nhắc nợ — sẽ không tạo bản nháp mới",
+  "@cstDunHeldMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBodyMeta": "Tạo lúc {created} · duyệt {approved} · gửi lúc {sent}",
+  "@cstDunBodyMeta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunYes": "có",
+  "@cstDunYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunNo": "không",
+  "@cstDunNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarAiReviewButton": "Kết quả AI rà soát",
+  "@rptQarAiReviewButton": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

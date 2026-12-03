@@ -93,6 +93,13 @@ atom:
     collect:
       enabled: ${ATOM_SAL_G2B_COLLECT:false}   # 01-IMPL 배포: stg 7일 검증 후 ON
       cron: "0 0/30 * * * *"
+    due-auto-lead:               # 점검 도래 자동 영업(V0062) 정기 실행 — DueAutoLeadScheduler
+      # 두 스위치는 층이 다르다. 둘 다 켜져야 리드가 실제로 만들어진다.
+      # ① scheduler-enabled(이 파일, 기본 true): 정기 실행 빈을 만들지 말지(배포 · Pod 단위). false 면 cron 이 아예 돌지 않는다.
+      # ② 업무 enabled(DB sal.due_auto_lead_setting, 기본 false): 경영진이 화면(/sal/due-leads · PUT /sal/due-auto-lead/settings)에서 켠다.
+      #    빈이 돌아도 ② 가 false 면 실행 기록(enabled=false)만 남기고 리드를 만들지 않는다. 수동 :run 은 ② 가 false 면 거절, :preview 는 늘 된다.
+      scheduler-enabled: ${ATOM_SAL_DUE_AUTO_LEAD_SCHEDULER:true}
+      cron: "0 30 2 * * *"       # 매일 02:30 Asia/Seoul(@Scheduled zone) — FAC 도래 스캔 02:00 다음
     g2b:                         # ⚠️ 오퍼레이션명 · 파라미터는 공공데이터포털 명세서 확인 후 확정
       base-url: ${G2B_BASE_URL:https://apis.data.go.kr/1230000/ad/BidPublicInfoService}
       service-key: ${G2B_SERVICE_KEY:}

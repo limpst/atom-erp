@@ -436,5 +436,529 @@
   "navDemLogs": "Supervision log · corrections",
   "@navDemLogs": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "navCstReceivables": "Receivables · bank reconciliation",
+  "@navCstReceivables": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstDunning": "Dunning notices (4-eyes)",
+  "@navCstDunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingA": "A 0–30 days",
+  "@cstAgingA": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingB": "B 31–60 days",
+  "@cstAgingB": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingC": "C 61–90 days",
+  "@cstAgingC": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingD": "D 91–180 days",
+  "@cstAgingD": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAgingE": "E 181+ days",
+  "@cstAgingE": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstEok": "KRW {amount} × 100M",
+  "@cstEok": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAsOf": "As-of date",
+  "@cstAsOf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstApply": "Load",
+  "@cstApply": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCsvExport": "Download CSV",
+  "@cstCsvExport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstConflictReloaded": "Someone else handled this first — the list was reloaded. ({detail})",
+  "@cstConflictReloaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvTitle": "Receivables · bank reconciliation (CST)",
+  "@cstRcvTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvWhat": "Receivables",
+  "@cstRcvWhat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvBanner": "Figures are as of {asOf}. Receipts after the as-of date are not counted. Buckets: A 0–30 · B 31–60 · C 61–90 · D 91–180 · E 181+ days (D · E are dunning targets).",
+  "@cstRcvBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvAgingTitle": "Receivables aging (days since issue)",
+  "@cstRcvAgingTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiTotal": "Total open",
+  "@cstRcvKpiTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiOverdue": "Over 90 days (D·E) — dunning targets",
+  "@cstRcvKpiOverdue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvKpiCount": "Invoices",
+  "@cstRcvKpiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColBucket": "Bucket",
+  "@cstColBucket": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColCount": "Count",
+  "@cstColCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOpenKrw": "Open (KRW)",
+  "@cstColOpenKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColBar": "Bar",
+  "@cstColBar": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvOpenTitle": "Open invoices ({count})",
+  "@cstRcvOpenTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColClient": "Client",
+  "@cstColClient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColInvoiceNo": "Invoice no.",
+  "@cstColInvoiceNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColIssueDate": "Issue date",
+  "@cstColIssueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColTotal": "Total",
+  "@cstColTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAllocated": "Received",
+  "@cstColAllocated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOpen": "Open",
+  "@cstColOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAge": "Age (days)",
+  "@cstColAge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvCandTitle": "Bank receipt ↔ invoice match candidates (score = amount 50 + name 30 + date 20)",
+  "@cstRcvCandTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvMinScore": "Min score",
+  "@cstRcvMinScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvCandEmpty": "No candidates — no unallocated receipts, or scores are below the threshold.",
+  "@cstRcvCandEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColScore": "Score",
+  "@cstColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColClientInvoice": "Client · invoice",
+  "@cstColClientInvoice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColPayer": "Receipt (memo)",
+  "@cstColPayer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColValueDate": "Value date",
+  "@cstColValueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColRemaining": "Receipt remaining",
+  "@cstColRemaining": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvScoreTip": "amount {amount} + name {name} + date {date}",
+  "@cstRcvScoreTip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPropose": "Propose",
+  "@cstRcvPropose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvProposed": "Proposal registered — score {score}. Another person (admin · executive) confirms it.",
+  "@cstRcvProposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPendingTitle": "Proposals awaiting confirmation ({count}) — your own proposals are excluded",
+  "@cstRcvPendingTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvPendingEmpty": "No proposals to confirm.",
+  "@cstRcvPendingEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAllocAmount": "Allocation amount",
+  "@cstColAllocAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvConfirm": "Confirm",
+  "@cstRcvConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvReject": "Reject",
+  "@cstRcvReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvRejectReason": "Rejection reason",
+  "@cstRcvRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvConfirmed": "Allocation confirmed — open amount reduced",
+  "@cstRcvConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRcvRejected": "Rejected",
+  "@cstRcvRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpTitle": "Upload bank statement (CSV · XLSX)",
+  "@cstUpTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpNote": "Enter only an account alias (the raw account number is not accepted). Uploading the same file again stores each line once. Inflow lines become match candidates; outflow lines go to \"Confirm outflow accounts\" below.",
+  "@cstUpNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccount": "Account alias",
+  "@cstUpAccount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccountHint": "e.g. IBK-ops",
+  "@cstUpAccountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPick": "Choose file",
+  "@cstUpPick": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPickUnsupported": "File picking is not supported on this device yet — upload from the web.",
+  "@cstUpPickUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAccountRequired": "Enter the account alias first",
+  "@cstUpAccountRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpTooBig": "Files over 50 MB cannot be uploaded",
+  "@cstUpTooBig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewTitle": "Preview — {name} · {size} · account {account}",
+  "@cstUpPreviewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewCsv": "First {rows} lines of the CSV. Nothing has been sent to the server yet; press Confirm to store it.",
+  "@cstUpPreviewCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewXlsx": "XLSX is read by the server — the preview shows only the file name and size. Press Confirm to store it.",
+  "@cstUpPreviewXlsx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpPreviewNotUtf8": "Could not read as UTF-8 (may be EUC-KR). The server detects the encoding.",
+  "@cstUpPreviewNotUtf8": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpConfirm": "Confirm — upload",
+  "@cstUpConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpDiscard": "Choose again",
+  "@cstUpDiscard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpDone": "Stored {lines} statement lines · registered {registered} receipts ({replayed} lines re-uploaded)",
+  "@cstUpDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpRows": "Lines read",
+  "@cstUpRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpInflow": "Inflow lines · registered",
+  "@cstUpInflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpOutflow": "Outflow lines",
+  "@cstUpOutflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpAuto": "Auto-confirmed (transfers)",
+  "@cstUpAuto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpNeedsReview": "Needs human review",
+  "@cstUpNeedsReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpMeta": "Format {kind} · encoding {encoding} · header row {header} · re-uploaded {replayed} · skipped {skipped}",
+  "@cstUpMeta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstUpMismatch": "{count} lines with balance mismatch (line numbers {rows}). The statement may be in reverse order or missing lines. It was still stored.",
+  "@cstUpMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlTitle": "Confirm outflow accounts",
+  "@cstBlTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlNote": "A person confirms the account suggested by the rules. Transfers between own accounts are auto-confirmed and not listed. Changing a confirmed line needs a reason.",
+  "@cstBlNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlFrom": "From",
+  "@cstBlFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlOnlyOpen": "Unconfirmed only",
+  "@cstBlOnlyOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlSummary": "{count} lines · {amount}",
+  "@cstBlSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlEmpty": "No outflow lines in this period.",
+  "@cstBlEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColTxDate": "Date",
+  "@cstColTxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColAccount": "Account",
+  "@cstColAccount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColMemo": "Memo",
+  "@cstColMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColOutflow": "Outflow (KRW)",
+  "@cstColOutflow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColSuggested": "Suggested account",
+  "@cstColSuggested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstColConfirmedAcct": "Confirmed account",
+  "@cstColConfirmedAcct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlNoSuggestion": "No suggestion",
+  "@cstBlNoSuggestion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlUnconfirmed": "Unconfirmed",
+  "@cstBlUnconfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlPickAcct": "Account",
+  "@cstBlPickAcct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlConfirmed": "Confirmed as '{acct}'",
+  "@cstBlConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlChange": "Change",
+  "@cstBlChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceTitle": "Change a confirmed line — {memo}",
+  "@cstBlForceTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceNote": "This line is already confirmed as '{acct}'. To change it, enter a reason and confirm again (kept in the audit log).",
+  "@cstBlForceNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceReason": "Reason",
+  "@cstBlForceReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstBlForceSubmit": "Re-confirm with reason",
+  "@cstBlForceSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunTitle": "Dunning notices (CST · 4-eyes)",
+  "@cstDunTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunWhat": "Dunning notices",
+  "@cstDunWhat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBanner": "Levels: L0 reminder at 31+ days · L1 contact notice at 61+ days · L2 formal letter at 91+ days (executive approval). Finance creates drafts; an executive or admin other than the drafter approves. Nothing is sent automatically. After sending, record it as \"Sent\".",
+  "@cstDunBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL0": "L0 reminder (31+ days)",
+  "@cstDunL0": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL1": "L1 contact notice (61+ days)",
+  "@cstDunL1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunL2": "L2 formal letter (91+ days, executive approval)",
+  "@cstDunL2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunDraft": "Draft",
+  "@cstDunDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApproved": "Approved",
+  "@cstDunApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunSent": "Sent",
+  "@cstDunSent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunCancelled": "Cancelled (paid)",
+  "@cstDunCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiDraft": "Drafts (awaiting approval)",
+  "@cstDunKpiDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiApproved": "Approved (to send)",
+  "@cstDunKpiApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunKpiValue": "{count} · KRW {amount}",
+  "@cstDunKpiValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunStatus": "Status",
+  "@cstDunStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunLevel": "Level",
+  "@cstDunLevel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunAll": "All",
+  "@cstDunAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunRun": "Create drafts (as of date)",
+  "@cstDunRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunRunDone": "As of {asOf}: {created} drafts created · {cancelled} cancelled · {skipped} skipped (on hold)",
+  "@cstDunRunDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunListTitle": "Notices",
+  "@cstDunListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunEmpty": "No notices. When finance presses \"Create drafts\", a draft is made for each receivable over 31 days at the as-of date.",
+  "@cstDunEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunColAge": "Age (days)",
+  "@cstDunColAge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunColOpen": "Open (KRW)",
+  "@cstDunColOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBody": "Body",
+  "@cstDunBody": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApprove": "Approve",
+  "@cstDunApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunOwnDraft": "Own draft",
+  "@cstDunOwnDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunMarkSent": "Record as sent",
+  "@cstDunMarkSent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHold": "Hold",
+  "@cstDunHold": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunApprovedMsg": "Approved — ready to send",
+  "@cstDunApprovedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunSentMsg": "Recorded as sent",
+  "@cstDunSentMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldTitle": "Hold dunning — {client} · {invoice}",
+  "@cstDunHoldTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldNote": "Enter the reason (dispute, defect negotiation, etc.). While on hold, no new drafts are made for this invoice. Release is also recorded.",
+  "@cstDunHoldNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldReason": "Hold reason",
+  "@cstDunHoldReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHoldSubmit": "Confirm hold",
+  "@cstDunHoldSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunHeldMsg": "Dunning on hold — no new drafts will be made",
+  "@cstDunHeldMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunBodyMeta": "Created {created} · approval {approved} · sent {sent}",
+  "@cstDunBodyMeta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunYes": "yes",
+  "@cstDunYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstDunNo": "no",
+  "@cstDunNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarAiReviewButton": "AI review results",
+  "@rptQarAiReviewButton": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

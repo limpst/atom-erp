@@ -537,5 +537,686 @@
   "navDemLogs": "감리일지 작성 · 정정",
   "@navDemLogs": {
     "description": "/dem/logs"
+  },
+  "navCstReceivables": "미수 현황 · 통장 대사",
+  "@navCstReceivables": {
+    "description": "/cst/receivables"
+  },
+  "navCstDunning": "독촉 통지 (4-eyes)",
+  "@navCstDunning": {
+    "description": "/cst/dunning"
+  },
+  "cstAgingA": "A 0~30일",
+  "@cstAgingA": {
+    "description": "aging 구간 A"
+  },
+  "cstAgingB": "B 31~60일",
+  "@cstAgingB": {
+    "description": "aging 구간 B"
+  },
+  "cstAgingC": "C 61~90일",
+  "@cstAgingC": {
+    "description": "aging 구간 C"
+  },
+  "cstAgingD": "D 91~180일",
+  "@cstAgingD": {
+    "description": "aging 구간 D"
+  },
+  "cstAgingE": "E 181일 이상",
+  "@cstAgingE": {
+    "description": "aging 구간 E"
+  },
+  "cstEok": "{amount}억 원",
+  "@cstEok": {
+    "description": "억 원 표시(소수 1자리)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cstAsOf": "기준일",
+  "@cstAsOf": {
+    "description": "기준일 칸"
+  },
+  "cstApply": "조회",
+  "@cstApply": {
+    "description": "기준일 적용 버튼"
+  },
+  "cstCsvExport": "CSV 받기",
+  "@cstCsvExport": {
+    "description": "표 CSV 받기 버튼"
+  },
+  "cstConflictReloaded": "다른 사람이 먼저 처리했습니다 — 목록을 다시 읽었습니다. ({detail})",
+  "@cstConflictReloaded": {
+    "description": "409 — 다른 사람이 먼저 처리",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRcvTitle": "미수 현황 · 통장 대사 (CST)",
+  "@cstRcvTitle": {
+    "description": "미수 화면 제목"
+  },
+  "cstRcvWhat": "미수 현황",
+  "@cstRcvWhat": {
+    "description": "RoleGate 대상"
+  },
+  "cstRcvBanner": "기준일 {asOf} 기준입니다. 기준일 뒤에 들어온 입금은 세지 않습니다. 구간: A 0~30 · B 31~60 · C 61~90 · D 91~180 · E 181일 이상(D · E 는 독촉 대상).",
+  "@cstRcvBanner": {
+    "description": "미수 화면 안내",
+    "placeholders": {
+      "asOf": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRcvAgingTitle": "미수 aging (발행 뒤 지난 날수)",
+  "@cstRcvAgingTitle": {
+    "description": "aging 절 제목"
+  },
+  "cstRcvKpiTotal": "미수 합계",
+  "@cstRcvKpiTotal": {
+    "description": "KPI"
+  },
+  "cstRcvKpiOverdue": "90일 초과(D·E) — 독촉 대상",
+  "@cstRcvKpiOverdue": {
+    "description": "KPI"
+  },
+  "cstRcvKpiCount": "청구 건수",
+  "@cstRcvKpiCount": {
+    "description": "KPI"
+  },
+  "cstColBucket": "구간",
+  "@cstColBucket": {
+    "description": "열"
+  },
+  "cstColCount": "건수",
+  "@cstColCount": {
+    "description": "열"
+  },
+  "cstColOpenKrw": "미수 (원)",
+  "@cstColOpenKrw": {
+    "description": "열"
+  },
+  "cstColBar": "막대",
+  "@cstColBar": {
+    "description": "열"
+  },
+  "cstRcvOpenTitle": "청구서 미수 목록 ({count}건)",
+  "@cstRcvOpenTitle": {
+    "description": "청구서 미수 목록 절",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cstColClient": "발주처",
+  "@cstColClient": {
+    "description": "열"
+  },
+  "cstColInvoiceNo": "청구 번호",
+  "@cstColInvoiceNo": {
+    "description": "열"
+  },
+  "cstColIssueDate": "발행일",
+  "@cstColIssueDate": {
+    "description": "열"
+  },
+  "cstColTotal": "합계",
+  "@cstColTotal": {
+    "description": "열"
+  },
+  "cstColAllocated": "받은 돈",
+  "@cstColAllocated": {
+    "description": "열"
+  },
+  "cstColOpen": "미수",
+  "@cstColOpen": {
+    "description": "열"
+  },
+  "cstColAge": "경과일",
+  "@cstColAge": {
+    "description": "열"
+  },
+  "cstRcvCandTitle": "통장 입금 ↔ 청구 짝 후보 (점수 = 금액 50 + 이름 30 + 날짜 20)",
+  "@cstRcvCandTitle": {
+    "description": "짝 후보 절"
+  },
+  "cstRcvMinScore": "최소 점수",
+  "@cstRcvMinScore": {
+    "description": "칸"
+  },
+  "cstRcvCandEmpty": "후보가 없습니다 — 남은 입금이 없거나 점수가 기준보다 낮습니다.",
+  "@cstRcvCandEmpty": {
+    "description": "빈 목록"
+  },
+  "cstColScore": "점수",
+  "@cstColScore": {
+    "description": "열"
+  },
+  "cstColClientInvoice": "발주처 · 청구",
+  "@cstColClientInvoice": {
+    "description": "열"
+  },
+  "cstColPayer": "입금(거래내용)",
+  "@cstColPayer": {
+    "description": "열"
+  },
+  "cstColValueDate": "입금일",
+  "@cstColValueDate": {
+    "description": "열"
+  },
+  "cstColRemaining": "입금 잔액",
+  "@cstColRemaining": {
+    "description": "열"
+  },
+  "cstRcvScoreTip": "금액 {amount} + 이름 {name} + 날짜 {date}",
+  "@cstRcvScoreTip": {
+    "description": "점수 풀이",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRcvPropose": "제안",
+  "@cstRcvPropose": {
+    "description": "버튼"
+  },
+  "cstRcvProposed": "제안 등록 — 점수 {score}. 다른 사람(경영지원 · 임원)이 확정합니다.",
+  "@cstRcvProposed": {
+    "description": "알림",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRcvPendingTitle": "확정 대기 제안 ({count}건) — 제안한 사람은 목록에서 빠집니다",
+  "@cstRcvPendingTitle": {
+    "description": "확정 대기 절",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRcvPendingEmpty": "확정할 제안이 없습니다.",
+  "@cstRcvPendingEmpty": {
+    "description": "빈 목록"
+  },
+  "cstColAllocAmount": "배분 금액",
+  "@cstColAllocAmount": {
+    "description": "열"
+  },
+  "cstRcvConfirm": "확정",
+  "@cstRcvConfirm": {
+    "description": "버튼"
+  },
+  "cstRcvReject": "반려",
+  "@cstRcvReject": {
+    "description": "버튼"
+  },
+  "cstRcvRejectReason": "반려 사유",
+  "@cstRcvRejectReason": {
+    "description": "칸"
+  },
+  "cstRcvConfirmed": "배분 확정 — 미수가 줄었습니다",
+  "@cstRcvConfirmed": {
+    "description": "알림"
+  },
+  "cstRcvRejected": "반려했습니다",
+  "@cstRcvRejected": {
+    "description": "알림"
+  },
+  "cstUpTitle": "통장 명세 올리기 (CSV · XLSX)",
+  "@cstUpTitle": {
+    "description": "업로드 절"
+  },
+  "cstUpNote": "계좌 별칭만 적습니다(계좌번호 원문은 받지 않습니다). 같은 파일을 다시 올려도 줄은 한 번만 저장됩니다. 입금 줄은 미수와 짝을 맞추는 후보가 되고, 출금 줄은 아래 \"통장 출금 계정 확정\" 에 들어갑니다.",
+  "@cstUpNote": {
+    "description": "업로드 안내"
+  },
+  "cstUpAccount": "계좌 별칭",
+  "@cstUpAccount": {
+    "description": "칸"
+  },
+  "cstUpAccountHint": "예: IBK-운영",
+  "@cstUpAccountHint": {
+    "description": "칸 예시"
+  },
+  "cstUpPick": "파일 고르기",
+  "@cstUpPick": {
+    "description": "버튼"
+  },
+  "cstUpPickUnsupported": "이 기기에서는 파일 고르기를 아직 지원하지 않습니다 — web 에서 올리세요.",
+  "@cstUpPickUnsupported": {
+    "description": "알림"
+  },
+  "cstUpAccountRequired": "계좌 별칭을 먼저 적으세요",
+  "@cstUpAccountRequired": {
+    "description": "알림"
+  },
+  "cstUpTooBig": "50 MB 를 넘는 파일은 올릴 수 없습니다",
+  "@cstUpTooBig": {
+    "description": "알림"
+  },
+  "cstUpPreviewTitle": "미리보기 — {name} · {size} · 계좌 {account}",
+  "@cstUpPreviewTitle": {
+    "description": "미리보기 절",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      }
+    }
+  },
+  "cstUpPreviewCsv": "CSV 처음 {rows}줄입니다. 아직 서버에 보내지 않았습니다. 확정을 눌러야 저장됩니다.",
+  "@cstUpPreviewCsv": {
+    "description": "미리보기 설명",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "cstUpPreviewXlsx": "XLSX 는 서버가 읽습니다 — 미리보기는 파일 이름과 크기만 보입니다. 확정을 눌러야 저장됩니다.",
+  "@cstUpPreviewXlsx": {
+    "description": "미리보기 설명"
+  },
+  "cstUpPreviewNotUtf8": "UTF-8 로 읽지 못했습니다(EUC-KR 일 수 있음). 서버가 인코딩을 판별합니다.",
+  "@cstUpPreviewNotUtf8": {
+    "description": "미리보기 설명"
+  },
+  "cstUpConfirm": "확정 — 올리기",
+  "@cstUpConfirm": {
+    "description": "버튼"
+  },
+  "cstUpDiscard": "다시 고르기",
+  "@cstUpDiscard": {
+    "description": "버튼"
+  },
+  "cstUpDone": "명세 {lines}줄 저장 · 입금 {registered}건 등록 (다시 올린 줄 {replayed}건)",
+  "@cstUpDone": {
+    "description": "알림",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      },
+      "registered": {
+        "type": "String"
+      },
+      "replayed": {
+        "type": "String"
+      }
+    }
+  },
+  "cstUpRows": "읽은 줄",
+  "@cstUpRows": {
+    "description": "KPI"
+  },
+  "cstUpInflow": "입금 줄 · 등록",
+  "@cstUpInflow": {
+    "description": "KPI"
+  },
+  "cstUpOutflow": "출금 줄",
+  "@cstUpOutflow": {
+    "description": "KPI"
+  },
+  "cstUpAuto": "자동 확정(대체)",
+  "@cstUpAuto": {
+    "description": "KPI"
+  },
+  "cstUpNeedsReview": "사람 확인 필요",
+  "@cstUpNeedsReview": {
+    "description": "KPI"
+  },
+  "cstUpMeta": "형식 {kind} · 인코딩 {encoding} · 머리글 {header}행 · 다시 올린 줄 {replayed}건 · 건너뛴 줄 {skipped}건",
+  "@cstUpMeta": {
+    "description": "결과 설명",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "encoding": {
+        "type": "String"
+      },
+      "header": {
+        "type": "String"
+      },
+      "replayed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "cstUpMismatch": "잔액이 맞지 않는 줄 {count}개 (줄 번호 {rows}). 명세서가 역순이거나 중간 줄이 빠졌을 수 있습니다. 저장은 되었습니다.",
+  "@cstUpMismatch": {
+    "description": "경고",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "cstBlTitle": "통장 출금 계정 확정",
+  "@cstBlTitle": {
+    "description": "출금 확정 절"
+  },
+  "cstBlNote": "규칙이 제안한 계정을 사람이 확정합니다. '대체'(자기 계좌 간 이동)는 이미 자동 확정되어 여기 없습니다. 확정한 줄을 바꾸려면 사유가 필요합니다.",
+  "@cstBlNote": {
+    "description": "안내"
+  },
+  "cstBlFrom": "시작일",
+  "@cstBlFrom": {
+    "description": "칸"
+  },
+  "cstBlOnlyOpen": "미확정만",
+  "@cstBlOnlyOpen": {
+    "description": "체크"
+  },
+  "cstBlSummary": "{count}줄 · {amount}",
+  "@cstBlSummary": {
+    "description": "배지",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cstBlEmpty": "해당 기간에 보여줄 출금 줄이 없습니다.",
+  "@cstBlEmpty": {
+    "description": "빈 목록"
+  },
+  "cstColTxDate": "거래일",
+  "@cstColTxDate": {
+    "description": "열"
+  },
+  "cstColAccount": "계좌",
+  "@cstColAccount": {
+    "description": "열"
+  },
+  "cstColMemo": "거래내용",
+  "@cstColMemo": {
+    "description": "열"
+  },
+  "cstColOutflow": "출금(원)",
+  "@cstColOutflow": {
+    "description": "열"
+  },
+  "cstColSuggested": "제안 계정",
+  "@cstColSuggested": {
+    "description": "열"
+  },
+  "cstColConfirmedAcct": "확정 계정",
+  "@cstColConfirmedAcct": {
+    "description": "열"
+  },
+  "cstBlNoSuggestion": "제안 없음",
+  "@cstBlNoSuggestion": {
+    "description": "칸 값"
+  },
+  "cstBlUnconfirmed": "미확정",
+  "@cstBlUnconfirmed": {
+    "description": "칸 값"
+  },
+  "cstBlPickAcct": "계정",
+  "@cstBlPickAcct": {
+    "description": "칸"
+  },
+  "cstBlConfirmed": "'{acct}' 로 확정",
+  "@cstBlConfirmed": {
+    "description": "알림",
+    "placeholders": {
+      "acct": {
+        "type": "String"
+      }
+    }
+  },
+  "cstBlChange": "바꾸기",
+  "@cstBlChange": {
+    "description": "버튼"
+  },
+  "cstBlForceTitle": "이미 확정된 줄 바꾸기 — {memo}",
+  "@cstBlForceTitle": {
+    "description": "대화상자",
+    "placeholders": {
+      "memo": {
+        "type": "String"
+      }
+    }
+  },
+  "cstBlForceNote": "이미 '{acct}' 로 확정된 줄입니다. 바꾸려면 사유를 적고 다시 확정합니다(감사 기록에 남습니다).",
+  "@cstBlForceNote": {
+    "description": "대화상자 설명",
+    "placeholders": {
+      "acct": {
+        "type": "String"
+      }
+    }
+  },
+  "cstBlForceReason": "사유",
+  "@cstBlForceReason": {
+    "description": "칸"
+  },
+  "cstBlForceSubmit": "사유와 함께 재확정",
+  "@cstBlForceSubmit": {
+    "description": "버튼"
+  },
+  "cstDunTitle": "독촉 통지 (CST · 4-eyes)",
+  "@cstDunTitle": {
+    "description": "독촉 화면 제목"
+  },
+  "cstDunWhat": "독촉 통지",
+  "@cstDunWhat": {
+    "description": "RoleGate 대상"
+  },
+  "cstDunBanner": "단계: L0 31일 이상 알림 · L1 61일 이상 담당자 안내 · L2 91일 이상 공문(임원 결재). 초안은 재무가 만들고, 결재는 초안을 만든 사람과 다른 임원 · 경영지원이 합니다. 자동 발송은 없습니다. 보낸 뒤 \"보냄\" 으로 기록합니다.",
+  "@cstDunBanner": {
+    "description": "안내"
+  },
+  "cstDunL0": "L0 알림(31일+)",
+  "@cstDunL0": {
+    "description": "단계"
+  },
+  "cstDunL1": "L1 담당자 안내(61일+)",
+  "@cstDunL1": {
+    "description": "단계"
+  },
+  "cstDunL2": "L2 공문(91일+, 임원 결재)",
+  "@cstDunL2": {
+    "description": "단계"
+  },
+  "cstDunDraft": "초안",
+  "@cstDunDraft": {
+    "description": "상태"
+  },
+  "cstDunApproved": "결재됨",
+  "@cstDunApproved": {
+    "description": "상태"
+  },
+  "cstDunSent": "보냄",
+  "@cstDunSent": {
+    "description": "상태"
+  },
+  "cstDunCancelled": "취소(입금 완료)",
+  "@cstDunCancelled": {
+    "description": "상태"
+  },
+  "cstDunKpiDraft": "초안(결재 대기)",
+  "@cstDunKpiDraft": {
+    "description": "KPI"
+  },
+  "cstDunKpiApproved": "결재됨(보낼 것)",
+  "@cstDunKpiApproved": {
+    "description": "KPI"
+  },
+  "cstDunKpiValue": "{count}건 · {amount}원",
+  "@cstDunKpiValue": {
+    "description": "KPI 값",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cstDunStatus": "상태",
+  "@cstDunStatus": {
+    "description": "칸"
+  },
+  "cstDunLevel": "단계",
+  "@cstDunLevel": {
+    "description": "칸"
+  },
+  "cstDunAll": "전체",
+  "@cstDunAll": {
+    "description": "선택"
+  },
+  "cstDunRun": "초안 만들기(기준일 기준)",
+  "@cstDunRun": {
+    "description": "버튼"
+  },
+  "cstDunRunDone": "기준일 {asOf}: 초안 {created}건 생성 · 취소 {cancelled}건 · 보류로 건너뜀 {skipped}건",
+  "@cstDunRunDone": {
+    "description": "알림",
+    "placeholders": {
+      "asOf": {
+        "type": "String"
+      },
+      "created": {
+        "type": "String"
+      },
+      "cancelled": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "cstDunListTitle": "통지 목록",
+  "@cstDunListTitle": {
+    "description": "절"
+  },
+  "cstDunEmpty": "통지가 없습니다. 재무가 \"초안 만들기\" 를 누르면 기준일에 31일 넘은 미수마다 초안이 생깁니다.",
+  "@cstDunEmpty": {
+    "description": "빈 목록"
+  },
+  "cstDunColAge": "경과(일)",
+  "@cstDunColAge": {
+    "description": "열"
+  },
+  "cstDunColOpen": "미수(원)",
+  "@cstDunColOpen": {
+    "description": "열"
+  },
+  "cstDunBody": "본문",
+  "@cstDunBody": {
+    "description": "버튼"
+  },
+  "cstDunApprove": "결재",
+  "@cstDunApprove": {
+    "description": "버튼"
+  },
+  "cstDunOwnDraft": "본인 초안",
+  "@cstDunOwnDraft": {
+    "description": "표시"
+  },
+  "cstDunMarkSent": "보냄 기록",
+  "@cstDunMarkSent": {
+    "description": "버튼"
+  },
+  "cstDunHold": "보류",
+  "@cstDunHold": {
+    "description": "버튼"
+  },
+  "cstDunApprovedMsg": "결재 완료 — 보낼 수 있습니다",
+  "@cstDunApprovedMsg": {
+    "description": "알림"
+  },
+  "cstDunSentMsg": "보냄으로 기록",
+  "@cstDunSentMsg": {
+    "description": "알림"
+  },
+  "cstDunHoldTitle": "독촉 보류 — {client} · {invoice}",
+  "@cstDunHoldTitle": {
+    "description": "대화상자",
+    "placeholders": {
+      "client": {
+        "type": "String"
+      },
+      "invoice": {
+        "type": "String"
+      }
+    }
+  },
+  "cstDunHoldNote": "분쟁 · 하자 협의 등 사유를 적습니다. 보류 중에는 이 청구에 새 초안을 만들지 않습니다. 해제도 기록됩니다.",
+  "@cstDunHoldNote": {
+    "description": "대화상자 설명"
+  },
+  "cstDunHoldReason": "보류 사유",
+  "@cstDunHoldReason": {
+    "description": "칸"
+  },
+  "cstDunHoldSubmit": "보류 확정",
+  "@cstDunHoldSubmit": {
+    "description": "버튼"
+  },
+  "cstDunHeldMsg": "독촉 보류 — 새 초안을 만들지 않습니다",
+  "@cstDunHeldMsg": {
+    "description": "알림"
+  },
+  "cstDunBodyMeta": "만든 때 {created} · 결재 {approved} · 보낸 때 {sent}",
+  "@cstDunBodyMeta": {
+    "description": "본문 대화상자",
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "approved": {
+        "type": "String"
+      },
+      "sent": {
+        "type": "String"
+      }
+    }
+  },
+  "cstDunYes": "있음",
+  "@cstDunYes": {
+    "description": "있음"
+  },
+  "cstDunNo": "없음",
+  "@cstDunNo": {
+    "description": "없음"
+  },
+  "rptQarAiReviewButton": "AI 검토 결과",
+  "@rptQarAiReviewButton": {
+    "description": "보고서 리비전 QAR 패널 → /qar/rounds/:roundId/ai-review"
   }
 }

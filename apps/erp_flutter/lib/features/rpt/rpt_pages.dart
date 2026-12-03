@@ -8,6 +8,7 @@ import '../../widgets/data_table_view.dart';
 import '../../widgets/download.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
+import '../../l10n/l10n.dart';
 import '../admin/admin_pages.dart' show empName;
 import 'rpt_i18n_panel.dart';
 
@@ -230,6 +231,7 @@ class QarPanel extends StatelessWidget {
             KvList({'AI': '${round['aiStatus'] ?? '—'} ${round['aiBadge'] ?? ''}', 'QA 담당': empName(qaAssignee?['assigneeId']), '반려 요약': round['rejectSummary']}),
             const SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 8, children: [
+              if (round['id'] != null && context.hasRole(['QA', 'SYSADMIN', 'PM', 'ENG'])) OutlinedButton(key: const ValueKey('qar-ai-review'), onPressed: () => context.go('/qar/rounds/$roundId/ai-review'), child: Text(context.l10n.rptQarAiReviewButton)),
               if (st == 'SELF_CHECK' && context.hasRole(['PM', 'ENG'])) ...[
                 OutlinedButton(onPressed: () => act(context, () => q.autocheck('${review['id']}'), ok: (r) => 'AUTO-CHECK ${r['ruleVersion']}: BLOCKING ${r['blocking']} · WARNING ${r['warning']}', then: done), child: const Text('AUTO-CHECK')),
                 OutlinedButton(onPressed: () => act(context, () async => answerMissing(q, await q.checklist(roundId), 'SELF'), ok: (n) => '자체검토 체크리스트 $n개 PASS', then: done), child: const Text('자체검토 체크리스트 PASS')),

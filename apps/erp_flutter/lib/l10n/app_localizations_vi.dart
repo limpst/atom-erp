@@ -377,4 +377,458 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get navDemLogs => 'Nhật ký giám sát · đính chính';
+
+  @override
+  String get navCstReceivables => 'Công nợ phải thu · đối chiếu ngân hàng';
+
+  @override
+  String get navCstDunning => 'Thông báo nhắc nợ (4-eyes)';
+
+  @override
+  String get cstAgingA => 'A 0–30 ngày';
+
+  @override
+  String get cstAgingB => 'B 31–60 ngày';
+
+  @override
+  String get cstAgingC => 'C 61–90 ngày';
+
+  @override
+  String get cstAgingD => 'D 91–180 ngày';
+
+  @override
+  String get cstAgingE => 'E từ 181 ngày';
+
+  @override
+  String cstEok(String amount) {
+    return '$amount × 100 triệu KRW';
+  }
+
+  @override
+  String get cstAsOf => 'Ngày chốt số liệu';
+
+  @override
+  String get cstApply => 'Tải';
+
+  @override
+  String get cstCsvExport => 'Tải CSV';
+
+  @override
+  String cstConflictReloaded(String detail) {
+    return 'Người khác đã xử lý trước — danh sách đã được tải lại. ($detail)';
+  }
+
+  @override
+  String get cstRcvTitle => 'Công nợ phải thu · đối chiếu ngân hàng (CST)';
+
+  @override
+  String get cstRcvWhat => 'Công nợ phải thu';
+
+  @override
+  String cstRcvBanner(String asOf) {
+    return 'Số liệu tính đến $asOf. Khoản thu sau ngày chốt không được tính. Nhóm: A 0–30 · B 31–60 · C 61–90 · D 91–180 · E từ 181 ngày (D · E là đối tượng nhắc nợ).';
+  }
+
+  @override
+  String get cstRcvAgingTitle => 'aging công nợ (số ngày từ khi phát hành)';
+
+  @override
+  String get cstRcvKpiTotal => 'Tổng còn phải thu';
+
+  @override
+  String get cstRcvKpiOverdue => 'Quá 90 ngày (D·E) — đối tượng nhắc nợ';
+
+  @override
+  String get cstRcvKpiCount => 'Số hóa đơn';
+
+  @override
+  String get cstColBucket => 'Nhóm';
+
+  @override
+  String get cstColCount => 'Số lượng';
+
+  @override
+  String get cstColOpenKrw => 'Còn phải thu (KRW)';
+
+  @override
+  String get cstColBar => 'Thanh';
+
+  @override
+  String cstRcvOpenTitle(String count) {
+    return 'Hóa đơn còn phải thu ($count)';
+  }
+
+  @override
+  String get cstColClient => 'Chủ đầu tư';
+
+  @override
+  String get cstColInvoiceNo => 'Số hóa đơn';
+
+  @override
+  String get cstColIssueDate => 'Ngày phát hành';
+
+  @override
+  String get cstColTotal => 'Tổng';
+
+  @override
+  String get cstColAllocated => 'Đã thu';
+
+  @override
+  String get cstColOpen => 'Còn phải thu';
+
+  @override
+  String get cstColAge => 'Số ngày';
+
+  @override
+  String get cstRcvCandTitle =>
+      'Ứng viên ghép tiền về ↔ hóa đơn (điểm = số tiền 50 + tên 30 + ngày 20)';
+
+  @override
+  String get cstRcvMinScore => 'Điểm tối thiểu';
+
+  @override
+  String get cstRcvCandEmpty =>
+      'Không có ứng viên — không còn khoản tiền về chưa phân bổ hoặc điểm thấp hơn ngưỡng.';
+
+  @override
+  String get cstColScore => 'Điểm';
+
+  @override
+  String get cstColClientInvoice => 'Chủ đầu tư · hóa đơn';
+
+  @override
+  String get cstColPayer => 'Tiền về (nội dung)';
+
+  @override
+  String get cstColValueDate => 'Ngày tiền về';
+
+  @override
+  String get cstColRemaining => 'Số dư tiền về';
+
+  @override
+  String cstRcvScoreTip(String amount, String name, String date) {
+    return 'số tiền $amount + tên $name + ngày $date';
+  }
+
+  @override
+  String get cstRcvPropose => 'Đề xuất';
+
+  @override
+  String cstRcvProposed(String score) {
+    return 'Đã đăng ký đề xuất — điểm $score. Người khác (quản trị · lãnh đạo) sẽ xác nhận.';
+  }
+
+  @override
+  String cstRcvPendingTitle(String count) {
+    return 'Đề xuất chờ xác nhận ($count) — đề xuất của chính bạn bị loại khỏi danh sách';
+  }
+
+  @override
+  String get cstRcvPendingEmpty => 'Không có đề xuất cần xác nhận.';
+
+  @override
+  String get cstColAllocAmount => 'Số tiền phân bổ';
+
+  @override
+  String get cstRcvConfirm => 'Xác nhận';
+
+  @override
+  String get cstRcvReject => 'Từ chối';
+
+  @override
+  String get cstRcvRejectReason => 'Lý do từ chối';
+
+  @override
+  String get cstRcvConfirmed => 'Đã xác nhận phân bổ — công nợ đã giảm';
+
+  @override
+  String get cstRcvRejected => 'Đã từ chối';
+
+  @override
+  String get cstUpTitle => 'Tải lên sao kê ngân hàng (CSV · XLSX)';
+
+  @override
+  String get cstUpNote =>
+      'Chỉ nhập bí danh tài khoản (không nhận số tài khoản gốc). Tải lại cùng tệp thì mỗi dòng chỉ lưu một lần. Dòng tiền vào thành ứng viên ghép; dòng tiền ra vào mục \"Xác nhận tài khoản chi\" bên dưới.';
+
+  @override
+  String get cstUpAccount => 'Bí danh tài khoản';
+
+  @override
+  String get cstUpAccountHint => 'vd: IBK-vanhanh';
+
+  @override
+  String get cstUpPick => 'Chọn tệp';
+
+  @override
+  String get cstUpPickUnsupported =>
+      'Thiết bị này chưa hỗ trợ chọn tệp — hãy tải lên từ web.';
+
+  @override
+  String get cstUpAccountRequired => 'Hãy nhập bí danh tài khoản trước';
+
+  @override
+  String get cstUpTooBig => 'Không thể tải lên tệp lớn hơn 50 MB';
+
+  @override
+  String cstUpPreviewTitle(String name, String size, String account) {
+    return 'Xem trước — $name · $size · tài khoản $account';
+  }
+
+  @override
+  String cstUpPreviewCsv(String rows) {
+    return '$rows dòng đầu của CSV. Chưa gửi lên máy chủ; bấm Xác nhận để lưu.';
+  }
+
+  @override
+  String get cstUpPreviewXlsx =>
+      'XLSX do máy chủ đọc — bản xem trước chỉ hiện tên và dung lượng tệp. Bấm Xác nhận để lưu.';
+
+  @override
+  String get cstUpPreviewNotUtf8 =>
+      'Không đọc được bằng UTF-8 (có thể là EUC-KR). Máy chủ sẽ nhận diện bảng mã.';
+
+  @override
+  String get cstUpConfirm => 'Xác nhận — tải lên';
+
+  @override
+  String get cstUpDiscard => 'Chọn lại';
+
+  @override
+  String cstUpDone(String lines, String registered, String replayed) {
+    return 'Đã lưu $lines dòng sao kê · đăng ký $registered khoản tiền về ($replayed dòng tải lại)';
+  }
+
+  @override
+  String get cstUpRows => 'Dòng đã đọc';
+
+  @override
+  String get cstUpInflow => 'Dòng tiền vào · đã đăng ký';
+
+  @override
+  String get cstUpOutflow => 'Dòng tiền ra';
+
+  @override
+  String get cstUpAuto => 'Tự xác nhận (chuyển nội bộ)';
+
+  @override
+  String get cstUpNeedsReview => 'Cần người kiểm tra';
+
+  @override
+  String cstUpMeta(
+    String kind,
+    String encoding,
+    String header,
+    String replayed,
+    String skipped,
+  ) {
+    return 'Định dạng $kind · bảng mã $encoding · dòng tiêu đề $header · tải lại $replayed · bỏ qua $skipped';
+  }
+
+  @override
+  String cstUpMismatch(String count, String rows) {
+    return '$count dòng lệch số dư (số dòng $rows). Sao kê có thể bị đảo thứ tự hoặc thiếu dòng. Dữ liệu vẫn đã được lưu.';
+  }
+
+  @override
+  String get cstBlTitle => 'Xác nhận tài khoản chi';
+
+  @override
+  String get cstBlNote =>
+      'Người dùng xác nhận tài khoản do quy tắc đề xuất. Chuyển khoản nội bộ đã tự xác nhận nên không có ở đây. Đổi dòng đã xác nhận cần lý do.';
+
+  @override
+  String get cstBlFrom => 'Từ ngày';
+
+  @override
+  String get cstBlOnlyOpen => 'Chỉ dòng chưa xác nhận';
+
+  @override
+  String cstBlSummary(String count, String amount) {
+    return '$count dòng · $amount';
+  }
+
+  @override
+  String get cstBlEmpty => 'Không có dòng tiền ra trong kỳ này.';
+
+  @override
+  String get cstColTxDate => 'Ngày giao dịch';
+
+  @override
+  String get cstColAccount => 'Tài khoản';
+
+  @override
+  String get cstColMemo => 'Nội dung';
+
+  @override
+  String get cstColOutflow => 'Tiền ra (KRW)';
+
+  @override
+  String get cstColSuggested => 'Tài khoản đề xuất';
+
+  @override
+  String get cstColConfirmedAcct => 'Tài khoản đã xác nhận';
+
+  @override
+  String get cstBlNoSuggestion => 'Không có đề xuất';
+
+  @override
+  String get cstBlUnconfirmed => 'Chưa xác nhận';
+
+  @override
+  String get cstBlPickAcct => 'Tài khoản';
+
+  @override
+  String cstBlConfirmed(String acct) {
+    return 'Đã xác nhận là \'$acct\'';
+  }
+
+  @override
+  String get cstBlChange => 'Đổi';
+
+  @override
+  String cstBlForceTitle(String memo) {
+    return 'Đổi dòng đã xác nhận — $memo';
+  }
+
+  @override
+  String cstBlForceNote(String acct) {
+    return 'Dòng này đã được xác nhận là \'$acct\'. Để đổi, hãy nhập lý do và xác nhận lại (ghi vào nhật ký kiểm toán).';
+  }
+
+  @override
+  String get cstBlForceReason => 'Lý do';
+
+  @override
+  String get cstBlForceSubmit => 'Xác nhận lại kèm lý do';
+
+  @override
+  String get cstDunTitle => 'Thông báo nhắc nợ (CST · 4-eyes)';
+
+  @override
+  String get cstDunWhat => 'Thông báo nhắc nợ';
+
+  @override
+  String get cstDunBanner =>
+      'Cấp: L0 nhắc từ 31 ngày · L1 thông báo người phụ trách từ 61 ngày · L2 công văn từ 91 ngày (lãnh đạo duyệt). Tài chính tạo bản nháp; lãnh đạo hoặc quản trị khác người tạo sẽ duyệt. Không gửi tự động. Sau khi gửi, ghi nhận là \"Đã gửi\".';
+
+  @override
+  String get cstDunL0 => 'L0 nhắc (31+ ngày)';
+
+  @override
+  String get cstDunL1 => 'L1 thông báo người phụ trách (61+ ngày)';
+
+  @override
+  String get cstDunL2 => 'L2 công văn (91+ ngày, lãnh đạo duyệt)';
+
+  @override
+  String get cstDunDraft => 'Bản nháp';
+
+  @override
+  String get cstDunApproved => 'Đã duyệt';
+
+  @override
+  String get cstDunSent => 'Đã gửi';
+
+  @override
+  String get cstDunCancelled => 'Đã hủy (đã thanh toán)';
+
+  @override
+  String get cstDunKpiDraft => 'Bản nháp (chờ duyệt)';
+
+  @override
+  String get cstDunKpiApproved => 'Đã duyệt (cần gửi)';
+
+  @override
+  String cstDunKpiValue(String count, String amount) {
+    return '$count · $amount KRW';
+  }
+
+  @override
+  String get cstDunStatus => 'Trạng thái';
+
+  @override
+  String get cstDunLevel => 'Cấp';
+
+  @override
+  String get cstDunAll => 'Tất cả';
+
+  @override
+  String get cstDunRun => 'Tạo bản nháp (theo ngày chốt)';
+
+  @override
+  String cstDunRunDone(
+    String asOf,
+    String created,
+    String cancelled,
+    String skipped,
+  ) {
+    return 'Ngày chốt $asOf: tạo $created bản nháp · hủy $cancelled · bỏ qua $skipped (đang tạm hoãn)';
+  }
+
+  @override
+  String get cstDunListTitle => 'Danh sách thông báo';
+
+  @override
+  String get cstDunEmpty =>
+      'Không có thông báo. Khi tài chính bấm \"Tạo bản nháp\", mỗi khoản phải thu quá 31 ngày tại ngày chốt sẽ có một bản nháp.';
+
+  @override
+  String get cstDunColAge => 'Số ngày';
+
+  @override
+  String get cstDunColOpen => 'Còn phải thu (KRW)';
+
+  @override
+  String get cstDunBody => 'Nội dung';
+
+  @override
+  String get cstDunApprove => 'Duyệt';
+
+  @override
+  String get cstDunOwnDraft => 'Bản nháp của bạn';
+
+  @override
+  String get cstDunMarkSent => 'Ghi nhận đã gửi';
+
+  @override
+  String get cstDunHold => 'Tạm hoãn';
+
+  @override
+  String get cstDunApprovedMsg => 'Đã duyệt — có thể gửi';
+
+  @override
+  String get cstDunSentMsg => 'Đã ghi nhận là đã gửi';
+
+  @override
+  String cstDunHoldTitle(String client, String invoice) {
+    return 'Tạm hoãn nhắc nợ — $client · $invoice';
+  }
+
+  @override
+  String get cstDunHoldNote =>
+      'Nhập lý do (tranh chấp, thương lượng lỗi, v.v.). Khi tạm hoãn, không tạo bản nháp mới cho hóa đơn này. Việc bỏ tạm hoãn cũng được ghi lại.';
+
+  @override
+  String get cstDunHoldReason => 'Lý do tạm hoãn';
+
+  @override
+  String get cstDunHoldSubmit => 'Xác nhận tạm hoãn';
+
+  @override
+  String get cstDunHeldMsg => 'Đã tạm hoãn nhắc nợ — sẽ không tạo bản nháp mới';
+
+  @override
+  String cstDunBodyMeta(String created, String approved, String sent) {
+    return 'Tạo lúc $created · duyệt $approved · gửi lúc $sent';
+  }
+
+  @override
+  String get cstDunYes => 'có';
+
+  @override
+  String get cstDunNo => 'không';
+
+  @override
+  String get rptQarAiReviewButton => 'Kết quả AI rà soát';
 }

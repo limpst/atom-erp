@@ -22,6 +22,7 @@ import java.sql.Timestamp
 import java.time.Clock
 import java.time.LocalDate
 import java.util.UUID
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.dao.DataIntegrityViolationException
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
@@ -31,7 +32,9 @@ import org.springframework.transaction.annotation.Transactional
  * 1. 등록(DRAFT): 기회 WON, 견적은 ACCEPTED, 수의계약 사유(DB CHECK ck_negotiated → 422), 최종 견적과 1% 이상 차이면 사유(A8-8),
  *    외화는 환율로 KRW 환산(BR-SAL-012)
  * 2. 사내 결재(EXEC, If-Match): DRAFT → PENDING + `sal.contract.ready-to-sign`(고객 서명 요청)
- * 3. 고객 서명 기록(If-Match): HRQ 투입 가능성 검사(포트, BR-SAL-011) → 같은 트랜잭션에서 core::api 로 프로젝트 생성
+ * 3. 고객 서명 기록(If-Match): HRQ 투입 가능성 검사(포트, BR-SAL-011 — 견적 인건비 등급별 수요 + 영업기회 제안 기술자 V0078) →
+ *    [FeasibilityGate] 판정(HARD → 409 SAL-409-003, 등급 여력 부족 → 409 SAL-409-020 `atom.sal.feasibility.block-on-shortage`
+ *    기본 true, 그 밖 SOFT 는 응답 `feasibilityWarnings`) → 같은 트랜잭션에서 core::api 로 프로젝트 생성
  *    (PRJ-{서명연도}, 지분 금액) → APPROVED · 기회 CONTRACTED → `sal.contract.signed`
  */
 @Service
@@ -46,6 +49,8 @@ class ContractService(
     private val actor: CurrentActor,
     private val om: ObjectMapper,
     private val clock: Clock,
+    private val staffing: PlannedEngineerService,
+    @Value("\${atom.sal.feasibility.block-on-shortage:true}") private val blockOnShortage: Boolean,
 ) {
 
     @JvmRecord
@@ -159,8 +164,9 @@ class ContractService(
     }
 
     /**
-     * 고객 서명 기록 → 프로젝트 생성 · sal.contract.signed (TC-SAL-030·031). 투입 충돌이면 409 SAL-409-003,
-     * 프로젝트 · outbox 모두 생성 안 됨(예외로 롤백).
+     * 고객 서명 기록 → 프로젝트 생성 · sal.contract.signed (TC-SAL-030·031). 투입 HARD 위반이면 409 SAL-409-003,
+     * 등급별 여력 부족이면 409 SAL-409-020(설정으로 끌 수 있음) — 프로젝트 · outbox 모두 생성 안 됨(예외로 롤백).
+     * problem+json 에 `violations` · `warnings` 목록(묶음 O).
      */
     @Transactional
     fun sign(id: UUID?, expectedVersion: Long, signedOn: LocalDate?): MutableMap<String, Any?> {
@@ -170,11 +176,9 @@ class ContractService(
         val start = SalJdbc.localDate(c["start_date"])
         val end = SalJdbc.localDate(c["end_date"])
         val estimateId = SalJdbc.uuid(c, "estimate_id")
-        val f = feasibility.check(id, estimateId, start, end)
-        if (!f.ok) {
-            throw DomainException(SalCodes.ASSIGNMENT_CONFLICT, "기술자 투입 중복(BR-SAL-011): " + f.conflicts)
-                .with("conflicts", f.conflicts)
-        }
+        val oppId = SalJdbc.uuid(c, "opportunity_id")
+        val f = feasibility.check(AssignmentFeasibilityPort.Request(id, estimateId, start, end, staffing.plannedFor(oppId)))
+        val warnings = FeasibilityGate.enforce(f, blockOnShortage)
         val signDate = signedOn ?: opportunities.today()
         val share = SalJdbc.dec(c, "joint_share")
         val selfAmount = SalJdbc.dec(c, "amount_krw")!!.multiply(share)
@@ -187,7 +191,6 @@ class ContractService(
                 UPDATE sal.contract SET status = 'APPROVED', project_id = ?, signed_recorded_by = ?, signed_at = ?,
                        version = version + 1, updated_at = now(), updated_by = ? WHERE id = ?""".trimIndent(),
             created.projectId, by, Timestamp.from(clock.instant()), by, id)
-        val oppId = SalJdbc.uuid(c, "opportunity_id")
         val facilities = mutableListOf<UUID>()
         if (oppId != null) {
             opportunities.moveIfAllowed(oppId, OpportunityStage.CONTRACTED, "계약 서명 " + c["contract_no"])
@@ -203,7 +206,15 @@ class ContractService(
             java.util.Map.of("status", "APPROVED", "projectNo", created.projectNo))
         val v = get(id)
         v["projectNo"] = created.projectNo
+        v["feasibilityWarnings"] = warnings
         return v
+    }
+
+    /** 영업기회의 계약(최근 등록 순) — Flutter 견적 화면의 계약 칸 */
+    fun byOpportunity(opportunityId: UUID?): List<MutableMap<String, Any?>> {
+        sal.get("opportunity", opportunityId)
+        return sal.jdbc().queryForList("SELECT id FROM sal.contract WHERE opportunity_id = ? ORDER BY created_at DESC, id DESC",
+            UUID::class.java, opportunityId).map(::get)
     }
 
     fun get(id: UUID?): MutableMap<String, Any?> {

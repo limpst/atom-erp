@@ -8,6 +8,7 @@ import com.atomeng.erp.eqp.application.port.PilotQualificationPort
 import com.atomeng.erp.qar.application.port.AtomAiCorePort
 import com.atomeng.erp.qar.application.port.QarEvidencePort
 import com.atomeng.erp.qar.domain.autocheck.ReviewContext
+import com.atomeng.erp.sal.adapter.out.hrq.HrqAssignmentFeasibilityAdapter
 import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort
 import com.fasterxml.jackson.databind.JsonNode
 import java.math.BigDecimal
@@ -17,6 +18,7 @@ import java.time.LocalDate
 import java.util.Collections
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.atomic.AtomicInteger
 import java.util.function.Function
 import org.springframework.boot.test.context.TestConfiguration
@@ -66,35 +68,69 @@ class TestBeans {
         }
     }
 
-    /** SAL BR-SAL-011 HRQ 투입 가능성 포트 대역(HRQ 연동 전) — 기본 OK, 테스트가 충돌 계약을 지정(TC-SAL-030) */
+    /**
+     * SAL BR-SAL-011 HRQ 투입 가능성 포트 대역 — 기본 OK(다른 흐름의 서명 시험이 HRQ 직원 수 · 시험 순서에 흔들리지 않게),
+     * 테스트가 충돌 · 여력 부족 계약을 지정(TC-SAL-030 · 묶음 O)하거나 [FakeAssignmentFeasibility.useReal] 로 실제 HRQ 어댑터를 쓴다.
+     * 받은 요청을 기록한다(제안 기술자가 포트로 넘어가는지 확인).
+     */
     @Bean
     @Primary
-    fun fakeAssignmentFeasibility(): FakeAssignmentFeasibility {
-        return FakeAssignmentFeasibility()
+    fun fakeAssignmentFeasibility(real: HrqAssignmentFeasibilityAdapter): FakeAssignmentFeasibility {
+        return FakeAssignmentFeasibility(real)
     }
 
-    class FakeAssignmentFeasibility : AssignmentFeasibilityPort {
+    class FakeAssignmentFeasibility(private val real: AssignmentFeasibilityPort) : AssignmentFeasibilityPort {
         private val conflicting: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
+        private val short: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
+        private val seen: MutableList<AssignmentFeasibilityPort.Request> = CopyOnWriteArrayList()
+
+        @Volatile
+        private var delegate = false
 
         fun markConflict(contractId: UUID) {
             conflicting.add(contractId)
         }
 
-        // estimateId: sal.contract.estimate_id 는 NULL 허용 컬럼(ContractService.sign 이 그대로 넘긴다)
-        override fun check(
-            contractId: UUID?,
-            estimateId: UUID?,
-            from: LocalDate?,
-            to: LocalDate?,
-        ): AssignmentFeasibilityPort.Result {
-            return if (conflicting.contains(contractId)) {
+        /** 이 계약 서명 때 등급별 여력 부족(R-CAPACITY, SOFT) 경고를 돌려준다 */
+        fun markShortage(contractId: UUID) {
+            short.add(contractId)
+        }
+
+        /** true 면 실제 HRQ 어댑터(HrqAssignmentFeasibilityAdapter)에 그대로 맡긴다. 시험 끝에 [reset] */
+        fun useReal(on: Boolean) {
+            delegate = on
+        }
+
+        fun reset() {
+            delegate = false
+            seen.clear()
+        }
+
+        fun requests(): List<AssignmentFeasibilityPort.Request> = java.util.List.copyOf(seen)
+
+        override fun check(request: AssignmentFeasibilityPort.Request): AssignmentFeasibilityPort.Result {
+            seen.add(request)
+            if (delegate) {
+                return real.check(request)
+            }
+            val contractId = request.contractId
+            return if (contractId != null && conflicting.contains(contractId)) {
                 AssignmentFeasibilityPort.Result(
                     false,
                     java.util.List.of(
-                        AssignmentFeasibilityPort.Conflict(
-                            UUID.nameUUIDFromBytes(byteArrayOf(1)),
+                        AssignmentFeasibilityPort.Violation(
+                            "R-CONC-03", "HARD", UUID.nameUUIDFromBytes(byteArrayOf(1)), "MASTER",
                             "합성: 같은 기간 다른 프로젝트 투입",
                         ),
+                    ),
+                    java.util.List.of(),
+                )
+            } else if (contractId != null && short.contains(contractId)) {
+                AssignmentFeasibilityPort.Result(
+                    true, java.util.List.of(),
+                    java.util.List.of(
+                        AssignmentFeasibilityPort.Violation("R-CAPACITY", "SOFT", null, "MASTER", "합성: MASTER 이상 여력 부족 0.5명분"),
+                        AssignmentFeasibilityPort.Violation("R-LOAD-100", "SOFT", UUID.nameUUIDFromBytes(byteArrayOf(2)), "SENIOR", "합성: 120%"),
                     ),
                 )
             } else {

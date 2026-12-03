@@ -38,11 +38,16 @@ internal class AssignmentFeasibilityService(private val jdbc: JdbcTemplate) : As
         for (p in request.plannedEngineers) {
             val role = p.role ?: "PARTICIPANT"
             val ratio = p.ratio ?: BigDecimal.ONE
-            if (p.employeeId == null || role !in ROLES || ratio.signum() <= 0 || ratio > FeasibilityEngine.LOAD_HARD_LIMIT) {
-                return hardInput("지명 기술자 입력 오류: id=${p.employeeId} role=$role ratio=$ratio")
+            val grade = if (p.grade == null) null else Grade.entries.firstOrNull { it.name == p.grade }
+            if (p.employeeId == null || role !in ROLES || ratio.signum() <= 0 || ratio > FeasibilityEngine.LOAD_HARD_LIMIT ||
+                (p.grade != null && grade == null) || ((p.from == null) != (p.to == null))) {
+                return hardInput("지명 기술자 입력 오류: id=${p.employeeId} role=$role ratio=$ratio grade=${p.grade} 기간=${p.from}~${p.to}")
             }
-            planned.add(FeasibilityEngine.Planned(p.employeeId, role, ratio))
+            planned.add(FeasibilityEngine.Planned(p.employeeId, role, ratio, grade, p.from, p.to))
         }
+        // 기술자 기간이 요청 기간 밖으로 나가면 기존 투입도 그 범위까지 읽는다
+        val loadFrom = (planned.mapNotNull { it.from } + from).min()
+        val loadTo = (planned.mapNotNull { it.to } + to).max()
         val demands = ArrayList<FeasibilityEngine.Demand>()
         for (d in request.gradeDemands) {
             val g = Grade.entries.firstOrNull { it.name == d.grade }
@@ -51,10 +56,30 @@ internal class AssignmentFeasibilityService(private val jdbc: JdbcTemplate) : As
             }
             demands.add(FeasibilityEngine.Demand(g, d.manDays))
         }
-        val r = FeasibilityEngine.evaluate(from, to, planned, demands, staff(from), loads(from, to, request.excludeProjectId),
+        val r = FeasibilityEngine.evaluate(from, to, planned, demands, staff(from), loads(loadFrom, loadTo, request.excludeProjectId),
             concurrency(from))
         return Feasibility(r.ok, r.hard.map(::conflict), r.soft.map(::conflict))
     }
+
+    @Transactional(readOnly = true)
+    override fun candidates(on: LocalDate): List<AssignmentFeasibilityQuery.Candidate> = jdbc.query(
+        """
+        SELECT e.id, e.emp_no, e.name, e.field, g.grade,
+               LEAST(e.resigned_on, e.resign_planned_on) AS last_day
+          FROM hrq.employee e
+          JOIN hrq.grade_history g ON g.employee_id = e.id AND g.valid_from <= ? AND (g.valid_to IS NULL OR g.valid_to > ?)
+         WHERE e.deleted_at IS NULL AND e.status <> 'RESIGNED' AND e.hired_on <= ?
+           AND (e.resigned_on IS NULL OR e.resigned_on >= ?) AND (e.resign_planned_on IS NULL OR e.resign_planned_on >= ?)
+         ORDER BY e.emp_no
+        """.trimIndent(),
+        RowMapper { rs, _ ->
+            AssignmentFeasibilityQuery.Candidate(
+                rs.getObject("id", UUID::class.java), rs.getString("emp_no"), rs.getString("name"), rs.getString("field"),
+                rs.getString("grade"), rs.getDate("last_day")?.toLocalDate(),
+            )
+        },
+        Date.valueOf(on), Date.valueOf(on), Date.valueOf(on), Date.valueOf(on), Date.valueOf(on),
+    )
 
     private fun hardInput(reason: String): Feasibility =
         Feasibility(false, listOf(Conflict(FeasibilityEngine.INPUT, "HARD", null, null, reason)), listOf())

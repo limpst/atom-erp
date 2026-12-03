@@ -7,6 +7,7 @@ import com.atomeng.common.web.http.IfMatch
 import com.atomeng.erp.fac.api.FacEvents
 import com.atomeng.erp.sal.adapter.out.g2b.G2bApiClient
 import com.atomeng.erp.sal.adapter.out.hrq.StubAssignmentFeasibilityAdapter
+import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort
 import com.atomeng.erp.sal.domain.DiscountPolicy
 import com.atomeng.erp.support.IntegrationTestBase
 import com.atomeng.erp.support.TestBeans.FakeAssignmentFeasibility
@@ -1073,7 +1074,8 @@ class SalIntegrationTest : IntegrationTestBase() {
         dev.setActiveProfiles("local-noauth")
         assertThat(
             StubAssignmentFeasibilityAdapter(dev)
-                .check(UUID.randomUUID(), null, LocalDate.of(2026, 11, 1), LocalDate.of(2026, 12, 1)).ok,
+                .check(AssignmentFeasibilityPort.Request(UUID.randomUUID(), null, LocalDate.of(2026, 11, 1), LocalDate.of(2026, 12, 1),
+                    java.util.List.of())).ok,
         ).isTrue()
     }
 

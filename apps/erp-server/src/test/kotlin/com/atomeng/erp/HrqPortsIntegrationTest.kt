@@ -8,6 +8,7 @@ import com.atomeng.erp.hrq.api.AssignmentFeasibilityQuery.PlannedEngineer
 import com.atomeng.erp.hrq.api.AssignmentFeasibilityQuery.Request
 import com.atomeng.erp.hrq.api.PilotQualificationQuery
 import com.atomeng.erp.sal.adapter.out.hrq.HrqAssignmentFeasibilityAdapter
+import com.atomeng.erp.sal.application.port.AssignmentFeasibilityPort
 import com.atomeng.erp.support.IntegrationTestBase
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -139,6 +140,36 @@ class HrqPortsIntegrationTest : IntegrationTestBase() {
         assertThat(good.warnings.map { it.code }).contains("R-CAPACITY")
 
         assertThat(feasibility.check(Request(to, from, listOf(), listOf(), null)).conflicts.map { it.code }).containsExactly("R-INPUT")
-        assertThat(salAdapter.check(UUID.randomUUID(), null, from, to).ok).isTrue()
+        assertThat(salAdapter.check(AssignmentFeasibilityPort.Request(UUID.randomUUID(), null, from, to, listOf())).ok).isTrue()
+    }
+
+    @Test
+    @DisplayName("묶음 O: SAL 어댑터가 제안 기술자를 넘긴다 — 퇴사 예정 → HARD R-RESIGNED, 제안 특급(SPECIAL) · HRQ SENIOR → SOFT R-GRADE, 기술자 기간이 퇴사 전이면 통과 · 지명 후보는 기준일 재직 · 등급 있는 사람만")
+    fun salAdapterPassesPlannedEngineers() {
+        val from = LocalDate.of(2031, 4, 1)
+        val to = LocalDate.of(2031, 6, 30)
+        val free = employee("PE-F", "SENIOR")
+        val leaving = employee("PE-L", "INTER", resignPlanned = LocalDate.of(2031, 5, 15))
+        val noGrade = employee("PE-N")
+        fun planned(emp: UUID, grade: String, pFrom: LocalDate? = null, pTo: LocalDate? = null) =
+            AssignmentFeasibilityPort.PlannedEngineer(emp, "PARTICIPANT", grade, BigDecimal("0.5"), pFrom, pTo)
+
+        val r = salAdapter.check(AssignmentFeasibilityPort.Request(null, null, from, to,
+            listOf(planned(leaving, "INTERMEDIATE"), planned(free, "SPECIAL"))))
+        assertThat(r.ok).isFalse()
+        assertThat(r.conflicts.map { it.code to it.employeeId }).containsExactly("R-RESIGNED" to leaving)
+        assertThat(r.warnings.map { it.code to it.employeeId }).containsExactly("R-GRADE" to free)
+
+        // 퇴사 예정일 전까지만 투입하는 제안이면 통과
+        val early = salAdapter.check(AssignmentFeasibilityPort.Request(null, null, from, to,
+            listOf(planned(leaving, "INTERMEDIATE", from, LocalDate.of(2031, 5, 15)))))
+        assertThat(early.ok).isTrue()
+        assertThat(early.warnings).isEmpty()
+
+        val on = LocalDate.of(2031, 6, 1)
+        val ids = feasibility.candidates(on).map { it.employeeId }
+        assertThat(ids).contains(free).doesNotContain(leaving, noGrade)
+        assertThat(feasibility.candidates(on).first { it.employeeId == free }.grade).isEqualTo("SENIOR")
+        assertThat(feasibility.candidates(LocalDate.of(2031, 5, 1)).map { it.employeeId }).contains(leaving)
     }
 }

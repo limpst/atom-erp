@@ -30,6 +30,10 @@ class SalCodes private constructor() {
         const val WON_BY_ACCEPTANCE_ONLY = "SAL-409-012"
         /** 점검 도래 자동 등록(V0062)이 꺼져 있어 수동 실행 불가 */
         const val DUE_LEAD_DISABLED = "SAL-409-013"
+        /** BR-SAL-011 계약 서명 때 HRQ 등급별 투입 여력 부족(R-CAPACITY) — `atom.sal.feasibility.block-on-shortage=true`(기본) 면 차단(묶음 O) */
+        const val CAPACITY_SHORTAGE = "SAL-409-020"
+        /** 계약 완료(CONTRACTED) · 실주(LOST) · 중단(DROPPED) 영업기회의 제안 기술자는 바꿀 수 없음(V0078, 묶음 O) */
+        const val PLANNED_ENGINEERS_LOCKED = "SAL-409-021"
         const val INVALID = "SAL-422-001"
         /** BR-SAL-004 / TC-SAL-011 요율 범위 밖 */
         const val RATE_OUT_OF_RANGE = "SAL-422-002"

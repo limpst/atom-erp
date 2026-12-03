@@ -210,6 +210,95 @@ class FldDefectLineageIntegrationTest : IntegrationTestBase() {
         call(get("/api/v1/fld/buildings/${UUID.randomUUID()}/lineages"), f.pm, "PM", 404)
     }
 
+    private fun carry(f: Fx, round: UUID, prev: UUID, status: String, reason: String?, expect: Int, actor: UUID = f.eng): JsonNode {
+        val r = if (reason == null) "" else ",\"reason\":\"$reason\""
+        return call(json(post("/api/v1/fld/rounds/$round/lineage/carry"), """{"prevDefectId":"$prev","status":"$status"$r}"""),
+            actor, "ENG", expect)
+    }
+
+    @Test
+    @DisplayName("승계 상태 5종(V0077): carry 지정 · 정정 · 멱등 · 사유 · RECURRED 거부 · 연결과 carry 충돌 409 두 가지 · 지우기 · 매칭 응답 · 재구축")
+    fun carryStatusFive() {
+        val f = fixture()
+        val t = today()
+        val r1 = round(f, 1, t.minusDays(730))
+        val r2 = round(f, 2, t.minusDays(365))
+        val r3 = round(f, 3, t)
+        val d1 = defect(f, r1, "CRK", f.col1, 0.40, "0.20", "1.10", t.minusDays(730))
+        val x1 = defect(f, r1, "CRK", f.col2, 0.80, "0.10", "0.50", t.minusDays(730))   // 이번에 못 찾은 이전 결함
+        val d2 = defect(f, r2, "CRK", f.col1, 0.41, "0.25", "1.30", t.minusDays(365))
+        val y2 = defect(f, r2, "CRK", f.col2, 0.10, "0.10", "0.50", t.minusDays(365))
+        val d3 = defect(f, r3, "CRK", f.col1, 0.41, "0.35", "1.50", t)
+        link(f, d2, d1, "PROGRESSED", 200)
+
+        // 연결에는 연결용 3종만: RECURRED(옛 값) · DISAPPEARED(다음 결함 없음) → 422
+        link(f, y2, x1, "RECURRED", 422)
+        link(f, y2, x1, "DISAPPEARED", 422)
+
+        // 매칭 응답: 못 찾은 이전 결함에 carryStatus(아직 null) · carryPending · 5종 목록
+        val m0 = call(get("/api/v1/fld/rounds/${r2.first}/lineage/matches?prevRoundId=${r1.first}"), f.eng, "ENG", 200)
+        assertThat(m0.get("successions").get("all").map { it.asText() })
+            .containsExactly("PROGRESSED", "UNCHANGED", "REPAIRED", "DISAPPEARED", "INACCESSIBLE")
+        assertThat(m0.get("thresholds").get("note").asText()).contains("05 FSD B7.4")
+
+        // 거부: 사유 없는 접근 불가 · 짧은 사유 · 옛 값 · 연결용 상태 · 같은 회차 결함 · 회차보다 나중 결함 · 범위 밖 기술자
+        carry(f, r2.first, x1, "INACCESSIBLE", null, 422)
+        carry(f, r2.first, x1, "INACCESSIBLE", "짧음", 422)
+        carry(f, r2.first, x1, "RECURRED", null, 422)
+        carry(f, r2.first, x1, "PROGRESSED", null, 422)
+        carry(f, r2.first, y2, "DISAPPEARED", null, 422)
+        carry(f, r2.first, d3, "DISAPPEARED", null, 422)
+        carry(f, r2.first, x1, "DISAPPEARED", null, 403, flow.employee("LIN-OUT2"))
+
+        // 지정 → 같은 요청 멱등 → 정정(접근 불가 + 사유) = 이벤트 2개
+        val c1 = carry(f, r2.first, x1, "DISAPPEARED", null, 200)
+        assertThat(c1.get("status").asText()).isEqualTo("DISAPPEARED")
+        assertThat(carry(f, r2.first, x1, "DISAPPEARED", null, 200).get("replayed").asBoolean()).isTrue()
+        val c2 = carry(f, r2.first, x1, "INACCESSIBLE", "(합성) 천장 마감재 미철거", 200)
+        assertThat(c2.get("status").asText()).isEqualTo("INACCESSIBLE")
+        assertThat(c2.get("events")).hasSize(2)
+
+        // 매칭: x1 은 매칭에서 빠지고 확인 대상에 상태와 함께, 지정 대기 0
+        val m1 = call(get("/api/v1/fld/rounds/${r2.first}/lineage/matches?prevRoundId=${r1.first}"), f.eng, "ENG", 200)
+        val ux = m1.get("unmatchedPrev").first { it.get("defectId").asText() == x1.toString() }
+        assertThat(ux.get("carryStatus").asText()).isEqualTo("INACCESSIBLE")
+        assertThat(m1.get("carryPending").asInt()).isEqualTo(0)
+        assertThat(m1.get("proposals").map { it.at("/prev/defectId").asText() }).doesNotContain(x1.toString())
+
+        // 충돌 409: carry 가 있는 이전 결함을 이 회차 결함에 연결 · 이 회차에서 이미 이어진 이전 결함(d1 → d2)에 carry
+        assertThat(link(f, y2, x1, "UNCHANGED", 409).get("code").asText()).isEqualTo("FLD-409-001")
+        carry(f, r2.first, d1, "REPAIRED", null, 409)
+
+        // 이벤트는 고칠 수 없다(append-only) · DB 도 새 RECURRED 연결 이벤트를 막는다(NOT VALID CHECK)
+        assertThatThrownBy { jdbc.update("UPDATE fld.defect_carry_event SET status = 'REPAIRED' WHERE building_id = ?", f.building) }
+            .hasMessageContaining("append-only")
+        assertThatThrownBy {
+            jdbc.update("INSERT INTO fld.defect_lineage_event(event_id, event_type, building_id, prev_defect_id, next_defect_id, " +
+                "succession, actor_id, at) VALUES (?, 'LINKED', ?, ?, ?, 'RECURRED', ?, now())",
+                UUID.randomUUID(), f.building, x1, y2, f.eng)
+        }.hasMessageContaining("ck_lineage_succession_link3")
+
+        // 재구축: carry 프로젝션이 같은 결과
+        val snap = jdbc.queryForList("SELECT round_id, prev_defect_id, status, reason, set_seq FROM fld.defect_carry " +
+            "WHERE building_id = ? ORDER BY prev_defect_id", f.building)
+        val rb = call(post("/api/v1/fld/buildings/${f.building}/lineages:rebuild"), UUID.randomUUID(), "SYSADMIN", 200)
+        assertThat(rb.get("carryAfter").asInt()).isEqualTo(1)
+        assertThat(rb.get("carryEvents").asInt()).isEqualTo(2)
+        assertThat(jdbc.queryForList("SELECT round_id, prev_defect_id, status, reason, set_seq FROM fld.defect_carry " +
+            "WHERE building_id = ? ORDER BY prev_defect_id", f.building)).isEqualTo(snap)
+
+        // 지우기: 짧은 사유 422 → 사유와 함께 지우기 → 연결 가능 → 다시 지우기 404
+        call(json(post("/api/v1/fld/rounds/${r2.first}/lineage/carry:clear"), """{"prevDefectId":"$x1","reason":"짧음"}"""),
+            f.eng, "ENG", 422)
+        val cl = call(json(post("/api/v1/fld/rounds/${r2.first}/lineage/carry:clear"),
+            """{"prevDefectId":"$x1","reason":"(합성) 재조사로 위치 확인"}"""), f.eng, "ENG", 200)
+        assertThat(cl.get("status").isNull).isTrue()
+        assertThat(cl.get("events")).hasSize(3)
+        link(f, y2, x1, "UNCHANGED", 200)
+        call(json(post("/api/v1/fld/rounds/${r2.first}/lineage/carry:clear"),
+            """{"prevDefectId":"$x1","reason":"(합성) 다시 지우기"}"""), f.eng, "ENG", 404)
+    }
+
     private companion object {
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
         val SEQ = AtomicInteger()

@@ -9,6 +9,9 @@ Kotlin `DefectLineage.score` · `DefectLineage.matchRounds` 와 **독립적으�
            크기  = 1 - |a-b| / max(a,b) (균열폭, 없으면 길이), 값이 없으면 0.5
   자격   : 다른 회차 · 이전 결함 관측일 < 다음 결함 관측일 · 같은 유형 · 총점 >= 최소 점수(기본 0.550)
   매칭   : 자격 있는 짝의 총점 합이 가장 큰 1:1 짝(Hungarian / Kuhn–Munkres). 자격 없는 짝은 연결 없음.
+  출처   : 임계값 0.800 · 0.550 · 진전 기준(폭 +0.05mm · 길이 +10 %) = 05 FSD B7.4 원문(확인 2026-12-03).
+           ⚠️ 점수 가중치(3항)는 설계 4항(거리 0.40 · 부재 0.25 · 형상 0.20 · 방향 0.15)과 다르다 — 사람 결정.
+           docs/DEFECT_LINEAGE_RULES.md
 
 정답 계산은 두 갈래로 한다. (1) 모든 1:1 짝 조합을 다 세는 완전 탐색(scipy 없이), (2) scipy 가 있으면
 `scipy.optimize.linear_sum_assignment(maximize=True)` 로 같은 총점이 나오는지 교차 확인. 최적 짝이 둘 이상인 사례는

@@ -11,8 +11,12 @@ import java.util.UUID
  * 결함 계보(defect lineage) — 같은 균열을 점검 회차마다 이어 진행을 본다(설계 05 Step 12 "이전 회차 결함 매칭 · 승계 상태",
  * 보고서 "진행성 판단" 근거). 순수 도메인: 후보 점수 · 승계 상태 추천 · 연결 이벤트 → 프로젝션 · 계보 사슬 · 진행 속도.
  *
- * ⚠️ 점수 가중치 · 임계값(0.80 / 0.55) · 진행 판정 기준은 05-IMPL 초기안 값을 옮긴 **예시**다. 05 FSD 원문과 현업 확인 뒤
- * 바꾼다(바꾸면 golden 시험도 같이). 매칭 결과는 언제나 제안이고, 연결은 사람이 확정한다.
+ * 기준값 출처(docs/DEFECT_LINEAGE_RULES.md, 확인일 2026-12-03):
+ *  - 승계 상태 5종 · 임계값 0.80 / 0.55 · "진전" 추천 기준(폭 +0.05mm · 길이 +10 %) = 05 FSD BR-FLD-005 · A6.2 · B7.4 원문과 같다.
+ *  - ⚠️ 점수 가중치는 설계와 다름(05 FSD B7.4 4항: 거리 0.40 · 부재 0.25 · 형상 0.20 · 방향 0.15) — 설계 4항의 입력(인접 부재 ·
+ *    Fréchet 유사도 변환 · 주방향 · 시트 실제 대각선)이 설계 · 데이터에 없어 지금 3항을 유지한다. 사람 결정.
+ *  - ⚠️ 연 단위 진행성 판단(폭 0.050mm/년 · 길이 100mm/년)은 설계 · 세부지침 원문에서 찾지 못했다(미확인).
+ * 매칭 결과는 언제나 제안이고, 연결 · 승계 상태는 사람이 확정한다. 최종 확인은 사람이 한다.
  */
 class DefectLineage private constructor() {
 
@@ -73,6 +77,34 @@ class DefectLineage private constructor() {
     @JvmRecord
     data class Rates(val widthMmPerYear: BigDecimal?, val lengthMmPerYear: BigDecimal?, val days: Long)
 
+    /**
+     * 다음 결함이 없는 승계 상태(carry) 이벤트(append-only 원천). type = SET · CLEARED.
+     * roundId = 이번 회차(이전 결함을 확인한 회차), status = REPAIRED · DISAPPEARED · INACCESSIBLE (CLEARED 는 null)
+     */
+    @JvmRecord
+    data class CarryEvent(
+        val seq: Long,
+        val type: String,
+        val roundId: UUID,
+        val prevDefectId: UUID,
+        val status: String?,
+        val reason: String?,
+        val actorId: UUID,
+        val at: Instant,
+    )
+
+    /** carry 프로젝션 행 — (이번 회차, 이전 결함) 하나에 상태 하나 */
+    @JvmRecord
+    data class Carry(
+        val roundId: UUID,
+        val prevDefectId: UUID,
+        val status: String,
+        val reason: String?,
+        val setSeq: Long,
+        val setBy: UUID,
+        val setAt: Instant,
+    )
+
     /** 회차 사이 최적 매칭의 짝 1건(이전 결함 → 다음 결함, 점수 · 근거 · 추천 승계 상태) */
     @JvmRecord
     data class Match(val prevDefectId: UUID, val nextDefectId: UUID, val candidate: Candidate)
@@ -90,21 +122,45 @@ class DefectLineage private constructor() {
     )
 
     companion object {
-        /** 승계 상태(⚠️ 05 FSD 5종 원문 확인 전 — 신규 NEW 는 연결이 없는 상태라 여기 없다) */
+        /**
+         * 승계 상태 5종 — 05 FSD BR-FLD-005 원문 "{PROGRESSED, UNCHANGED, REPAIRED, DISAPPEARED, INACCESSIBLE}"(확인 2026-12-03).
+         * 신규(NEW)는 이전 결함이 없는 다음 결함이라 여기 없다.
+         */
         @JvmField
-        val SUCCESSIONS: Set<String> = linkedSetOf("PROGRESSED", "UNCHANGED", "REPAIRED", "RECURRED")
+        val SUCCESSIONS: Set<String> = linkedSetOf("PROGRESSED", "UNCHANGED", "REPAIRED", "DISAPPEARED", "INACCESSIBLE")
 
-        /** ⚠️ 예시: 자동 확정 후보(강) · 후보 하한 · 목록 하한 */
+        /** 이전 결함 → 다음 결함 연결(link)에 쓰는 상태: 진전 · 동일 · 보수(보수 뒤 다시 관측) */
+        @JvmField
+        val LINK_SUCCESSIONS: Set<String> = linkedSetOf("PROGRESSED", "UNCHANGED", "REPAIRED")
+
+        /** 다음 결함이 없는 상태(carry, 회차 단위): 보수되어 없음 · 미발견 · 접근 불가 */
+        @JvmField
+        val CARRY_STATUSES: Set<String> = linkedSetOf("REPAIRED", "DISAPPEARED", "INACCESSIBLE")
+
+        /** 사유(5자 이상)가 꼭 필요한 carry 상태 — A6.2 "접근 불가(사유)" */
+        @JvmField
+        val CARRY_REASON_REQUIRED: Set<String> = setOf("INACCESSIBLE")
+
+        /** 옛 값(V0061 의 RECURRED, 설계 5종 밖) — 기존 이벤트 읽기에만 쓰고 새로 쓰지 않는다 */
+        @JvmField
+        val LEGACY_SUCCESSIONS: Set<String> = setOf("RECURRED")
+
+        /** 사유 최소 길이(해제 · 접근 불가 · carry 해제) */
+        const val MIN_REASON = 5
+
+        /** 05 FSD B7.4 원문: s ≥ 0.80 자동 제안(높음) · 0.55–0.80 확인 필요 · 미만 신규 계보. 목록 하한 0.300 은 화면용(설계 밖) */
         @JvmField val STRONG: BigDecimal = BigDecimal("0.800")
         @JvmField val CANDIDATE: BigDecimal = BigDecimal("0.550")
         @JvmField val LIST_FLOOR: BigDecimal = BigDecimal("0.300")
 
-        /** ⚠️ 예시: 같은 균열로 볼 도면 좌표 거리 상한(정규화 0~1) */
+        /** ⚠️ 설계와 다름: 같은 균열로 볼 도면 좌표 거리 상한(정규화 0~1). 설계는 후보 거리 ≤ 시트 대각선 5 % · σ = 1.5 % */
         const val MAX_DISTANCE: Double = 0.25
 
-        /** ⚠️ 예시: "진전" 추천 · 진행성 판정 기준 */
+        /** 05 FSD B7.4 원문: Δwidth ≥ 0.05mm 또는 Δlength ≥ 10 % → PROGRESSED 제안 */
         @JvmField val PROGRESS_WIDTH_DELTA_MM: BigDecimal = BigDecimal("0.05")
         @JvmField val PROGRESS_LENGTH_GROWTH: BigDecimal = BigDecimal("0.10")
+
+        /** ⚠️ 미확인: 연 단위 진행성 판단 기준 — 05 FSD · 세부지침 원문에서 값을 찾지 못했다(05-IMPL 초기안 값) */
         @JvmField val PROGRESSIVE_WIDTH_MM_PER_YEAR: BigDecimal = BigDecimal("0.050")
         @JvmField val PROGRESSIVE_LENGTH_MM_PER_YEAR: BigDecimal = BigDecimal("100.000")
 
@@ -230,7 +286,7 @@ class DefectLineage private constructor() {
             )
         }
 
-        /** 승계 상태 추천: 폭 +0.05mm 이상 또는 길이 +10% 이상 → PROGRESSED, 그 밖 UNCHANGED (보수 · 재발은 사람이 고른다) */
+        /** 승계 상태 추천: 폭 +0.05mm 이상 또는 길이 +10% 이상 → PROGRESSED, 그 밖 UNCHANGED (보수는 사람이 고른다) */
         @JvmStatic
         fun suggestSuccession(prev: Point, next: Point): String {
             if (prev.widthMm != null && next.widthMm != null &&
@@ -270,6 +326,53 @@ class DefectLineage private constructor() {
                 }
             }
             return out
+        }
+
+        /**
+         * carry 이벤트 → 프로젝션((회차, 이전 결함) → 상태). seq 순으로 적용: SET 은 같은 키의 옛 상태를 대신하고(정정),
+         * CLEARED 는 지운다. 같은 이벤트 목록이면 언제나 같은 결과.
+         */
+        @JvmStatic
+        fun projectCarry(events: List<CarryEvent>): Map<Pair<UUID, UUID>, Carry> {
+            val out = linkedMapOf<Pair<UUID, UUID>, Carry>()
+            for (e in events.sortedBy { it.seq }) {
+                val key = Pair(e.roundId, e.prevDefectId)
+                when (e.type) {
+                    "SET" -> out[key] = Carry(e.roundId, e.prevDefectId,
+                        e.status ?: throw IllegalArgumentException("SET 에는 상태가 필요합니다: seq " + e.seq),
+                        e.reason, e.seq, e.actorId, e.at)
+                    "CLEARED" -> out.remove(key)
+                    else -> throw IllegalArgumentException("알 수 없는 carry 이벤트: " + e.type)
+                }
+            }
+            return out
+        }
+
+        /**
+         * 새로 쓰는 승계 상태 검사. 연결(link)이면 [LINK_SUCCESSIONS], carry 면 [CARRY_STATUSES] 만 받는다.
+         * 문제가 없으면 null, 있으면 사람이 읽을 이유(옛 값 RECURRED · 다른 쪽 상태 · 사유 누락).
+         */
+        @JvmStatic
+        fun rejectReason(status: String?, forCarry: Boolean, reason: String?): String? {
+            if (status == null || status.isEmpty()) {
+                return "승계 상태가 필요합니다"
+            }
+            if (LEGACY_SUCCESSIONS.contains(status)) {
+                return "$status 는 설계 5종(" + SUCCESSIONS + ") 밖의 옛 값이라 새로 쓸 수 없습니다"
+            }
+            if (!SUCCESSIONS.contains(status)) {
+                return "승계 상태는 " + SUCCESSIONS + " 중 하나"
+            }
+            if (forCarry && !CARRY_STATUSES.contains(status)) {
+                return "$status 는 다음 결함과 잇는 상태입니다 — 결함 연결(POST /defects/{id}/lineage)을 쓰세요"
+            }
+            if (!forCarry && !LINK_SUCCESSIONS.contains(status)) {
+                return "$status 는 다음 결함이 없는 상태입니다 — 회차 carry(POST /rounds/{roundId}/lineage/carry)를 쓰세요"
+            }
+            if (forCarry && CARRY_REASON_REQUIRED.contains(status) && (reason?.length ?: 0) < MIN_REASON) {
+                return "$status 는 사유(" + MIN_REASON + "자 이상)가 필요합니다"
+            }
+            return null
         }
 
         /** 기준 결함이 들어 있는 계보 사슬(가장 오래된 결함 → 최신 결함). 연결이 없으면 기준 결함 하나 */
@@ -321,7 +424,7 @@ class DefectLineage private constructor() {
 
         /**
          * 진행성 판단(보고서 근거 문구용): 관측 2회 미만 INSUFFICIENT · 마지막 연결이 보수 REPAIRED ·
-         * 폭 ≥ 0.050mm/년 또는 길이 ≥ 100mm/년 PROGRESSING · 그 밖 STABLE (⚠️ 예시 기준)
+         * 폭 ≥ 0.050mm/년 또는 길이 ≥ 100mm/년 PROGRESSING · 그 밖 STABLE (⚠️ 미확인 기준 — 판단은 책임기술자)
          */
         @JvmStatic
         fun assess(points: List<Point>, lastSuccession: String?): String {

@@ -43,6 +43,9 @@ final _timeline = {
     {'seq': 1, 'eventType': 'LINKED', 'prevDefectId': 'd1', 'nextDefectId': 'd2', 'succession': 'PROGRESSED', 'at': '2026-12-03T00:00:00Z'},
     {'seq': 2, 'eventType': 'LINKED', 'prevDefectId': 'd2', 'nextDefectId': 'd3', 'succession': 'PROGRESSED', 'at': '2026-12-03T00:00:00Z'},
   ],
+  'carries': [
+    {'roundId': 'r4', 'prevDefectId': 'd3', 'status': 'INACCESSIBLE', 'reason': '(합성) 천장 마감재 미철거', 'setSeq': 1, 'setAt': '2026-12-03T01:00:00Z'},
+  ],
 };
 
 Future<FakeServer> _pump(WidgetTester t, String route, {List<String> roles = const ['ENG'], Size size = const Size(1400, 1000)}) async {
@@ -96,6 +99,16 @@ void main() {
       expect(s.hasLength, isTrue);
     });
 
+    test('승계 상태 5종(05 FSD BR-FLD-005) · 연결용 3종 · carry 3종 · 옛 값 표시', () {
+      expect(successionLabel.keys.take(5), ['PROGRESSED', 'UNCHANGED', 'REPAIRED', 'DISAPPEARED', 'INACCESSIBLE']);
+      expect(linkSuccessionLabel.keys, ['PROGRESSED', 'UNCHANGED', 'REPAIRED']);
+      expect(carryStatusLabel.keys, ['REPAIRED', 'DISAPPEARED', 'INACCESSIBLE']);
+      expect(successionText('RECURRED'), contains('설계 5종 밖'));
+      expect(successionText('INACCESSIBLE'), '접근 불가');
+      expect(successionText(null), '—');
+      expect(successionText('NEW_CODE'), 'NEW_CODE');
+    });
+
     test('속도 문구 · 보고서 근거 초안', () {
       expect(rateText(0.075), '+0.075 mm/년');
       expect(rateText(-0.01), '-0.010 mm/년');
@@ -131,6 +144,20 @@ void main() {
     await t.tap(find.byKey(const ValueKey('form-submit')));
     await t.pumpAndSettle();
     expect(jsonDecode(s.calls('POST', '/api/v1/fld/defects/d3/lineage:unlink').single.body), {'reason': '(합성) 다른 균열로 재판정'});
+  });
+
+  testWidgets('진행 추적 상세: 다음 회차 확인 상태(접근 불가 · 사유) 표시 · 지우기(사유) → carry:clear', (t) async {
+    final s = await _pump(t, '/defect-trend/defects/d3', size: const Size(1400, 3200));
+    expect(find.text('다음 회차 확인 상태 (다음 결함 없음)'), findsOneWidget);
+    expect(find.text('접근 불가'), findsOneWidget);
+    expect(find.text('(합성) 천장 마감재 미철거'), findsOneWidget);
+    await t.tap(find.byKey(const ValueKey('trend-carry-clear-d3')));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const ValueKey('f-reason')), '(합성) 재조사로 위치 확인');
+    await t.tap(find.byKey(const ValueKey('form-submit')));
+    await t.pumpAndSettle();
+    expect(jsonDecode(s.calls('POST', '/api/v1/fld/rounds/r4/lineage/carry:clear').single.body),
+        {'prevDefectId': 'd3', 'reason': '(합성) 재조사로 위치 확인'});
   });
 
   testWidgets('진행 추적 목록: 시설물 → 이어진 균열 · 판단, QA 는 연결 버튼 없음', (t) async {

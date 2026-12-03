@@ -90,6 +90,70 @@ class DefectLineageTest {
     }
 
     @Test
+    @DisplayName("승계 상태 5종(05 FSD BR-FLD-005 원문) · 연결용 3종 · carry 3종 · 옛 값 RECURRED · 임계값 0.800 / 0.550 원문 값")
+    fun successionFiveAndThresholds() {
+        assertThat(DefectLineage.SUCCESSIONS)
+            .containsExactly("PROGRESSED", "UNCHANGED", "REPAIRED", "DISAPPEARED", "INACCESSIBLE")
+        assertThat(DefectLineage.LINK_SUCCESSIONS).containsExactly("PROGRESSED", "UNCHANGED", "REPAIRED")
+        assertThat(DefectLineage.CARRY_STATUSES).containsExactly("REPAIRED", "DISAPPEARED", "INACCESSIBLE")
+        assertThat(DefectLineage.LINK_SUCCESSIONS + DefectLineage.CARRY_STATUSES)
+            .containsExactlyInAnyOrderElementsOf(DefectLineage.SUCCESSIONS)
+        assertThat(DefectLineage.SUCCESSIONS).doesNotContainAnyElementsOf(DefectLineage.LEGACY_SUCCESSIONS)
+        assertThat(DefectLineage.STRONG).isEqualByComparingTo("0.80")
+        assertThat(DefectLineage.CANDIDATE).isEqualByComparingTo("0.55")
+        assertThat(DefectLineage.PROGRESS_WIDTH_DELTA_MM).isEqualByComparingTo("0.05")
+        assertThat(DefectLineage.PROGRESS_LENGTH_GROWTH).isEqualByComparingTo("0.10")
+    }
+
+    @Test
+    @DisplayName("거부 규칙: 연결에 DISAPPEARED · INACCESSIBLE 불가, carry 에 PROGRESSED · UNCHANGED 불가, RECURRED 는 옛 값, 접근 불가는 사유 5자")
+    fun rejectRules() {
+        for (s in DefectLineage.LINK_SUCCESSIONS) {
+            assertThat(DefectLineage.rejectReason(s, false, null)).`as`(s).isNull()
+        }
+        assertThat(DefectLineage.rejectReason("DISAPPEARED", false, null)).contains("carry")
+        assertThat(DefectLineage.rejectReason("INACCESSIBLE", false, "(합성) 출입 통제 구역")).contains("carry")
+        assertThat(DefectLineage.rejectReason("PROGRESSED", true, null)).contains("lineage")
+        assertThat(DefectLineage.rejectReason("UNCHANGED", true, null)).isNotNull()
+        assertThat(DefectLineage.rejectReason("REPAIRED", true, null)).isNull()
+        assertThat(DefectLineage.rejectReason("DISAPPEARED", true, null)).isNull()
+        assertThat(DefectLineage.rejectReason("INACCESSIBLE", true, null)).contains("사유")
+        assertThat(DefectLineage.rejectReason("INACCESSIBLE", true, "짧음")).contains("사유")
+        assertThat(DefectLineage.rejectReason("INACCESSIBLE", true, "(합성) 출입 통제 구역")).isNull()
+        assertThat(DefectLineage.rejectReason("RECURRED", false, null)).contains("옛 값")
+        assertThat(DefectLineage.rejectReason("RECURRED", true, null)).contains("옛 값")
+        assertThat(DefectLineage.rejectReason("SAME", false, null)).contains("중 하나")
+        assertThat(DefectLineage.rejectReason(null, false, null)).isNotNull()
+    }
+
+    @Test
+    @DisplayName("carry 이벤트 → 프로젝션: 지정 · 정정 · 지우기 · 다시 지정, (회차, 이전 결함) 키, 입력 순서를 섞어도 같다")
+    fun carryProjection() {
+        val a = UUID.randomUUID()
+        val b = UUID.randomUUID()
+        val actor = UUID.randomUUID()
+        val t = Instant.parse("2026-12-01T00:00:00Z")
+        val ev = listOf(
+            DefectLineage.CarryEvent(1, "SET", r2, a, "DISAPPEARED", null, actor, t),
+            DefectLineage.CarryEvent(2, "SET", r2, a, "INACCESSIBLE", "(합성) 천장재 미철거", actor, t),
+            DefectLineage.CarryEvent(3, "SET", r3, a, "REPAIRED", null, actor, t),
+            DefectLineage.CarryEvent(4, "SET", r2, b, "REPAIRED", null, actor, t),
+            DefectLineage.CarryEvent(5, "CLEARED", r2, b, null, "(합성) 다른 결함으로 확인", actor, t),
+        )
+        val p1 = DefectLineage.projectCarry(ev)
+        assertThat(p1).isEqualTo(DefectLineage.projectCarry(ev.reversed()))
+        assertThat(p1.keys).containsExactlyInAnyOrder(Pair(r2, a), Pair(r3, a))
+        assertThat(p1[Pair(r2, a)]!!.status).isEqualTo("INACCESSIBLE")
+        assertThat(p1[Pair(r2, a)]!!.setSeq).isEqualTo(2L)
+        val p2 = DefectLineage.projectCarry(ev + DefectLineage.CarryEvent(6, "SET", r2, b, "DISAPPEARED", null, actor, t))
+        assertThat(p2[Pair(r2, b)]!!.status).isEqualTo("DISAPPEARED")
+        assertThatThrownBy { DefectLineage.projectCarry(listOf(DefectLineage.CarryEvent(1, "SET", r2, a, null, null, actor, t))) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+        assertThatThrownBy { DefectLineage.projectCarry(listOf(DefectLineage.CarryEvent(1, "MOVED", r2, a, null, null, actor, t))) }
+            .isInstanceOf(IllegalArgumentException::class.java)
+    }
+
+    @Test
     @DisplayName("진행 속도: 폭 0.20 → 0.35mm 를 730일 → 0.075mm/년, 길이 1.10 → 1.50m → 200mm/년 · 진행성 판단")
     fun ratesAndAssessment() {
         val a = p(1, r1, "2024-11-20", node, 0.4, 0.3, "0.20", "1.10")

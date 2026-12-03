@@ -29,6 +29,8 @@ subprojects {
             systemProperty("java.awt.headless", "true")
             systemProperty("atom.repo.root", rootDir.absolutePath)
             jvmArgs("-XX:+EnableDynamicAgentLoading", "-Xshare:off")
+            // 2026-12-03: 고도화로 Spring 시험 context · ArchUnit 클래스 그래프 시험이 늘어 기본 힙(512m)에서 CI OOM(erp-server 시험 JVM). erp-server 만 2g 로.
+            if (project.path == ":apps:erp-server") maxHeapSize = "2g"   // 모듈 시험은 기본값 — 로컬 kgradle 상한 5G 안
             testLogging {
                 events("failed", "skipped")
                 exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL

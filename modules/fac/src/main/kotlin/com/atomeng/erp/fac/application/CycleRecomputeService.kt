@@ -60,6 +60,17 @@ class CycleRecomputeService(
         return calcs
     }
 
+    /**
+     * 규칙이 바뀐 뒤(V0075: 예시 규칙 폐기 → 원문 대조 규칙) 옛 규칙을 가리키는 진행 중 도래를 새 규칙으로 다시 계산한다.
+     * 한 번에 limit 개 시설물을 한 트랜잭션으로 처리한다. 멱등: 다시 부르면 대상이 없다. 돌려주는 값 = 다시 계산한 시설물 수.
+     */
+    @Transactional
+    fun recomputeRetiredRules(limit: Int): Int {
+        val ids = jdbc.buildingsOnRetiredRules(Math.max(1, limit))
+        ids.forEach { recompute(it) }
+        return ids.size
+    }
+
     companion object {
         @JvmField
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")

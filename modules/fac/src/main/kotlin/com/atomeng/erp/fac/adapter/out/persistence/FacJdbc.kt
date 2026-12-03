@@ -158,6 +158,7 @@ class FacJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) : Ru
         jdbc.query("""
                 SELECT * FROM fac.inspection_cycle_rule
                  WHERE law_code = ? AND facility_class = ? AND inspection_type = ?
+                   AND retired_at IS NULL
                    AND grade IS NOT DISTINCT FROM CAST(? AS char(1))
                    AND effective_from <= ? AND (effective_to IS NULL OR effective_to > ?)
                  ORDER BY effective_from DESC LIMIT 1""".trimIndent(), RowMapper { rs, _ -> rule(rs) },
@@ -176,12 +177,26 @@ class FacJdbc(private val jdbc: JdbcTemplate, private val om: ObjectMapper) : Ru
             InspectionType.valueOf(rs.getString("inspection_type")), rs.getInt("cycle_months"),
             rs.getString("first_due_basis"), if (fdm == null) null else (fdm as Number).toInt(), substitutes,
             rs.getDate("effective_from").toLocalDate(), to?.toLocalDate(),
-            rs.getString("legal_reference"))
+            rs.getString("legal_reference"), rs.getBoolean("basis_month_end"), rs.getInt("due_offset_days"),
+            rs.getBoolean("verified"), rs.getString("source_url"))
     }
 
     fun activeDues(buildingId: UUID?): List<DueRow> =
         jdbc.query("SELECT * FROM fac.inspection_due WHERE building_id = ? AND " + ACTIVE
             + " ORDER BY due_date", RowMapper { rs, _ -> due(rs) }, buildingId)
+
+    /**
+     * 진행 중 도래가 폐기된 규칙(retired_at, V0075 원문 대조로 대체)을 가리키는 시설물 — 다시 계산할 대상.
+     * 삭제 · 병합 · 해체 시설물은 뺀다. 시설물 id 순, 최대 limit 건.
+     */
+    fun buildingsOnRetiredRules(limit: Int): List<UUID> =
+        jdbc.queryForList("""
+                SELECT DISTINCT d.building_id FROM fac.inspection_due d
+                  JOIN fac.inspection_cycle_rule r ON r.id = d.rule_id
+                  JOIN fac.building b ON b.id = d.building_id
+                 WHERE r.retired_at IS NOT NULL AND d.status NOT IN ('DONE','LOST','CANCELLED')
+                   AND b.deleted_at IS NULL AND b.status NOT IN ('MERGED','DEMOLISHED')
+                 ORDER BY d.building_id LIMIT ?""".trimIndent(), UUID::class.java, limit)
 
     fun allActiveDues(): List<DueRow> =
         jdbc.query("SELECT * FROM fac.inspection_due WHERE " + ACTIVE

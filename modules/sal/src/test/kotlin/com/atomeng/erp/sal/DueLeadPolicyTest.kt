@@ -74,4 +74,14 @@ internal class DueLeadPolicyTest {
         assertThat(first).isEqualTo("정밀안전진단 도래 2027-01-05 (D-30) — 점검 이력 없음(사용승인일 기준 최초 도래) · " +
             "안전등급 미정 · 주기 60개월 · 자사 수행 0건 · 과거 계약 0건")
     }
+
+    @Test
+    @DisplayName("사유 문장: 주기 규칙 원문 대조 여부(FAC V0075)를 끝에 붙인다 — null 이면 붙이지 않음")
+    fun reasonRuleVerified() {
+        fun b(v: Boolean?) = DueLeadPolicy.Basis("REGULAR", LocalDate.of(2027, 1, 5), 30, LocalDate.of(2026, 7, 5),
+            "REGULAR", "B", 6, "SITBEOP", "CLASS2", "R", "LAST_PERFORMED", 0, 0, v)
+        assertThat(DueLeadPolicy.reason(b(true))).endsWith(" · 주기 규칙 법령 원문 대조됨")
+        assertThat(DueLeadPolicy.reason(b(false))).endsWith(" · ⚠️ 주기 규칙 확인 필요")
+        assertThat(DueLeadPolicy.reason(b(null))).endsWith("과거 계약 0건")
+    }
 }

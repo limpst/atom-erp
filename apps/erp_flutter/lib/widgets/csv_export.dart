@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import 'download.dart';
 
 /// 표 → CSV 문자열(erp-web downloadCsv 와 같은 규칙).
@@ -32,6 +33,6 @@ void exportCsv(BuildContext context, String filename, List<String> header, Itera
   final rowList = rows.toList();
   final ok = saveBytes(csvBytes(toCsv(header, rowList)), filename, 'text/csv;charset=utf-8');
   ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-    content: Text(ok ? '$filename ${rowList.length}행 저장' : '이 기기에서는 파일 저장 미지원 — web 에서 받으세요'),
+    content: Text(ok ? context.l10n.csvSaved(filename, rowList.length) : context.l10n.fileSaveUnsupported),
   ));
 }

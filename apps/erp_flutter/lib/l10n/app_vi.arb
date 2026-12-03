@@ -1,0 +1,440 @@
+{
+  "@@locale": "vi",
+  "@@x-source": "app_ko.arb 를 기계 번역. 키마다 @key.x-review = NEEDS_REVIEW — 사람이 확인하면 REVIEWED 로 바꾼다.",
+  "appTitle": "Atom ERP",
+  "@appTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "pageTitleWithMenu": "{menu} — Atom ERP",
+  "@pageTitleWithMenu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authChecking": "Đang kiểm tra đăng nhập…",
+  "@authChecking": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginOidcRequired": "Cần đăng nhập Keycloak (OIDC).",
+  "@loginOidcRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginPickDevUser": "Chọn người dùng (xác thực bằng header dev).",
+  "@loginPickDevUser": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "loginButton": "Đăng nhập",
+  "@loginButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "logoutButton": "Đăng xuất",
+  "@logoutButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalCustomerOnly": "Cổng khách hàng chỉ dành cho tài khoản CUSTOMER",
+  "@portalCustomerOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "pageNotFound": "Không tìm thấy trang",
+  "@pageNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "devAuthBadge": "Xác thực header DEV",
+  "@devAuthBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "devAuthTooltip": "Chế độ phát triển: xác thực bằng header X-Actor-Id · X-Roles (· X-Client-Org-Id) (local-noauth)",
+  "@devAuthTooltip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "userPickerHint": "Chọn người dùng",
+  "@userPickerHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "clientOrgNotFound": "Không tìm thấy khách hàng \"{clientName}\" (kiểm tra dữ liệu seed dev)",
+  "@clientOrgNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "themeToggle": "Đổi giao diện sáng/tối",
+  "@themeToggle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageMenu": "Ngôn ngữ",
+  "@languageMenu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageKo": "한국어",
+  "@languageKo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageEn": "English",
+  "@languageEn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "languageVi": "Tiếng Việt",
+  "@languageVi": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "skipToContent": "Chuyển đến nội dung chính",
+  "@skipToContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonError": "Lỗi",
+  "@commonError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonRetry": "Thử lại",
+  "@commonRetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonDone": "Hoàn tất",
+  "@commonDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonSave": "Lưu",
+  "@commonSave": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonCancel": "Hủy",
+  "@commonCancel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonOk": "Xác nhận",
+  "@commonOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "commonClose": "Đóng",
+  "@commonClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "formRequired": "Hãy nhập {label}",
+  "@formRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "formNumber": "{label} phải là số",
+  "@formNumber": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableEmpty": "Không có dữ liệu",
+  "@tableEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSearchHint": "Tìm kiếm (mọi cột)",
+  "@tableSearchHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableCount": "{shown} / {total} dòng",
+  "@tableCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSelectColumn": "Chọn",
+  "@tableSelectColumn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableActionsColumn": "Thao tác",
+  "@tableActionsColumn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableColumnSemantics": "Cột {label}",
+  "@tableColumnSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortNone": "Chưa sắp xếp",
+  "@tableSortNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortAsc": "Đã sắp xếp tăng dần",
+  "@tableSortAsc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortDesc": "Đã sắp xếp giảm dần",
+  "@tableSortDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "tableSortHint": "Nhấn: tăng dần → giảm dần → thứ tự ban đầu",
+  "@tableSortHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "csvSaved": "Đã lưu {filename} ({rows} dòng)",
+  "@csvSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fileSaveUnsupported": "Thiết bị này không hỗ trợ lưu tệp — hãy tải trên web",
+  "@fileSaveUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "downloadSaved": "Đã lưu {name} ({bytes} bytes)",
+  "@downloadSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "downloadNotSaved": "{name} {bytes} bytes (thiết bị này không hỗ trợ lưu — hãy tải trên web)",
+  "@downloadNotSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "projectPickerLabel": "Dự án",
+  "@projectPickerLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "roleGateThisScreen": "Màn hình này",
+  "@roleGateThisScreen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "roleGateDenied": "{what} chỉ dành cho vai trò {roles}",
+  "@roleGateDenied": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartLine": "Biểu đồ đường",
+  "@chartLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartXAxis": "Trục ngang {first} đến {last} ({count} điểm).",
+  "@chartXAxis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartSeriesEmpty": "{label}: không có giá trị.",
+  "@chartSeriesEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "chartSeries": "{label}: {count} điểm, đầu {first}, cuối {last}, nhỏ nhất {min}, lớn nhất {max}.",
+  "@chartSeries": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errNetworkTitle": "Không thể kết nối máy chủ",
+  "@errNetworkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errNetworkDetail": "Không kết nối được backend. Hãy kiểm tra máy chủ có đang chạy và mạng có hoạt động không.",
+  "@errNetworkDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus400": "Yêu cầu không hợp lệ",
+  "@errStatus400": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus401": "Cần đăng nhập (phiên đã hết hạn)",
+  "@errStatus401": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus403": "Bạn không có quyền thực hiện thao tác này",
+  "@errStatus403": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus404": "Không tìm thấy đối tượng",
+  "@errStatus404": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus409": "Trạng thái không khớp hoặc người khác đã thay đổi trước. Hãy tải lại rồi thử lại",
+  "@errStatus409": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus412": "Phiên bản (ETag) không khớp. Hãy tải lại rồi thử lại",
+  "@errStatus412": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus422": "Vi phạm quy tắc nghiệp vụ",
+  "@errStatus422": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus428": "Cần phiên bản (If-Match)",
+  "@errStatus428": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus429": "Quá nhiều yêu cầu. Hãy thử lại sau ít phút",
+  "@errStatus429": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errStatus5xx": "Lỗi máy chủ. Hãy thử lại sau ít phút",
+  "@errStatus5xx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errServerTextNote": "Chi tiết là thông báo gốc từ máy chủ",
+  "@errServerTextNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupCommon": "Chung",
+  "@navGroupCommon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG1": "G1 Hiện trường · AI thị giác",
+  "@navGroupG1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG2": "G2 Báo cáo chẩn đoán · tiêu chuẩn",
+  "@navGroupG2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG3": "G3 Tài chính · kế toán · kiểm toán",
+  "@navGroupG3": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG4": "G4 Kinh doanh · báo giá · khách hàng",
+  "@navGroupG4": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG5": "G5 Nhân lực · tài nguyên",
+  "@navGroupG5": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navGroupG6": "G6 Giám sát · phá dỡ",
+  "@navGroupG6": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHome": "Bảng điều khiển",
+  "@navHome": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navInbox": "Việc của tôi",
+  "@navInbox": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navProjects": "Dự án",
+  "@navProjects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminSalesGroup": "Quản trị › Nhóm trưởng kinh doanh",
+  "@navAdminSalesGroup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminQaReviewers": "Quản trị › Người rà soát QA",
+  "@navAdminQaReviewers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAdminLaborRates": "Quản trị › Đơn giá nhân công chuẩn",
+  "@navAdminLaborRates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFld": "Khảo sát hiện trường (quản lý)",
+  "@navFld": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFldField": "Ghi nhận khảo sát hiện trường (ngoại tuyến)",
+  "@navFldField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFldSetup": "Thiết lập đợt khảo sát · khu vực",
+  "@navFldSetup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAip": "AI Job · mô hình · đề xuất",
+  "@navAip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipCrackReview": "Rà soát vết nứt bằng AI",
+  "@navAipCrackReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDefectTrend": "Theo dõi diễn biến khuyết tật",
+  "@navDefectTrend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipLabeling": "Công việc gán nhãn vết nứt",
+  "@navAipLabeling": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navAipLabelReview": "Kiểm duyệt nhãn · phân công",
+  "@navAipLabelReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDrone": "Kiểm tra bằng drone · kế hoạch bay",
+  "@navDrone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFacBuildings": "Công trình",
+  "@navFacBuildings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFacDues": "Kiểm định đến hạn",
+  "@navFacDues": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navReports": "Báo cáo · rà soát QAR",
+  "@navReports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navQarAiReview": "Kết quả rà soát AI (QA)",
+  "@navQarAiReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navRptGlossary": "Thuật ngữ báo cáo (đa ngôn ngữ)",
+  "@navRptGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdCases": "Hàng đợi rà soát thẻ công ty",
+  "@navFcdCases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdImports": "Nhập dữ liệu thẻ công ty · trùng lặp",
+  "@navFcdImports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdRulesets": "Bộ quy tắc phát hiện (4-eyes)",
+  "@navFcdRulesets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navFcdCards": "Danh sách thẻ công ty",
+  "@navFcdCards": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstPeriods": "Kỳ kế toán chi phí · đối chiếu",
+  "@navCstPeriods": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstLedger": "Sổ cái chi phí · EVM",
+  "@navCstLedger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navCstFxRates": "Chi phí đa tiền tệ · tỷ giá",
+  "@navCstFxRates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalPipeline": "Pipeline kinh doanh · gói thầu",
+  "@navSalPipeline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalEstimates": "Cơ hội kinh doanh · báo giá",
+  "@navSalEstimates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navSalDueLeads": "Lead tự động từ kiểm định đến hạn",
+  "@navSalDueLeads": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navPortal": "Cổng khách hàng (chỉ dành cho khách hàng, /portal)",
+  "@navPortal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqTimesheets": "Bảng chấm công",
+  "@navHrqTimesheets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqPeople": "Nhân sự · chứng chỉ",
+  "@navHrqPeople": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqCompliance": "Điều kiện đăng ký · dự báo",
+  "@navHrqCompliance": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqMonthClose": "Khóa sổ tháng HRQ",
+  "@navHrqMonthClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navHrqStandardWorkplace": "Chỉ số việc làm tại nơi làm việc tiêu chuẩn",
+  "@navHrqStandardWorkplace": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navEqpEquipment": "Thiết bị · hiệu chuẩn",
+  "@navEqpEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navEqpReservations": "Đặt trước · xuất thiết bị",
+  "@navEqpReservations": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDem": "Phá dỡ · giám sát",
+  "@navDem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "navDemLogs": "Nhật ký giám sát · đính chính",
+  "@navDemLogs": {
+    "x-review": "NEEDS_REVIEW"
+  }
+}

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../api/erp_api.dart';
 import '../api/http_client.dart';
 import '../auth/auth_state.dart';
+import '../l10n/l10n.dart';
 
 export '../api/http_client.dart' show Json, asList, asJson, ProblemError;
 
@@ -159,17 +160,21 @@ class ProblemBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = error;
-    final title = e is ProblemError ? (e.status == 0 ? e.title : 'HTTP ${e.status} ${e.code ?? ''}') : '오류';
-    final detail = e is ProblemError ? e.detail : '$e';
+    final t = context.l10n;
+    // 제목 · 상태 설명은 현재 언어, 본문(detail)은 서버 문구 그대로(lib/l10n/l10n.dart)
+    final title = problemTitle(t, e);
+    final detail = problemDetail(t, e);
+    final hint = e is ProblemError && e.status != 0 ? problemStatusHint(t, e.status) : null;
     return Card(
       color: Theme.of(context).colorScheme.errorContainer,
       child: Padding(
         padding: const EdgeInsets.all(12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onErrorContainer)),
+          if (hint != null) Text(hint, key: const ValueKey('problem-status-hint'), style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer)),
           Text(detail, style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer)),
           if (e is ProblemError && e.errors.isNotEmpty) Text(e.errors.map((x) => '$x').join('\n'), style: const TextStyle(fontSize: 12)),
-          if (onRetry != null) TextButton(onPressed: onRetry, child: const Text('다시 시도')),
+          if (onRetry != null) TextButton(onPressed: onRetry, child: Text(t.commonRetry)),
         ]),
       ),
     );
@@ -234,15 +239,16 @@ class KvList extends StatelessWidget {
 Future<T?> act<T>(BuildContext context, Future<T> Function() fn, {String Function(T r)? ok, VoidCallback? then}) async {
   final m = ScaffoldMessenger.maybeOf(context);
   final scheme = Theme.of(context).colorScheme;
+  final t = context.l10n;
   try {
     final r = await fn();
-    m?.showSnackBar(SnackBar(content: Text(ok == null ? '완료' : ok(r))));
+    m?.showSnackBar(SnackBar(content: Text(ok == null ? t.commonDone : ok(r))));
     then?.call();
     return r;
   } catch (e) {
     m?.showSnackBar(SnackBar(
       backgroundColor: scheme.error, // 글자 onError — 대비 4.5:1(1.4.3)
-      content: Text(e is ProblemError ? (e.code == null ? e.detail : '${e.code} — ${e.detail}') : '$e', style: TextStyle(color: scheme.onError)),
+      content: Text(problemSnack(t, e), style: TextStyle(color: scheme.onError)),
       duration: const Duration(seconds: 6),
     ));
     return null;
@@ -261,15 +267,15 @@ class FSpec {
   final String? hint;
 }
 
-/// 간단한 입력 대화상자. 값은 문자열(숫자 칸은 num, 체크는 bool)로 돌려준다. 취소면 null.
-Future<Map<String, dynamic>?> formDialog(BuildContext context, String title, List<FSpec> fields, {String submit = '저장', String? note}) {
+/// 간단한 입력 대화상자. 값은 문자열(숫자 칸은 num, 체크는 bool)로 돌려준다. 취소면 null. [submit] 이 없으면 "저장"(현재 언어).
+Future<Map<String, dynamic>?> formDialog(BuildContext context, String title, List<FSpec> fields, {String? submit, String? note}) {
   return showDialog<Map<String, dynamic>>(context: context, builder: (_) => _FormDialog(title: title, fields: fields, submit: submit, note: note));
 }
 
 class _FormDialog extends StatefulWidget {
-  const _FormDialog({required this.title, required this.fields, required this.submit, this.note});
-  final String title, submit;
-  final String? note;
+  const _FormDialog({required this.title, required this.fields, this.submit, this.note});
+  final String title;
+  final String? submit, note;
   final List<FSpec> fields;
   @override
   State<_FormDialog> createState() => _FormDialogState();
@@ -340,7 +346,7 @@ class _FormDialogState extends State<_FormDialog> {
       } else {
         final t = _ctrl[f.key]!.text.trim();
         if (f.required && t.isEmpty) {
-          setState(() => _err = '${f.label} 을(를) 입력하세요');
+          setState(() => _err = context.l10n.formRequired(f.label));
           return;
         }
         if (f.kind == FKind.number) {
@@ -349,7 +355,7 @@ class _FormDialogState extends State<_FormDialog> {
           } else {
             final n = num.tryParse(t.replaceAll(',', ''));
             if (n == null) {
-              setState(() => _err = '${f.label} 은(는) 숫자');
+              setState(() => _err = context.l10n.formNumber(f.label));
               return;
             }
             out[f.key] = n;
@@ -377,18 +383,19 @@ class _FormDialogState extends State<_FormDialog> {
           ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('취소')),
-          FilledButton(key: const ValueKey('form-submit'), onPressed: _submit, child: Text(widget.submit)),
+          TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(context.l10n.commonCancel)),
+          FilledButton(key: const ValueKey('form-submit'), onPressed: _submit, child: Text(widget.submit ?? context.l10n.commonSave)),
         ],
       );
 }
 
-Future<bool> confirm(BuildContext context, String message, {String ok = '확인'}) async =>
+/// 확인 대화상자. [ok] 가 없으면 "확인"(현재 언어).
+Future<bool> confirm(BuildContext context, String message, {String? ok}) async =>
     (await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(content: Text(message), actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('취소')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok)),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(c.l10n.commonCancel)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(ok ?? c.l10n.commonOk)),
       ]),
     )) ??
     false;
@@ -399,7 +406,7 @@ Future<void> showJson(BuildContext context, String title, Object? data) => showD
       builder: (c) => AlertDialog(
         title: Text(title),
         content: SizedBox(width: 640, child: SingleChildScrollView(child: SelectableText(prettyJson(data), style: const TextStyle(fontFamily: 'monospace', fontSize: 12)))),
-        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기'))],
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(c.l10n.commonClose))],
       ),
     );
 

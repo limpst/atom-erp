@@ -6,8 +6,10 @@ import '../api/labels.dart';
 import '../auth/auth_state.dart';
 import '../auth/dev_users.dart';
 import '../features/inbox/inbox_page.dart';
+import '../l10n/l10n.dart';
 import '../widgets/a11y.dart';
 import '../widgets/common.dart';
+import 'locale_state.dart';
 import 'nav.dart';
 import 'theme.dart';
 
@@ -44,7 +46,7 @@ class AppShell extends StatelessWidget {
         );
       }
       return Scaffold(
-        appBar: AppBar(title: const Text('에이톰 ERP'), actions: const [InboxBadge(), ThemeToggle()]),
+        appBar: AppBar(title: Text(context.l10n.appTitle), actions: const [InboxBadge(), LocaleMenu(), ThemeToggle()]),
         drawer: Drawer(child: SafeArea(child: menu)),
         body: Column(children: [
           const Padding(padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4), child: UserPicker()),
@@ -67,41 +69,44 @@ class SideNav extends StatelessWidget {
       groups.expand((g) => g.items).any((i) => i.path != null && i.path != p && i.path!.startsWith(p) && current.startsWith(i.path!));
 
   @override
-  Widget build(BuildContext context) => ListView(
-        key: const ValueKey('side-nav'),
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-            child: Text('에이톰 ERP', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
-          ),
-          for (final g in groups)
-            if (g.items.isNotEmpty) ...[
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-                // 메뉴 묶음 제목: outline(그래픽용 3:1) 대신 onSurfaceVariant — 글자 대비 4.5:1(1.4.3) · 화면 낭독기 머리글(1.3.1)
-                child: Semantics(
-                  header: true,
-                  child: Text(g.label, style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
-                ),
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return ListView(
+      key: const ValueKey('side-nav'),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Text(t.appTitle, style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
+        ),
+        for (final g in groups)
+          if (g.items.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+              // 메뉴 묶음 제목: outline(그래픽용 3:1) 대신 onSurfaceVariant — 글자 대비 4.5:1(1.4.3) · 화면 낭독기 머리글(1.3.1)
+              child: Semantics(
+                header: true,
+                child: Text(navGroupLabel(t, g), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant)),
               ),
-              for (final i in g.items)
-                ListTile(
-                  dense: true,
-                  enabled: i.path != null,
-                  selected: i.path != null && _active(i.path!),
-                  title: Text(i.label),
-                  trailing: Text(i.module, style: Theme.of(context).textTheme.labelSmall),
-                  onTap: i.path == null
-                      ? null
-                      : () {
-                          if (inDrawer) Navigator.of(context).pop();
-                          Navigator.of(context).pushNamedAndRemoveUntil(i.path!, (r) => false);
-                        },
-                ),
-            ],
-        ],
-      );
+            ),
+            for (final i in g.items)
+              ListTile(
+                dense: true,
+                enabled: i.path != null,
+                selected: i.path != null && _active(i.path!),
+                title: Text(navItemLabel(t, i)),
+                trailing: Text(i.module, style: Theme.of(context).textTheme.labelSmall),
+                onTap: i.path == null
+                    ? null
+                    : () {
+                        if (inDrawer) Navigator.of(context).pop();
+                        Navigator.of(context).pushNamedAndRemoveUntil(i.path!, (r) => false);
+                      },
+              ),
+          ],
+      ],
+    );
+  }
 }
 
 class TopBar extends StatelessWidget {
@@ -109,7 +114,7 @@ class TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Padding(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: Row(children: [Spacer(), InboxBadge(), SizedBox(width: 8), UserPicker(), SizedBox(width: 8), ThemeToggle()]),
+        child: Row(children: [Spacer(), InboxBadge(), SizedBox(width: 8), UserPicker(), SizedBox(width: 8), LocaleMenu(), ThemeToggle()]),
       );
 }
 
@@ -119,19 +124,20 @@ class UserPicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthState>();
+    final t = context.l10n;
     final s = auth.session;
     if (auth.mode == AuthMode.oidc) {
       return Row(mainAxisSize: MainAxisSize.min, children: [
         Text(s?.name ?? ''),
         const SizedBox(width: 6),
         Text(s?.roles.map((r) => lbl(authRoleLabels, r)).join(' · ') ?? '', style: Theme.of(context).textTheme.bodySmall),
-        TextButton(onPressed: auth.logout, child: const Text('로그아웃')),
+        TextButton(onPressed: auth.logout, child: Text(t.logoutButton)),
       ]);
     }
     return Row(mainAxisSize: MainAxisSize.min, children: [
-      const Tooltip(
-        message: '개발 모드: X-Actor-Id · X-Roles(· X-Client-Org-Id) 헤더로 인증(local-noauth)',
-        child: StatusBadge('DEV 헤더 인증', tone: Tone.warn),
+      Tooltip(
+        message: t.devAuthTooltip,
+        child: StatusBadge(t.devAuthBadge, tone: Tone.warn),
       ),
       const SizedBox(width: 8),
       Flexible(
@@ -142,7 +148,7 @@ class UserPicker extends StatelessWidget {
           value: devUsers.any((u) => u.id == s?.actorId) ? s?.actorId : null,
           isDense: false, // 터치 대상 48dp(2.5.8) — isDense 는 24dp
           isExpanded: true,
-          hint: const Text('사용자 선택'),
+          hint: Text(t.userPickerHint),
           items: [for (final u in devUsers) DropdownMenuItem(value: u.id, child: Text('${u.name} (${u.roles.join(',')})', overflow: TextOverflow.ellipsis))],
           onChanged: (id) => switchUser(context, devUsers.firstWhere((u) => u.id == id)),
           ),
@@ -156,12 +162,13 @@ class UserPicker extends StatelessWidget {
     final auth = context.read<AuthState>();
     final nav = Navigator.of(context);
     final messenger = ScaffoldMessenger.maybeOf(context);
+    final t = context.l10n;
     String? clientOrgId;
     if (u.clientName != null) {
       try {
         clientOrgId = await api.core.resolveClientOrgId(u.clientName!, adminActorId: devUserId(9));
       } catch (_) {}
-      if (clientOrgId == null) messenger?.showSnackBar(SnackBar(content: Text('고객사 "${u.clientName}" 를 찾지 못했습니다(dev 시드 확인)')));
+      if (clientOrgId == null) messenger?.showSnackBar(SnackBar(content: Text(t.clientOrgNotFound(u.clientName!))));
     }
     api.client.etags.clear();
     await auth.switchDevUser(Session.fromDev(u, clientOrgId: clientOrgId));
@@ -176,7 +183,7 @@ class ThemeToggle extends StatelessWidget {
     final t = context.watch<ThemeController>();
     return IconButton(
       key: const ValueKey('theme-toggle'),
-      tooltip: '테마 전환',
+      tooltip: context.l10n.themeToggle,
       icon: Icon(t.mode == ThemeMode.dark ? Icons.light_mode : Icons.dark_mode),
       onPressed: t.toggle,
     );

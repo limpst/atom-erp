@@ -48,7 +48,8 @@ void main() {
   testWidgets('좁은 화면(<900): drawer 로 메뉴', (t) async {
     await pumpApp(t, size: const Size(600, 1000));
     expect(find.byKey(const ValueKey('side-nav')), findsNothing);
-    await t.tap(find.byTooltip('Open navigation menu'));
+    // 메뉴 버튼 tooltip 은 화면 언어를 따른다(ko "탐색 메뉴 열기") — 언어와 무관하게 DrawerButton 으로 찾는다(묶음 N)
+    await t.tap(find.byType(DrawerButton));
     await t.pumpAndSettle();
     expect(find.byKey(const ValueKey('side-nav')), findsOneWidget);
   });

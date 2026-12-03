@@ -5,11 +5,14 @@ import 'storage.dart';
 
 const _seed = Color(0xFF1F5FAD);
 
-ThemeData buildTheme(Brightness b) {
+/// [languageCode] 가 vi 이면 Noto Sans 를 먼저 쓴다(Noto Sans KR 에 베트남어 글자가 없다). 나머지는 Noto Sans KR + Noto Sans 보충.
+ThemeData buildTheme(Brightness b, {String? languageCode}) {
   final scheme = ColorScheme.fromSeed(seedColor: _seed, brightness: b);
+  final latinFirst = languageCode == 'vi';
   return ThemeData(
     colorScheme: scheme,
-    fontFamily: kAppFontFamily, // 앱 내장 Noto Sans KR(web 이 글꼴을 인터넷에서 받지 않게, 2026-12-03)
+    fontFamily: latinFirst ? kLatinFontFamily : kAppFontFamily, // 앱 내장 Noto Sans KR(web 이 글꼴을 인터넷에서 받지 않게, 2026-12-03)
+    fontFamilyFallback: [latinFirst ? kAppFontFamily : kLatinFontFamily], // 없는 글자는 다른 내장 글꼴에서(인터넷에서 받지 않음)
     useMaterial3: true,
     // 접근성(WCAG 2.2 · docs/ACCESSIBILITY_WCAG.md): compact 는 버튼 터치 대상을 40dp 로 줄인다.
     // 터치 기기(Android · iOS · 그 브라우저)는 standard(48dp), 마우스 데스크톱만 compact(≥ 24px, 2.5.8 충족).

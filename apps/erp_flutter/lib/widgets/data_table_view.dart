@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/l10n.dart';
 import 'common.dart';
 
 /// 표의 열 정의. [value] 는 정렬 · 검색에 쓰는 값, [cell] 은 화면 표시(없으면 [text] · value 문자열).
@@ -43,7 +44,7 @@ class DataTableView<T> extends StatefulWidget {
     this.onTap,
     this.actions,
     this.searchable = true,
-    this.empty = '데이터가 없습니다',
+    this.empty,
     this.selected,
     this.onSelect,
     this.rowKey,
@@ -55,7 +56,9 @@ class DataTableView<T> extends StatefulWidget {
   final void Function(T row)? onTap;
   final List<Widget> Function(T row)? actions;
   final bool searchable;
-  final String empty;
+
+  /// 행이 없을 때 문구. 없으면 "데이터가 없습니다"(현재 언어).
+  final String? empty;
   final Set<String>? selected;
   final void Function(T row, bool on)? onSelect;
   final String Function(T row)? rowKey;
@@ -101,13 +104,14 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
   /// 머리 칸: 마우스 · 터치 · 키보드(Tab → Enter/Space) 로 정렬. 화면 낭독기는 "열 이름, 정렬 상태, 버튼" 으로 읽는다(1.3.1 · 4.1.2).
   Widget _header(int i) {
     final label = widget.columns[i].label;
+    final t = context.l10n;
     final on = _sortCol == i && _dir != SortDir.none;
-    final state = !on ? '정렬 안 됨' : (_dir == SortDir.asc ? '오름차순 정렬됨' : '내림차순 정렬됨');
+    final state = !on ? t.tableSortNone : (_dir == SortDir.asc ? t.tableSortAsc : t.tableSortDesc);
     return Semantics(
       button: true,
-      label: '$label 열',
+      label: t.tableColumnSemantics(label),
       value: state,
-      hint: '누르면 오름차순 → 내림차순 → 원래 순서',
+      hint: t.tableSortHint,
       excludeSemantics: true,
       child: InkWell(
         key: ValueKey('th-$label'),
@@ -126,6 +130,7 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
   @override
   Widget build(BuildContext context) {
     final rows = _visible;
+    final t = context.l10n;
     final hasActions = widget.actions != null;
     final sel = widget.selected;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -136,17 +141,17 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
             Expanded(
               child: TextField(
                 key: const ValueKey('table-search'),
-                decoration: const InputDecoration(isDense: true, prefixIcon: Icon(Icons.search), hintText: '검색(모든 칸)'),
+                decoration: InputDecoration(isDense: true, prefixIcon: const Icon(Icons.search), hintText: t.tableSearchHint),
                 onChanged: (v) => setState(() => _q = v.trim()),
               ),
             ),
             const SizedBox(width: 12),
             // 검색 결과 수는 상태 메시지(4.1.3) — 화면 낭독기가 바뀔 때 읽는다
-            Semantics(liveRegion: true, child: Text('${rows.length} / ${widget.rows.length}건', style: Theme.of(context).textTheme.bodySmall)),
+            Semantics(liveRegion: true, child: Text(t.tableCount(rows.length, widget.rows.length), style: Theme.of(context).textTheme.bodySmall)),
           ]),
         ),
       if (rows.isEmpty)
-        Padding(padding: const EdgeInsets.all(16), child: Center(child: Text(widget.empty)))
+        Padding(padding: const EdgeInsets.all(16), child: Center(child: Text(widget.empty ?? t.tableEmpty)))
       else
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
@@ -159,14 +164,14 @@ class _DataTableViewState<T> extends State<DataTableView<T>> {
             dataRowMaxHeight: widget.dense ? 56 : 72,
             columnSpacing: 20,
             columns: [
-              if (sel != null) const DataColumn(label: Text('선택')),
+              if (sel != null) DataColumn(label: Text(t.tableSelectColumn)),
               for (var i = 0; i < widget.columns.length; i++)
                 DataColumn(
                   numeric: widget.columns[i].numeric,
                   label: _header(i),
                 ),
               // 동작 열: 보이는 글자는 비우고(표 폭 유지) 화면 낭독기 이름만 "동작"(1.3.1)
-              if (hasActions) const DataColumn(label: Text('', semanticsLabel: '동작')),
+              if (hasActions) DataColumn(label: Text('', semanticsLabel: t.tableActionsColumn)),
             ],
             rows: [
               for (final r in rows)

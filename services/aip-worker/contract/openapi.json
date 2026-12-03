@@ -504,6 +504,230 @@
         "title": "FindingResponse",
         "type": "object"
       },
+      "Frame": {
+        "additionalProperties": false,
+        "properties": {
+          "gps": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Gps"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "height": {
+            "minimum": 1.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "imageB64": {
+            "minLength": 4,
+            "title": "Imageb64",
+            "type": "string"
+          },
+          "index": {
+            "minimum": 0.0,
+            "title": "Index",
+            "type": "integer"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "tMs": {
+            "minimum": 0.0,
+            "title": "Tms",
+            "type": "integer"
+          },
+          "telemetryTime": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "SRT 자막의 기체 시계(시간대 없음) — 참고용",
+            "title": "Telemetrytime"
+          },
+          "width": {
+            "minimum": 1.0,
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "index",
+          "tMs",
+          "width",
+          "height",
+          "sha256",
+          "imageB64"
+        ],
+        "title": "Frame",
+        "type": "object"
+      },
+      "FrameExtractRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "everyMs": {
+            "description": "프레임 간격(ms). 첫 프레임 t=0. SCENE 모드에서는 최소 간격",
+            "maximum": 600000.0,
+            "minimum": 200.0,
+            "title": "Everyms",
+            "type": "integer"
+          },
+          "format": {
+            "const": "jpeg",
+            "title": "Format",
+            "type": "string"
+          },
+          "jobId": {
+            "format": "uuid",
+            "title": "Jobid",
+            "type": "string"
+          },
+          "maxFrames": {
+            "maximum": 300.0,
+            "minimum": 1.0,
+            "title": "Maxframes",
+            "type": "integer"
+          },
+          "maxWidth": {
+            "description": "가로가 더 크면 비율 유지 축소",
+            "maximum": 4096.0,
+            "minimum": 160.0,
+            "title": "Maxwidth",
+            "type": "integer"
+          },
+          "mode": {
+            "default": "INTERVAL",
+            "description": "INTERVAL = everyMs 간격, SCENE = 장면 변화(+ 최소 간격 everyMs)",
+            "enum": [
+              "INTERVAL",
+              "SCENE"
+            ],
+            "title": "Mode",
+            "type": "string"
+          },
+          "sceneThreshold": {
+            "default": 0.3,
+            "description": "SCENE 모드 장면 변화 점수 임계값",
+            "maximum": 0.9,
+            "minimum": 0.05,
+            "title": "Scenethreshold",
+            "type": "number"
+          },
+          "video": {
+            "$ref": "#/components/schemas/VideoRef"
+          }
+        },
+        "required": [
+          "jobId",
+          "video",
+          "everyMs",
+          "maxFrames",
+          "maxWidth",
+          "format"
+        ],
+        "title": "FrameExtractRequest",
+        "type": "object"
+      },
+      "FrameExtractResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "frames": {
+            "items": {
+              "$ref": "#/components/schemas/Frame"
+            },
+            "maxItems": 300,
+            "title": "Frames",
+            "type": "array"
+          },
+          "jobId": {
+            "format": "uuid",
+            "title": "Jobid",
+            "type": "string"
+          },
+          "provenance": {
+            "$ref": "#/components/schemas/FrameProvenance"
+          },
+          "video": {
+            "$ref": "#/components/schemas/VideoMeta"
+          }
+        },
+        "required": [
+          "jobId",
+          "video",
+          "frames",
+          "provenance"
+        ],
+        "title": "FrameExtractResponse",
+        "type": "object"
+      },
+      "FrameProvenance": {
+        "additionalProperties": true,
+        "properties": {
+          "tool": {
+            "title": "Tool",
+            "type": "string"
+          },
+          "worker": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Worker"
+          }
+        },
+        "required": [
+          "tool"
+        ],
+        "title": "FrameProvenance",
+        "type": "object"
+      },
+      "Gps": {
+        "additionalProperties": false,
+        "properties": {
+          "altM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Altm"
+          },
+          "lat": {
+            "maximum": 90.0,
+            "minimum": -90.0,
+            "title": "Lat",
+            "type": "number"
+          },
+          "lng": {
+            "maximum": 180.0,
+            "minimum": -180.0,
+            "title": "Lng",
+            "type": "number"
+          }
+        },
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "title": "Gps",
+        "type": "object"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -1333,6 +1557,128 @@
         ],
         "title": "ValidationError",
         "type": "object"
+      },
+      "VideoMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "codec": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Codec"
+          },
+          "durationMs": {
+            "minimum": 0.0,
+            "title": "Durationms",
+            "type": "integer"
+          },
+          "fps": {
+            "anyOf": [
+              {
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fps"
+          },
+          "height": {
+            "minimum": 1.0,
+            "title": "Height",
+            "type": "integer"
+          },
+          "recordedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "컨테이너 creation_time(UTC) — 기체 설정에 따라 틀릴 수 있다",
+            "title": "Recordedat"
+          },
+          "telemetry": {
+            "anyOf": [
+              {
+                "enum": [
+                  "SRT",
+                  "MP4_META",
+                  "NONE"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Telemetry"
+          },
+          "width": {
+            "minimum": 1.0,
+            "title": "Width",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "durationMs",
+          "width",
+          "height"
+        ],
+        "title": "VideoMeta",
+        "type": "object"
+      },
+      "VideoRef": {
+        "additionalProperties": false,
+        "properties": {
+          "bucket": {
+            "maxLength": 63,
+            "minLength": 1,
+            "title": "Bucket",
+            "type": "string"
+          },
+          "mimeType": {
+            "enum": [
+              "video/mp4",
+              "video/quicktime"
+            ],
+            "title": "Mimetype",
+            "type": "string"
+          },
+          "objectKey": {
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Objectkey",
+            "type": "string"
+          },
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "title": "Sha256",
+            "type": "string"
+          },
+          "sizeBytes": {
+            "minimum": 1.0,
+            "title": "Sizebytes",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bucket",
+          "objectKey",
+          "sha256",
+          "sizeBytes",
+          "mimeType"
+        ],
+        "title": "VideoRef",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -1745,6 +2091,73 @@
         "summary": "Report Review",
         "tags": [
           "llm"
+        ]
+      }
+    },
+    "/internal/v1/video/frames": {
+      "post": {
+        "description": "드론 영상 → 프레임(JPEG). 영상은 저장소(bucket · objectKey)에서 읽고 sha256 을 확인한다(계약:\nmodules/aip/contract/frame-extract.openapi.json). 동시 처리 ATOM_AIP_FFMPEG_CONCURRENCY(기본 1).",
+        "operationId": "video_frames_internal_v1_video_frames_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FrameExtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FrameExtractResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "서명 누락 · 불일치 · 시각 창 밖 · 재전송"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "AtomHmac": []
+          }
+        ],
+        "summary": "Video Frames",
+        "tags": [
+          "video"
         ]
       }
     }

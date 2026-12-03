@@ -1,0 +1,54 @@
+#!/bin/sh
+# 가짜 curl (ProdDbBackupScriptTest) — S3 대역. 실제 네트워크를 부르지 않는다.
+#  -T 파일 → $FAKE_DIR/s3/<키> 에 저장(+ x-amz-object-lock-mode 헤더 값은 <키>.mode). put.code 가 있으면 그 코드만 돌려준다.
+#  -I → <키>.mode 를 x-amz-object-lock-mode 응답 헤더로(-D 파일). head.nomode 가 있으면 헤더 없음.
+#  GET → resp/<키>.code · .body(미리 정한 응답) → 없으면 s3/<키> → 없으면 404.
+#  받은 인자는 curl.argv, -H 헤더는 curl.headers, -K - 의 stdin(자격 증명 설정)은 curl.stdin 에 적는다.
+printf '%s\n' "$*" >> "$FAKE_DIR/curl.argv"
+out=""; url=""; stdin=0; upload=""; dumph=""; head=0; mode=""; prev=""
+for a in "$@"; do
+  case "$prev" in
+    -o) out="$a" ;;
+    -T) upload="$a" ;;
+    -D) dumph="$a" ;;
+    -H) printf '%s\n' "$a" >> "$FAKE_DIR/curl.headers"
+        case "$a" in x-amz-object-lock-mode:*) mode=$(echo "${a#*:}" | tr -d ' ') ;; esac ;;
+    -K) [ "$a" = "-" ] && stdin=1 ;;
+  esac
+  [ "$a" = "-I" ] && head=1
+  case "$a" in http://*|https://*) url="$a" ;; esac
+  prev="$a"
+done
+[ "$stdin" = 1 ] && cat >> "$FAKE_DIR/curl.stdin"
+key=$(echo "$url" | sed 's#^[a-z]*://[^/]*/##; s#[^A-Za-z0-9.-]#_#g')
+mkdir -p "$FAKE_DIR/s3"
+code=404
+if [ -n "$upload" ]; then
+  if [ -f "$FAKE_DIR/put.code" ]; then
+    code=$(cat "$FAKE_DIR/put.code")
+  else
+    cp "$upload" "$FAKE_DIR/s3/$key"
+    printf '%s' "$mode" > "$FAKE_DIR/s3/$key.mode"
+    code=200
+  fi
+  [ -n "$out" ] && : > "$out"
+elif [ "$head" = 1 ]; then
+  if [ -f "$FAKE_DIR/s3/$key" ]; then
+    code=200
+    if [ -n "$dumph" ]; then
+      printf 'HTTP/1.1 200 OK\r\n' > "$dumph"
+      [ -f "$FAKE_DIR/head.nomode" ] || printf 'x-amz-object-lock-mode: %s\r\n' "$(cat "$FAKE_DIR/s3/$key.mode")" >> "$dumph"
+    fi
+  fi
+elif [ -f "$FAKE_DIR/resp/$key.code" ]; then
+  code=$(cat "$FAKE_DIR/resp/$key.code")
+  if [ -n "$out" ]; then
+    if [ -f "$FAKE_DIR/resp/$key.body" ]; then cp "$FAKE_DIR/resp/$key.body" "$out"; else : > "$out"; fi
+  fi
+elif [ -f "$FAKE_DIR/s3/$key" ]; then
+  code=200
+  [ -n "$out" ] && cp "$FAKE_DIR/s3/$key" "$out"
+else
+  [ -n "$out" ] && : > "$out"
+fi
+printf '%s' "$code"

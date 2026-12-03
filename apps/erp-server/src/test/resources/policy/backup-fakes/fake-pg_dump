@@ -1,0 +1,10 @@
+#!/bin/sh
+# 가짜 pg_dump (ProdDbBackupScriptTest) — -f 파일에 합성 덤프("PGDMP" 머리)를 쓴다. 인자는 pg_dump.argv 에 적는다.
+printf '%s\n' "$*" >> "$FAKE_DIR/pg_dump.argv"
+if [ "${1:-}" = "--version" ]; then echo "pg_dump (PostgreSQL) 16.4"; exit 0; fi
+[ -n "${PGPASSWORD:-}" ] && echo "pgpassword-set" >> "$FAKE_DIR/pg_dump.env"
+[ -f "$FAKE_DIR/pg_dump.fail" ] && { echo "pg_dump: error: connection to server failed" >&2; exit 1; }
+out=""; prev=""
+for a in "$@"; do [ "$prev" = "-f" ] && out="$a"; prev="$a"; done
+printf 'PGDMP synthetic custom-format dump (test only)\n' > "$out"
+echo "$out" >> "$FAKE_DIR/pg_dump.out"

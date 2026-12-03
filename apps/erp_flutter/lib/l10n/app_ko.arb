@@ -537,5 +537,1454 @@
   "navDemLogs": "감리일지 작성 · 정정",
   "@navDemLogs": {
     "description": "/dem/logs"
+  },
+  "ptlTitle": "고객 포털",
+  "@ptlTitle": {
+    "description": "고객 포털(lib/features/ptl) — 고객 포털 좁은 화면 앱 바 제목"
+  },
+  "ptlTitleWithName": "고객 포털 · {name}",
+  "@ptlTitleWithName": {
+    "description": "고객 포털(lib/features/ptl) — 고객 포털 넓은 화면 상단 — 로그인한 고객 이름",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "ptlNavBuildings": "내 시설물",
+  "@ptlNavBuildings": {
+    "description": "고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 고객사 건물 목록(/portal)"
+  },
+  "ptlNavReports": "납품 보고서",
+  "@ptlNavReports": {
+    "description": "고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 납품된 보고서(/portal/reports)"
+  },
+  "ptlNavRequests": "서비스 요청",
+  "@ptlNavRequests": {
+    "description": "고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 견적 · 긴급 점검 요청(/portal/requests)"
+  },
+  "ptlNavNotifications": "알림",
+  "@ptlNavNotifications": {
+    "description": "고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 알림(/portal/notifications)"
+  },
+  "ptlSectionBuildings": "시설물",
+  "@ptlSectionBuildings": {
+    "description": "고객 포털(lib/features/ptl) — 내 시설물 화면 — 건물 표 머리"
+  },
+  "ptlColBuilding": "건물",
+  "@ptlColBuilding": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 건물 이름 · 동"
+  },
+  "ptlColAddress": "주소",
+  "@ptlColAddress": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 도로명 주소"
+  },
+  "ptlColSafetyGrade": "안전등급",
+  "@ptlColSafetyGrade": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 시설물 안전등급(A~E)"
+  },
+  "ptlColNextInspection": "다음 점검",
+  "@ptlColNextInspection": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 다음 법정 점검(D-day · 종류 · 날짜)"
+  },
+  "ptlColStatus": "상태",
+  "@ptlColStatus": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 상태"
+  },
+  "ptlSectionSchedule": "점검 일정",
+  "@ptlSectionSchedule": {
+    "description": "고객 포털(lib/features/ptl) — 내 시설물 화면 — 점검 일정 표 머리"
+  },
+  "ptlColInspectionType": "점검 종류",
+  "@ptlColInspectionType": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 법정 점검 종류"
+  },
+  "ptlColDueDate": "도래일",
+  "@ptlColDueDate": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 점검 기한 날짜"
+  },
+  "ptlReportsWatermark": "내려받을 때마다 PDF 에 고객사 번호 · 시각 · 다운로드 번호가 찍힙니다(워터마크).",
+  "@ptlReportsWatermark": {
+    "description": "고객 포털(lib/features/ptl) — 납품 보고서 화면 안내 띠"
+  },
+  "ptlSectionReports": "보고서",
+  "@ptlSectionReports": {
+    "description": "고객 포털(lib/features/ptl) — 납품 보고서 화면 — 표 머리"
+  },
+  "ptlColTitle": "제목",
+  "@ptlColTitle": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 제목"
+  },
+  "ptlColType": "종류",
+  "@ptlColType": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 보고서 종류 · 요청 종류"
+  },
+  "ptlColInspectionDate": "점검일",
+  "@ptlColInspectionDate": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 점검한 날짜"
+  },
+  "ptlColDelivered": "납품",
+  "@ptlColDelivered": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 납품 시각"
+  },
+  "ptlDownloadPdf": "PDF 받기",
+  "@ptlDownloadPdf": {
+    "description": "고객 포털(lib/features/ptl) — 보고서 행 버튼 — 워터마크 PDF 내려받기"
+  },
+  "ptlNewRequest": "새 요청",
+  "@ptlNewRequest": {
+    "description": "고객 포털(lib/features/ptl) — 서비스 요청 화면 버튼 · 입력 대화상자 제목"
+  },
+  "ptlFieldKind": "종류",
+  "@ptlFieldKind": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 요청 종류(견적 · 긴급 점검 …)"
+  },
+  "ptlFieldFacility": "시설물",
+  "@ptlFieldFacility": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 대상 시설물(선택)"
+  },
+  "ptlFacilityNone": "(선택 안 함)",
+  "@ptlFacilityNone": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 시설물 목록 — 고르지 않음"
+  },
+  "ptlFieldReason": "사유(긴급 점검)",
+  "@ptlFieldReason": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 긴급 점검 사유"
+  },
+  "ptlFieldDescription": "내용",
+  "@ptlFieldDescription": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 입력 칸 · 표 칸 — 요청 · 알림 내용"
+  },
+  "ptlFieldContact": "담당자",
+  "@ptlFieldContact": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 고객 쪽 담당자 이름"
+  },
+  "ptlSubmitRequest": "요청",
+  "@ptlSubmitRequest": {
+    "description": "고객 포털(lib/features/ptl) — 새 요청 대화상자 제출 버튼"
+  },
+  "ptlRequestAccepted": "{kind} 접수 — {status}",
+  "@ptlRequestAccepted": {
+    "description": "고객 포털(lib/features/ptl) — 요청 제출 성공 알림. kind = 요청 종류 이름, status = 서버 상태 코드",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "ptlSectionRequestHistory": "요청 내역",
+  "@ptlSectionRequestHistory": {
+    "description": "고객 포털(lib/features/ptl) — 서비스 요청 화면 — 표 머리"
+  },
+  "ptlColReceived": "접수",
+  "@ptlColReceived": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 요청 접수 시각"
+  },
+  "ptlColTime": "시각",
+  "@ptlColTime": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 알림 시각"
+  },
+  "ptlColCategory": "분류",
+  "@ptlColCategory": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 알림 분류"
+  },
+  "ptlColRead": "읽음",
+  "@ptlColRead": {
+    "description": "고객 포털(lib/features/ptl) — 표 칸 — 읽은 시각"
+  },
+  "ptlUnread": "안 읽음",
+  "@ptlUnread": {
+    "description": "고객 포털(lib/features/ptl) — 읽음 칸 — 아직 안 읽은 알림"
+  },
+  "ptlMarkRead": "읽음",
+  "@ptlMarkRead": {
+    "description": "고객 포털(lib/features/ptl) — 알림 행 버튼 — 읽음 처리"
+  },
+  "ptlMarkedRead": "읽음",
+  "@ptlMarkedRead": {
+    "description": "고객 포털(lib/features/ptl) — 읽음 처리 성공 알림"
+  },
+  "lblAdminSalesGroupSalesLead": "영업팀장(할인 한도 10%)",
+  "@lblAdminSalesGroupSalesLead": {
+    "description": "코드 라벨 adminSalesGroupLabel.SALES_LEAD (lib/api/labels.dart)"
+  },
+  "lblAdminRateStatusDraft": "승인 대기",
+  "@lblAdminRateStatusDraft": {
+    "description": "코드 라벨 adminRateStatusLabel.DRAFT (lib/api/labels.dart)"
+  },
+  "lblAdminRateStatusApproved": "승인",
+  "@lblAdminRateStatusApproved": {
+    "description": "코드 라벨 adminRateStatusLabel.APPROVED (lib/api/labels.dart)"
+  },
+  "lblAdminRateStatusRejected": "반려",
+  "@lblAdminRateStatusRejected": {
+    "description": "코드 라벨 adminRateStatusLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblAdminGradeJunior": "초급",
+  "@lblAdminGradeJunior": {
+    "description": "코드 라벨 adminGradeLabel.JUNIOR (lib/api/labels.dart)"
+  },
+  "lblAdminGradeInter": "중급",
+  "@lblAdminGradeInter": {
+    "description": "코드 라벨 adminGradeLabel.INTER (lib/api/labels.dart)"
+  },
+  "lblAdminGradeSenior": "고급",
+  "@lblAdminGradeSenior": {
+    "description": "코드 라벨 adminGradeLabel.SENIOR (lib/api/labels.dart)"
+  },
+  "lblAdminGradeMaster": "특급",
+  "@lblAdminGradeMaster": {
+    "description": "코드 라벨 adminGradeLabel.MASTER (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusQueued": "대기",
+  "@lblAipJobStatusQueued": {
+    "description": "코드 라벨 aipJobStatus.QUEUED (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusRunning": "실행 중",
+  "@lblAipJobStatusRunning": {
+    "description": "코드 라벨 aipJobStatus.RUNNING (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusSucceeded": "성공",
+  "@lblAipJobStatusSucceeded": {
+    "description": "코드 라벨 aipJobStatus.SUCCEEDED (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusFailed": "실패(재시도 예정)",
+  "@lblAipJobStatusFailed": {
+    "description": "코드 라벨 aipJobStatus.FAILED (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusDead": "중단(DEAD)",
+  "@lblAipJobStatusDead": {
+    "description": "코드 라벨 aipJobStatus.DEAD (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusPreempted": "선점됨",
+  "@lblAipJobStatusPreempted": {
+    "description": "코드 라벨 aipJobStatus.PREEMPTED (lib/api/labels.dart)"
+  },
+  "lblAipJobStatusCancelled": "취소",
+  "@lblAipJobStatusCancelled": {
+    "description": "코드 라벨 aipJobStatus.CANCELLED (lib/api/labels.dart)"
+  },
+  "lblAipServiceCrackDetect": "균열 탐지",
+  "@lblAipServiceCrackDetect": {
+    "description": "코드 라벨 aipServiceLabel.CRACK_DETECT (lib/api/labels.dart)"
+  },
+  "lblAipServiceCrackMeasure": "균열 측정",
+  "@lblAipServiceCrackMeasure": {
+    "description": "코드 라벨 aipServiceLabel.CRACK_MEASURE (lib/api/labels.dart)"
+  },
+  "lblAipServiceReportDraft": "보고서 초안",
+  "@lblAipServiceReportDraft": {
+    "description": "코드 라벨 aipServiceLabel.REPORT_DRAFT (lib/api/labels.dart)"
+  },
+  "lblAipServiceReportReview": "QAR 검토",
+  "@lblAipServiceReportReview": {
+    "description": "코드 라벨 aipServiceLabel.REPORT_REVIEW (lib/api/labels.dart)"
+  },
+  "lblAipServiceKbSearch": "지식 검색",
+  "@lblAipServiceKbSearch": {
+    "description": "코드 라벨 aipServiceLabel.KB_SEARCH (lib/api/labels.dart)"
+  },
+  "lblAipStageTrained": "학습 완료",
+  "@lblAipStageTrained": {
+    "description": "코드 라벨 aipStageLabel.TRAINED (lib/api/labels.dart)"
+  },
+  "lblAipStageEvaluated": "평가 완료",
+  "@lblAipStageEvaluated": {
+    "description": "코드 라벨 aipStageLabel.EVALUATED (lib/api/labels.dart)"
+  },
+  "lblAipStageRejected": "게이트 탈락",
+  "@lblAipStageRejected": {
+    "description": "코드 라벨 aipStageLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblAipStageShadow": "Shadow",
+  "@lblAipStageShadow": {
+    "description": "코드 라벨 aipStageLabel.SHADOW (lib/api/labels.dart)"
+  },
+  "lblAipStageCanary": "Canary",
+  "@lblAipStageCanary": {
+    "description": "코드 라벨 aipStageLabel.CANARY (lib/api/labels.dart)"
+  },
+  "lblAipStageProduction": "Production",
+  "@lblAipStageProduction": {
+    "description": "코드 라벨 aipStageLabel.PRODUCTION (lib/api/labels.dart)"
+  },
+  "lblAipStageRolledBack": "롤백",
+  "@lblAipStageRolledBack": {
+    "description": "코드 라벨 aipStageLabel.ROLLED_BACK (lib/api/labels.dart)"
+  },
+  "lblAipStageArchived": "보관",
+  "@lblAipStageArchived": {
+    "description": "코드 라벨 aipStageLabel.ARCHIVED (lib/api/labels.dart)"
+  },
+  "lblAipSuggStatusSuggested": "결정 대기",
+  "@lblAipSuggStatusSuggested": {
+    "description": "코드 라벨 aipSuggStatus.SUGGESTED (lib/api/labels.dart)"
+  },
+  "lblAipSuggStatusAccepted": "수락",
+  "@lblAipSuggStatusAccepted": {
+    "description": "코드 라벨 aipSuggStatus.ACCEPTED (lib/api/labels.dart)"
+  },
+  "lblAipSuggStatusModified": "수정 수락",
+  "@lblAipSuggStatusModified": {
+    "description": "코드 라벨 aipSuggStatus.MODIFIED (lib/api/labels.dart)"
+  },
+  "lblAipSuggStatusRejected": "거절",
+  "@lblAipSuggStatusRejected": {
+    "description": "코드 라벨 aipSuggStatus.REJECTED (lib/api/labels.dart)"
+  },
+  "lblAipSuggStatusExpired": "만료",
+  "@lblAipSuggStatusExpired": {
+    "description": "코드 라벨 aipSuggStatus.EXPIRED (lib/api/labels.dart)"
+  },
+  "lblAipRejectReasonsFalsePositive": "오탐(균열 아님)",
+  "@lblAipRejectReasonsFalsePositive": {
+    "description": "코드 라벨 aipRejectReasons.FALSE_POSITIVE (lib/api/labels.dart)"
+  },
+  "lblAipRejectReasonsWrongType": "결함 유형 다름",
+  "@lblAipRejectReasonsWrongType": {
+    "description": "코드 라벨 aipRejectReasons.WRONG_TYPE (lib/api/labels.dart)"
+  },
+  "lblAipRejectReasonsWidthOff": "폭 수치 틀림",
+  "@lblAipRejectReasonsWidthOff": {
+    "description": "코드 라벨 aipRejectReasons.WIDTH_OFF (lib/api/labels.dart)"
+  },
+  "lblAipRejectReasonsGeometryOff": "위치 · 형상 틀림",
+  "@lblAipRejectReasonsGeometryOff": {
+    "description": "코드 라벨 aipRejectReasons.GEOMETRY_OFF (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusPlanned": "계획",
+  "@lblCoreProjectStatusPlanned": {
+    "description": "코드 라벨 coreProjectStatusLabel.PLANNED (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusInProgress": "진행",
+  "@lblCoreProjectStatusInProgress": {
+    "description": "코드 라벨 coreProjectStatusLabel.IN_PROGRESS (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusFieldDone": "현장 완료",
+  "@lblCoreProjectStatusFieldDone": {
+    "description": "코드 라벨 coreProjectStatusLabel.FIELD_DONE (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusReporting": "보고서 작성",
+  "@lblCoreProjectStatusReporting": {
+    "description": "코드 라벨 coreProjectStatusLabel.REPORTING (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusInReview": "검토",
+  "@lblCoreProjectStatusInReview": {
+    "description": "코드 라벨 coreProjectStatusLabel.IN_REVIEW (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusDelivered": "납품",
+  "@lblCoreProjectStatusDelivered": {
+    "description": "코드 라벨 coreProjectStatusLabel.DELIVERED (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusClosed": "종료",
+  "@lblCoreProjectStatusClosed": {
+    "description": "코드 라벨 coreProjectStatusLabel.CLOSED (lib/api/labels.dart)"
+  },
+  "lblCoreProjectStatusCancelled": "취소",
+  "@lblCoreProjectStatusCancelled": {
+    "description": "코드 라벨 coreProjectStatusLabel.CANCELLED (lib/api/labels.dart)"
+  },
+  "lblCoreRoleInProjectResp": "책임",
+  "@lblCoreRoleInProjectResp": {
+    "description": "코드 라벨 coreRoleInProjectLabel.RESP (lib/api/labels.dart)"
+  },
+  "lblCoreRoleInProjectPart": "참여",
+  "@lblCoreRoleInProjectPart": {
+    "description": "코드 라벨 coreRoleInProjectLabel.PART (lib/api/labels.dart)"
+  },
+  "lblCoreRoleInProjectQa": "품질",
+  "@lblCoreRoleInProjectQa": {
+    "description": "코드 라벨 coreRoleInProjectLabel.QA (lib/api/labels.dart)"
+  },
+  "lblCoreRoleInProjectSupport": "지원",
+  "@lblCoreRoleInProjectSupport": {
+    "description": "코드 라벨 coreRoleInProjectLabel.SUPPORT (lib/api/labels.dart)"
+  },
+  "lblCorePeriodStatusOpen": "열림",
+  "@lblCorePeriodStatusOpen": {
+    "description": "코드 라벨 corePeriodStatusLabel.OPEN (lib/api/labels.dart)"
+  },
+  "lblCorePeriodStatusClosing": "마감 중",
+  "@lblCorePeriodStatusClosing": {
+    "description": "코드 라벨 corePeriodStatusLabel.CLOSING (lib/api/labels.dart)"
+  },
+  "lblCorePeriodStatusClosed": "마감",
+  "@lblCorePeriodStatusClosed": {
+    "description": "코드 라벨 corePeriodStatusLabel.CLOSED (lib/api/labels.dart)"
+  },
+  "lblCorePeriodStatusReopened": "재오픈",
+  "@lblCorePeriodStatusReopened": {
+    "description": "코드 라벨 corePeriodStatusLabel.REOPENED (lib/api/labels.dart)"
+  },
+  "lblCoreCloseBlockerHrqMonthNotClosed": "HRQ 월 마감 전(타임시트 인·일 확정 필요)",
+  "@lblCoreCloseBlockerHrqMonthNotClosed": {
+    "description": "코드 라벨 coreCloseBlockerLabel.HRQ_MONTH_NOT_CLOSED (lib/api/labels.dart)"
+  },
+  "lblCoreCloseBlockerMandayNotReconciled": "HRQ↔CST 인·일 대사 결과 없음",
+  "@lblCoreCloseBlockerMandayNotReconciled": {
+    "description": "코드 라벨 coreCloseBlockerLabel.MANDAY_NOT_RECONCILED (lib/api/labels.dart)"
+  },
+  "lblCoreCloseBlockerMandayReconciliationMismatch": "HRQ↔CST 인·일 대사 불일치(MISMATCH)",
+  "@lblCoreCloseBlockerMandayReconciliationMismatch": {
+    "description": "코드 라벨 coreCloseBlockerLabel.MANDAY_RECONCILIATION_MISMATCH (lib/api/labels.dart)"
+  },
+  "lblCoreCorrectionRoleOriginal": "정정 전",
+  "@lblCoreCorrectionRoleOriginal": {
+    "description": "코드 라벨 coreCorrectionRoleLabel.ORIGINAL (lib/api/labels.dart)"
+  },
+  "lblCoreCorrectionRoleReversal": "역분개",
+  "@lblCoreCorrectionRoleReversal": {
+    "description": "코드 라벨 coreCorrectionRoleLabel.REVERSAL (lib/api/labels.dart)"
+  },
+  "lblCoreCorrectionRoleReplacement": "정정 후",
+  "@lblCoreCorrectionRoleReplacement": {
+    "description": "코드 라벨 coreCorrectionRoleLabel.REPLACEMENT (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeDemPlan": "해체계획",
+  "@lblDemPackageTypeDemPlan": {
+    "description": "코드 라벨 demPackageTypeLabel.DEM_PLAN (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeDemSafety": "해체 안전",
+  "@lblDemPackageTypeDemSafety": {
+    "description": "코드 라벨 demPackageTypeLabel.DEM_SAFETY (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeDemTemp": "가설",
+  "@lblDemPackageTypeDemTemp": {
+    "description": "코드 라벨 demPackageTypeLabel.DEM_TEMP (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeDemSupervision": "해체 감리",
+  "@lblDemPackageTypeDemSupervision": {
+    "description": "코드 라벨 demPackageTypeLabel.DEM_SUPERVISION (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeStrDesign": "구조 설계",
+  "@lblDemPackageTypeStrDesign": {
+    "description": "코드 라벨 demPackageTypeLabel.STR_DESIGN (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeStrReview": "구조 검토",
+  "@lblDemPackageTypeStrReview": {
+    "description": "코드 라벨 demPackageTypeLabel.STR_REVIEW (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeStrSupervision": "구조 감리",
+  "@lblDemPackageTypeStrSupervision": {
+    "description": "코드 라벨 demPackageTypeLabel.STR_SUPERVISION (lib/api/labels.dart)"
+  },
+  "lblDemPackageTypeVe": "VE",
+  "@lblDemPackageTypeVe": {
+    "description": "코드 라벨 demPackageTypeLabel.VE (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusDraft": "초안",
+  "@lblDemProjectStatusDraft": {
+    "description": "코드 라벨 demProjectStatusLabel.DRAFT (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusPlanning": "계획",
+  "@lblDemProjectStatusPlanning": {
+    "description": "코드 라벨 demProjectStatusLabel.PLANNING (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusReviewing": "검토",
+  "@lblDemProjectStatusReviewing": {
+    "description": "코드 라벨 demProjectStatusLabel.REVIEWING (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusPermitPending": "허가 대기",
+  "@lblDemProjectStatusPermitPending": {
+    "description": "코드 라벨 demProjectStatusLabel.PERMIT_PENDING (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusInProgress": "공사 중",
+  "@lblDemProjectStatusInProgress": {
+    "description": "코드 라벨 demProjectStatusLabel.IN_PROGRESS (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusSuspended": "중지",
+  "@lblDemProjectStatusSuspended": {
+    "description": "코드 라벨 demProjectStatusLabel.SUSPENDED (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusCompleting": "완료 신고",
+  "@lblDemProjectStatusCompleting": {
+    "description": "코드 라벨 demProjectStatusLabel.COMPLETING (lib/api/labels.dart)"
+  },
+  "lblDemProjectStatusClosed": "종료",
+  "@lblDemProjectStatusClosed": {
+    "description": "코드 라벨 demProjectStatusLabel.CLOSED (lib/api/labels.dart)"
+  },
+  "lblDemPhaseTemporary": "가설",
+  "@lblDemPhaseTemporary": {
+    "description": "코드 라벨 demPhaseLabel.TEMPORARY (lib/api/labels.dart)"
+  },
+  "lblDemPhaseAsbestosCheck": "석면 확인",
+  "@lblDemPhaseAsbestosCheck": {
+    "description": "코드 라벨 demPhaseLabel.ASBESTOS_CHECK (lib/api/labels.dart)"
+  },
+  "lblDemPhaseUpperDemolition": "상부 해체",
+  "@lblDemPhaseUpperDemolition": {
+    "description": "코드 라벨 demPhaseLabel.UPPER_DEMOLITION (lib/api/labels.dart)"
+  },
+  "lblDemPhaseLowerDemolition": "하부 해체",
+  "@lblDemPhaseLowerDemolition": {
+    "description": "코드 라벨 demPhaseLabel.LOWER_DEMOLITION (lib/api/labels.dart)"
+  },
+  "lblDemPhaseDebrisOut": "잔재 반출",
+  "@lblDemPhaseDebrisOut": {
+    "description": "코드 라벨 demPhaseLabel.DEBRIS_OUT (lib/api/labels.dart)"
+  },
+  "lblDemRevisionStatusWip": "작성 중",
+  "@lblDemRevisionStatusWip": {
+    "description": "코드 라벨 demRevisionStatusLabel.WIP (lib/api/labels.dart)"
+  },
+  "lblDemRevisionStatusInternalReview": "내부 검토",
+  "@lblDemRevisionStatusInternalReview": {
+    "description": "코드 라벨 demRevisionStatusLabel.INTERNAL_REVIEW (lib/api/labels.dart)"
+  },
+  "lblDemRevisionStatusApproved": "승인",
+  "@lblDemRevisionStatusApproved": {
+    "description": "코드 라벨 demRevisionStatusLabel.APPROVED (lib/api/labels.dart)"
+  },
+  "lblDemRevisionStatusIssued": "발행",
+  "@lblDemRevisionStatusIssued": {
+    "description": "코드 라벨 demRevisionStatusLabel.ISSUED (lib/api/labels.dart)"
+  },
+  "lblDemRevisionStatusSuperseded": "대체됨",
+  "@lblDemRevisionStatusSuperseded": {
+    "description": "코드 라벨 demRevisionStatusLabel.SUPERSEDED (lib/api/labels.dart)"
+  },
+  "lblDemPurposeForReview": "검토용",
+  "@lblDemPurposeForReview": {
+    "description": "코드 라벨 demPurposeLabel.FOR_REVIEW (lib/api/labels.dart)"
+  },
+  "lblDemPurposeForApproval": "승인용",
+  "@lblDemPurposeForApproval": {
+    "description": "코드 라벨 demPurposeLabel.FOR_APPROVAL (lib/api/labels.dart)"
+  },
+  "lblDemPurposeForConstruction": "시공용",
+  "@lblDemPurposeForConstruction": {
+    "description": "코드 라벨 demPurposeLabel.FOR_CONSTRUCTION (lib/api/labels.dart)"
+  },
+  "lblDemCommentStatusOpen": "미결",
+  "@lblDemCommentStatusOpen": {
+    "description": "코드 라벨 demCommentStatusLabel.OPEN (lib/api/labels.dart)"
+  },
+  "lblDemCommentStatusResponded": "회신",
+  "@lblDemCommentStatusResponded": {
+    "description": "코드 라벨 demCommentStatusLabel.RESPONDED (lib/api/labels.dart)"
+  },
+  "lblDemCommentStatusAccepted": "수용",
+  "@lblDemCommentStatusAccepted": {
+    "description": "코드 라벨 demCommentStatusLabel.ACCEPTED (lib/api/labels.dart)"
+  },
+  "lblDemCommentStatusRejected": "재검토 요청",
+  "@lblDemCommentStatusRejected": {
+    "description": "코드 라벨 demCommentStatusLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblDemCommentStatusClosed": "종결",
+  "@lblDemCommentStatusClosed": {
+    "description": "코드 라벨 demCommentStatusLabel.CLOSED (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsRemarks": "특기 사항",
+  "@lblDemAmendableFieldsRemarks": {
+    "description": "코드 라벨 demAmendableFields.remarks (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsProgressPct": "공정률(%)",
+  "@lblDemAmendableFieldsProgressPct": {
+    "description": "코드 라벨 demAmendableFields.progressPct (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsWorkersCount": "작업 인원",
+  "@lblDemAmendableFieldsWorkersCount": {
+    "description": "코드 라벨 demAmendableFields.workersCount (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsPhaseCode": "공정",
+  "@lblDemAmendableFieldsPhaseCode": {
+    "description": "코드 라벨 demAmendableFields.phaseCode (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsWeather": "날씨",
+  "@lblDemAmendableFieldsWeather": {
+    "description": "코드 라벨 demAmendableFields.weather (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsEquipment": "장비",
+  "@lblDemAmendableFieldsEquipment": {
+    "description": "코드 라벨 demAmendableFields.equipment (lib/api/labels.dart)"
+  },
+  "lblDemAmendableFieldsChecklist": "점검표",
+  "@lblDemAmendableFieldsChecklist": {
+    "description": "코드 라벨 demAmendableFields.checklist (lib/api/labels.dart)"
+  },
+  "lblDemAmendmentStatusApplied": "적용됨",
+  "@lblDemAmendmentStatusApplied": {
+    "description": "코드 라벨 demAmendmentStatus.APPLIED (lib/api/labels.dart)"
+  },
+  "lblDemAmendmentStatusPending": "승인 대기",
+  "@lblDemAmendmentStatusPending": {
+    "description": "코드 라벨 demAmendmentStatus.PENDING (lib/api/labels.dart)"
+  },
+  "lblDemAmendmentStatusRejected": "반려",
+  "@lblDemAmendmentStatusRejected": {
+    "description": "코드 라벨 demAmendmentStatus.REJECTED (lib/api/labels.dart)"
+  },
+  "lblDemAmendmentStatusApproved": "승인 · 적용",
+  "@lblDemAmendmentStatusApproved": {
+    "description": "코드 라벨 demAmendmentStatus.APPROVED (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusRegistered": "등록(교정 전)",
+  "@lblEqpEquipmentStatusRegistered": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.REGISTERED (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusAvailable": "사용 가능",
+  "@lblEqpEquipmentStatusAvailable": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.AVAILABLE (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusReserved": "예약됨",
+  "@lblEqpEquipmentStatusReserved": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.RESERVED (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusCheckedOut": "반출 중",
+  "@lblEqpEquipmentStatusCheckedOut": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.CHECKED_OUT (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusCalDue": "교정 필요",
+  "@lblEqpEquipmentStatusCalDue": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.CAL_DUE (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusInCalibration": "교정 중",
+  "@lblEqpEquipmentStatusInCalibration": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.IN_CALIBRATION (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusBroken": "고장",
+  "@lblEqpEquipmentStatusBroken": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.BROKEN (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusInRepair": "수리 중",
+  "@lblEqpEquipmentStatusInRepair": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.IN_REPAIR (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusLost": "분실",
+  "@lblEqpEquipmentStatusLost": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.LOST (lib/api/labels.dart)"
+  },
+  "lblEqpEquipmentStatusDisposed": "폐기",
+  "@lblEqpEquipmentStatusDisposed": {
+    "description": "코드 라벨 eqpEquipmentStatusLabel.DISPOSED (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusValid": "교정 유효",
+  "@lblEqpCalStatusValid": {
+    "description": "코드 라벨 eqpCalStatus.VALID (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusDueSoon": "교정 임박",
+  "@lblEqpCalStatusDueSoon": {
+    "description": "코드 라벨 eqpCalStatus.DUE_SOON (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusExpired": "교정 만료",
+  "@lblEqpCalStatusExpired": {
+    "description": "코드 라벨 eqpCalStatus.EXPIRED (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusFailed": "교정 불합격",
+  "@lblEqpCalStatusFailed": {
+    "description": "코드 라벨 eqpCalStatus.FAILED (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusNone": "교정 이력 없음",
+  "@lblEqpCalStatusNone": {
+    "description": "코드 라벨 eqpCalStatus.NONE (lib/api/labels.dart)"
+  },
+  "lblEqpCalStatusNotRequired": "교정 불필요",
+  "@lblEqpCalStatusNotRequired": {
+    "description": "코드 라벨 eqpCalStatus.NOT_REQUIRED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusRequested": "승인 대기",
+  "@lblEqpReservationStatusRequested": {
+    "description": "코드 라벨 eqpReservationStatusLabel.REQUESTED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusConfirmed": "확정",
+  "@lblEqpReservationStatusConfirmed": {
+    "description": "코드 라벨 eqpReservationStatusLabel.CONFIRMED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusRejected": "반려",
+  "@lblEqpReservationStatusRejected": {
+    "description": "코드 라벨 eqpReservationStatusLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusInUse": "사용 중",
+  "@lblEqpReservationStatusInUse": {
+    "description": "코드 라벨 eqpReservationStatusLabel.IN_USE (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusCancelled": "취소",
+  "@lblEqpReservationStatusCancelled": {
+    "description": "코드 라벨 eqpReservationStatusLabel.CANCELLED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusExpired": "만료",
+  "@lblEqpReservationStatusExpired": {
+    "description": "코드 라벨 eqpReservationStatusLabel.EXPIRED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusReturned": "반납",
+  "@lblEqpReservationStatusReturned": {
+    "description": "코드 라벨 eqpReservationStatusLabel.RETURNED (lib/api/labels.dart)"
+  },
+  "lblEqpReservationStatusOverdue": "반납 지연",
+  "@lblEqpReservationStatusOverdue": {
+    "description": "코드 라벨 eqpReservationStatusLabel.OVERDUE (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusDraft": "초안(수기)",
+  "@lblFacBuildingStatusDraft": {
+    "description": "코드 라벨 facBuildingStatusLabel.DRAFT (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusVerified": "대장 확인",
+  "@lblFacBuildingStatusVerified": {
+    "description": "코드 라벨 facBuildingStatusLabel.VERIFIED (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusClassified": "분류 확정",
+  "@lblFacBuildingStatusClassified": {
+    "description": "코드 라벨 facBuildingStatusLabel.CLASSIFIED (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusActive": "운영",
+  "@lblFacBuildingStatusActive": {
+    "description": "코드 라벨 facBuildingStatusLabel.ACTIVE (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusReclassifyRequired": "재분류 필요",
+  "@lblFacBuildingStatusReclassifyRequired": {
+    "description": "코드 라벨 facBuildingStatusLabel.RECLASSIFY_REQUIRED (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusMerged": "병합됨",
+  "@lblFacBuildingStatusMerged": {
+    "description": "코드 라벨 facBuildingStatusLabel.MERGED (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusDemolished": "해체",
+  "@lblFacBuildingStatusDemolished": {
+    "description": "코드 라벨 facBuildingStatusLabel.DEMOLISHED (lib/api/labels.dart)"
+  },
+  "lblFacBuildingStatusInactive": "비활성",
+  "@lblFacBuildingStatusInactive": {
+    "description": "코드 라벨 facBuildingStatusLabel.INACTIVE (lib/api/labels.dart)"
+  },
+  "lblFacDataSourceRegister": "건축물대장",
+  "@lblFacDataSourceRegister": {
+    "description": "코드 라벨 facDataSourceLabel.REGISTER (lib/api/labels.dart)"
+  },
+  "lblFacDataSourceManual": "수기 입력",
+  "@lblFacDataSourceManual": {
+    "description": "코드 라벨 facDataSourceLabel.MANUAL (lib/api/labels.dart)"
+  },
+  "lblFacDataSourceMigration": "이관",
+  "@lblFacDataSourceMigration": {
+    "description": "코드 라벨 facDataSourceLabel.MIGRATION (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureAddressNotFound": "주소를 찾지 못했습니다",
+  "@lblFacLookupFailureAddressNotFound": {
+    "description": "코드 라벨 facLookupFailureLabel.ADDRESS_NOT_FOUND (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureNotConfigured": "공공 API 미설정",
+  "@lblFacLookupFailureNotConfigured": {
+    "description": "코드 라벨 facLookupFailureLabel.NOT_CONFIGURED (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureApiError": "공공 API 오류",
+  "@lblFacLookupFailureApiError": {
+    "description": "코드 라벨 facLookupFailureLabel.API_ERROR (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureTimeout": "공공 API 시간 초과",
+  "@lblFacLookupFailureTimeout": {
+    "description": "코드 라벨 facLookupFailureLabel.TIMEOUT (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureHttp5xx": "공공 API 장애",
+  "@lblFacLookupFailureHttp5xx": {
+    "description": "코드 라벨 facLookupFailureLabel.HTTP_5XX (lib/api/labels.dart)"
+  },
+  "lblFacLookupFailureQuotaExceeded": "공공 API 호출 한도 초과",
+  "@lblFacLookupFailureQuotaExceeded": {
+    "description": "코드 라벨 facLookupFailureLabel.QUOTA_EXCEEDED (lib/api/labels.dart)"
+  },
+  "lblFacInspectionTypeRegular": "정기안전점검",
+  "@lblFacInspectionTypeRegular": {
+    "description": "코드 라벨 facInspectionTypeLabel.REGULAR (lib/api/labels.dart)"
+  },
+  "lblFacInspectionTypeDetailed": "정밀안전점검",
+  "@lblFacInspectionTypeDetailed": {
+    "description": "코드 라벨 facInspectionTypeLabel.DETAILED (lib/api/labels.dart)"
+  },
+  "lblFacInspectionTypePrecisionDiag": "정밀안전진단",
+  "@lblFacInspectionTypePrecisionDiag": {
+    "description": "코드 라벨 facInspectionTypeLabel.PRECISION_DIAG (lib/api/labels.dart)"
+  },
+  "lblFacInspectionTypeEmergency": "긴급안전점검",
+  "@lblFacInspectionTypeEmergency": {
+    "description": "코드 라벨 facInspectionTypeLabel.EMERGENCY (lib/api/labels.dart)"
+  },
+  "lblFacInspectionTypeBmaCheck": "건축물관리 점검",
+  "@lblFacInspectionTypeBmaCheck": {
+    "description": "코드 라벨 facInspectionTypeLabel.BMA_CHECK (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusScheduled": "예정",
+  "@lblFacDueStatusScheduled": {
+    "description": "코드 라벨 facDueStatusLabel.SCHEDULED (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusApproaching180": "180일 전",
+  "@lblFacDueStatusApproaching180": {
+    "description": "코드 라벨 facDueStatusLabel.APPROACHING_180 (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusApproaching90": "90일 전",
+  "@lblFacDueStatusApproaching90": {
+    "description": "코드 라벨 facDueStatusLabel.APPROACHING_90 (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusApproaching30": "30일 전",
+  "@lblFacDueStatusApproaching30": {
+    "description": "코드 라벨 facDueStatusLabel.APPROACHING_30 (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusOverdue": "기한 경과",
+  "@lblFacDueStatusOverdue": {
+    "description": "코드 라벨 facDueStatusLabel.OVERDUE (lib/api/labels.dart)"
+  },
+  "lblFacDueStatusContracted": "계약됨",
+  "@lblFacDueStatusContracted": {
+    "description": "코드 라벨 facDueStatusLabel.CONTRACTED (lib/api/labels.dart)"
+  },
+  "lblFcdGradeHigh": "고위험",
+  "@lblFcdGradeHigh": {
+    "description": "코드 라벨 fcdGradeLabel.HIGH (lib/api/labels.dart)"
+  },
+  "lblFcdGradeExplain": "소명 필요",
+  "@lblFcdGradeExplain": {
+    "description": "코드 라벨 fcdGradeLabel.EXPLAIN (lib/api/labels.dart)"
+  },
+  "lblFcdGradeWatch": "관찰",
+  "@lblFcdGradeWatch": {
+    "description": "코드 라벨 fcdGradeLabel.WATCH (lib/api/labels.dart)"
+  },
+  "lblFcdGradeNormal": "정상",
+  "@lblFcdGradeNormal": {
+    "description": "코드 라벨 fcdGradeLabel.NORMAL (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusOpen": "열림",
+  "@lblFcdCaseStatusOpen": {
+    "description": "코드 라벨 fcdCaseStatusLabel.OPEN (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusExplanationRequested": "소명 요청",
+  "@lblFcdCaseStatusExplanationRequested": {
+    "description": "코드 라벨 fcdCaseStatusLabel.EXPLANATION_REQUESTED (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusOverdue": "기한 경과",
+  "@lblFcdCaseStatusOverdue": {
+    "description": "코드 라벨 fcdCaseStatusLabel.OVERDUE (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusSubmitted": "소명 제출",
+  "@lblFcdCaseStatusSubmitted": {
+    "description": "코드 라벨 fcdCaseStatusLabel.SUBMITTED (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusSupplementRequested": "보완 요청",
+  "@lblFcdCaseStatusSupplementRequested": {
+    "description": "코드 라벨 fcdCaseStatusLabel.SUPPLEMENT_REQUESTED (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusEscalated": "상향",
+  "@lblFcdCaseStatusEscalated": {
+    "description": "코드 라벨 fcdCaseStatusLabel.ESCALATED (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusResolvedLegit": "판정: 정당",
+  "@lblFcdCaseStatusResolvedLegit": {
+    "description": "코드 라벨 fcdCaseStatusLabel.RESOLVED_LEGIT (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusResolvedMisuse": "판정: 부정",
+  "@lblFcdCaseStatusResolvedMisuse": {
+    "description": "코드 라벨 fcdCaseStatusLabel.RESOLVED_MISUSE (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusRecovery": "환수",
+  "@lblFcdCaseStatusRecovery": {
+    "description": "코드 라벨 fcdCaseStatusLabel.RECOVERY (lib/api/labels.dart)"
+  },
+  "lblFcdCaseStatusClosed": "종결",
+  "@lblFcdCaseStatusClosed": {
+    "description": "코드 라벨 fcdCaseStatusLabel.CLOSED (lib/api/labels.dart)"
+  },
+  "lblFcdLabelLegit": "정당 사용",
+  "@lblFcdLabelLegit": {
+    "description": "코드 라벨 fcdLabelLabel.LEGIT (lib/api/labels.dart)"
+  },
+  "lblFcdLabelFalsePositive": "오탐",
+  "@lblFcdLabelFalsePositive": {
+    "description": "코드 라벨 fcdLabelLabel.FALSE_POSITIVE (lib/api/labels.dart)"
+  },
+  "lblFcdLabelMinorViolation": "경미 위반",
+  "@lblFcdLabelMinorViolation": {
+    "description": "코드 라벨 fcdLabelLabel.MINOR_VIOLATION (lib/api/labels.dart)"
+  },
+  "lblFcdLabelMisuse": "부정 사용",
+  "@lblFcdLabelMisuse": {
+    "description": "코드 라벨 fcdLabelLabel.MISUSE (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusUploaded": "업로드",
+  "@lblFcdBatchStatusUploaded": {
+    "description": "코드 라벨 fcdBatchStatusLabel.UPLOADED (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusParsed": "파싱",
+  "@lblFcdBatchStatusParsed": {
+    "description": "코드 라벨 fcdBatchStatusLabel.PARSED (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusNeedsMapping": "매핑 필요",
+  "@lblFcdBatchStatusNeedsMapping": {
+    "description": "코드 라벨 fcdBatchStatusLabel.NEEDS_MAPPING (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusValidated": "검증 완료(확정 전)",
+  "@lblFcdBatchStatusValidated": {
+    "description": "코드 라벨 fcdBatchStatusLabel.VALIDATED (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusCommitted": "확정",
+  "@lblFcdBatchStatusCommitted": {
+    "description": "코드 라벨 fcdBatchStatusLabel.COMMITTED (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusDiscarded": "폐기",
+  "@lblFcdBatchStatusDiscarded": {
+    "description": "코드 라벨 fcdBatchStatusLabel.DISCARDED (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusRolledBack": "롤백",
+  "@lblFcdBatchStatusRolledBack": {
+    "description": "코드 라벨 fcdBatchStatusLabel.ROLLED_BACK (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusPartiallyRolledBack": "부분 롤백",
+  "@lblFcdBatchStatusPartiallyRolledBack": {
+    "description": "코드 라벨 fcdBatchStatusLabel.PARTIALLY_ROLLED_BACK (lib/api/labels.dart)"
+  },
+  "lblFcdBatchStatusFailed": "실패",
+  "@lblFcdBatchStatusFailed": {
+    "description": "코드 라벨 fcdBatchStatusLabel.FAILED (lib/api/labels.dart)"
+  },
+  "lblFcdCardTypePersonalAssigned": "개인 지정",
+  "@lblFcdCardTypePersonalAssigned": {
+    "description": "코드 라벨 fcdCardTypeLabel.PERSONAL_ASSIGNED (lib/api/labels.dart)"
+  },
+  "lblFcdCardTypeShared": "공용(대여)",
+  "@lblFcdCardTypeShared": {
+    "description": "코드 라벨 fcdCardTypeLabel.SHARED (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypeRegular": "정기점검",
+  "@lblFldSurveyTypeRegular": {
+    "description": "코드 라벨 fldSurveyTypeLabel.REGULAR (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypePreciseInspection": "정밀점검",
+  "@lblFldSurveyTypePreciseInspection": {
+    "description": "코드 라벨 fldSurveyTypeLabel.PRECISE_INSPECTION (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypePreciseDiagnosis": "정밀진단",
+  "@lblFldSurveyTypePreciseDiagnosis": {
+    "description": "코드 라벨 fldSurveyTypeLabel.PRECISE_DIAGNOSIS (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypeAdjacentPre": "인접 사전조사",
+  "@lblFldSurveyTypeAdjacentPre": {
+    "description": "코드 라벨 fldSurveyTypeLabel.ADJACENT_PRE (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypeAdjacentPost": "인접 사후조사",
+  "@lblFldSurveyTypeAdjacentPost": {
+    "description": "코드 라벨 fldSurveyTypeLabel.ADJACENT_POST (lib/api/labels.dart)"
+  },
+  "lblFldSurveyTypeDemolition": "해체",
+  "@lblFldSurveyTypeDemolition": {
+    "description": "코드 라벨 fldSurveyTypeLabel.DEMOLITION (lib/api/labels.dart)"
+  },
+  "lblFldZoneStatusNotStarted": "시작 전",
+  "@lblFldZoneStatusNotStarted": {
+    "description": "코드 라벨 fldZoneStatusLabel.NOT_STARTED (lib/api/labels.dart)"
+  },
+  "lblFldZoneStatusInProgress": "조사 중",
+  "@lblFldZoneStatusInProgress": {
+    "description": "코드 라벨 fldZoneStatusLabel.IN_PROGRESS (lib/api/labels.dart)"
+  },
+  "lblFldZoneStatusLocked": "잠금",
+  "@lblFldZoneStatusLocked": {
+    "description": "코드 라벨 fldZoneStatusLabel.LOCKED (lib/api/labels.dart)"
+  },
+  "lblFldLockIssueRequiredMissing": "필수 측정 누락",
+  "@lblFldLockIssueRequiredMissing": {
+    "description": "코드 라벨 fldLockIssueLabel.REQUIRED_MISSING (lib/api/labels.dart)"
+  },
+  "lblFldLockIssueOpenConflict": "미해결 충돌",
+  "@lblFldLockIssueOpenConflict": {
+    "description": "코드 라벨 fldLockIssueLabel.OPEN_CONFLICT (lib/api/labels.dart)"
+  },
+  "lblFldLockIssueAiSuggestionPending": "AI 제안 미결정",
+  "@lblFldLockIssueAiSuggestionPending": {
+    "description": "코드 라벨 fldLockIssueLabel.AI_SUGGESTION_PENDING (lib/api/labels.dart)"
+  },
+  "lblFldLockIssuePhotoRejected": "사진 검증 실패",
+  "@lblFldLockIssuePhotoRejected": {
+    "description": "코드 라벨 fldLockIssueLabel.PHOTO_REJECTED (lib/api/labels.dart)"
+  },
+  "lblFldResolutionKeepServer": "서버 값 유지",
+  "@lblFldResolutionKeepServer": {
+    "description": "코드 라벨 fldResolutionLabel.KEEP_SERVER (lib/api/labels.dart)"
+  },
+  "lblFldResolutionKeepClient": "기기 값 채택",
+  "@lblFldResolutionKeepClient": {
+    "description": "코드 라벨 fldResolutionLabel.KEEP_CLIENT (lib/api/labels.dart)"
+  },
+  "lblFldResolutionMerge": "직접 값 입력(병합)",
+  "@lblFldResolutionMerge": {
+    "description": "코드 라벨 fldResolutionLabel.MERGE (lib/api/labels.dart)"
+  },
+  "lblFldUploadStatePending": "업로드 대기",
+  "@lblFldUploadStatePending": {
+    "description": "코드 라벨 fldUploadState.PENDING (lib/api/labels.dart)"
+  },
+  "lblFldUploadStateUploading": "업로드 중",
+  "@lblFldUploadStateUploading": {
+    "description": "코드 라벨 fldUploadState.UPLOADING (lib/api/labels.dart)"
+  },
+  "lblFldUploadStateVerified": "해시 검증 완료",
+  "@lblFldUploadStateVerified": {
+    "description": "코드 라벨 fldUploadState.VERIFIED (lib/api/labels.dart)"
+  },
+  "lblFldUploadStateRejected": "검증 실패(재업로드)",
+  "@lblFldUploadStateRejected": {
+    "description": "코드 라벨 fldUploadState.REJECTED (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeField": "현장",
+  "@lblHrqWorkTypeField": {
+    "description": "코드 라벨 hrqWorkTypeLabel.FIELD (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeOffice": "내근",
+  "@lblHrqWorkTypeOffice": {
+    "description": "코드 라벨 hrqWorkTypeLabel.OFFICE (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeReport": "보고서",
+  "@lblHrqWorkTypeReport": {
+    "description": "코드 라벨 hrqWorkTypeLabel.REPORT (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeTravel": "출장 이동",
+  "@lblHrqWorkTypeTravel": {
+    "description": "코드 라벨 hrqWorkTypeLabel.TRAVEL (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeReview": "검토",
+  "@lblHrqWorkTypeReview": {
+    "description": "코드 라벨 hrqWorkTypeLabel.REVIEW (lib/api/labels.dart)"
+  },
+  "lblHrqWorkTypeLabeling": "라벨링",
+  "@lblHrqWorkTypeLabeling": {
+    "description": "코드 라벨 hrqWorkTypeLabel.LABELING (lib/api/labels.dart)"
+  },
+  "lblHrqTsStatusDraft": "임시저장",
+  "@lblHrqTsStatusDraft": {
+    "description": "코드 라벨 hrqTsStatusLabel.DRAFT (lib/api/labels.dart)"
+  },
+  "lblHrqTsStatusSubmitted": "제출",
+  "@lblHrqTsStatusSubmitted": {
+    "description": "코드 라벨 hrqTsStatusLabel.SUBMITTED (lib/api/labels.dart)"
+  },
+  "lblHrqTsStatusApproved": "승인",
+  "@lblHrqTsStatusApproved": {
+    "description": "코드 라벨 hrqTsStatusLabel.APPROVED (lib/api/labels.dart)"
+  },
+  "lblHrqTsStatusLocked": "마감",
+  "@lblHrqTsStatusLocked": {
+    "description": "코드 라벨 hrqTsStatusLabel.LOCKED (lib/api/labels.dart)"
+  },
+  "lblHrqTsStatusSuperseded": "정정됨",
+  "@lblHrqTsStatusSuperseded": {
+    "description": "코드 라벨 hrqTsStatusLabel.SUPERSEDED (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusPending": "승인 대기",
+  "@lblHrqCredStatusPending": {
+    "description": "코드 라벨 hrqCredStatusLabel.PENDING (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusValid": "유효",
+  "@lblHrqCredStatusValid": {
+    "description": "코드 라벨 hrqCredStatusLabel.VALID (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusExpiring": "만료 임박",
+  "@lblHrqCredStatusExpiring": {
+    "description": "코드 라벨 hrqCredStatusLabel.EXPIRING (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusExpired": "만료",
+  "@lblHrqCredStatusExpired": {
+    "description": "코드 라벨 hrqCredStatusLabel.EXPIRED (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusRejected": "반려",
+  "@lblHrqCredStatusRejected": {
+    "description": "코드 라벨 hrqCredStatusLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusSuperseded": "대체됨",
+  "@lblHrqCredStatusSuperseded": {
+    "description": "코드 라벨 hrqCredStatusLabel.SUPERSEDED (lib/api/labels.dart)"
+  },
+  "lblHrqCredStatusRevoked": "취소",
+  "@lblHrqCredStatusRevoked": {
+    "description": "코드 라벨 hrqCredStatusLabel.REVOKED (lib/api/labels.dart)"
+  },
+  "lblHrqGradeJunior": "초급",
+  "@lblHrqGradeJunior": {
+    "description": "코드 라벨 hrqGradeLabel.JUNIOR (lib/api/labels.dart)"
+  },
+  "lblHrqGradeInter": "중급",
+  "@lblHrqGradeInter": {
+    "description": "코드 라벨 hrqGradeLabel.INTER (lib/api/labels.dart)"
+  },
+  "lblHrqGradeSenior": "고급",
+  "@lblHrqGradeSenior": {
+    "description": "코드 라벨 hrqGradeLabel.SENIOR (lib/api/labels.dart)"
+  },
+  "lblHrqGradeMaster": "특급",
+  "@lblHrqGradeMaster": {
+    "description": "코드 라벨 hrqGradeLabel.MASTER (lib/api/labels.dart)"
+  },
+  "lblPtlKindQuote": "견적 요청",
+  "@lblPtlKindQuote": {
+    "description": "코드 라벨 ptlKindLabel.QUOTE (lib/api/labels.dart)"
+  },
+  "lblPtlKindEmergency": "긴급 점검",
+  "@lblPtlKindEmergency": {
+    "description": "코드 라벨 ptlKindLabel.EMERGENCY (lib/api/labels.dart)"
+  },
+  "lblPtlKindReinspection": "재점검",
+  "@lblPtlKindReinspection": {
+    "description": "코드 라벨 ptlKindLabel.REINSPECTION (lib/api/labels.dart)"
+  },
+  "lblPtlKindVerifyRepair": "보수 확인",
+  "@lblPtlKindVerifyRepair": {
+    "description": "코드 라벨 ptlKindLabel.VERIFY_REPAIR (lib/api/labels.dart)"
+  },
+  "lblPtlReasonEarthquake": "지진",
+  "@lblPtlReasonEarthquake": {
+    "description": "코드 라벨 ptlReasonLabel.EARTHQUAKE (lib/api/labels.dart)"
+  },
+  "lblPtlReasonFire": "화재",
+  "@lblPtlReasonFire": {
+    "description": "코드 라벨 ptlReasonLabel.FIRE (lib/api/labels.dart)"
+  },
+  "lblPtlReasonCrackGrowth": "균열 진행",
+  "@lblPtlReasonCrackGrowth": {
+    "description": "코드 라벨 ptlReasonLabel.CRACK_GROWTH (lib/api/labels.dart)"
+  },
+  "lblPtlReasonLeak": "누수",
+  "@lblPtlReasonLeak": {
+    "description": "코드 라벨 ptlReasonLabel.LEAK (lib/api/labels.dart)"
+  },
+  "lblPtlReasonOther": "기타",
+  "@lblPtlReasonOther": {
+    "description": "코드 라벨 ptlReasonLabel.OTHER (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtReg": "정기안전점검",
+  "@lblRptReportTypeRtReg": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_REG (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtPrc": "정밀안전점검",
+  "@lblRptReportTypeRtPrc": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_PRC (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtPsd": "정밀안전진단",
+  "@lblRptReportTypeRtPsd": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_PSD (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtEmg": "긴급안전점검",
+  "@lblRptReportTypeRtEmg": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_EMG (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtBld": "건축물 점검",
+  "@lblRptReportTypeRtBld": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_BLD (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtSei": "내진성능평가",
+  "@lblRptReportTypeRtSei": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_SEI (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtAdjPre": "인접 사전조사",
+  "@lblRptReportTypeRtAdjPre": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_ADJ_PRE (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtAdjPost": "인접 사후조사",
+  "@lblRptReportTypeRtAdjPost": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_ADJ_POST (lib/api/labels.dart)"
+  },
+  "lblRptReportTypeRtDem": "해체 감리",
+  "@lblRptReportTypeRtDem": {
+    "description": "코드 라벨 rptReportTypeLabel.RT_DEM (lib/api/labels.dart)"
+  },
+  "lblRptIndicatorCrackWidthMm": "균열 최대폭",
+  "@lblRptIndicatorCrackWidthMm": {
+    "description": "코드 라벨 rptIndicatorLabel.crack_width_mm (lib/api/labels.dart)"
+  },
+  "lblRptIndicatorSpallM2PerMember": "박리 · 박락 면적(부재당)",
+  "@lblRptIndicatorSpallM2PerMember": {
+    "description": "코드 라벨 rptIndicatorLabel.spall_m2_per_member (lib/api/labels.dart)"
+  },
+  "lblRptIndicatorRebarExposureRatio": "철근 노출 비율",
+  "@lblRptIndicatorRebarExposureRatio": {
+    "description": "코드 라벨 rptIndicatorLabel.rebar_exposure_ratio (lib/api/labels.dart)"
+  },
+  "lblSalStageLead": "리드",
+  "@lblSalStageLead": {
+    "description": "코드 라벨 salStageLabel.LEAD (lib/api/labels.dart)"
+  },
+  "lblSalStageQualifying": "검토",
+  "@lblSalStageQualifying": {
+    "description": "코드 라벨 salStageLabel.QUALIFYING (lib/api/labels.dart)"
+  },
+  "lblSalStageProposing": "제안",
+  "@lblSalStageProposing": {
+    "description": "코드 라벨 salStageLabel.PROPOSING (lib/api/labels.dart)"
+  },
+  "lblSalStageNegotiating": "협상",
+  "@lblSalStageNegotiating": {
+    "description": "코드 라벨 salStageLabel.NEGOTIATING (lib/api/labels.dart)"
+  },
+  "lblSalStageBidding": "입찰 준비",
+  "@lblSalStageBidding": {
+    "description": "코드 라벨 salStageLabel.BIDDING (lib/api/labels.dart)"
+  },
+  "lblSalStageBidApproved": "입찰 승인",
+  "@lblSalStageBidApproved": {
+    "description": "코드 라벨 salStageLabel.BID_APPROVED (lib/api/labels.dart)"
+  },
+  "lblSalStageSubmitted": "제출",
+  "@lblSalStageSubmitted": {
+    "description": "코드 라벨 salStageLabel.SUBMITTED (lib/api/labels.dart)"
+  },
+  "lblSalStageWon": "수주",
+  "@lblSalStageWon": {
+    "description": "코드 라벨 salStageLabel.WON (lib/api/labels.dart)"
+  },
+  "lblSalStageLost": "실주",
+  "@lblSalStageLost": {
+    "description": "코드 라벨 salStageLabel.LOST (lib/api/labels.dart)"
+  },
+  "lblSalStageDropped": "중단",
+  "@lblSalStageDropped": {
+    "description": "코드 라벨 salStageLabel.DROPPED (lib/api/labels.dart)"
+  },
+  "lblSalStageContracted": "계약",
+  "@lblSalStageContracted": {
+    "description": "코드 라벨 salStageLabel.CONTRACTED (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusDraft": "작성 중",
+  "@lblSalEstimateStatusDraft": {
+    "description": "코드 라벨 salEstimateStatusLabel.DRAFT (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusPendingApproval": "할인 승인 대기",
+  "@lblSalEstimateStatusPendingApproval": {
+    "description": "코드 라벨 salEstimateStatusLabel.PENDING_APPROVAL (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusIssued": "발행",
+  "@lblSalEstimateStatusIssued": {
+    "description": "코드 라벨 salEstimateStatusLabel.ISSUED (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusSent": "송부",
+  "@lblSalEstimateStatusSent": {
+    "description": "코드 라벨 salEstimateStatusLabel.SENT (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusAccepted": "수락",
+  "@lblSalEstimateStatusAccepted": {
+    "description": "코드 라벨 salEstimateStatusLabel.ACCEPTED (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusRejected": "거절",
+  "@lblSalEstimateStatusRejected": {
+    "description": "코드 라벨 salEstimateStatusLabel.REJECTED (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusSuperseded": "대체됨",
+  "@lblSalEstimateStatusSuperseded": {
+    "description": "코드 라벨 salEstimateStatusLabel.SUPERSEDED (lib/api/labels.dart)"
+  },
+  "lblSalEstimateStatusExpired": "만료",
+  "@lblSalEstimateStatusExpired": {
+    "description": "코드 라벨 salEstimateStatusLabel.EXPIRED (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonPrice": "가격",
+  "@lblSalLostReasonPrice": {
+    "description": "코드 라벨 salLostReasonLabel.PRICE (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonPerformance": "실적",
+  "@lblSalLostReasonPerformance": {
+    "description": "코드 라벨 salLostReasonLabel.PERFORMANCE (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonStaff": "인력",
+  "@lblSalLostReasonStaff": {
+    "description": "코드 라벨 salLostReasonLabel.STAFF (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonSchedule": "일정",
+  "@lblSalLostReasonSchedule": {
+    "description": "코드 라벨 salLostReasonLabel.SCHEDULE (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonCompetitor": "경쟁사",
+  "@lblSalLostReasonCompetitor": {
+    "description": "코드 라벨 salLostReasonLabel.COMPETITOR (lib/api/labels.dart)"
+  },
+  "lblSalLostReasonOther": "기타",
+  "@lblSalLostReasonOther": {
+    "description": "코드 라벨 salLostReasonLabel.OTHER (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusNew": "신규",
+  "@lblSalNoticeStatusNew": {
+    "description": "코드 라벨 salNoticeStatusLabel.NEW (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusWatching": "관심",
+  "@lblSalNoticeStatusWatching": {
+    "description": "코드 라벨 salNoticeStatusLabel.WATCHING (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusIgnored": "제외",
+  "@lblSalNoticeStatusIgnored": {
+    "description": "코드 라벨 salNoticeStatusLabel.IGNORED (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusConverted": "기회 전환",
+  "@lblSalNoticeStatusConverted": {
+    "description": "코드 라벨 salNoticeStatusLabel.CONVERTED (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusSuperseded": "정정됨(이전 차수)",
+  "@lblSalNoticeStatusSuperseded": {
+    "description": "코드 라벨 salNoticeStatusLabel.SUPERSEDED (lib/api/labels.dart)"
+  },
+  "lblSalNoticeStatusCancelled": "취소",
+  "@lblSalNoticeStatusCancelled": {
+    "description": "코드 라벨 salNoticeStatusLabel.CANCELLED (lib/api/labels.dart)"
+  },
+  "lblSalCapabilitySimilarPerformance": "유사 용역 실적(5년)",
+  "@lblSalCapabilitySimilarPerformance": {
+    "description": "코드 라벨 salCapabilityLabel.SIMILAR_PERFORMANCE (lib/api/labels.dart)"
+  },
+  "lblSalCapabilityEngineers": "기술자 보유",
+  "@lblSalCapabilityEngineers": {
+    "description": "코드 라벨 salCapabilityLabel.ENGINEERS (lib/api/labels.dart)"
+  },
+  "lblSalCapabilityCredit": "신용 등급",
+  "@lblSalCapabilityCredit": {
+    "description": "코드 라벨 salCapabilityLabel.CREDIT (lib/api/labels.dart)"
+  },
+  "lblSalCapabilityBonusDisabledStd": "가점 — 장애인 표준사업장",
+  "@lblSalCapabilityBonusDisabledStd": {
+    "description": "코드 라벨 salCapabilityLabel.BONUS_DISABLED_STD (lib/api/labels.dart)"
+  },
+  "lblAuthRoleExec": "임원",
+  "@lblAuthRoleExec": {
+    "description": "코드 라벨 authRoleLabels.EXEC (lib/api/labels.dart)"
+  },
+  "lblAuthRoleSales": "영업",
+  "@lblAuthRoleSales": {
+    "description": "코드 라벨 authRoleLabels.SALES (lib/api/labels.dart)"
+  },
+  "lblAuthRolePm": "책임기술자",
+  "@lblAuthRolePm": {
+    "description": "코드 라벨 authRoleLabels.PM (lib/api/labels.dart)"
+  },
+  "lblAuthRoleEng": "참여기술자",
+  "@lblAuthRoleEng": {
+    "description": "코드 라벨 authRoleLabels.ENG (lib/api/labels.dart)"
+  },
+  "lblAuthRoleQa": "품질검토자",
+  "@lblAuthRoleQa": {
+    "description": "코드 라벨 authRoleLabels.QA (lib/api/labels.dart)"
+  },
+  "lblAuthRoleAdmin": "경영지원",
+  "@lblAuthRoleAdmin": {
+    "description": "코드 라벨 authRoleLabels.ADMIN (lib/api/labels.dart)"
+  },
+  "lblAuthRoleLabeler": "라벨러",
+  "@lblAuthRoleLabeler": {
+    "description": "코드 라벨 authRoleLabels.LABELER (lib/api/labels.dart)"
+  },
+  "lblAuthRoleCustomer": "고객",
+  "@lblAuthRoleCustomer": {
+    "description": "코드 라벨 authRoleLabels.CUSTOMER (lib/api/labels.dart)"
+  },
+  "lblAuthRoleSysadmin": "시스템 관리자",
+  "@lblAuthRoleSysadmin": {
+    "description": "코드 라벨 authRoleLabels.SYSADMIN (lib/api/labels.dart)"
+  },
+  "lblAuthRoleEmployee": "직원",
+  "@lblAuthRoleEmployee": {
+    "description": "코드 라벨 authRoleLabels.EMPLOYEE (lib/api/labels.dart)"
+  },
+  "lblAuthRoleFin": "재무",
+  "@lblAuthRoleFin": {
+    "description": "코드 라벨 authRoleLabels.FIN (lib/api/labels.dart)"
+  },
+  "lblAuthRoleAuditor": "감사",
+  "@lblAuthRoleAuditor": {
+    "description": "코드 라벨 authRoleLabels.AUDITOR (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsDraft": "초안",
+  "@lblRptRevStepsDraft": {
+    "description": "코드 라벨 rptRevSteps.DRAFT (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsSnapshotFrozen": "스냅샷 동결",
+  "@lblRptRevStepsSnapshotFrozen": {
+    "description": "코드 라벨 rptRevSteps.SNAPSHOT_FROZEN (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsComposing": "작성",
+  "@lblRptRevStepsComposing": {
+    "description": "코드 라벨 rptRevSteps.COMPOSING (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsInReview": "QAR 검토",
+  "@lblRptRevStepsInReview": {
+    "description": "코드 라벨 rptRevSteps.IN_REVIEW (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsApproved": "승인",
+  "@lblRptRevStepsApproved": {
+    "description": "코드 라벨 rptRevSteps.APPROVED (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsPublished": "발행",
+  "@lblRptRevStepsPublished": {
+    "description": "코드 라벨 rptRevSteps.PUBLISHED (lib/api/labels.dart)"
+  },
+  "lblRptRevStepsDelivered": "납품",
+  "@lblRptRevStepsDelivered": {
+    "description": "코드 라벨 rptRevSteps.DELIVERED (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsSelfCheck": "자체검토",
+  "@lblQarReviewStepsSelfCheck": {
+    "description": "코드 라벨 qarReviewSteps.SELF_CHECK (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsSubmitted": "제출",
+  "@lblQarReviewStepsSubmitted": {
+    "description": "코드 라벨 qarReviewSteps.SUBMITTED (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsAiReviewing": "AI 검토",
+  "@lblQarReviewStepsAiReviewing": {
+    "description": "코드 라벨 qarReviewSteps.AI_REVIEWING (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsQaReviewing": "QA 검토",
+  "@lblQarReviewStepsQaReviewing": {
+    "description": "코드 라벨 qarReviewSteps.QA_REVIEWING (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsPendingApproval": "책임기술자 승인",
+  "@lblQarReviewStepsPendingApproval": {
+    "description": "코드 라벨 qarReviewSteps.PENDING_APPROVAL (lib/api/labels.dart)"
+  },
+  "lblQarReviewStepsApproved": "승인",
+  "@lblQarReviewStepsApproved": {
+    "description": "코드 라벨 qarReviewSteps.APPROVED (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesCrk": "균열 (width_mm · length_m)",
+  "@lblFldDefectTypesCrk": {
+    "description": "코드 라벨 fldDefectTypes.CRK (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesSpl": "박리 (area_m2)",
+  "@lblFldDefectTypesSpl": {
+    "description": "코드 라벨 fldDefectTypes.SPL (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesSpa": "박락 (area_m2)",
+  "@lblFldDefectTypesSpa": {
+    "description": "코드 라벨 fldDefectTypes.SPA (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesRbx": "철근 노출 (length_m)",
+  "@lblFldDefectTypesRbx": {
+    "description": "코드 라벨 fldDefectTypes.RBX (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesCor": "부식 (area_m2)",
+  "@lblFldDefectTypesCor": {
+    "description": "코드 라벨 fldDefectTypes.COR (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesEff": "백태 (area_m2)",
+  "@lblFldDefectTypesEff": {
+    "description": "코드 라벨 fldDefectTypes.EFF (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesLek": "누수 (area_m2)",
+  "@lblFldDefectTypesLek": {
+    "description": "코드 라벨 fldDefectTypes.LEK (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesHcb": "재료분리 (area_m2)",
+  "@lblFldDefectTypesHcb": {
+    "description": "코드 라벨 fldDefectTypes.HCB (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesDef": "처짐 (deflection_mm)",
+  "@lblFldDefectTypesDef": {
+    "description": "코드 라벨 fldDefectTypes.DEF (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesTlt": "기울기 (tilt_permil)",
+  "@lblFldDefectTypesTlt": {
+    "description": "코드 라벨 fldDefectTypes.TLT (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesDmg": "파손 (area_m2 또는 count)",
+  "@lblFldDefectTypesDmg": {
+    "description": "코드 라벨 fldDefectTypes.DMG (lib/api/labels.dart)"
+  },
+  "lblFldDefectTypesFin": "마감재 (area_m2)",
+  "@lblFldDefectTypesFin": {
+    "description": "코드 라벨 fldDefectTypes.FIN (lib/api/labels.dart)"
   }
 }

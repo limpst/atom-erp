@@ -4,6 +4,7 @@ import '../api/http_client.dart';
 import '../app/nav.dart';
 import 'app_localizations.dart';
 
+export 'app_locale.dart';
 export 'app_localizations.dart';
 
 /// 화면 다국어(2026-12-03 묶음 N) — ko 가 원본(app_ko.arb), en · vi 는 번역(x-review NEEDS_REVIEW).

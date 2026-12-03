@@ -1,3 +1,4 @@
+import '../l10n/formats.dart';
 import 'http_client.dart';
 
 /// 해외 · 다국어 지원(Notion 설계 아이디어 H, 2026-12-03) — RPT 보고서 언어 · 용어집 · 미리보기 + CST 통화 · 환율.
@@ -69,23 +70,8 @@ String revaluationSummary(Json r) {
 }
 
 /// ISO 4217 소수 자릿수(서버 /cst/currencies 와 같은 값 — 화면 형식용). 모르는 통화는 2.
-int minorDigits(String? currency) => const {'KRW': 0, 'VND': 0, 'JPY': 0, 'USD': 2, 'KGS': 2, 'EUR': 2}[currency] ?? 2;
+int minorDigits(String? currency) => currencyMinorDigits(currency);
 
-/// 통화 금액 표시: 자릿수 고정 + 천 단위 쉼표 + 통화 코드
-String fmtCurrency(Object? v, String? currency) {
-  if (v == null) return '—';
-  final n = v is num ? v : num.tryParse('$v');
-  if (n == null) return '$v';
-  final d = minorDigits(currency);
-  final s = n.toStringAsFixed(d);
-  final neg = s.startsWith('-');
-  final body = neg ? s.substring(1) : s;
-  final parts = body.split('.');
-  final buf = StringBuffer();
-  for (var i = 0; i < parts[0].length; i++) {
-    if (i > 0 && (parts[0].length - i) % 3 == 0) buf.write(',');
-    buf.write(parts[0][i]);
-  }
-  final frac = parts.length > 1 ? '.${parts[1]}' : '';
-  return '${neg ? '-' : ''}$buf$frac ${currency ?? ''}'.trim();
-}
+/// 통화 금액 표시: 통화별 자릿수 고정 + 언어별 천 단위 · 소수 구분자 + 통화 표시(현재 화면 언어).
+/// ko "12,345.60 USD"(예전 그대로) · en "USD 12,345.60" · vi "12.345,60 USD". 본체 lib/l10n/formats.dart (묶음 R)
+String fmtCurrency(Object? v, String? currency) => formatCurrency(v, currency);

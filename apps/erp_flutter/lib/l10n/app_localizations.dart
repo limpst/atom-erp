@@ -761,6 +761,2160 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'감리일지 작성 · 정정'**
   String get navDemLogs;
+
+  /// 고객 포털(lib/features/ptl) — 고객 포털 좁은 화면 앱 바 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'고객 포털'**
+  String get ptlTitle;
+
+  /// 고객 포털(lib/features/ptl) — 고객 포털 넓은 화면 상단 — 로그인한 고객 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'고객 포털 · {name}'**
+  String ptlTitleWithName(String name);
+
+  /// 고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 고객사 건물 목록(/portal)
+  ///
+  /// In ko, this message translates to:
+  /// **'내 시설물'**
+  String get ptlNavBuildings;
+
+  /// 고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 납품된 보고서(/portal/reports)
+  ///
+  /// In ko, this message translates to:
+  /// **'납품 보고서'**
+  String get ptlNavReports;
+
+  /// 고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 견적 · 긴급 점검 요청(/portal/requests)
+  ///
+  /// In ko, this message translates to:
+  /// **'서비스 요청'**
+  String get ptlNavRequests;
+
+  /// 고객 포털(lib/features/ptl) — 포털 탭 · 화면 제목 — 알림(/portal/notifications)
+  ///
+  /// In ko, this message translates to:
+  /// **'알림'**
+  String get ptlNavNotifications;
+
+  /// 고객 포털(lib/features/ptl) — 내 시설물 화면 — 건물 표 머리
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get ptlSectionBuildings;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 건물 이름 · 동
+  ///
+  /// In ko, this message translates to:
+  /// **'건물'**
+  String get ptlColBuilding;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 도로명 주소
+  ///
+  /// In ko, this message translates to:
+  /// **'주소'**
+  String get ptlColAddress;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 시설물 안전등급(A~E)
+  ///
+  /// In ko, this message translates to:
+  /// **'안전등급'**
+  String get ptlColSafetyGrade;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 다음 법정 점검(D-day · 종류 · 날짜)
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 점검'**
+  String get ptlColNextInspection;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get ptlColStatus;
+
+  /// 고객 포털(lib/features/ptl) — 내 시설물 화면 — 점검 일정 표 머리
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 일정'**
+  String get ptlSectionSchedule;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 법정 점검 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 종류'**
+  String get ptlColInspectionType;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 점검 기한 날짜
+  ///
+  /// In ko, this message translates to:
+  /// **'도래일'**
+  String get ptlColDueDate;
+
+  /// 고객 포털(lib/features/ptl) — 납품 보고서 화면 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'내려받을 때마다 PDF 에 고객사 번호 · 시각 · 다운로드 번호가 찍힙니다(워터마크).'**
+  String get ptlReportsWatermark;
+
+  /// 고객 포털(lib/features/ptl) — 납품 보고서 화면 — 표 머리
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서'**
+  String get ptlSectionReports;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제목'**
+  String get ptlColTitle;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 보고서 종류 · 요청 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get ptlColType;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 점검한 날짜
+  ///
+  /// In ko, this message translates to:
+  /// **'점검일'**
+  String get ptlColInspectionDate;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 납품 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'납품'**
+  String get ptlColDelivered;
+
+  /// 고객 포털(lib/features/ptl) — 보고서 행 버튼 — 워터마크 PDF 내려받기
+  ///
+  /// In ko, this message translates to:
+  /// **'PDF 받기'**
+  String get ptlDownloadPdf;
+
+  /// 고객 포털(lib/features/ptl) — 서비스 요청 화면 버튼 · 입력 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'새 요청'**
+  String get ptlNewRequest;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 요청 종류(견적 · 긴급 점검 …)
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get ptlFieldKind;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 대상 시설물(선택)
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get ptlFieldFacility;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 시설물 목록 — 고르지 않음
+  ///
+  /// In ko, this message translates to:
+  /// **'(선택 안 함)'**
+  String get ptlFacilityNone;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 긴급 점검 사유
+  ///
+  /// In ko, this message translates to:
+  /// **'사유(긴급 점검)'**
+  String get ptlFieldReason;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 입력 칸 · 표 칸 — 요청 · 알림 내용
+  ///
+  /// In ko, this message translates to:
+  /// **'내용'**
+  String get ptlFieldDescription;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 입력 칸 — 고객 쪽 담당자 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'담당자'**
+  String get ptlFieldContact;
+
+  /// 고객 포털(lib/features/ptl) — 새 요청 대화상자 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'요청'**
+  String get ptlSubmitRequest;
+
+  /// 고객 포털(lib/features/ptl) — 요청 제출 성공 알림. kind = 요청 종류 이름, status = 서버 상태 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} 접수 — {status}'**
+  String ptlRequestAccepted(String kind, String status);
+
+  /// 고객 포털(lib/features/ptl) — 서비스 요청 화면 — 표 머리
+  ///
+  /// In ko, this message translates to:
+  /// **'요청 내역'**
+  String get ptlSectionRequestHistory;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 요청 접수 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'접수'**
+  String get ptlColReceived;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 알림 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'시각'**
+  String get ptlColTime;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 알림 분류
+  ///
+  /// In ko, this message translates to:
+  /// **'분류'**
+  String get ptlColCategory;
+
+  /// 고객 포털(lib/features/ptl) — 표 칸 — 읽은 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'읽음'**
+  String get ptlColRead;
+
+  /// 고객 포털(lib/features/ptl) — 읽음 칸 — 아직 안 읽은 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'안 읽음'**
+  String get ptlUnread;
+
+  /// 고객 포털(lib/features/ptl) — 알림 행 버튼 — 읽음 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'읽음'**
+  String get ptlMarkRead;
+
+  /// 고객 포털(lib/features/ptl) — 읽음 처리 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'읽음'**
+  String get ptlMarkedRead;
+
+  /// 코드 라벨 adminSalesGroupLabel.SALES_LEAD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'영업팀장(할인 한도 10%)'**
+  String get lblAdminSalesGroupSalesLead;
+
+  /// 코드 라벨 adminRateStatusLabel.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get lblAdminRateStatusDraft;
+
+  /// 코드 라벨 adminRateStatusLabel.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get lblAdminRateStatusApproved;
+
+  /// 코드 라벨 adminRateStatusLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get lblAdminRateStatusRejected;
+
+  /// 코드 라벨 adminGradeLabel.JUNIOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'초급'**
+  String get lblAdminGradeJunior;
+
+  /// 코드 라벨 adminGradeLabel.INTER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'중급'**
+  String get lblAdminGradeInter;
+
+  /// 코드 라벨 adminGradeLabel.SENIOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'고급'**
+  String get lblAdminGradeSenior;
+
+  /// 코드 라벨 adminGradeLabel.MASTER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'특급'**
+  String get lblAdminGradeMaster;
+
+  /// 코드 라벨 aipJobStatus.QUEUED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'대기'**
+  String get lblAipJobStatusQueued;
+
+  /// 코드 라벨 aipJobStatus.RUNNING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'실행 중'**
+  String get lblAipJobStatusRunning;
+
+  /// 코드 라벨 aipJobStatus.SUCCEEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'성공'**
+  String get lblAipJobStatusSucceeded;
+
+  /// 코드 라벨 aipJobStatus.FAILED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'실패(재시도 예정)'**
+  String get lblAipJobStatusFailed;
+
+  /// 코드 라벨 aipJobStatus.DEAD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'중단(DEAD)'**
+  String get lblAipJobStatusDead;
+
+  /// 코드 라벨 aipJobStatus.PREEMPTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'선점됨'**
+  String get lblAipJobStatusPreempted;
+
+  /// 코드 라벨 aipJobStatus.CANCELLED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get lblAipJobStatusCancelled;
+
+  /// 코드 라벨 aipServiceLabel.CRACK_DETECT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 탐지'**
+  String get lblAipServiceCrackDetect;
+
+  /// 코드 라벨 aipServiceLabel.CRACK_MEASURE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 측정'**
+  String get lblAipServiceCrackMeasure;
+
+  /// 코드 라벨 aipServiceLabel.REPORT_DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서 초안'**
+  String get lblAipServiceReportDraft;
+
+  /// 코드 라벨 aipServiceLabel.REPORT_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'QAR 검토'**
+  String get lblAipServiceReportReview;
+
+  /// 코드 라벨 aipServiceLabel.KB_SEARCH (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'지식 검색'**
+  String get lblAipServiceKbSearch;
+
+  /// 코드 라벨 aipStageLabel.TRAINED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'학습 완료'**
+  String get lblAipStageTrained;
+
+  /// 코드 라벨 aipStageLabel.EVALUATED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'평가 완료'**
+  String get lblAipStageEvaluated;
+
+  /// 코드 라벨 aipStageLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'게이트 탈락'**
+  String get lblAipStageRejected;
+
+  /// 코드 라벨 aipStageLabel.SHADOW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'Shadow'**
+  String get lblAipStageShadow;
+
+  /// 코드 라벨 aipStageLabel.CANARY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'Canary'**
+  String get lblAipStageCanary;
+
+  /// 코드 라벨 aipStageLabel.PRODUCTION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'Production'**
+  String get lblAipStageProduction;
+
+  /// 코드 라벨 aipStageLabel.ROLLED_BACK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'롤백'**
+  String get lblAipStageRolledBack;
+
+  /// 코드 라벨 aipStageLabel.ARCHIVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보관'**
+  String get lblAipStageArchived;
+
+  /// 코드 라벨 aipSuggStatus.SUGGESTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'결정 대기'**
+  String get lblAipSuggStatusSuggested;
+
+  /// 코드 라벨 aipSuggStatus.ACCEPTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수락'**
+  String get lblAipSuggStatusAccepted;
+
+  /// 코드 라벨 aipSuggStatus.MODIFIED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수정 수락'**
+  String get lblAipSuggStatusModified;
+
+  /// 코드 라벨 aipSuggStatus.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'거절'**
+  String get lblAipSuggStatusRejected;
+
+  /// 코드 라벨 aipSuggStatus.EXPIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get lblAipSuggStatusExpired;
+
+  /// 코드 라벨 aipRejectReasons.FALSE_POSITIVE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'오탐(균열 아님)'**
+  String get lblAipRejectReasonsFalsePositive;
+
+  /// 코드 라벨 aipRejectReasons.WRONG_TYPE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 유형 다름'**
+  String get lblAipRejectReasonsWrongType;
+
+  /// 코드 라벨 aipRejectReasons.WIDTH_OFF (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'폭 수치 틀림'**
+  String get lblAipRejectReasonsWidthOff;
+
+  /// 코드 라벨 aipRejectReasons.GEOMETRY_OFF (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 · 형상 틀림'**
+  String get lblAipRejectReasonsGeometryOff;
+
+  /// 코드 라벨 coreProjectStatusLabel.PLANNED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'계획'**
+  String get lblCoreProjectStatusPlanned;
+
+  /// 코드 라벨 coreProjectStatusLabel.IN_PROGRESS (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'진행'**
+  String get lblCoreProjectStatusInProgress;
+
+  /// 코드 라벨 coreProjectStatusLabel.FIELD_DONE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'현장 완료'**
+  String get lblCoreProjectStatusFieldDone;
+
+  /// 코드 라벨 coreProjectStatusLabel.REPORTING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서 작성'**
+  String get lblCoreProjectStatusReporting;
+
+  /// 코드 라벨 coreProjectStatusLabel.IN_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토'**
+  String get lblCoreProjectStatusInReview;
+
+  /// 코드 라벨 coreProjectStatusLabel.DELIVERED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'납품'**
+  String get lblCoreProjectStatusDelivered;
+
+  /// 코드 라벨 coreProjectStatusLabel.CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'종료'**
+  String get lblCoreProjectStatusClosed;
+
+  /// 코드 라벨 coreProjectStatusLabel.CANCELLED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get lblCoreProjectStatusCancelled;
+
+  /// 코드 라벨 coreRoleInProjectLabel.RESP (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'책임'**
+  String get lblCoreRoleInProjectResp;
+
+  /// 코드 라벨 coreRoleInProjectLabel.PART (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'참여'**
+  String get lblCoreRoleInProjectPart;
+
+  /// 코드 라벨 coreRoleInProjectLabel.QA (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'품질'**
+  String get lblCoreRoleInProjectQa;
+
+  /// 코드 라벨 coreRoleInProjectLabel.SUPPORT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'지원'**
+  String get lblCoreRoleInProjectSupport;
+
+  /// 코드 라벨 corePeriodStatusLabel.OPEN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'열림'**
+  String get lblCorePeriodStatusOpen;
+
+  /// 코드 라벨 corePeriodStatusLabel.CLOSING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'마감 중'**
+  String get lblCorePeriodStatusClosing;
+
+  /// 코드 라벨 corePeriodStatusLabel.CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get lblCorePeriodStatusClosed;
+
+  /// 코드 라벨 corePeriodStatusLabel.REOPENED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재오픈'**
+  String get lblCorePeriodStatusReopened;
+
+  /// 코드 라벨 coreCloseBlockerLabel.HRQ_MONTH_NOT_CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'HRQ 월 마감 전(타임시트 인·일 확정 필요)'**
+  String get lblCoreCloseBlockerHrqMonthNotClosed;
+
+  /// 코드 라벨 coreCloseBlockerLabel.MANDAY_NOT_RECONCILED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'HRQ↔CST 인·일 대사 결과 없음'**
+  String get lblCoreCloseBlockerMandayNotReconciled;
+
+  /// 코드 라벨 coreCloseBlockerLabel.MANDAY_RECONCILIATION_MISMATCH (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'HRQ↔CST 인·일 대사 불일치(MISMATCH)'**
+  String get lblCoreCloseBlockerMandayReconciliationMismatch;
+
+  /// 코드 라벨 coreCorrectionRoleLabel.ORIGINAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 전'**
+  String get lblCoreCorrectionRoleOriginal;
+
+  /// 코드 라벨 coreCorrectionRoleLabel.REVERSAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'역분개'**
+  String get lblCoreCorrectionRoleReversal;
+
+  /// 코드 라벨 coreCorrectionRoleLabel.REPLACEMENT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 후'**
+  String get lblCoreCorrectionRoleReplacement;
+
+  /// 코드 라벨 demPackageTypeLabel.DEM_PLAN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체계획'**
+  String get lblDemPackageTypeDemPlan;
+
+  /// 코드 라벨 demPackageTypeLabel.DEM_SAFETY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체 안전'**
+  String get lblDemPackageTypeDemSafety;
+
+  /// 코드 라벨 demPackageTypeLabel.DEM_TEMP (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'가설'**
+  String get lblDemPackageTypeDemTemp;
+
+  /// 코드 라벨 demPackageTypeLabel.DEM_SUPERVISION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체 감리'**
+  String get lblDemPackageTypeDemSupervision;
+
+  /// 코드 라벨 demPackageTypeLabel.STR_DESIGN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'구조 설계'**
+  String get lblDemPackageTypeStrDesign;
+
+  /// 코드 라벨 demPackageTypeLabel.STR_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'구조 검토'**
+  String get lblDemPackageTypeStrReview;
+
+  /// 코드 라벨 demPackageTypeLabel.STR_SUPERVISION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'구조 감리'**
+  String get lblDemPackageTypeStrSupervision;
+
+  /// 코드 라벨 demPackageTypeLabel.VE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'VE'**
+  String get lblDemPackageTypeVe;
+
+  /// 코드 라벨 demProjectStatusLabel.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'초안'**
+  String get lblDemProjectStatusDraft;
+
+  /// 코드 라벨 demProjectStatusLabel.PLANNING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'계획'**
+  String get lblDemProjectStatusPlanning;
+
+  /// 코드 라벨 demProjectStatusLabel.REVIEWING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토'**
+  String get lblDemProjectStatusReviewing;
+
+  /// 코드 라벨 demProjectStatusLabel.PERMIT_PENDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'허가 대기'**
+  String get lblDemProjectStatusPermitPending;
+
+  /// 코드 라벨 demProjectStatusLabel.IN_PROGRESS (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공사 중'**
+  String get lblDemProjectStatusInProgress;
+
+  /// 코드 라벨 demProjectStatusLabel.SUSPENDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'중지'**
+  String get lblDemProjectStatusSuspended;
+
+  /// 코드 라벨 demProjectStatusLabel.COMPLETING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'완료 신고'**
+  String get lblDemProjectStatusCompleting;
+
+  /// 코드 라벨 demProjectStatusLabel.CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'종료'**
+  String get lblDemProjectStatusClosed;
+
+  /// 코드 라벨 demPhaseLabel.TEMPORARY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'가설'**
+  String get lblDemPhaseTemporary;
+
+  /// 코드 라벨 demPhaseLabel.ASBESTOS_CHECK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'석면 확인'**
+  String get lblDemPhaseAsbestosCheck;
+
+  /// 코드 라벨 demPhaseLabel.UPPER_DEMOLITION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'상부 해체'**
+  String get lblDemPhaseUpperDemolition;
+
+  /// 코드 라벨 demPhaseLabel.LOWER_DEMOLITION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'하부 해체'**
+  String get lblDemPhaseLowerDemolition;
+
+  /// 코드 라벨 demPhaseLabel.DEBRIS_OUT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'잔재 반출'**
+  String get lblDemPhaseDebrisOut;
+
+  /// 코드 라벨 demRevisionStatusLabel.WIP (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'작성 중'**
+  String get lblDemRevisionStatusWip;
+
+  /// 코드 라벨 demRevisionStatusLabel.INTERNAL_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'내부 검토'**
+  String get lblDemRevisionStatusInternalReview;
+
+  /// 코드 라벨 demRevisionStatusLabel.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get lblDemRevisionStatusApproved;
+
+  /// 코드 라벨 demRevisionStatusLabel.ISSUED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get lblDemRevisionStatusIssued;
+
+  /// 코드 라벨 demRevisionStatusLabel.SUPERSEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'대체됨'**
+  String get lblDemRevisionStatusSuperseded;
+
+  /// 코드 라벨 demPurposeLabel.FOR_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토용'**
+  String get lblDemPurposeForReview;
+
+  /// 코드 라벨 demPurposeLabel.FOR_APPROVAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인용'**
+  String get lblDemPurposeForApproval;
+
+  /// 코드 라벨 demPurposeLabel.FOR_CONSTRUCTION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'시공용'**
+  String get lblDemPurposeForConstruction;
+
+  /// 코드 라벨 demCommentStatusLabel.OPEN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'미결'**
+  String get lblDemCommentStatusOpen;
+
+  /// 코드 라벨 demCommentStatusLabel.RESPONDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'회신'**
+  String get lblDemCommentStatusResponded;
+
+  /// 코드 라벨 demCommentStatusLabel.ACCEPTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수용'**
+  String get lblDemCommentStatusAccepted;
+
+  /// 코드 라벨 demCommentStatusLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재검토 요청'**
+  String get lblDemCommentStatusRejected;
+
+  /// 코드 라벨 demCommentStatusLabel.CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'종결'**
+  String get lblDemCommentStatusClosed;
+
+  /// 코드 라벨 demAmendableFields.remarks (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'특기 사항'**
+  String get lblDemAmendableFieldsRemarks;
+
+  /// 코드 라벨 demAmendableFields.progressPct (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공정률(%)'**
+  String get lblDemAmendableFieldsProgressPct;
+
+  /// 코드 라벨 demAmendableFields.workersCount (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'작업 인원'**
+  String get lblDemAmendableFieldsWorkersCount;
+
+  /// 코드 라벨 demAmendableFields.phaseCode (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공정'**
+  String get lblDemAmendableFieldsPhaseCode;
+
+  /// 코드 라벨 demAmendableFields.weather (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'날씨'**
+  String get lblDemAmendableFieldsWeather;
+
+  /// 코드 라벨 demAmendableFields.equipment (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'장비'**
+  String get lblDemAmendableFieldsEquipment;
+
+  /// 코드 라벨 demAmendableFields.checklist (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'점검표'**
+  String get lblDemAmendableFieldsChecklist;
+
+  /// 코드 라벨 demAmendmentStatus.APPLIED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'적용됨'**
+  String get lblDemAmendmentStatusApplied;
+
+  /// 코드 라벨 demAmendmentStatus.PENDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get lblDemAmendmentStatusPending;
+
+  /// 코드 라벨 demAmendmentStatus.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get lblDemAmendmentStatusRejected;
+
+  /// 코드 라벨 demAmendmentStatus.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 · 적용'**
+  String get lblDemAmendmentStatusApproved;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.REGISTERED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'등록(교정 전)'**
+  String get lblEqpEquipmentStatusRegistered;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.AVAILABLE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'사용 가능'**
+  String get lblEqpEquipmentStatusAvailable;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.RESERVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'예약됨'**
+  String get lblEqpEquipmentStatusReserved;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.CHECKED_OUT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반출 중'**
+  String get lblEqpEquipmentStatusCheckedOut;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.CAL_DUE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 필요'**
+  String get lblEqpEquipmentStatusCalDue;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.IN_CALIBRATION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 중'**
+  String get lblEqpEquipmentStatusInCalibration;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.BROKEN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'고장'**
+  String get lblEqpEquipmentStatusBroken;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.IN_REPAIR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수리 중'**
+  String get lblEqpEquipmentStatusInRepair;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.LOST (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'분실'**
+  String get lblEqpEquipmentStatusLost;
+
+  /// 코드 라벨 eqpEquipmentStatusLabel.DISPOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'폐기'**
+  String get lblEqpEquipmentStatusDisposed;
+
+  /// 코드 라벨 eqpCalStatus.VALID (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 유효'**
+  String get lblEqpCalStatusValid;
+
+  /// 코드 라벨 eqpCalStatus.DUE_SOON (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 임박'**
+  String get lblEqpCalStatusDueSoon;
+
+  /// 코드 라벨 eqpCalStatus.EXPIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 만료'**
+  String get lblEqpCalStatusExpired;
+
+  /// 코드 라벨 eqpCalStatus.FAILED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 불합격'**
+  String get lblEqpCalStatusFailed;
+
+  /// 코드 라벨 eqpCalStatus.NONE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 이력 없음'**
+  String get lblEqpCalStatusNone;
+
+  /// 코드 라벨 eqpCalStatus.NOT_REQUIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 불필요'**
+  String get lblEqpCalStatusNotRequired;
+
+  /// 코드 라벨 eqpReservationStatusLabel.REQUESTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get lblEqpReservationStatusRequested;
+
+  /// 코드 라벨 eqpReservationStatusLabel.CONFIRMED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'확정'**
+  String get lblEqpReservationStatusConfirmed;
+
+  /// 코드 라벨 eqpReservationStatusLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get lblEqpReservationStatusRejected;
+
+  /// 코드 라벨 eqpReservationStatusLabel.IN_USE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'사용 중'**
+  String get lblEqpReservationStatusInUse;
+
+  /// 코드 라벨 eqpReservationStatusLabel.CANCELLED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get lblEqpReservationStatusCancelled;
+
+  /// 코드 라벨 eqpReservationStatusLabel.EXPIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get lblEqpReservationStatusExpired;
+
+  /// 코드 라벨 eqpReservationStatusLabel.RETURNED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반납'**
+  String get lblEqpReservationStatusReturned;
+
+  /// 코드 라벨 eqpReservationStatusLabel.OVERDUE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반납 지연'**
+  String get lblEqpReservationStatusOverdue;
+
+  /// 코드 라벨 facBuildingStatusLabel.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'초안(수기)'**
+  String get lblFacBuildingStatusDraft;
+
+  /// 코드 라벨 facBuildingStatusLabel.VERIFIED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'대장 확인'**
+  String get lblFacBuildingStatusVerified;
+
+  /// 코드 라벨 facBuildingStatusLabel.CLASSIFIED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'분류 확정'**
+  String get lblFacBuildingStatusClassified;
+
+  /// 코드 라벨 facBuildingStatusLabel.ACTIVE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'운영'**
+  String get lblFacBuildingStatusActive;
+
+  /// 코드 라벨 facBuildingStatusLabel.RECLASSIFY_REQUIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재분류 필요'**
+  String get lblFacBuildingStatusReclassifyRequired;
+
+  /// 코드 라벨 facBuildingStatusLabel.MERGED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'병합됨'**
+  String get lblFacBuildingStatusMerged;
+
+  /// 코드 라벨 facBuildingStatusLabel.DEMOLISHED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체'**
+  String get lblFacBuildingStatusDemolished;
+
+  /// 코드 라벨 facBuildingStatusLabel.INACTIVE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성'**
+  String get lblFacBuildingStatusInactive;
+
+  /// 코드 라벨 facDataSourceLabel.REGISTER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'건축물대장'**
+  String get lblFacDataSourceRegister;
+
+  /// 코드 라벨 facDataSourceLabel.MANUAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수기 입력'**
+  String get lblFacDataSourceManual;
+
+  /// 코드 라벨 facDataSourceLabel.MIGRATION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'이관'**
+  String get lblFacDataSourceMigration;
+
+  /// 코드 라벨 facLookupFailureLabel.ADDRESS_NOT_FOUND (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'주소를 찾지 못했습니다'**
+  String get lblFacLookupFailureAddressNotFound;
+
+  /// 코드 라벨 facLookupFailureLabel.NOT_CONFIGURED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공공 API 미설정'**
+  String get lblFacLookupFailureNotConfigured;
+
+  /// 코드 라벨 facLookupFailureLabel.API_ERROR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공공 API 오류'**
+  String get lblFacLookupFailureApiError;
+
+  /// 코드 라벨 facLookupFailureLabel.TIMEOUT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공공 API 시간 초과'**
+  String get lblFacLookupFailureTimeout;
+
+  /// 코드 라벨 facLookupFailureLabel.HTTP_5XX (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공공 API 장애'**
+  String get lblFacLookupFailureHttp5xx;
+
+  /// 코드 라벨 facLookupFailureLabel.QUOTA_EXCEEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공공 API 호출 한도 초과'**
+  String get lblFacLookupFailureQuotaExceeded;
+
+  /// 코드 라벨 facInspectionTypeLabel.REGULAR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정기안전점검'**
+  String get lblFacInspectionTypeRegular;
+
+  /// 코드 라벨 facInspectionTypeLabel.DETAILED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀안전점검'**
+  String get lblFacInspectionTypeDetailed;
+
+  /// 코드 라벨 facInspectionTypeLabel.PRECISION_DIAG (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀안전진단'**
+  String get lblFacInspectionTypePrecisionDiag;
+
+  /// 코드 라벨 facInspectionTypeLabel.EMERGENCY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'긴급안전점검'**
+  String get lblFacInspectionTypeEmergency;
+
+  /// 코드 라벨 facInspectionTypeLabel.BMA_CHECK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'건축물관리 점검'**
+  String get lblFacInspectionTypeBmaCheck;
+
+  /// 코드 라벨 facDueStatusLabel.SCHEDULED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'예정'**
+  String get lblFacDueStatusScheduled;
+
+  /// 코드 라벨 facDueStatusLabel.APPROACHING_180 (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'180일 전'**
+  String get lblFacDueStatusApproaching180;
+
+  /// 코드 라벨 facDueStatusLabel.APPROACHING_90 (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'90일 전'**
+  String get lblFacDueStatusApproaching90;
+
+  /// 코드 라벨 facDueStatusLabel.APPROACHING_30 (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'30일 전'**
+  String get lblFacDueStatusApproaching30;
+
+  /// 코드 라벨 facDueStatusLabel.OVERDUE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기한 경과'**
+  String get lblFacDueStatusOverdue;
+
+  /// 코드 라벨 facDueStatusLabel.CONTRACTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'계약됨'**
+  String get lblFacDueStatusContracted;
+
+  /// 코드 라벨 fcdGradeLabel.HIGH (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'고위험'**
+  String get lblFcdGradeHigh;
+
+  /// 코드 라벨 fcdGradeLabel.EXPLAIN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'소명 필요'**
+  String get lblFcdGradeExplain;
+
+  /// 코드 라벨 fcdGradeLabel.WATCH (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'관찰'**
+  String get lblFcdGradeWatch;
+
+  /// 코드 라벨 fcdGradeLabel.NORMAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정상'**
+  String get lblFcdGradeNormal;
+
+  /// 코드 라벨 fcdCaseStatusLabel.OPEN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'열림'**
+  String get lblFcdCaseStatusOpen;
+
+  /// 코드 라벨 fcdCaseStatusLabel.EXPLANATION_REQUESTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'소명 요청'**
+  String get lblFcdCaseStatusExplanationRequested;
+
+  /// 코드 라벨 fcdCaseStatusLabel.OVERDUE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기한 경과'**
+  String get lblFcdCaseStatusOverdue;
+
+  /// 코드 라벨 fcdCaseStatusLabel.SUBMITTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'소명 제출'**
+  String get lblFcdCaseStatusSubmitted;
+
+  /// 코드 라벨 fcdCaseStatusLabel.SUPPLEMENT_REQUESTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보완 요청'**
+  String get lblFcdCaseStatusSupplementRequested;
+
+  /// 코드 라벨 fcdCaseStatusLabel.ESCALATED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'상향'**
+  String get lblFcdCaseStatusEscalated;
+
+  /// 코드 라벨 fcdCaseStatusLabel.RESOLVED_LEGIT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'판정: 정당'**
+  String get lblFcdCaseStatusResolvedLegit;
+
+  /// 코드 라벨 fcdCaseStatusLabel.RESOLVED_MISUSE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'판정: 부정'**
+  String get lblFcdCaseStatusResolvedMisuse;
+
+  /// 코드 라벨 fcdCaseStatusLabel.RECOVERY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'환수'**
+  String get lblFcdCaseStatusRecovery;
+
+  /// 코드 라벨 fcdCaseStatusLabel.CLOSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'종결'**
+  String get lblFcdCaseStatusClosed;
+
+  /// 코드 라벨 fcdLabelLabel.LEGIT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정당 사용'**
+  String get lblFcdLabelLegit;
+
+  /// 코드 라벨 fcdLabelLabel.FALSE_POSITIVE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'오탐'**
+  String get lblFcdLabelFalsePositive;
+
+  /// 코드 라벨 fcdLabelLabel.MINOR_VIOLATION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'경미 위반'**
+  String get lblFcdLabelMinorViolation;
+
+  /// 코드 라벨 fcdLabelLabel.MISUSE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'부정 사용'**
+  String get lblFcdLabelMisuse;
+
+  /// 코드 라벨 fcdBatchStatusLabel.UPLOADED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'업로드'**
+  String get lblFcdBatchStatusUploaded;
+
+  /// 코드 라벨 fcdBatchStatusLabel.PARSED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'파싱'**
+  String get lblFcdBatchStatusParsed;
+
+  /// 코드 라벨 fcdBatchStatusLabel.NEEDS_MAPPING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'매핑 필요'**
+  String get lblFcdBatchStatusNeedsMapping;
+
+  /// 코드 라벨 fcdBatchStatusLabel.VALIDATED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검증 완료(확정 전)'**
+  String get lblFcdBatchStatusValidated;
+
+  /// 코드 라벨 fcdBatchStatusLabel.COMMITTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'확정'**
+  String get lblFcdBatchStatusCommitted;
+
+  /// 코드 라벨 fcdBatchStatusLabel.DISCARDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'폐기'**
+  String get lblFcdBatchStatusDiscarded;
+
+  /// 코드 라벨 fcdBatchStatusLabel.ROLLED_BACK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'롤백'**
+  String get lblFcdBatchStatusRolledBack;
+
+  /// 코드 라벨 fcdBatchStatusLabel.PARTIALLY_ROLLED_BACK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'부분 롤백'**
+  String get lblFcdBatchStatusPartiallyRolledBack;
+
+  /// 코드 라벨 fcdBatchStatusLabel.FAILED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'실패'**
+  String get lblFcdBatchStatusFailed;
+
+  /// 코드 라벨 fcdCardTypeLabel.PERSONAL_ASSIGNED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'개인 지정'**
+  String get lblFcdCardTypePersonalAssigned;
+
+  /// 코드 라벨 fcdCardTypeLabel.SHARED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'공용(대여)'**
+  String get lblFcdCardTypeShared;
+
+  /// 코드 라벨 fldSurveyTypeLabel.REGULAR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정기점검'**
+  String get lblFldSurveyTypeRegular;
+
+  /// 코드 라벨 fldSurveyTypeLabel.PRECISE_INSPECTION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀점검'**
+  String get lblFldSurveyTypePreciseInspection;
+
+  /// 코드 라벨 fldSurveyTypeLabel.PRECISE_DIAGNOSIS (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀진단'**
+  String get lblFldSurveyTypePreciseDiagnosis;
+
+  /// 코드 라벨 fldSurveyTypeLabel.ADJACENT_PRE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'인접 사전조사'**
+  String get lblFldSurveyTypeAdjacentPre;
+
+  /// 코드 라벨 fldSurveyTypeLabel.ADJACENT_POST (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'인접 사후조사'**
+  String get lblFldSurveyTypeAdjacentPost;
+
+  /// 코드 라벨 fldSurveyTypeLabel.DEMOLITION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체'**
+  String get lblFldSurveyTypeDemolition;
+
+  /// 코드 라벨 fldZoneStatusLabel.NOT_STARTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'시작 전'**
+  String get lblFldZoneStatusNotStarted;
+
+  /// 코드 라벨 fldZoneStatusLabel.IN_PROGRESS (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'조사 중'**
+  String get lblFldZoneStatusInProgress;
+
+  /// 코드 라벨 fldZoneStatusLabel.LOCKED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금'**
+  String get lblFldZoneStatusLocked;
+
+  /// 코드 라벨 fldLockIssueLabel.REQUIRED_MISSING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'필수 측정 누락'**
+  String get lblFldLockIssueRequiredMissing;
+
+  /// 코드 라벨 fldLockIssueLabel.OPEN_CONFLICT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'미해결 충돌'**
+  String get lblFldLockIssueOpenConflict;
+
+  /// 코드 라벨 fldLockIssueLabel.AI_SUGGESTION_PENDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 미결정'**
+  String get lblFldLockIssueAiSuggestionPending;
+
+  /// 코드 라벨 fldLockIssueLabel.PHOTO_REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 검증 실패'**
+  String get lblFldLockIssuePhotoRejected;
+
+  /// 코드 라벨 fldResolutionLabel.KEEP_SERVER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 값 유지'**
+  String get lblFldResolutionKeepServer;
+
+  /// 코드 라벨 fldResolutionLabel.KEEP_CLIENT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 값 채택'**
+  String get lblFldResolutionKeepClient;
+
+  /// 코드 라벨 fldResolutionLabel.MERGE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'직접 값 입력(병합)'**
+  String get lblFldResolutionMerge;
+
+  /// 코드 라벨 fldUploadState.PENDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'업로드 대기'**
+  String get lblFldUploadStatePending;
+
+  /// 코드 라벨 fldUploadState.UPLOADING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'업로드 중'**
+  String get lblFldUploadStateUploading;
+
+  /// 코드 라벨 fldUploadState.VERIFIED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해시 검증 완료'**
+  String get lblFldUploadStateVerified;
+
+  /// 코드 라벨 fldUploadState.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검증 실패(재업로드)'**
+  String get lblFldUploadStateRejected;
+
+  /// 코드 라벨 hrqWorkTypeLabel.FIELD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'현장'**
+  String get lblHrqWorkTypeField;
+
+  /// 코드 라벨 hrqWorkTypeLabel.OFFICE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'내근'**
+  String get lblHrqWorkTypeOffice;
+
+  /// 코드 라벨 hrqWorkTypeLabel.REPORT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서'**
+  String get lblHrqWorkTypeReport;
+
+  /// 코드 라벨 hrqWorkTypeLabel.TRAVEL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'출장 이동'**
+  String get lblHrqWorkTypeTravel;
+
+  /// 코드 라벨 hrqWorkTypeLabel.REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토'**
+  String get lblHrqWorkTypeReview;
+
+  /// 코드 라벨 hrqWorkTypeLabel.LABELING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨링'**
+  String get lblHrqWorkTypeLabeling;
+
+  /// 코드 라벨 hrqTsStatusLabel.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'임시저장'**
+  String get lblHrqTsStatusDraft;
+
+  /// 코드 라벨 hrqTsStatusLabel.SUBMITTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get lblHrqTsStatusSubmitted;
+
+  /// 코드 라벨 hrqTsStatusLabel.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get lblHrqTsStatusApproved;
+
+  /// 코드 라벨 hrqTsStatusLabel.LOCKED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get lblHrqTsStatusLocked;
+
+  /// 코드 라벨 hrqTsStatusLabel.SUPERSEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정정됨'**
+  String get lblHrqTsStatusSuperseded;
+
+  /// 코드 라벨 hrqCredStatusLabel.PENDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get lblHrqCredStatusPending;
+
+  /// 코드 라벨 hrqCredStatusLabel.VALID (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'유효'**
+  String get lblHrqCredStatusValid;
+
+  /// 코드 라벨 hrqCredStatusLabel.EXPIRING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'만료 임박'**
+  String get lblHrqCredStatusExpiring;
+
+  /// 코드 라벨 hrqCredStatusLabel.EXPIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get lblHrqCredStatusExpired;
+
+  /// 코드 라벨 hrqCredStatusLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get lblHrqCredStatusRejected;
+
+  /// 코드 라벨 hrqCredStatusLabel.SUPERSEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'대체됨'**
+  String get lblHrqCredStatusSuperseded;
+
+  /// 코드 라벨 hrqCredStatusLabel.REVOKED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get lblHrqCredStatusRevoked;
+
+  /// 코드 라벨 hrqGradeLabel.JUNIOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'초급'**
+  String get lblHrqGradeJunior;
+
+  /// 코드 라벨 hrqGradeLabel.INTER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'중급'**
+  String get lblHrqGradeInter;
+
+  /// 코드 라벨 hrqGradeLabel.SENIOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'고급'**
+  String get lblHrqGradeSenior;
+
+  /// 코드 라벨 hrqGradeLabel.MASTER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'특급'**
+  String get lblHrqGradeMaster;
+
+  /// 코드 라벨 ptlKindLabel.QUOTE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 요청'**
+  String get lblPtlKindQuote;
+
+  /// 코드 라벨 ptlKindLabel.EMERGENCY (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'긴급 점검'**
+  String get lblPtlKindEmergency;
+
+  /// 코드 라벨 ptlKindLabel.REINSPECTION (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재점검'**
+  String get lblPtlKindReinspection;
+
+  /// 코드 라벨 ptlKindLabel.VERIFY_REPAIR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'보수 확인'**
+  String get lblPtlKindVerifyRepair;
+
+  /// 코드 라벨 ptlReasonLabel.EARTHQUAKE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'지진'**
+  String get lblPtlReasonEarthquake;
+
+  /// 코드 라벨 ptlReasonLabel.FIRE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'화재'**
+  String get lblPtlReasonFire;
+
+  /// 코드 라벨 ptlReasonLabel.CRACK_GROWTH (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 진행'**
+  String get lblPtlReasonCrackGrowth;
+
+  /// 코드 라벨 ptlReasonLabel.LEAK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'누수'**
+  String get lblPtlReasonLeak;
+
+  /// 코드 라벨 ptlReasonLabel.OTHER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get lblPtlReasonOther;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_REG (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정기안전점검'**
+  String get lblRptReportTypeRtReg;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_PRC (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀안전점검'**
+  String get lblRptReportTypeRtPrc;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_PSD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정밀안전진단'**
+  String get lblRptReportTypeRtPsd;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_EMG (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'긴급안전점검'**
+  String get lblRptReportTypeRtEmg;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_BLD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'건축물 점검'**
+  String get lblRptReportTypeRtBld;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_SEI (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'내진성능평가'**
+  String get lblRptReportTypeRtSei;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_ADJ_PRE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'인접 사전조사'**
+  String get lblRptReportTypeRtAdjPre;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_ADJ_POST (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'인접 사후조사'**
+  String get lblRptReportTypeRtAdjPost;
+
+  /// 코드 라벨 rptReportTypeLabel.RT_DEM (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'해체 감리'**
+  String get lblRptReportTypeRtDem;
+
+  /// 코드 라벨 rptIndicatorLabel.crack_width_mm (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 최대폭'**
+  String get lblRptIndicatorCrackWidthMm;
+
+  /// 코드 라벨 rptIndicatorLabel.spall_m2_per_member (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'박리 · 박락 면적(부재당)'**
+  String get lblRptIndicatorSpallM2PerMember;
+
+  /// 코드 라벨 rptIndicatorLabel.rebar_exposure_ratio (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'철근 노출 비율'**
+  String get lblRptIndicatorRebarExposureRatio;
+
+  /// 코드 라벨 salStageLabel.LEAD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'리드'**
+  String get lblSalStageLead;
+
+  /// 코드 라벨 salStageLabel.QUALIFYING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토'**
+  String get lblSalStageQualifying;
+
+  /// 코드 라벨 salStageLabel.PROPOSING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'제안'**
+  String get lblSalStageProposing;
+
+  /// 코드 라벨 salStageLabel.NEGOTIATING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'협상'**
+  String get lblSalStageNegotiating;
+
+  /// 코드 라벨 salStageLabel.BIDDING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'입찰 준비'**
+  String get lblSalStageBidding;
+
+  /// 코드 라벨 salStageLabel.BID_APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'입찰 승인'**
+  String get lblSalStageBidApproved;
+
+  /// 코드 라벨 salStageLabel.SUBMITTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get lblSalStageSubmitted;
+
+  /// 코드 라벨 salStageLabel.WON (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수주'**
+  String get lblSalStageWon;
+
+  /// 코드 라벨 salStageLabel.LOST (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'실주'**
+  String get lblSalStageLost;
+
+  /// 코드 라벨 salStageLabel.DROPPED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'중단'**
+  String get lblSalStageDropped;
+
+  /// 코드 라벨 salStageLabel.CONTRACTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'계약'**
+  String get lblSalStageContracted;
+
+  /// 코드 라벨 salEstimateStatusLabel.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'작성 중'**
+  String get lblSalEstimateStatusDraft;
+
+  /// 코드 라벨 salEstimateStatusLabel.PENDING_APPROVAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'할인 승인 대기'**
+  String get lblSalEstimateStatusPendingApproval;
+
+  /// 코드 라벨 salEstimateStatusLabel.ISSUED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get lblSalEstimateStatusIssued;
+
+  /// 코드 라벨 salEstimateStatusLabel.SENT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'송부'**
+  String get lblSalEstimateStatusSent;
+
+  /// 코드 라벨 salEstimateStatusLabel.ACCEPTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'수락'**
+  String get lblSalEstimateStatusAccepted;
+
+  /// 코드 라벨 salEstimateStatusLabel.REJECTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'거절'**
+  String get lblSalEstimateStatusRejected;
+
+  /// 코드 라벨 salEstimateStatusLabel.SUPERSEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'대체됨'**
+  String get lblSalEstimateStatusSuperseded;
+
+  /// 코드 라벨 salEstimateStatusLabel.EXPIRED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get lblSalEstimateStatusExpired;
+
+  /// 코드 라벨 salLostReasonLabel.PRICE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'가격'**
+  String get lblSalLostReasonPrice;
+
+  /// 코드 라벨 salLostReasonLabel.PERFORMANCE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'실적'**
+  String get lblSalLostReasonPerformance;
+
+  /// 코드 라벨 salLostReasonLabel.STAFF (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'인력'**
+  String get lblSalLostReasonStaff;
+
+  /// 코드 라벨 salLostReasonLabel.SCHEDULE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'일정'**
+  String get lblSalLostReasonSchedule;
+
+  /// 코드 라벨 salLostReasonLabel.COMPETITOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'경쟁사'**
+  String get lblSalLostReasonCompetitor;
+
+  /// 코드 라벨 salLostReasonLabel.OTHER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get lblSalLostReasonOther;
+
+  /// 코드 라벨 salNoticeStatusLabel.NEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'신규'**
+  String get lblSalNoticeStatusNew;
+
+  /// 코드 라벨 salNoticeStatusLabel.WATCHING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'관심'**
+  String get lblSalNoticeStatusWatching;
+
+  /// 코드 라벨 salNoticeStatusLabel.IGNORED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'제외'**
+  String get lblSalNoticeStatusIgnored;
+
+  /// 코드 라벨 salNoticeStatusLabel.CONVERTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기회 전환'**
+  String get lblSalNoticeStatusConverted;
+
+  /// 코드 라벨 salNoticeStatusLabel.SUPERSEDED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'정정됨(이전 차수)'**
+  String get lblSalNoticeStatusSuperseded;
+
+  /// 코드 라벨 salNoticeStatusLabel.CANCELLED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get lblSalNoticeStatusCancelled;
+
+  /// 코드 라벨 salCapabilityLabel.SIMILAR_PERFORMANCE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'유사 용역 실적(5년)'**
+  String get lblSalCapabilitySimilarPerformance;
+
+  /// 코드 라벨 salCapabilityLabel.ENGINEERS (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기술자 보유'**
+  String get lblSalCapabilityEngineers;
+
+  /// 코드 라벨 salCapabilityLabel.CREDIT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'신용 등급'**
+  String get lblSalCapabilityCredit;
+
+  /// 코드 라벨 salCapabilityLabel.BONUS_DISABLED_STD (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'가점 — 장애인 표준사업장'**
+  String get lblSalCapabilityBonusDisabledStd;
+
+  /// 코드 라벨 authRoleLabels.EXEC (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'임원'**
+  String get lblAuthRoleExec;
+
+  /// 코드 라벨 authRoleLabels.SALES (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'영업'**
+  String get lblAuthRoleSales;
+
+  /// 코드 라벨 authRoleLabels.PM (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'책임기술자'**
+  String get lblAuthRolePm;
+
+  /// 코드 라벨 authRoleLabels.ENG (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'참여기술자'**
+  String get lblAuthRoleEng;
+
+  /// 코드 라벨 authRoleLabels.QA (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'품질검토자'**
+  String get lblAuthRoleQa;
+
+  /// 코드 라벨 authRoleLabels.ADMIN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'경영지원'**
+  String get lblAuthRoleAdmin;
+
+  /// 코드 라벨 authRoleLabels.LABELER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨러'**
+  String get lblAuthRoleLabeler;
+
+  /// 코드 라벨 authRoleLabels.CUSTOMER (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'고객'**
+  String get lblAuthRoleCustomer;
+
+  /// 코드 라벨 authRoleLabels.SYSADMIN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'시스템 관리자'**
+  String get lblAuthRoleSysadmin;
+
+  /// 코드 라벨 authRoleLabels.EMPLOYEE (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get lblAuthRoleEmployee;
+
+  /// 코드 라벨 authRoleLabels.FIN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재무'**
+  String get lblAuthRoleFin;
+
+  /// 코드 라벨 authRoleLabels.AUDITOR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'감사'**
+  String get lblAuthRoleAuditor;
+
+  /// 코드 라벨 rptRevSteps.DRAFT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'초안'**
+  String get lblRptRevStepsDraft;
+
+  /// 코드 라벨 rptRevSteps.SNAPSHOT_FROZEN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'스냅샷 동결'**
+  String get lblRptRevStepsSnapshotFrozen;
+
+  /// 코드 라벨 rptRevSteps.COMPOSING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'작성'**
+  String get lblRptRevStepsComposing;
+
+  /// 코드 라벨 rptRevSteps.IN_REVIEW (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'QAR 검토'**
+  String get lblRptRevStepsInReview;
+
+  /// 코드 라벨 rptRevSteps.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get lblRptRevStepsApproved;
+
+  /// 코드 라벨 rptRevSteps.PUBLISHED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get lblRptRevStepsPublished;
+
+  /// 코드 라벨 rptRevSteps.DELIVERED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'납품'**
+  String get lblRptRevStepsDelivered;
+
+  /// 코드 라벨 qarReviewSteps.SELF_CHECK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'자체검토'**
+  String get lblQarReviewStepsSelfCheck;
+
+  /// 코드 라벨 qarReviewSteps.SUBMITTED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get lblQarReviewStepsSubmitted;
+
+  /// 코드 라벨 qarReviewSteps.AI_REVIEWING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 검토'**
+  String get lblQarReviewStepsAiReviewing;
+
+  /// 코드 라벨 qarReviewSteps.QA_REVIEWING (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'QA 검토'**
+  String get lblQarReviewStepsQaReviewing;
+
+  /// 코드 라벨 qarReviewSteps.PENDING_APPROVAL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'책임기술자 승인'**
+  String get lblQarReviewStepsPendingApproval;
+
+  /// 코드 라벨 qarReviewSteps.APPROVED (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get lblQarReviewStepsApproved;
+
+  /// 코드 라벨 fldDefectTypes.CRK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 (width_mm · length_m)'**
+  String get lblFldDefectTypesCrk;
+
+  /// 코드 라벨 fldDefectTypes.SPL (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'박리 (area_m2)'**
+  String get lblFldDefectTypesSpl;
+
+  /// 코드 라벨 fldDefectTypes.SPA (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'박락 (area_m2)'**
+  String get lblFldDefectTypesSpa;
+
+  /// 코드 라벨 fldDefectTypes.RBX (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'철근 노출 (length_m)'**
+  String get lblFldDefectTypesRbx;
+
+  /// 코드 라벨 fldDefectTypes.COR (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'부식 (area_m2)'**
+  String get lblFldDefectTypesCor;
+
+  /// 코드 라벨 fldDefectTypes.EFF (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'백태 (area_m2)'**
+  String get lblFldDefectTypesEff;
+
+  /// 코드 라벨 fldDefectTypes.LEK (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'누수 (area_m2)'**
+  String get lblFldDefectTypesLek;
+
+  /// 코드 라벨 fldDefectTypes.HCB (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'재료분리 (area_m2)'**
+  String get lblFldDefectTypesHcb;
+
+  /// 코드 라벨 fldDefectTypes.DEF (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'처짐 (deflection_mm)'**
+  String get lblFldDefectTypesDef;
+
+  /// 코드 라벨 fldDefectTypes.TLT (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'기울기 (tilt_permil)'**
+  String get lblFldDefectTypesTlt;
+
+  /// 코드 라벨 fldDefectTypes.DMG (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'파손 (area_m2 또는 count)'**
+  String get lblFldDefectTypesDmg;
+
+  /// 코드 라벨 fldDefectTypes.FIN (lib/api/labels.dart)
+  ///
+  /// In ko, this message translates to:
+  /// **'마감재 (area_m2)'**
+  String get lblFldDefectTypesFin;
 }
 
 class _AppLocalizationsDelegate

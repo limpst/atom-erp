@@ -21,6 +21,7 @@
 | 공고 수집 | `G2bApiClient` · `BidCollectService`(직전 성공 range_to − 10분, BR-SAL-013) · 정정 → SUPERSEDED · 취소 → DROPPED · 스케줄러 30분(기본 꺼짐) | Resilience4j CircuitBreaker · ShedLock · 일일 대사(Step 10) · 적합도 점수 · 알림(Step 11) · 나라장터 명세 확정 |
 | 적격심사 | `QualificationScorer`(LOCAL_GOV_A ⚠️ 예시 산식) · 실적은 `performance_record` 만(BR-SAL-014) · 실적 이관 API | 발주기관 유형 5종 · 검증 사례 10건(TC-SAL-040 실사례) · 품의 문서(Step 12) |
 | 웹 | `/sal/estimates` · `/sal/pipeline?tab=board|notices|sim` · 내 할 일 할인 승인 | 대가 산정 워크시트 화면(Step 7) · 영업 대시보드(Step 14) |
+| 점검 도래 자동 영업 (2026-12-03) | `V0062` `sal.due_auto_lead_setting`(1행, 기본 OFF) · `sal.due_auto_lead_run` · `sal.due_auto_lead`(근거 1행/기회) · 멱등 키 `{buildingId}:{inspectionType}:{dueDate}` · API `GET · PUT /api/v1/sal/due-auto-lead/settings`(If-Match) · `POST /due-auto-lead:preview` · `POST /due-auto-lead:run` · `GET /due-auto-lead/runs` · `GET /opportunities/{id}/due-evidence` · 권한 `sal:due-lead:read`(SALES · EXEC · ADMIN · AUDITOR · SYSADMIN) · `run`(SALES · EXEC · SYSADMIN) · `configure`(EXEC · SYSADMIN), 모두 ALL · 코드 `DueAutoLeadController` | 주기 규칙(V0006) 원문 확인 · 자사 실적 연결 |
 
 ## 3. 용어 정리
 

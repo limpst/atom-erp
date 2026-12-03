@@ -69,13 +69,24 @@ class DefectLineageService(
         val links = links(anchor.buildingId)
         val currentPrev = links.firstOrNull { it.nextDefectId == defectId }?.prevDefectId
         val taken = links.filter { it.nextDefectId != defectId }.map { it.prevDefectId }.toSet()
-        val earlier = buildingRows(anchor.buildingId)
+        val rows = buildingRows(anchor.buildingId)
+        val earlier = rows
             .filter { it.point.defectId != defectId && !taken.contains(it.point.defectId) && "REMOVED" != it.status }
         val byId = earlier.associateBy { it.point.defectId }
         val list = DefectLineage.candidates(anchor.point, earlier.map { it.point }, Math.max(1, Math.min(limit, 20)))
+        // 회차 사이 1:1 최적 매칭(TC-FLD-010)으로 본 제안: 같은 회차의 다른 미연결 결함과 이전 결함을 나눠 가진 결과
+        val proposed = if (currentPrev != null) null else {
+            val linkedNext = links.map { it.nextDefectId }.toSet()
+            val roundNext = rows.filter {
+                it.point.roundId == anchor.point.roundId && "REMOVED" != it.status && !linkedNext.contains(it.point.defectId)
+            }.map { it.point } + anchor.point
+            DefectLineage.matchRounds(earlier.map { it.point }, roundNext).pairs
+                .firstOrNull { it.nextDefectId == defectId }?.prevDefectId
+        }
         val out = mutableMapOf<String, Any?>()
         out["defect"] = pointView(anchor)
         out["currentPrevDefectId"] = currentPrev
+        out["proposedPrevDefectId"] = proposed
         out["thresholds"] = mapOf("strong" to DefectLineage.STRONG, "candidate" to DefectLineage.CANDIDATE,
             "listFloor" to DefectLineage.LIST_FLOOR, "note" to "⚠️ 예시 기준(05-IMPL 초기안) — 05 FSD 원문 확인 전")
         out["candidates"] = list.map { c ->
@@ -87,7 +98,72 @@ class DefectLineageService(
             m["suggestedSuccession"] = c.suggestedSuccession
             m["rates"] = ratesView(DefectLineage.rates(r.point, anchor.point))
             m["current"] = c.defectId == currentPrev
+            m["proposed"] = c.defectId == proposed
             m
+        }
+        return out
+    }
+
+    /**
+     * 회차 사이 1:1 최적 매칭 제안(TC-FLD-010, Hungarian) — 이번 회차의 아직 연결 안 된 결함과 같은 시설물의 이전 결함(다른 결함으로
+     * 이미 이어진 것 · 삭제된 것 제외)을 점수 합이 가장 크게 짝짓는다. 점수가 후보 하한(0.550) 미만이면 연결 없음.
+     * [prevRoundId] 를 주면 그 회차의 결함만 이전 결함으로 쓴다(같은 시설물이어야 한다). 결과는 제안이며 연결은 POST …/lineage 로
+     * 사람이 확정한다. 권한: 이번 회차 프로젝트 범위 fld:defect:read. 이전 회차 결함은 다른 프로젝트여도 같은 시설물의 지난 점검
+     * 이력으로 함께 보인다(설계 변경 승인 2026-12-03).
+     */
+    fun roundMatches(roundId: UUID, prevRoundId: UUID?): Map<String, Any?> {
+        val round = roundInfo(roundId)
+        access.requireProject("fld:defect:read", round.second)
+        if (prevRoundId != null) {
+            val pr = roundInfo(prevRoundId)
+            if (pr.first != round.first) {
+                throw DomainException(FldErrors.INVALID, "이전 회차는 같은 시설물의 회차여야 합니다")
+            }
+            if (prevRoundId == roundId) {
+                throw DomainException(FldErrors.INVALID, "같은 회차끼리는 매칭하지 않습니다")
+            }
+        }
+        val buildingId = round.first
+        val links = links(buildingId)
+        val linkedNext = links.associateBy { it.nextDefectId }
+        val taken = links.map { it.prevDefectId }.toSet()
+        val all = buildingRows(buildingId).filter { "REMOVED" != it.status }
+        val byId = all.associateBy { it.point.defectId }
+        val inRound = all.filter { it.point.roundId == roundId }
+        val next = inRound.filter { !linkedNext.containsKey(it.point.defectId) }
+        val prev = all.filter {
+            it.point.roundId != roundId && !taken.contains(it.point.defectId) &&
+                (prevRoundId == null || it.point.roundId == prevRoundId)
+        }
+        val m = DefectLineage.matchRounds(prev.map { it.point }, next.map { it.point })
+        val out = mutableMapOf<String, Any?>()
+        out["roundId"] = roundId
+        out["buildingId"] = buildingId
+        out["prevRoundId"] = prevRoundId
+        out["method"] = "HUNGARIAN"
+        out["thresholds"] = mapOf("minScore" to DefectLineage.CANDIDATE, "strong" to DefectLineage.STRONG,
+            "note" to "⚠️ 예시 기준(05-IMPL 초기안) — 05 FSD 원문 확인 전. 결과는 제안이고 연결은 사람이 확정한다")
+        out["totalScore"] = m.totalScore
+        out["proposals"] = m.pairs.map { p ->
+            val pr = byId.getValue(p.prevDefectId)
+            val nx = byId.getValue(p.nextDefectId)
+            val c = p.candidate
+            val v = mutableMapOf<String, Any?>()
+            v["next"] = pointView(nx)
+            v["prev"] = pointView(pr)
+            v["score"] = c.score
+            v["level"] = c.level
+            v["scoreParts"] = mapOf("location" to c.location, "geometry" to c.geometry, "size" to c.size)
+            v["suggestedSuccession"] = c.suggestedSuccession
+            v["rates"] = ratesView(DefectLineage.rates(pr.point, nx.point))
+            v
+        }
+        out["unmatchedNext"] = m.unmatchedNext.map { pointView(byId.getValue(it)) }
+        out["unmatchedPrev"] = m.unmatchedPrev.map { pointView(byId.getValue(it)) }
+        out["alreadyLinked"] = inRound.mapNotNull { r ->
+            linkedNext[r.point.defectId]?.let { l ->
+                mapOf("nextDefectId" to l.nextDefectId, "prevDefectId" to l.prevDefectId, "succession" to l.succession)
+            }
         }
         return out
     }
@@ -379,6 +455,13 @@ class DefectLineageService(
         m["at"] = (e["at"] as Timestamp).toInstant()
         m
     }
+
+    /** 회차 → (시설물 id, 프로젝트 id). 없으면 NOT_FOUND */
+    private fun roundInfo(roundId: UUID): Pair<UUID, UUID?> = fld.jdbc().query(
+        "SELECT building_id, project_id FROM fld.survey_round WHERE id = ?",
+        { rs, _ -> Pair(rs.getObject("building_id", UUID::class.java), rs.getObject("project_id", UUID::class.java)) },
+        roundId,
+    ).firstOrNull() ?: throw DomainException(FldErrors.NOT_FOUND, "회차 없음: $roundId")
 
     private fun row(defectId: UUID): Row = rowsWhere("d.id = ?", defectId).firstOrNull()
         ?: throw DomainException(FldErrors.NOT_FOUND, "결함 없음: $defectId")

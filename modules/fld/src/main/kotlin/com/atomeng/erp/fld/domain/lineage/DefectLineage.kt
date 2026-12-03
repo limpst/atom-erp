@@ -73,6 +73,22 @@ class DefectLineage private constructor() {
     @JvmRecord
     data class Rates(val widthMmPerYear: BigDecimal?, val lengthMmPerYear: BigDecimal?, val days: Long)
 
+    /** 회차 사이 최적 매칭의 짝 1건(이전 결함 → 다음 결함, 점수 · 근거 · 추천 승계 상태) */
+    @JvmRecord
+    data class Match(val prevDefectId: UUID, val nextDefectId: UUID, val candidate: Candidate)
+
+    /**
+     * 회차 사이 1:1 최적 매칭 결과. pairs = 다음 결함 id 순, unmatchedNext = 짝 없는 다음 결함(신규 후보),
+     * unmatchedPrev = 짝 없는 이전 결함(이번에 못 찾은 결함 — 확인 대상), totalScore = 짝 점수 합
+     */
+    @JvmRecord
+    data class Matching(
+        val pairs: List<Match>,
+        val unmatchedNext: List<UUID>,
+        val unmatchedPrev: List<UUID>,
+        val totalScore: BigDecimal,
+    )
+
     companion object {
         /** 승계 상태(⚠️ 05 FSD 5종 원문 확인 전 — 신규 NEW 는 연결이 없는 상태라 여기 없다) */
         @JvmField
@@ -153,7 +169,7 @@ class DefectLineage private constructor() {
         fun candidates(next: Point, earlier: List<Point>, limit: Int): List<Candidate> {
             val byId = earlier.associateBy { it.defectId }
             return earlier.asSequence()
-                .filter { it.roundId != next.roundId && it.observedOn.isBefore(next.observedOn) && it.typeCode == next.typeCode }
+                .filter { comparable(it, next) }
                 .map { score(it, next) }
                 .filter { it.score >= LIST_FLOOR }
                 .sortedWith(compareByDescending<Candidate> { it.score }
@@ -161,6 +177,57 @@ class DefectLineage private constructor() {
                     .thenBy { it.defectId.toString() })
                 .take(limit)
                 .toList()
+        }
+
+        /** 계보로 이을 수 있는 짝인가: 다른 회차 · 이전 결함이 먼저 관측 · 같은 유형 */
+        @JvmStatic
+        fun comparable(prev: Point, next: Point): Boolean =
+            prev.roundId != next.roundId && prev.observedOn.isBefore(next.observedOn) && prev.typeCode == next.typeCode
+
+        /**
+         * 회차 사이 1:1 최적 매칭(TC-FLD-010, 05_FLD P4-4). 이을 수 있는 짝([comparable]) 가운데 점수가 [minScore] 이상인 짝만
+         * 자격이 있고, 자격 있는 짝의 **점수 합이 가장 큰** 1:1 짝을 Hungarian(Kuhn–Munkres)으로 고른다. 자격 없는 짝은 연결하지
+         * 않는다(다음 결함은 신규 후보, 이전 결함은 확인 대상). 점수 높은 짝부터 고르는 탐욕 방식은 1순위 짝을 뺏긴 결함이
+         * 짝을 잃을 수 있어 쓰지 않는다. 입력 순서와 무관하게 결정론(id 순 정렬 뒤 계산). 결과는 제안이고 연결은 사람이 확정한다.
+         */
+        @JvmStatic
+        @JvmOverloads
+        fun matchRounds(prev: List<Point>, next: List<Point>, minScore: BigDecimal = CANDIDATE): Matching {
+            val ps = prev.distinctBy { it.defectId }.sortedBy { it.defectId.toString() }
+            val ns = next.distinctBy { it.defectId }.sortedBy { it.defectId.toString() }
+            val scored = Array(ns.size) { arrayOfNulls<Candidate>(ps.size) }
+            val weight = Array(ns.size) { LongArray(ps.size) }
+            for ((i, n) in ns.withIndex()) {
+                for ((j, p) in ps.withIndex()) {
+                    if (p.defectId == n.defectId || !comparable(p, n)) {
+                        continue
+                    }
+                    val c = score(p, n)
+                    if (c.score >= minScore && c.score.signum() > 0) {
+                        scored[i][j] = c
+                        weight[i][j] = c.score.movePointRight(3).longValueExact()   // 천분율 정수 — 부동소수 오차 없음
+                    }
+                }
+            }
+            val assign = LineageAssignment.maximize(weight)
+            val pairs = mutableListOf<Match>()
+            val usedPrev = BooleanArray(ps.size)
+            var total = BigDecimal.ZERO.setScale(3)
+            for ((i, j) in assign.withIndex()) {
+                val c = if (j >= 0) scored[i][j] else null
+                if (c != null) {
+                    pairs.add(Match(ps[j].defectId, ns[i].defectId, c))
+                    usedPrev[j] = true
+                    total = total.add(c.score)
+                }
+            }
+            val matchedNext = pairs.map { it.nextDefectId }.toSet()
+            return Matching(
+                pairs.toList(),
+                ns.map { it.defectId }.filter { !matchedNext.contains(it) },
+                ps.indices.filter { !usedPrev[it] }.map { ps[it].defectId },
+                total,
+            )
         }
 
         /** 승계 상태 추천: 폭 +0.05mm 이상 또는 길이 +10% 이상 → PROGRESSED, 그 밖 UNCHANGED (보수 · 재발은 사람이 고른다) */

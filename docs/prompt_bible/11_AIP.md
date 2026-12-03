@@ -27,6 +27,8 @@
 | 워커 | `/internal/v1/crack/score` · `/findings/generate` · `/crack/measure` · `/kb/search`(kiwipiepy 키워드) · `/report/draft` · `/report/review` · `/health`, OpenAPI 기록본 `contract/openapi.json` | 워커 `cv2.imdecode` 픽셀 상한(AIP-07 일부 수정) |
 | 웹 | `apps/erp-web/src/features/aip/AipPage.tsx`(Job · 모델 · 제안 · 감사) | 제안 뷰어 SCR-AIP-01 |
 | 시험 | TC-AIP-001 · 002 · 003 · 005 · 006 · 008 · 009 · 017 · 018 · 019 · 020 · 021, `AipIntegrationTest` · `MeasureGoldenTest` · `AipWorkerContractTest` · `AipWorkerLiveContractTest`, 워커 pytest | TC-AIP-004 · 007 · 010 · 011 · 012 · 013 · 014 · 015 · 016 |
+| AI 균열 검토 · 결함 연결 (2026-12-03) | `V0060` `aip.suggestion.confirmed_defect_id` 1회 기록 트리거(ACCEPTED · MODIFIED 제안만, 바꾸기 금지) · API `GET /api/v1/aip/photos/{attachmentId}/image` · `GET /photos/{attachmentId}/jobs` · `GET /suggestions/{id}/review` · `POST /suggestions/{id}/defect-link` · 권한 기존 `aip:suggestion:read · update` · `aip:inference-job:read`(서비스가 범위 확인) · 코드 `CrackReviewController` · `CrackReviewService` | FLD `fld.photo.verified` 비동기 구독 |
+| 균열 라벨링 직무 (2026-12-03) | `V0068` `aip.label_assignment`(단일 · 이중 slot, 같은 사람 두 slot 금지) · `aip.label_submission`(박스 · 다각형 · 정규화 0~1, append-only) · 판정자 ≠ 제출자 트리거(AIP-08 확장) · API 라벨러 `GET /api/v1/aip/label-tasks/mine` · `POST /label-tasks:claim-next` · `GET /label-tasks/{id}` · `GET /label-tasks/{id}/image` · `POST /label-tasks/{id}/submission` · `POST /label-tasks/{id}/release`, 검수 `GET /label-queue` · `GET /label-queue/{id}` · `POST /label-queue/{id}/assignments` · `POST /label-queue/{id}/review` · 권한 `aip:label-task:read · update`(LABELER SELF) · `aip:label-queue:read · assign`(QA · SYSADMIN, ALL) · `aip:adjudication:create` | 합의(IoU · kappa) 지표 · Label Studio 연동 |
 
 ## 3. 용어 정리
 

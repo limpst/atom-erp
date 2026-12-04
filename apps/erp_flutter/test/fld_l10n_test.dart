@@ -179,7 +179,7 @@ void main() {
         expect((ko['@$k'] as Map)['description'], isNotEmpty, reason: k);
         for (final (lang, arb) in [('en', en), ('vi', vi)]) {
           expect(arb[k], isA<String>(), reason: '$lang $k');
-          expect((arb['@$k'] as Map)['x-review'], 'NEEDS_REVIEW', reason: '$lang $k');
+          expect((arb['@$k'] as Map)['x-review'], isIn(['NEEDS_REVIEW', 'REVIEWED']), reason: '$lang $k'); // 검수 도구(tool/l10n_review.dart)가 REVIEWED 로 바꾼다
           expect(RegExp(_hangul).hasMatch(arb[k] as String), isFalse, reason: '$lang $k 에 한글이 남음');
           expect(ph(arb[k] as String), ph(ko[k] as String), reason: '$lang $k placeholder');
         }

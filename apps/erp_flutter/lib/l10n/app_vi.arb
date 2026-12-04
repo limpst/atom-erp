@@ -11280,5 +11280,393 @@
   "cstFxaMissingRateLine": "{currency} — {last} · dự án {projects}",
   "@cstFxaMissingRateLine": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "downloadSavedAt": "Đã lưu {name} ({bytes} bytes) — {path}",
+  "@downloadSavedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "csvSavedAt": "Đã lưu {filename} ({rows} dòng) — {path}",
+  "@csvSavedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupTitle": "{count} cơ sở có thể trùng (FAC-409-001)",
+  "@aiFacDupTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupCandidate": "{name} — khớp theo {matchedBy}",
+  "@aiFacDupCandidate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupSimilarity": " · độ giống tên {pct}%",
+  "@aiFacDupSimilarity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupPnuDong": "{name} — trùng hoàn toàn PNU · tòa (không thể đăng ký cưỡng chế)",
+  "@aiFacDupPnuDong": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupBlocked": "Đã có cơ sở trùng PNU và tòa nên không thể đăng ký. Hãy dùng cơ sở hiện có.",
+  "@aiFacDupBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacForceReason": "Lý do đăng ký cưỡng chế (từ 5 ký tự)",
+  "@aiFacForceReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacForceSubmit": "Đăng ký kèm lý do",
+  "@aiFacForceSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacUseRestrictionBanner": "Cấp an toàn D trở xuống — khuyến nghị hạn chế sử dụng",
+  "@aiFacUseRestrictionBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacMergedBanner": "Bản ghi này đã được gộp vào cơ sở khác (chỉ đọc).",
+  "@aiFacMergedBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemDecisionNote": "Ghi chú quyết định (bắt buộc khi từ chối)",
+  "@aiDemDecisionNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemRejectNeedsNote": "Hãy nhập ghi chú quyết định trước khi từ chối",
+  "@aiDemRejectNeedsNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOwnRequest": "Yêu cầu của bạn — người khác quyết định",
+  "@aiDemOwnRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOwnLog": "Nhật ký của bạn — người khác quyết định",
+  "@aiDemOwnLog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemAutoResent": "Đã kết nối — đã gửi lại {count} nhật ký giám sát chờ gửi với cùng clientOpId",
+  "@aiDemAutoResent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemGapBanner": "Thiếu giám sát — chứng chỉ của giám sát trưởng đã hết hiệu lực. Không thể ghi nhật ký giám sát cho đến khi chỉ định giám sát trưởng mới (DEM-409-006).",
+  "@aiDemGapBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredWarnBanner": "{count} giám sát có chứng chỉ đã hoặc sắp hết hạn — khi hết hạn gói này sẽ thiếu giám sát.",
+  "@aiDemCredWarnBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredExpired": "Chứng chỉ hết hạn",
+  "@aiDemCredExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredExpiring": "Chứng chỉ sắp hết hạn (D-{days})",
+  "@aiDemCredExpiring": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredValid": "Còn hiệu lực",
+  "@aiDemCredValid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateTitle": "Kiểm tra chứng chỉ HRQ trước khi phân công",
+  "@aiDemCandidateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateNone": "Không có chứng chỉ đã đăng ký",
+  "@aiDemCandidateNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateContinue": "Vẫn phân công",
+  "@aiDemCandidateContinue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemAssignRefused": "Từ chối phân công giám sát",
+  "@aiDemAssignRefused": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemRefusedReasons": "Lý do: {reasons}",
+  "@aiDemRefusedReasons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemReasonNoQual": "Không có chứng chỉ giám sát hợp lệ",
+  "@aiDemReasonNoQual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemReasonTerminated": "Nhân viên đã nghỉ việc",
+  "@aiDemReasonTerminated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemFcBlocked": "Không thể phát hành FOR_CONSTRUCTION — ý kiến xem xét chưa giải quyết: {docs}. Hãy đóng các ý kiến trước khi phát hành.",
+  "@aiDemFcBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemFcDocItem": "{docNo} ({count})",
+  "@aiDemFcDocItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOpenCommentsRefused": "[DEM-409-002] {count} ý kiến xem xét chưa giải quyết — không thể phát hành FOR_CONSTRUCTION",
+  "@aiDemOpenCommentsRefused": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemSupersededNoComment": "Không thể thêm ý kiến xem xét mới cho bản sửa đổi SUPERSEDED",
+  "@aiDemSupersededNoComment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipAutoRefresh": "Tự động làm mới mỗi 5 giây",
+  "@aiAipAutoRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipNoTabs": "Không vai trò nào của bạn xem được màn hình AIP (EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).",
+  "@aiAipNoTabs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipOtherStepSelf": "Bạn đã duyệt bước kia — 4-eyes",
+  "@aiAipOtherStepSelf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldColLockCheck": "Kiểm tra khóa",
+  "@aiFldColLockCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldLockedNote": "Đã khóa — thay đổi cần lý do của PM",
+  "@aiFldLockedNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldNoPermission": "Không có quyền kiểm tra",
+  "@aiFldNoPermission": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldSetupRoleWarn": "Chỉ PM (dự án được giao) · ADMIN mới thiết lập được đợt và khu vực — máy chủ sẽ từ chối.",
+  "@aiFldSetupRoleWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadCommit": "Tải lên · xác nhận",
+  "@fcdAiUploadCommit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadCommitted": "Đã xác nhận sao kê — {profile} · {rows} dòng (tự chấm điểm khi xác nhận)",
+  "@fcdAiUploadCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadNotValidated": "Trạng thái sao kê {status}: {warnings}",
+  "@fcdAiUploadNotValidated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideReasonRequired": "Nhập lý do ghi đè (FCD-13).",
+  "@fcdAiOverrideReasonRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideRange": "Phạm vi ghi đè: k trên 1.000 = 5–100 · điểm tối thiểu 20–60",
+  "@fcdAiOverrideRange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideAuditorOnly": "Chỉ AUDITOR được ghi đè giá trị mặc định (20 trên 1.000 · điểm tối thiểu).",
+  "@fcdAiOverrideAuditorOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupFinOnly": "Chỉ FIN quyết định hàng đợi kiểm tra trùng lặp (fcd:dedup:decide).",
+  "@fcdAiDedupFinOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupOwn": "Giao dịch thẻ của chính bạn — người khác quyết định (SoD)",
+  "@fcdAiDedupOwn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupPending": "Chờ kiểm tra trùng lặp: {count}",
+  "@fcdAiDedupPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiSelfCase": "Bạn không thể phán quyết hồ sơ của chính mình (máy chủ cũng trả 403 FCD-403-001).",
+  "@fcdAiSelfCase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiYamlOpen": "Mở tệp YAML",
+  "@fcdAiYamlOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiYamlHint": "Máy chủ kiểm tra YAML (căn cứ pháp lý · trọng số · danh sách biểu thức cho phép; lỗi FCD-422-004).",
+  "@fcdAiYamlHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiNoClientOrg": "Tài khoản này không có thông tin khách hàng (cid). Vui lòng chọn lại người dùng.",
+  "@portalAiNoClientOrg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiSuperseded": "Không thể tải báo cáo đã được thay bằng bản đính chính (PTL-409-001).",
+  "@portalAiSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiViewOnly": "Chỉ xem",
+  "@portalAiViewOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiOpen": "Cơ hội đang xử lý",
+  "@salesAiKpiOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiWeighted": "Số tiền dự kiến (có trọng số)",
+  "@salesAiKpiWeighted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiWon": "Trúng thầu · hợp đồng",
+  "@salesAiKpiWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiCount": "{count}",
+  "@salesAiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiDragHint": "Nhấn giữ thẻ rồi thả sang cột khác, hoặc dùng nút giai đoạn. Viền xanh = cột được phép, đỏ = ngoài bảng chuyển (máy chủ quyết định).",
+  "@salesAiDragHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused403": "Vai trò này không thể đổi giai đoạn cơ hội (máy chủ kiểm tra quyền).",
+  "@salesAiRefused403": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused412": "Người dùng khác đã thay đổi trước — đã tải lại bảng. Hãy thử lại.",
+  "@salesAiRefused412": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused409": "Bước chuyển này không có trong bảng chuyển giai đoạn.",
+  "@salesAiRefused409": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiBidApprove": "Duyệt hồ sơ thầu (EXEC)",
+  "@salesAiBidApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiAll": "Tất cả",
+  "@salesAiAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiClosingWithin": "Hạn chót trong (ngày)",
+  "@salesAiClosingWithin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiMinPrice": "Giá ước tính tối thiểu (KRW)",
+  "@salesAiMinPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiHideClosed": "Ẩn bản cũ · đã hủy",
+  "@salesAiHideClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiNoticesShown": "Hiển thị {shown} / {total}",
+  "@salesAiNoticesShown": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiSelfApproveBlocked": "Bạn không thể duyệt báo giá do chính mình lập (SoD, SAL-06) — cần EXEC khác duyệt.",
+  "@salesAiSelfApproveBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiApprovedReissue": "EXEC đã duyệt — trở thành ISSUED khi SALES phát hành lại.",
+  "@salesAiApprovedReissue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiWaitingExec": "Chiết khấu vượt hạn mức — đang chờ EXEC duyệt.",
+  "@salesAiWaitingExec": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpOverlapWarn": "Khoảng thời gian này đã có đặt trước: {list} — máy chủ từ chối khi trùng.",
+  "@aiEqpOverlapWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSendAnyway": "Vẫn gửi",
+  "@aiEqpSendAnyway": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSwapTo": "Đổi sang {code}",
+  "@aiEqpSwapTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCalendarTitle": "Lịch đặt trước ({days} ngày từ {today})",
+  "@aiEqpCalendarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCellPick": "Chạm để chọn ngày bắt đầu / kết thúc",
+  "@aiEqpCellPick": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCalendarHint": "Chạm hai ô để chọn khoảng thời gian (cùng thiết bị)",
+  "@aiEqpCalendarHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSelected": "Đã chọn: {code} {from} ~ {to} — điền sẵn vào yêu cầu đặt",
+  "@aiEqpSelected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSelfApprove": "Đặt trước của chính bạn phải do PM · ADMIN khác phê duyệt (EQP-403-003).",
+  "@aiEqpSelfApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpQrEngOnly": "Xuất · trả thiết bị bằng QR do kỹ sư (ENG) thực hiện tại hiện trường.",
+  "@aiEqpQrEngOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiCount": "Thiết bị",
+  "@aiEqpKpiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiExpired": "Hết hạn hiệu chuẩn",
+  "@aiEqpKpiExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiDueSoon": "Hiệu chuẩn trong 60 ngày",
+  "@aiEqpKpiDueSoon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiNone": "Chưa có lịch sử hiệu chuẩn",
+  "@aiEqpKpiNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpUnits": "{n}",
+  "@aiEqpUnits": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiAll": "Tất cả",
+  "@cstAiAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiPairsOnly": "Chỉ cặp điều chỉnh",
+  "@cstAiPairsOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiLedgerCount": "{rows} / {all} dòng · {pairs} cặp điều chỉnh · tổng chi phí chuẩn {sum}",
+  "@cstAiLedgerCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiMaskedBanner": "Cột chi phí thực bị ẩn vì không có quyền xem đơn giá thực (cst:cost-real:read — EXEC · ADMIN). Chỉ hiển thị chi phí chuẩn.",
+  "@cstAiMaskedBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiColPair": "Cặp điều chỉnh",
+  "@cstAiColPair": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiColSourceRef": "Khóa idempotency nghiệp vụ",
+  "@cstAiColSourceRef": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiEmployees": "Nhân viên",
+  "@aiHrqKpiEmployees": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiPending": "Chứng chỉ chờ duyệt",
+  "@aiHrqKpiPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiExpiring": "Hết hạn trong 90 ngày",
+  "@aiHrqKpiExpiring": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiExpired": "Đã hết hạn",
+  "@aiHrqKpiExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqPersons": "{n} người",
+  "@aiHrqPersons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqCount": "{n}",
+  "@aiHrqCount": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

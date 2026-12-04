@@ -28,11 +28,15 @@ String toCsv(List<String> header, Iterable<List<Object?>> rows) {
 /// UTF-8 BOM + CSV 바이트(Excel 이 한글을 깨지 않게)
 Uint8List csvBytes(String csv) => Uint8List.fromList([0xEF, 0xBB, 0xBF, ...utf8.encode(csv)]);
 
-/// CSV 파일로 저장(web = 브라우저 저장). 저장 결과를 SnackBar 로 알린다.
-void exportCsv(BuildContext context, String filename, List<String> header, Iterable<List<Object?>> rows) {
+/// CSV 파일로 저장(web = 브라우저 저장, Android = 앱 Downloads 폴더). 저장 결과를 SnackBar 로 알린다.
+Future<void> exportCsv(BuildContext context, String filename, List<String> header, Iterable<List<Object?>> rows) async {
   final rowList = rows.toList();
-  final ok = saveBytes(csvBytes(toCsv(header, rowList)), filename, 'text/csv;charset=utf-8');
-  ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
-    content: Text(ok ? context.l10n.csvSaved(filename, rowList.length) : context.l10n.fileSaveUnsupported),
+  final m = ScaffoldMessenger.maybeOf(context);
+  final t = context.l10n;
+  final saved = await saveBytes(csvBytes(toCsv(header, rowList)), filename, 'text/csv;charset=utf-8');
+  m?.showSnackBar(SnackBar(
+    content: Text(saved == null
+        ? t.fileSaveUnsupported
+        : (saved == filename ? t.csvSaved(filename, rowList.length) : t.csvSavedAt(filename, '${rowList.length}', saved))),
   ));
 }

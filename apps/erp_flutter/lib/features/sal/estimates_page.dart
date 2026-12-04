@@ -152,9 +152,10 @@ class _EstimatesPageState extends State<EstimatesPage> {
           title: '${opp['oppNo']} ${opp['title']}',
           actions: [StatusBadge(lbl(salStageLabel, opp['stage']), tone: Tone.info)],
           child: Wrap(spacing: 8, runSpacing: 8, children: [
+            // erp-web: 단계 버튼은 SALES 만(LOST 는 보드에서), 입찰 품의 승인(BID_APPROVED)은 EXEC
             for (final to in salStageNext['${opp['stage']}'] ?? const <String>[])
-              if (!salSystemOnlyStages.contains(to) || (to == 'BID_APPROVED' && context.hasRole(['EXEC'])))
-                OutlinedButton(onPressed: () => moveOpportunity(context, opp, to, _bump), child: Text('→ ${lbl(salStageLabel, to)}')),
+              if ((to == 'BID_APPROVED' && context.hasRole(['EXEC'])) || (context.hasRole(['SALES']) && to != 'LOST' && !salSystemOnlyStages.contains(to)))
+                OutlinedButton(key: ValueKey('opp-move-$to'), onPressed: () => moveOpportunity(context, opp, to, _bump), child: Text('→ ${lbl(salStageLabel, to)}')),
             OutlinedButton(onPressed: () => _calc(opp, create: false), child: Text(t.salFeePreview)),
             if (context.hasRole(['SALES'])) FilledButton(onPressed: () => _calc(opp, create: true), child: Text(t.salEstCreateVersion)),
           ]),
@@ -214,9 +215,17 @@ class _EstimatesPageState extends State<EstimatesPage> {
                   ]),
                   const SizedBox(height: 8),
                   Wrap(spacing: 8, runSpacing: 8, children: [
-                    if (st == 'DRAFT' && context.hasRole(['SALES']))
-                      FilledButton(onPressed: () => act(context, () => api.issue('${e['id']}'), ok: (r) => t.salEstIssued(lbl(salEstimateStatusLabel, r['status'])), then: _bump), child: Text(t.salEstIssue)),
-                    if (st == 'PENDING_APPROVAL' && context.hasRole(['EXEC'])) ...[
+                    // erp-web: 발행은 DRAFT · PENDING_APPROVAL(임원 승인 뒤 다시 발행)에서 SALES · EXEC
+                    if ((st == 'DRAFT' || st == 'PENDING_APPROVAL') && context.hasRole(['SALES', 'EXEC']))
+                      FilledButton(key: const ValueKey('issue-estimate'), onPressed: () => act(context, () => api.issue('${e['id']}'), ok: (r) => t.salEstIssued(lbl(salEstimateStatusLabel, r['status'])), then: _bump), child: Text(t.salEstIssue)),
+                    if (st == 'PENDING_APPROVAL' && e['approvedBy'] != null)
+                      Text(t.salesAiApprovedReissue, key: const ValueKey('approve-discount-done'))
+                    // SAL-06 직무 분리: 본인이 작성한 견적은 승인 불가(다른 임원)
+                    else if (st == 'PENDING_APPROVAL' && context.hasRole(['EXEC']) && e['createdBy'] != null && e['createdBy'] == context.me)
+                      Text(t.salesAiSelfApproveBlocked, key: const ValueKey('approve-discount-self'))
+                    else if (st == 'PENDING_APPROVAL' && !context.hasRole(['EXEC']))
+                      Text(t.salesAiWaitingExec, key: const ValueKey('approve-discount-wait'))
+                    else if (st == 'PENDING_APPROVAL' && context.hasRole(['EXEC'])) ...[
                       FilledButton(
                         key: const ValueKey('approve-discount'),
                         onPressed: () => act(context, () => api.approveDiscount(e, 'APPROVE'), ok: (r) => t.salEstDiscountApproved(lbl(salEstimateStatusLabel, r['status'])), then: _bump),

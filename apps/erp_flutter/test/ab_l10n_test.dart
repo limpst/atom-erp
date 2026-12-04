@@ -249,7 +249,7 @@ void main() {
           expect((ko['@$k'] as Map)['description'], isNotEmpty, reason: k);
           for (final (lang, arb) in [('en', en), ('vi', vi)]) {
             expect(arb[k], isA<String>(), reason: '$lang $k');
-            expect((arb['@$k'] as Map)['x-review'], 'NEEDS_REVIEW', reason: '$lang $k');
+            expect((arb['@$k'] as Map)['x-review'], isIn(['NEEDS_REVIEW', 'REVIEWED']), reason: '$lang $k'); // 검수 도구(tool/l10n_review.dart)가 REVIEWED 로 바꾼다
             // 보고서 언어 이름(ru 는 러시아어 그대로) 외에는 한글이 없어야 한다
             expect(RegExp('[가-힣]').hasMatch(arb[k] as String), isFalse, reason: '$lang $k 에 한글이 남음: ${arb[k]}');
           }

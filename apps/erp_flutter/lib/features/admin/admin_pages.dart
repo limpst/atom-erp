@@ -11,6 +11,21 @@ import '../../widgets/role_gate.dart';
 String empName(Object? id) => devUsers.where((u) => u.id == id).map((u) => u.name).firstOrNull ?? short(id);
 Map<String, String> get staffOptions => {for (final u in devUsers.where((u) => !u.roles.contains('CUSTOMER'))) u.id: '${u.name} (${u.roles.join(',')})'};
 
+/// 직원 고르기 목록(묶음 AI, erp-web useEmployees · EmployeeSelect): 직원 대장 GET /hrq/employees 에서 퇴사(RESIGNED)를 빼고 "사번 이름".
+/// [exclude] 의 직원은 뺀다(이미 등록된 사람). 대장을 못 읽거나 비어 있으면 dev 사용자 목록([staffOptions])으로 대신한다.
+Map<String, String> employeeOptions(List<Json> employees, {Set<String> exclude = const {}}) => {
+      for (final e in employees)
+        if (e['status'] != 'RESIGNED' && !exclude.contains('${e['id']}')) '${e['id']}': '${e['empNo'] ?? ''} ${e['name'] ?? ''}'.trim(),
+    };
+
+Future<Map<String, String>> loadStaffOptions(BuildContext context, {Set<String> exclude = const {}}) async {
+  try {
+    final o = employeeOptions(await context.api.hrq.employees(), exclude: exclude);
+    if (o.isNotEmpty) return o;
+  } catch (_) {}
+  return {for (final e in staffOptions.entries) if (!exclude.contains(e.key)) e.key: e.value};
+}
+
 // ------------------------------------------------------------------ 영업팀장 그룹
 
 class SalesGroupPage extends StatefulWidget {
@@ -23,8 +38,11 @@ class _SalesGroupPageState extends State<SalesGroupPage> {
   int _v = 0;
   void _bump() => setState(() => _v++);
 
+  // 관리 화면 = ADMIN 만(erp-web RoleGate, 묶음 AI)
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RoleGate(roles: const ['ADMIN'], what: context.l10n.admSalesGroupTitle, child: _page(context));
+
+  Widget _page(BuildContext context) {
     final t = context.l10n;
     return Loader<List<Json>>(
       deps: [_v],
@@ -35,8 +53,10 @@ class _SalesGroupPageState extends State<SalesGroupPage> {
           icon: const Icon(Icons.add),
           label: Text(t.admSgAdd),
           onPressed: () async {
+            final opts = await loadStaffOptions(context, exclude: {for (final r in rows) '${r['employeeId']}'});
+            if (!context.mounted) return;
             final f = await formDialog(context, t.admSgAdd, [
-              FSpec('employeeId', t.admEmployee, kind: FKind.select, options: staffOptions),
+              FSpec('employeeId', t.admEmployee, kind: FKind.select, options: opts),
               FSpec('groupCode', t.admGroup, kind: FKind.select, options: adminSalesGroupLabel),
               FSpec('note', t.admNote),
             ]);
@@ -108,10 +128,13 @@ class _ReviewerProfilesPageState extends State<ReviewerProfilesPage> {
   int _v = 0;
   void _bump() => setState(() => _v++);
 
-  Future<void> _edit(Json? p) async {
+  Future<void> _edit(Json? p, [List<Json> existing = const []]) async {
     final t = context.l10n;
+    // 새 검토자 = 직원 대장에서, 이미 프로필이 있는 직원은 뺀다(erp-web ReviewerProfilesPage)
+    final opts = p == null ? await loadStaffOptions(context, exclude: {for (final r in existing) '${r['employeeId']}'}) : const <String, String>{};
+    if (!mounted) return;
     final f = await formDialog(context, p == null ? t.admReviewerAdd : t.admReviewerEdit(empName(p['employeeId'])), [
-      if (p == null) FSpec('employeeId', t.admEmployee, kind: FKind.select, options: staffOptions),
+      if (p == null) FSpec('employeeId', t.admEmployee, kind: FKind.select, options: opts),
       FSpec('maxOpen', t.admMaxOpen, kind: FKind.number, initial: p?['maxOpen'] ?? 5),
       FSpec('expertise', t.admExpertiseField, initial: p == null ? 'RT_PSD=3' : formatExpertise(p['expertise']), hint: 'RT_PSD=3, RT_PRC=1'),
       FSpec('qualifications', t.admQualificationsField, initial: p == null ? '' : ((p['qualifications'] as List?) ?? const []).join(', ')),
@@ -138,14 +161,17 @@ class _ReviewerProfilesPageState extends State<ReviewerProfilesPage> {
         ok: (_) => t.admSaved, then: _bump);
   }
 
+  // 관리 화면 = ADMIN 만(erp-web RoleGate, 묶음 AI)
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RoleGate(roles: const ['ADMIN'], what: context.l10n.admQaReviewersTitle, child: _page(context));
+
+  Widget _page(BuildContext context) {
     final t = context.l10n;
     return Loader<List<Json>>(
       deps: [_v],
       load: () => context.api.qar.reviewerProfiles(),
       builder: (context, rows, _) => PageScaffold(title: t.admQaReviewersTitle, actions: [
-        FilledButton.icon(onPressed: () => _edit(null), icon: const Icon(Icons.add), label: Text(t.admReviewerAdd)),
+        FilledButton.icon(key: const ValueKey('qr-add'), onPressed: () => _edit(null, rows), icon: const Icon(Icons.add), label: Text(t.admReviewerAdd)),
       ], children: [
         Section(
           title: t.admReviewerList,

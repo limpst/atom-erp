@@ -135,7 +135,7 @@ void main() {
         final ph = RegExp(r'\{(\w+)\}').allMatches(ko[k] as String).map((m) => m[1]).toSet();
         for (final (lang, arb) in [('en', en), ('vi', vi)]) {
           expect(arb[k], isA<String>(), reason: '$lang $k');
-          expect((arb['@$k'] as Map)['x-review'], 'NEEDS_REVIEW', reason: '$lang $k');
+          expect((arb['@$k'] as Map)['x-review'], isIn(['NEEDS_REVIEW', 'REVIEWED']), reason: '$lang $k'); // 검수 도구(tool/l10n_review.dart)가 REVIEWED 로 바꾼다
           expect(RegExp('[가-힣]').hasMatch(arb[k] as String), isFalse, reason: '$lang $k 에 한글이 남음: ${arb[k]}');
           expect(RegExp(r'\{(\w+)\}').allMatches(arb[k] as String).map((m) => m[1]).toSet(), ph, reason: '$lang $k placeholder');
         }

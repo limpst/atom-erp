@@ -160,7 +160,10 @@ class ProblemBox extends StatelessWidget {
           Text(title, style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.onErrorContainer)),
           if (hint != null) Text(hint, key: const ValueKey('problem-status-hint'), style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer)),
           Text(detail, style: TextStyle(color: Theme.of(context).colorScheme.onErrorContainer)),
-          if (e is ProblemError && e.errors.isNotEmpty) Text(e.errors.map((x) => '$x').join('\n'), style: const TextStyle(fontSize: 12)),
+          if (e is ProblemError && e.errors.isNotEmpty)
+            Text(problemFieldErrors(e).join('\n'), key: const ValueKey('problem-field-errors'), style: const TextStyle(fontSize: 12)),
+          if (e is ProblemError && problemTraceId(e) != null)
+            SelectableText('traceId ${problemTraceId(e)}', key: const ValueKey('problem-trace-id'), style: const TextStyle(fontSize: 12, fontFamily: 'monospace')),
           if (onRetry != null) TextButton(onPressed: onRetry, child: Text(t.commonRetry)),
         ]),
       ),

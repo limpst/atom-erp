@@ -119,6 +119,8 @@ class _FldSetupPageState extends State<FldSetupPage> {
   Widget build(BuildContext context) {
     final t = context.l10n;
     return PageScaffold(title: t.fldSetTitle, children: [
+        // 회차 · 구역 설정은 PM · ADMIN — 다른 역할에는 미리 알린다(서버도 거부, erp-web 과 같음)
+        if (!context.hasRole(['PM', 'ADMIN'])) Banner2(t.aiFldSetupRoleWarn, key: const ValueKey('fld-setup-role-warn'), tone: Tone.warn),
         Section(title: t.fldSetProject, child: ProjectPicker(value: _pid, onChanged: (v) => setState(() {
                 _pid = v;
                 _rid = null;

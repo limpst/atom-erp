@@ -9530,4 +9530,375 @@ class AppLocalizationsEn extends AppLocalizations {
   String cstFxaMissingRateLine(String currency, String last, String projects) {
     return '$currency — $last · projects $projects';
   }
+
+  @override
+  String downloadSavedAt(String name, String bytes, String path) {
+    return 'Saved $name ($bytes bytes) — $path';
+  }
+
+  @override
+  String csvSavedAt(String filename, String rows, String path) {
+    return 'Saved $filename ($rows rows) — $path';
+  }
+
+  @override
+  String aiFacDupTitle(String count) {
+    return '$count possible duplicate facilities (FAC-409-001)';
+  }
+
+  @override
+  String aiFacDupCandidate(String name, String matchedBy) {
+    return '$name — matched by $matchedBy';
+  }
+
+  @override
+  String aiFacDupSimilarity(String pct) {
+    return ' · name similarity $pct%';
+  }
+
+  @override
+  String aiFacDupPnuDong(String name) {
+    return '$name — exact PNU · building match (force registration not allowed)';
+  }
+
+  @override
+  String get aiFacDupBlocked =>
+      'A facility with the same PNU and building already exists, so it cannot be registered. Use the existing facility.';
+
+  @override
+  String get aiFacForceReason =>
+      'Reason for forced registration (5+ characters)';
+
+  @override
+  String get aiFacForceSubmit => 'Register with reason';
+
+  @override
+  String get aiFacUseRestrictionBanner =>
+      'Safety grade D or lower — use restriction recommended';
+
+  @override
+  String get aiFacMergedBanner =>
+      'This record was merged into another facility (read-only).';
+
+  @override
+  String get aiDemDecisionNote => 'Decision note (required to reject)';
+
+  @override
+  String get aiDemRejectNeedsNote => 'Enter the decision note before rejecting';
+
+  @override
+  String get aiDemOwnRequest => 'Your own request — another person decides';
+
+  @override
+  String get aiDemOwnLog => 'Your own log — another person decides';
+
+  @override
+  String aiDemAutoResent(String count) {
+    return 'Connected — resent $count pending supervision logs with the same clientOpId';
+  }
+
+  @override
+  String get aiDemGapBanner =>
+      'Supervisor gap — the chief supervisor\'s qualification has lapsed. Writing supervision logs is blocked until a new chief supervisor is assigned (DEM-409-006).';
+
+  @override
+  String aiDemCredWarnBanner(String count) {
+    return '$count supervisors with expired or expiring qualifications — when they expire this package has a supervisor gap.';
+  }
+
+  @override
+  String get aiDemCredExpired => 'Qualification expired';
+
+  @override
+  String aiDemCredExpiring(String days) {
+    return 'Qualification expiring (D-$days)';
+  }
+
+  @override
+  String get aiDemCredValid => 'Valid';
+
+  @override
+  String get aiDemCandidateTitle => 'HRQ qualification check before assignment';
+
+  @override
+  String get aiDemCandidateNone => 'No registered qualification';
+
+  @override
+  String get aiDemCandidateContinue => 'Assign anyway';
+
+  @override
+  String get aiDemAssignRefused => 'Supervisor assignment refused';
+
+  @override
+  String aiDemRefusedReasons(String reasons) {
+    return 'Reasons: $reasons';
+  }
+
+  @override
+  String get aiDemReasonNoQual => 'No valid supervision qualification';
+
+  @override
+  String get aiDemReasonTerminated => 'Employee has left';
+
+  @override
+  String aiDemFcBlocked(String docs) {
+    return 'Cannot issue FOR_CONSTRUCTION — unresolved review comments: $docs. Close the comments before issuing.';
+  }
+
+  @override
+  String aiDemFcDocItem(String docNo, String count) {
+    return '$docNo ($count)';
+  }
+
+  @override
+  String aiDemOpenCommentsRefused(String count) {
+    return '[DEM-409-002] $count unresolved review comments — cannot issue FOR_CONSTRUCTION';
+  }
+
+  @override
+  String get aiDemSupersededNoComment =>
+      'New review comments cannot be added to a SUPERSEDED revision';
+
+  @override
+  String get aiAipAutoRefresh => 'Auto refresh every 5 s';
+
+  @override
+  String get aiAipNoTabs =>
+      'None of your roles can view the AIP screen (EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).';
+
+  @override
+  String get aiAipOtherStepSelf => 'You approved the other step — 4-eyes';
+
+  @override
+  String get aiFldColLockCheck => 'Lock check';
+
+  @override
+  String get aiFldLockedNote => 'Locked — changes need a PM reason';
+
+  @override
+  String get aiFldNoPermission => 'No permission to check';
+
+  @override
+  String get aiFldSetupRoleWarn =>
+      'Only PM (assigned project) · ADMIN can set up rounds and zones — the server will refuse.';
+
+  @override
+  String get fcdAiUploadCommit => 'Upload · commit';
+
+  @override
+  String fcdAiUploadCommitted(String profile, String rows) {
+    return 'Statement committed — $profile · $rows rows (scored automatically on commit)';
+  }
+
+  @override
+  String fcdAiUploadNotValidated(String status, String warnings) {
+    return 'Statement status $status: $warnings';
+  }
+
+  @override
+  String get fcdAiOverrideReasonRequired =>
+      'Enter the override reason (FCD-13).';
+
+  @override
+  String get fcdAiOverrideRange =>
+      'Override range: k per 1,000 = 5–100 · min score 20–60';
+
+  @override
+  String get fcdAiOverrideAuditorOnly =>
+      'Only AUDITOR can override the defaults (20 per 1,000 · min score).';
+
+  @override
+  String get fcdAiDedupFinOnly =>
+      'Only FIN decides the duplicate check queue (fcd:dedup:decide).';
+
+  @override
+  String get fcdAiDedupOwn =>
+      'Your own card transaction — another person decides (SoD)';
+
+  @override
+  String fcdAiDedupPending(String count) {
+    return 'Duplicate checks pending: $count';
+  }
+
+  @override
+  String get fcdAiSelfCase =>
+      'You cannot decide your own case (server also returns 403 FCD-403-001).';
+
+  @override
+  String get fcdAiYamlOpen => 'Open YAML file';
+
+  @override
+  String get fcdAiYamlHint =>
+      'The server validates the YAML (legal basis · weights · expression whitelist; FCD-422-004 on failure).';
+
+  @override
+  String get portalAiNoClientOrg =>
+      'This account has no client organization (cid). Please select the user again.';
+
+  @override
+  String get portalAiSuperseded =>
+      'A report replaced by a corrected version cannot be downloaded (PTL-409-001).';
+
+  @override
+  String get portalAiViewOnly => 'View only';
+
+  @override
+  String get salesAiKpiOpen => 'Open opportunities';
+
+  @override
+  String get salesAiKpiWeighted => 'Expected amount (weighted)';
+
+  @override
+  String get salesAiKpiWon => 'Won · contracted';
+
+  @override
+  String salesAiCount(String count) {
+    return '$count';
+  }
+
+  @override
+  String get salesAiDragHint =>
+      'Long-press a card and drop it on another column, or use the stage buttons. Green border = allowed column, red = outside the transition table (the server decides).';
+
+  @override
+  String get salesAiRefused403 =>
+      'This role cannot change the opportunity stage (server permission check).';
+
+  @override
+  String get salesAiRefused412 =>
+      'Another user changed it first — the board was reloaded. Try again.';
+
+  @override
+  String get salesAiRefused409 =>
+      'This move is not in the stage transition table.';
+
+  @override
+  String get salesAiBidApprove => 'Approve bid (EXEC)';
+
+  @override
+  String get salesAiAll => 'All';
+
+  @override
+  String get salesAiClosingWithin => 'Closing within (days)';
+
+  @override
+  String get salesAiMinPrice => 'Estimated price at least (KRW)';
+
+  @override
+  String get salesAiHideClosed => 'Hide superseded · cancelled';
+
+  @override
+  String salesAiNoticesShown(String shown, String total) {
+    return 'Showing $shown / $total';
+  }
+
+  @override
+  String get salesAiSelfApproveBlocked =>
+      'You cannot approve an estimate you wrote (SoD, SAL-06) — another EXEC must approve.';
+
+  @override
+  String get salesAiApprovedReissue =>
+      'Approved by EXEC — it becomes ISSUED when SALES issues it again.';
+
+  @override
+  String get salesAiWaitingExec =>
+      'Discount over the limit — waiting for EXEC approval.';
+
+  @override
+  String aiEqpOverlapWarn(String list) {
+    return 'This period already has reservations: $list — the server rejects overlaps.';
+  }
+
+  @override
+  String get aiEqpSendAnyway => 'Send anyway';
+
+  @override
+  String aiEqpSwapTo(String code) {
+    return 'Switch to $code';
+  }
+
+  @override
+  String aiEqpCalendarTitle(String today, String days) {
+    return 'Reservation calendar ($days days from $today)';
+  }
+
+  @override
+  String get aiEqpCellPick => 'Tap to pick the reservation start / end';
+
+  @override
+  String get aiEqpCalendarHint =>
+      'Tap two cells to pick a period (same equipment)';
+
+  @override
+  String aiEqpSelected(String code, String from, String to) {
+    return 'Selected: $code $from ~ $to — prefilled in the reservation request';
+  }
+
+  @override
+  String get aiEqpSelfApprove =>
+      'Your own reservation must be approved by another PM · ADMIN (EQP-403-003).';
+
+  @override
+  String get aiEqpQrEngOnly =>
+      'QR check-out · return is done on site by engineers (ENG).';
+
+  @override
+  String get aiEqpKpiCount => 'Equipment';
+
+  @override
+  String get aiEqpKpiExpired => 'Calibration expired';
+
+  @override
+  String get aiEqpKpiDueSoon => 'Calibration due in 60 days';
+
+  @override
+  String get aiEqpKpiNone => 'No calibration record';
+
+  @override
+  String aiEqpUnits(String n) {
+    return '$n';
+  }
+
+  @override
+  String get cstAiAll => 'All';
+
+  @override
+  String get cstAiPairsOnly => 'Correction pairs only';
+
+  @override
+  String cstAiLedgerCount(String rows, String all, String pairs, String sum) {
+    return '$rows of $all rows · $pairs correction pairs · standard cost total $sum';
+  }
+
+  @override
+  String get cstAiMaskedBanner =>
+      'The actual cost column is hidden without the actual-rate permission (cst:cost-real:read — EXEC · ADMIN). Only standard cost is shown.';
+
+  @override
+  String get cstAiColPair => 'Correction pair';
+
+  @override
+  String get cstAiColSourceRef => 'Business idempotency key';
+
+  @override
+  String get aiHrqKpiEmployees => 'Employees';
+
+  @override
+  String get aiHrqKpiPending => 'Credentials pending';
+
+  @override
+  String get aiHrqKpiExpiring => 'Expiring within 90 days';
+
+  @override
+  String get aiHrqKpiExpired => 'Expired';
+
+  @override
+  String aiHrqPersons(String n) {
+    return '$n';
+  }
+
+  @override
+  String aiHrqCount(String n) {
+    return '$n';
+  }
 }

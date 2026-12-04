@@ -35,6 +35,23 @@ String? _empStatusTr(AppLocalizations t, String c) => switch (c) {
   return (lbl(hrqCredStatusLabel, st), Tone.ok);
 }
 
+/// 인력 KPI 수(erp-web HrqPeoplePage): 승인 대기 = PENDING, 90일 내 만료 = 만료 전 90일 이내(PENDING 아님), 만료 = 만료됨
+({int employees, int pending, int expiring, int expired}) hrqPeopleKpi(List<Json> employees, List<Json> credentials, String today) {
+  var pending = 0, expiring = 0, expired = 0;
+  for (final c in credentials) {
+    final st = '${c['status']}';
+    if (st == 'PENDING') {
+      pending++;
+      continue;
+    }
+    if (st == 'REJECTED' || st == 'REVOKED' || st == 'SUPERSEDED') continue;
+    final (_, tone) = credentialChip(c, today);
+    if (tone == Tone.danger) expired++;
+    if (tone == Tone.warn) expiring++;
+  }
+  return (employees: employees.length, pending: pending, expiring: expiring, expired: expired);
+}
+
 class HrqPeoplePage extends StatefulWidget {
   const HrqPeoplePage({super.key});
   @override
@@ -53,6 +70,21 @@ class _HrqPeoplePageState extends State<HrqPeoplePage> {
     final canApprove = context.hasRole(['ADMIN', 'QA', 'SYSADMIN']);
     final t = context.l10n;
     return PageScaffold(title: t.hrqPeopleTitle, children: [
+      // 인력 KPI(erp-web HrqPeoplePage, 묶음 AI): 직원 · 승인 대기 · 90일 내 만료 · 만료
+      Loader<(List<Json>, List<Json>)>(
+        deps: [_v],
+        load: () async => (await api.employees(), await api.credentials()),
+        builder: (c, d, _) {
+          final k = hrqPeopleKpi(d.$1, d.$2, today);
+          return Wrap(key: const ValueKey('hrq-kpis'), spacing: 8, runSpacing: 8, children: [
+            Kpi(t.aiHrqKpiEmployees, t.aiHrqPersons('${k.employees}')),
+            Kpi(t.aiHrqKpiPending, t.aiHrqCount('${k.pending}'), tone: k.pending > 0 ? Tone.info : Tone.none),
+            Kpi(t.aiHrqKpiExpiring, t.aiHrqCount('${k.expiring}'), tone: k.expiring > 0 ? Tone.warn : Tone.none),
+            Kpi(t.aiHrqKpiExpired, t.aiHrqCount('${k.expired}'), tone: k.expired > 0 ? Tone.danger : Tone.none),
+          ]);
+        },
+      ),
+      const SizedBox(height: 8),
       Tabs(tabs: {
         t.hrqTabRoster: (c) => Loader<List<Json>>(
               load: () => api.employees(),

@@ -3712,6 +3712,7957 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'AI 검토 결과'**
   String get rptQarAiReviewButton;
+
+  /// 대시보드 — 현재 사용자 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'현재 사용자'**
+  String get homeCurrentUser;
+
+  /// 대시보드 아래 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'모든 데이터는 합성(가짜) 데이터입니다.'**
+  String get homeSyntheticNotice;
+
+  /// 대시보드 카드 제목 — /projects
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트 목록 · 상세'**
+  String get homeCardProjects;
+
+  /// 대시보드 카드 설명 — /projects
+  ///
+  /// In ko, this message translates to:
+  /// **'투입 인원 · 실행예산 · EVM · 수익성 (CORE · CST)'**
+  String get homeCardProjectsDesc;
+
+  /// 대시보드 카드 제목 — /sal/estimates
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 작성 · 발행 · 할인 승인'**
+  String get homeCardEstimates;
+
+  /// 대시보드 카드 설명 — /sal/estimates
+  ///
+  /// In ko, this message translates to:
+  /// **'대가 산정 → 견적 버전 → 발행 · 임원 할인 승인 (SAL)'**
+  String get homeCardEstimatesDesc;
+
+  /// 대시보드 카드 제목 — /hrq/timesheets
+  ///
+  /// In ko, this message translates to:
+  /// **'타임시트'**
+  String get homeCardTimesheets;
+
+  /// 대시보드 카드 설명 — /hrq/timesheets
+  ///
+  /// In ko, this message translates to:
+  /// **'주간 입력 · 제출 → PM 승인 → 정정(리비전) (HRQ)'**
+  String get homeCardTimesheetsDesc;
+
+  /// 대시보드 카드 제목 — /fcd/cases
+  ///
+  /// In ko, this message translates to:
+  /// **'법인카드 검토 큐'**
+  String get homeCardFcdCases;
+
+  /// 대시보드 카드 설명 — /fcd/cases
+  ///
+  /// In ko, this message translates to:
+  /// **'케이스 → 소명 요청 · 소명 → 감사 판정 (FCD)'**
+  String get homeCardFcdCasesDesc;
+
+  /// 대시보드 카드 제목 — /reports
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서 · QAR'**
+  String get homeCardReports;
+
+  /// 대시보드 카드 설명 — /reports
+  ///
+  /// In ko, this message translates to:
+  /// **'리비전 → QAR 검토 상태 → 발행 (RPT · QAR)'**
+  String get homeCardReportsDesc;
+
+  /// 대시보드 카드 제목 — /fld/field
+  ///
+  /// In ko, this message translates to:
+  /// **'현장조사 기록 (오프라인)'**
+  String get homeCardFldField;
+
+  /// 대시보드 카드 설명 — /fld/field
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 위 결함 핀 · 균열폭/길이 → 로컬 큐 → 온라인 때 동기화 (FLD)'**
+  String get homeCardFldFieldDesc;
+
+  /// 서비스 유형 선택지(projects_page serviceTypeOptions)
+  ///
+  /// In ko, this message translates to:
+  /// **'PRECISE_DIAG 정밀안전진단'**
+  String get prjServicePreciseDiag;
+
+  /// 서비스 유형 선택지
+  ///
+  /// In ko, this message translates to:
+  /// **'PRECISE_INSP 정밀안전점검'**
+  String get prjServicePreciseInsp;
+
+  /// 서비스 유형 선택지
+  ///
+  /// In ko, this message translates to:
+  /// **'SEISMIC_EVAL 내진성능평가'**
+  String get prjServiceSeismicEval;
+
+  /// 프로젝트 생성 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'새 프로젝트 (core:project:create)'**
+  String get prjCreateTitle;
+
+  /// 입력 칸 · 표 칸 — 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'이름'**
+  String get prjName;
+
+  /// 입력 칸 · 표 칸 — 고객
+  ///
+  /// In ko, this message translates to:
+  /// **'고객'**
+  String get prjClient;
+
+  /// 입력 칸 — 시작일
+  ///
+  /// In ko, this message translates to:
+  /// **'시작일'**
+  String get prjStartDate;
+
+  /// 입력 칸 — 종료일
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일'**
+  String get prjEndDate;
+
+  /// 프로젝트 생성 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 금액(원)'**
+  String get prjContractAmountWon;
+
+  /// 프로젝트 생성 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'생성'**
+  String get prjCreateSubmit;
+
+  /// 프로젝트 생성 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트 생성 {projectNo}'**
+  String prjCreated(String projectNo);
+
+  /// 상태 필터 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get prjStatus;
+
+  /// 상태 필터 — 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get prjAll;
+
+  /// 프로젝트 목록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'새 프로젝트'**
+  String get prjNew;
+
+  /// 프로젝트 목록 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트 목록'**
+  String get prjList;
+
+  /// 프로젝트 목록 표 칸 — 번호
+  ///
+  /// In ko, this message translates to:
+  /// **'번호'**
+  String get prjNo;
+
+  /// 표 칸 · 항목 — 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get prjPeriod;
+
+  /// 표 칸 · KPI — 계약 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 금액'**
+  String get prjContractAmount;
+
+  /// 인원 투입 대화상자 제목 · 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'인원 투입'**
+  String get prjAssign;
+
+  /// 입력 칸 · 표 칸 — 직원
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get prjEmployee;
+
+  /// 입력 칸 · 표 칸 — 역할
+  ///
+  /// In ko, this message translates to:
+  /// **'역할'**
+  String get prjRole;
+
+  /// 인원 투입 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'투입'**
+  String get prjAssignSubmit;
+
+  /// 인원 투입 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'투입 완료'**
+  String get prjAssignDone;
+
+  /// 프로젝트 상세 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트 {projectNo}'**
+  String prjDetailTitle(String projectNo);
+
+  /// 프로젝트 상세 탭 · 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'투입 인원'**
+  String get prjTabMembers;
+
+  /// 프로젝트 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'실행예산'**
+  String get prjTabBudget;
+
+  /// 프로젝트 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'수익성'**
+  String get prjTabProfit;
+
+  /// 프로젝트 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'원가 원장'**
+  String get prjTabLedger;
+
+  /// 투입 인원 표 칸 — 사번
+  ///
+  /// In ko, this message translates to:
+  /// **'사번'**
+  String get prjEmpNo;
+
+  /// 수익성 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'수익성 (profitability)'**
+  String get prjProfitTitle;
+
+  /// 수익성 KPI — 이익
+  ///
+  /// In ko, this message translates to:
+  /// **'이익'**
+  String get prjMargin;
+
+  /// 수익성 KPI — 이익률
+  ///
+  /// In ko, this message translates to:
+  /// **'이익률'**
+  String get prjMarginPct;
+
+  /// 수익성 KPI — 인·일
+  ///
+  /// In ko, this message translates to:
+  /// **'인·일'**
+  String get prjMandays;
+
+  /// 표 칸 — 원가 요소
+  ///
+  /// In ko, this message translates to:
+  /// **'원가 요소'**
+  String get prjCostElement;
+
+  /// 표 칸 — 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'금액'**
+  String get prjAmount;
+
+  /// EVM 경보 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'경보 없음'**
+  String get prjNoAlerts;
+
+  /// EVM 경보 표 칸 — 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'코드'**
+  String get prjCode;
+
+  /// 표 칸 — 등급(경보 등급 · 직급 등급)
+  ///
+  /// In ko, this message translates to:
+  /// **'등급'**
+  String get prjGrade;
+
+  /// EVM 경보 표 칸 — 내용
+  ///
+  /// In ko, this message translates to:
+  /// **'내용'**
+  String get prjMessage;
+
+  /// 원가 원장 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'원가 원장 (append-only ledger)'**
+  String get prjLedgerTitle;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'전기일'**
+  String get prjPostingDate;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'출처'**
+  String get prjSource;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시간'**
+  String get prjHours;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'표준 금액'**
+  String get prjStdAmount;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'실 금액'**
+  String get prjActualAmount;
+
+  /// 원가 원장 — 권한 없어 가린 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'(가림)'**
+  String get prjMasked;
+
+  /// 원가 원장 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'역분개'**
+  String get prjReversal;
+
+  /// 실행예산 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'실행예산 (CST budget revisions)'**
+  String get prjBudgetTitle;
+
+  /// 실행예산 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'예산 리비전 없음(계약 서명 시 초안이 생깁니다)'**
+  String get prjBudgetEmpty;
+
+  /// 실행예산 리비전 줄 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'Rev.{revNo} · {status} · BAC {bac} · 예상 이익률 {marginPct}%'**
+  String prjBudgetRevTitle(
+    String revNo,
+    String status,
+    String bac,
+    String marginPct,
+  );
+
+  /// 실행예산 리비전 줄 — 승인자 · 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 {by} {at}'**
+  String prjBudgetApproved(String by, String at);
+
+  /// 실행예산 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get prjSubmit;
+
+  /// 실행예산 제출 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'제출 → {status}'**
+  String prjSubmitted(String status);
+
+  /// 실행예산 자기 결재 금지 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'작성 · 상신자는 결재할 수 없습니다(CST-01)'**
+  String get prjSelfApprovalBlocked;
+
+  /// 실행예산 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get prjApprove;
+
+  /// 실행예산 승인 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 → {status}'**
+  String prjApproved(String status);
+
+  /// WBS 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'비중'**
+  String get prjWeight;
+
+  /// WBS 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'마일스톤'**
+  String get prjMilestone;
+
+  /// WBS 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'예산'**
+  String get prjBudget;
+
+  /// 영업팀장 그룹 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'영업팀장 그룹'**
+  String get admSalesGroupTitle;
+
+  /// 영업팀장 그룹 등록 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'그룹 등록'**
+  String get admSgAdd;
+
+  /// 입력 칸 · 표 칸 — 직원
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get admEmployee;
+
+  /// 입력 칸 · 표 칸 — 그룹
+  ///
+  /// In ko, this message translates to:
+  /// **'그룹'**
+  String get admGroup;
+
+  /// 입력 칸 · 표 칸 — 메모
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get admNote;
+
+  /// 등록 성공 알림 · 표 칸(등록 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get admRegistered;
+
+  /// 영업팀장 그룹 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'영업팀장 그룹 소속은 견적 할인 한도 10% 를 씁니다(일반 영업 5%). 그 이상은 임원 승인.'**
+  String get admSgBanner;
+
+  /// 영업팀장 그룹 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'소속 목록'**
+  String get admSgMembers;
+
+  /// 표 칸 · 상태 · 입력 칸 — 활성
+  ///
+  /// In ko, this message translates to:
+  /// **'활성'**
+  String get admActive;
+
+  /// 상태 — 비활성
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성'**
+  String get admInactive;
+
+  /// 버튼 — 비활성화
+  ///
+  /// In ko, this message translates to:
+  /// **'비활성화'**
+  String get admDeactivate;
+
+  /// 버튼 — 활성화
+  ///
+  /// In ko, this message translates to:
+  /// **'활성화'**
+  String get admActivate;
+
+  /// 활성 전환 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'변경'**
+  String get admChanged;
+
+  /// 메모 수정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'메모 수정'**
+  String get admEditNote;
+
+  /// 저장 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'저장'**
+  String get admSaved;
+
+  /// 수정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'수정'**
+  String get admEdit;
+
+  /// 수정 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'수정'**
+  String get admEdited;
+
+  /// QA 검토자 전문성 입력 형식 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'전문성 형식 오류: \"{text}\" — 예: RT_PSD=3'**
+  String admExpertiseFormatError(String text);
+
+  /// QA 검토자 등록 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'검토자 등록'**
+  String get admReviewerAdd;
+
+  /// QA 검토자 수정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'검토자 수정 — {name}'**
+  String admReviewerEdit(String name);
+
+  /// QA 검토자 입력 칸 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'동시 배정 한도'**
+  String get admMaxOpen;
+
+  /// QA 검토자 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'전문성(보고서 유형=등급)'**
+  String get admExpertiseField;
+
+  /// QA 검토자 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'자격(쉼표)'**
+  String get admQualificationsField;
+
+  /// QA 검토자 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'QA 검토자'**
+  String get admQaReviewersTitle;
+
+  /// QA 검토자 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'검토자 목록'**
+  String get admReviewerList;
+
+  /// QA 검토자 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'단계'**
+  String get admStep;
+
+  /// QA 검토자 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중 배정'**
+  String get admOpenAssignments;
+
+  /// QA 검토자 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'전문성'**
+  String get admExpertise;
+
+  /// QA 검토자 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'자격'**
+  String get admQualifications;
+
+  /// 요율 종류 STD_LABOR
+  ///
+  /// In ko, this message translates to:
+  /// **'표준 노임 일 단가'**
+  String get admRateStdLabor;
+
+  /// 요율 종류 OVERHEAD_PCT
+  ///
+  /// In ko, this message translates to:
+  /// **'제경비율'**
+  String get admRateOverheadPct;
+
+  /// 요율 종류 TECHFEE_PCT
+  ///
+  /// In ko, this message translates to:
+  /// **'기술료율'**
+  String get admRateTechfeePct;
+
+  /// 요율 종류 EQUIP_DAILY
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 손료(일)'**
+  String get admRateEquipDaily;
+
+  /// 요율 초안 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'초안 등록 (ADMIN) — {kind}'**
+  String admRateRegisterTitle(String kind);
+
+  /// 요율 입력 칸 — 기술자 등급
+  ///
+  /// In ko, this message translates to:
+  /// **'등급'**
+  String get admGrade;
+
+  /// 요율 입력 칸 — 비율 값
+  ///
+  /// In ko, this message translates to:
+  /// **'값(비율, 예 1.1 = 110%)'**
+  String get admValuePct;
+
+  /// 요율 입력 칸 — 원화 값
+  ///
+  /// In ko, this message translates to:
+  /// **'값(원)'**
+  String get admValueWon;
+
+  /// 요율 입력 칸 — 시행일
+  ///
+  /// In ko, this message translates to:
+  /// **'시행일'**
+  String get admValidFrom;
+
+  /// 요율 입력 칸 — 종료일
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일(없으면 비움)'**
+  String get admValidToOptional;
+
+  /// 요율 입력 칸 · 표 칸 — 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'근거'**
+  String get admSourceRef;
+
+  /// 요율 근거 입력 칸 처음 값
+  ///
+  /// In ko, this message translates to:
+  /// **'⚠️ 예시 — '**
+  String get admSourceRefInitial;
+
+  /// 요율 초안 등록 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get admRegister;
+
+  /// 요율 초안 등록 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'초안 등록 {keyCode}'**
+  String admRateRegistered(String keyCode);
+
+  /// 표준 노임 단가 화면 제목 · 권한 안내 대상
+  ///
+  /// In ko, this message translates to:
+  /// **'표준 노임 단가'**
+  String get admLaborRatesTitle;
+
+  /// 요율 종류 선택
+  ///
+  /// In ko, this message translates to:
+  /// **'요율 종류'**
+  String get admRateKind;
+
+  /// 요율 초안 등록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'초안 등록'**
+  String get admRateRegisterButton;
+
+  /// 표준 노임 단가 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'초안(ADMIN) → 승인(EXEC, 등록자 본인 불가 — 4-eyes). 승인된 단가만 원가 계산에 쓰입니다.'**
+  String get admRateBanner;
+
+  /// 요율 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} 목록'**
+  String admRateList(String kind);
+
+  /// 요율 표 칸 · 입력 칸 — 값
+  ///
+  /// In ko, this message translates to:
+  /// **'값'**
+  String get admValue;
+
+  /// 요율 표 칸 — 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get admPeriod;
+
+  /// 요율 표 칸 — 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get admStatus;
+
+  /// 요율 상태 표시 — 시행 중
+  ///
+  /// In ko, this message translates to:
+  /// **'시행 중'**
+  String get admInEffect;
+
+  /// 요율 표 칸 — 등록자
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get admRegisteredBy;
+
+  /// 요율 표 칸 — 승인자
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get admApprovedBy;
+
+  /// 요율 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 사유'**
+  String get admRejectReason;
+
+  /// 요율 자기 승인 금지 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'등록자는 승인할 수 없습니다(4-eyes)'**
+  String get admSelfApprovalBlocked;
+
+  /// 요율 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get admApprove;
+
+  /// 요율 승인 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get admApproved;
+
+  /// 요율 반려 버튼 · 대화상자 제목 · 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get admReject;
+
+  /// 요율 반려 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get admRejected;
+
+  /// 반려 사유 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get admReason;
+
+  /// 요율 초안 수정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'초안 수정'**
+  String get admEditDraft;
+
+  /// 요율 종료 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'종료(retire)'**
+  String get admRetireTitle;
+
+  /// 요율 종료 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일'**
+  String get admValidTo;
+
+  /// 요율 종료 버튼 · 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'종료'**
+  String get admRetire;
+
+  /// 요율 종료 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일 설정'**
+  String get admRetireDone;
+
+  /// sal 입력 칸 · 표 칸 — 메모
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get salNote;
+
+  /// sal 대화상자 버튼 — 추가
+  ///
+  /// In ko, this message translates to:
+  /// **'추가'**
+  String get salAdd;
+
+  /// sal 표 동작 — 삭제
+  ///
+  /// In ko, this message translates to:
+  /// **'삭제'**
+  String get salDelete;
+
+  /// sal 대화상자 버튼 — 등록
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get salRegister;
+
+  /// sal 견적 할인 반려 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get salReject;
+
+  /// sal 계산 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'계산'**
+  String get salCalc;
+
+  /// sal 단계 이동 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이동'**
+  String get salMove;
+
+  /// sal 할인 반려 의견 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'의견'**
+  String get salComment;
+
+  /// sal 표 칸 · 입력 칸 — 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제목'**
+  String get salTitle;
+
+  /// sal 표 칸 — 번호
+  ///
+  /// In ko, this message translates to:
+  /// **'번호'**
+  String get salNo;
+
+  /// sal 표 칸 — 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get salStatus;
+
+  /// sal 표 칸 — 영업 단계
+  ///
+  /// In ko, this message translates to:
+  /// **'단계'**
+  String get salStage;
+
+  /// sal 표 칸 — 구분
+  ///
+  /// In ko, this message translates to:
+  /// **'구분'**
+  String get salKind;
+
+  /// sal 표 칸 — 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'금액'**
+  String get salAmount;
+
+  /// sal 표 칸 — 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get salPeriod;
+
+  /// sal 수집 · 실행 기록 표 칸 — 구간
+  ///
+  /// In ko, this message translates to:
+  /// **'구간'**
+  String get salRange;
+
+  /// sal 수집 · 실행 기록 표 칸 — 시작 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'시작'**
+  String get salStartedAt;
+
+  /// sal 수집 이력 표 칸 — 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'결과'**
+  String get salResult;
+
+  /// sal 수집 이력 결과 — 성공
+  ///
+  /// In ko, this message translates to:
+  /// **'성공'**
+  String get salResultOk;
+
+  /// sal 수집 이력 결과 — 실패
+  ///
+  /// In ko, this message translates to:
+  /// **'실패'**
+  String get salResultFail;
+
+  /// sal 수집 이력 결과 — 진행 중
+  ///
+  /// In ko, this message translates to:
+  /// **'진행'**
+  String get salResultRunning;
+
+  /// sal 수집 이력 표 칸 — 받은 건수
+  ///
+  /// In ko, this message translates to:
+  /// **'받음'**
+  String get salFetched;
+
+  /// sal 수집 이력 표 칸 — 신규 건수
+  ///
+  /// In ko, this message translates to:
+  /// **'신규'**
+  String get salInserted;
+
+  /// sal 수집 이력 표 칸 — 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'오류'**
+  String get salError;
+
+  /// sal 자동 등록 상태 — 켜짐
+  ///
+  /// In ko, this message translates to:
+  /// **'켜짐'**
+  String get salOn;
+
+  /// sal 자동 등록 상태 — 꺼짐
+  ///
+  /// In ko, this message translates to:
+  /// **'꺼짐'**
+  String get salOff;
+
+  /// sal 개월 수 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{months}개월'**
+  String salMonths(String months);
+
+  /// sal 일 수 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일'**
+  String salDays(String days);
+
+  /// sal 건수 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}건'**
+  String salCount(String count);
+
+  /// sal 대가 산정 · 견적 버전 — 기준일
+  ///
+  /// In ko, this message translates to:
+  /// **'기준일'**
+  String get salAsOfDate;
+
+  /// sal 위반 표 칸 — HARD/SOFT 강도
+  ///
+  /// In ko, this message translates to:
+  /// **'강도'**
+  String get salColSeverity;
+
+  /// sal 위반 표 칸 — 규칙
+  ///
+  /// In ko, this message translates to:
+  /// **'규칙'**
+  String get salColRule;
+
+  /// sal 위반 표 칸 — 직원
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get salColEmployee;
+
+  /// sal 표 칸 — 등급
+  ///
+  /// In ko, this message translates to:
+  /// **'등급'**
+  String get salColGrade;
+
+  /// sal 위반 표 칸 — 사유
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get salColReason;
+
+  /// 제안 기술자 역할 RESPONSIBLE
+  ///
+  /// In ko, this message translates to:
+  /// **'책임기술자'**
+  String get salRoleResponsible;
+
+  /// 제안 기술자 역할 PARTICIPANT
+  ///
+  /// In ko, this message translates to:
+  /// **'참여기술자'**
+  String get salRoleParticipant;
+
+  /// SAL 대가 등급 SPECIAL
+  ///
+  /// In ko, this message translates to:
+  /// **'특급'**
+  String get salGradeSpecial;
+
+  /// SAL 대가 등급 ADVANCED
+  ///
+  /// In ko, this message translates to:
+  /// **'고급'**
+  String get salGradeAdvanced;
+
+  /// SAL 대가 등급 INTERMEDIATE
+  ///
+  /// In ko, this message translates to:
+  /// **'중급'**
+  String get salGradeIntermediate;
+
+  /// SAL 대가 등급 BEGINNER
+  ///
+  /// In ko, this message translates to:
+  /// **'초급'**
+  String get salGradeBeginner;
+
+  /// HRQ 기술자 등급 MASTER(planned_engineers 표)
+  ///
+  /// In ko, this message translates to:
+  /// **'특급(MASTER)'**
+  String get salHrqGradeMaster;
+
+  /// HRQ 기술자 등급 SENIOR
+  ///
+  /// In ko, this message translates to:
+  /// **'고급(SENIOR)'**
+  String get salHrqGradeSenior;
+
+  /// HRQ 기술자 등급 INTER
+  ///
+  /// In ko, this message translates to:
+  /// **'중급(INTER)'**
+  String get salHrqGradeInter;
+
+  /// HRQ 기술자 등급 JUNIOR
+  ///
+  /// In ko, this message translates to:
+  /// **'초급(JUNIOR)'**
+  String get salHrqGradeJunior;
+
+  /// 계약 상태 DRAFT
+  ///
+  /// In ko, this message translates to:
+  /// **'작성'**
+  String get salCtStatusDraft;
+
+  /// 계약 상태 PENDING
+  ///
+  /// In ko, this message translates to:
+  /// **'고객 서명 대기'**
+  String get salCtStatusPending;
+
+  /// 계약 상태 APPROVED
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 완료'**
+  String get salCtStatusApproved;
+
+  /// 계약 상태 ACTIVE
+  ///
+  /// In ko, this message translates to:
+  /// **'수행 중'**
+  String get salCtStatusActive;
+
+  /// 계약 상태 COMPLETED
+  ///
+  /// In ko, this message translates to:
+  /// **'완료'**
+  String get salCtStatusCompleted;
+
+  /// 계약 상태 TERMINATED
+  ///
+  /// In ko, this message translates to:
+  /// **'해지'**
+  String get salCtStatusTerminated;
+
+  /// HRQ 투입 규칙 R-RESIGNED
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사(예정)'**
+  String get salFeasResigned;
+
+  /// HRQ 투입 규칙 R-LOAD-150
+  ///
+  /// In ko, this message translates to:
+  /// **'투입률 150% 초과'**
+  String get salFeasLoad150;
+
+  /// HRQ 투입 규칙 R-LOAD-100
+  ///
+  /// In ko, this message translates to:
+  /// **'투입률 100% 초과'**
+  String get salFeasLoad100;
+
+  /// HRQ 투입 규칙 R-CAPACITY
+  ///
+  /// In ko, this message translates to:
+  /// **'등급별 여력 부족'**
+  String get salFeasCapacity;
+
+  /// HRQ 투입 규칙 R-GRADE
+  ///
+  /// In ko, this message translates to:
+  /// **'HRQ 등급이 제안 등급보다 낮음'**
+  String get salFeasGrade;
+
+  /// HRQ 투입 규칙 R-INPUT
+  ///
+  /// In ko, this message translates to:
+  /// **'입력 오류'**
+  String get salFeasInput;
+
+  /// HRQ 투입 규칙 R-CONC… (code = 규칙 코드)
+  ///
+  /// In ko, this message translates to:
+  /// **'동시 수행 한도({code})'**
+  String salFeasConc(String code);
+
+  /// 서명 409 SAL-409-003 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 차단 — 기술자 투입 불가(HARD 위반)'**
+  String get salSignBlockHard;
+
+  /// 서명 409 SAL-409-020 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 차단 — 등급별 투입 여력 부족'**
+  String get salSignBlockCapacity;
+
+  /// 서명 409 그 밖 코드 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 차단'**
+  String get salSignBlock;
+
+  /// 제안 기술자 기간 칸 — 날짜가 없을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 기간'**
+  String get salPeContractPeriod;
+
+  /// 위반 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'위반 없음'**
+  String get salViolNone;
+
+  /// 서명 409 대화상자 — 차단 사유 소제목
+  ///
+  /// In ko, this message translates to:
+  /// **'차단 사유'**
+  String get salViolBlockReasons;
+
+  /// 서명 409 대화상자 — 경고 소제목
+  ///
+  /// In ko, this message translates to:
+  /// **'경고(SOFT — 서명은 막지 않음)'**
+  String get salViolSoftWarnings;
+
+  /// 서명 409 대화상자 — 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 기술자 · 기간을 고치거나 HRQ 투입 계획을 조정한 뒤 다시 서명하세요. 계약 · 프로젝트는 만들어지지 않았습니다.'**
+  String get salViolHint;
+
+  /// 제안 기술자 추가 — 후보 없음 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'지명 후보가 없습니다(HRQ 재직 · 등급 있는 기술자)'**
+  String get salPeNoCandidates;
+
+  /// 제안 기술자 추가 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 기술자 추가'**
+  String get salPeAddTitle;
+
+  /// 제안 기술자 — 기술자 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기술자'**
+  String get salPeEngineer;
+
+  /// 제안 기술자 — 역할 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'역할'**
+  String get salPeRole;
+
+  /// 제안 기술자 — 제안 등급 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 등급'**
+  String get salPeProposedGrade;
+
+  /// 제안 등급 선택 — HRQ 등급 그대로
+  ///
+  /// In ko, this message translates to:
+  /// **'(HRQ 등급과 같게)'**
+  String get salPeGradeSameAsHrq;
+
+  /// 제안 기술자 — 투입률 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'투입률(%)'**
+  String get salPeRatioPct;
+
+  /// 투입률 입력 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'0 초과 150 이하'**
+  String get salPeRatioHint;
+
+  /// 제안 기술자 — 투입 시작 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'투입 시작(비우면 계약 기간)'**
+  String get salPeFromDate;
+
+  /// 제안 기술자 — 투입 끝 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'투입 끝'**
+  String get salPeToDate;
+
+  /// 제안 기술자 추가 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 때 HRQ 가 퇴사 · 동시 수행 한도 · 투입률(100% 경고 · 150% 차단)을 검사합니다.'**
+  String get salPeAddNote;
+
+  /// 제안 기술자 저장 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 기술자 {count}명 저장'**
+  String salPeSaved(String count);
+
+  /// 제안 기술자 삭제 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} 제외'**
+  String salPeRemoved(String name);
+
+  /// 충돌 미리보기 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'충돌 미리보기 — 계약 기간'**
+  String get salPeCheckTitle;
+
+  /// 충돌 미리보기 — 시작일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시작'**
+  String get salPeCheckFrom;
+
+  /// 충돌 미리보기 — 끝 날짜 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'끝'**
+  String get salPeCheckTo;
+
+  /// 충돌 미리보기 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검사'**
+  String get salPeCheckSubmit;
+
+  /// 충돌 미리보기 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'저장하지 않습니다. 견적 인건비(등급별 인·일)와 제안 기술자로 HRQ 판정을 미리 봅니다.'**
+  String get salPeCheckNote;
+
+  /// 충돌 미리보기 결과 알림 — 차단
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 서명하면 막힙니다({code})'**
+  String salPeWouldBlock(String code);
+
+  /// 충돌 미리보기 결과 알림 — 가능
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 가능'**
+  String get salPeSignable;
+
+  /// 제안 기술자 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 기술자 (BR-SAL-011)'**
+  String get salPeSectionTitle;
+
+  /// 제안 기술자 잠김 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'잠김(계약 완료 · 실주 · 중단)'**
+  String get salPeLocked;
+
+  /// 충돌 미리보기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'충돌 미리보기'**
+  String get salPeCheckButton;
+
+  /// 기술자 추가 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'기술자 추가'**
+  String get salPeAddButton;
+
+  /// 제안 기술자 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 기술자 없음 — 서명 때 등급별 여력만 검사합니다'**
+  String get salPeEmpty;
+
+  /// 제안 기술자 표 칸 — 투입률
+  ///
+  /// In ko, this message translates to:
+  /// **'투입률'**
+  String get salPeRatio;
+
+  /// 충돌 미리보기 결과 띠 — 차단
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 서명하면 막힙니다 — {code} ({from} ~ {to})'**
+  String salPePreviewBlocked(String code, String from, String to);
+
+  /// 충돌 미리보기 결과 띠 — 가능
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 가능 — HARD 0건, 경고 {warnings}건 ({from} ~ {to})'**
+  String salPePreviewOk(String warnings, String from, String to);
+
+  /// 계약 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 등록 — 견적 {estimateNo} v{versionNo}'**
+  String salCtCreateTitle(String estimateNo, String versionNo);
+
+  /// 계약 등록 — 계약명 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'계약명'**
+  String get salCtTitle;
+
+  /// 계약 등록 — 계약 방법 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 방법'**
+  String get salCtMethod;
+
+  /// 계약 방법 PRIVATE_SECTOR
+  ///
+  /// In ko, this message translates to:
+  /// **'민간 계약'**
+  String get salCtMethodPrivate;
+
+  /// 계약 방법 COMPETITIVE
+  ///
+  /// In ko, this message translates to:
+  /// **'경쟁 입찰'**
+  String get salCtMethodCompetitive;
+
+  /// 계약 방법 PRIVATE_NEGOTIATED
+  ///
+  /// In ko, this message translates to:
+  /// **'수의계약'**
+  String get salCtMethodNegotiated;
+
+  /// 계약 방법 OVERSEAS
+  ///
+  /// In ko, this message translates to:
+  /// **'해외'**
+  String get salCtMethodOverseas;
+
+  /// 계약 등록 — 수의계약 사유 코드 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'수의계약 사유 코드'**
+  String get salCtNegotiatedReason;
+
+  /// 계약 등록 — 계약 금액 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 금액(원)'**
+  String get salCtAmountWon;
+
+  /// 계약 등록 — 계약일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'계약일'**
+  String get salCtSignDate;
+
+  /// 계약 등록 — 시작일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시작일'**
+  String get salCtStartDate;
+
+  /// 계약 등록 · 실적증명서 표 — 종료일
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일'**
+  String get salCtEndDate;
+
+  /// 계약 등록 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 {contractNo} 등록'**
+  String salCtCreated(String contractNo);
+
+  /// 계약 서명 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 기록 — 프로젝트 {projectNo}'**
+  String salCtSigned(String projectNo);
+
+  /// 계약 서명 알림 — HRQ 경고 있음
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 기록 — 프로젝트 {projectNo} · HRQ 경고 {count}건'**
+  String salCtSignedWarn(String projectNo, String count);
+
+  /// 계약 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'계약'**
+  String get salCtSection;
+
+  /// 계약 등록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 등록'**
+  String get salCtCreateButton;
+
+  /// 계약 표 빈 상태(WON)
+  ///
+  /// In ko, this message translates to:
+  /// **'계약 없음'**
+  String get salCtEmpty;
+
+  /// 계약 표 빈 상태(WON 전)
+  ///
+  /// In ko, this message translates to:
+  /// **'수주(WON) 뒤 계약을 등록합니다'**
+  String get salCtEmptyNotWon;
+
+  /// 사내 결재 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'사내 결재 — 고객 서명 대기'**
+  String get salCtApproved;
+
+  /// 사내 결재 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'사내 결재'**
+  String get salCtApproveButton;
+
+  /// 서명 기록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'서명 기록'**
+  String get salCtSignButton;
+
+  /// 계약 표 칸 — 계약번호
+  ///
+  /// In ko, this message translates to:
+  /// **'계약번호'**
+  String get salCtNo;
+
+  /// 계약 표 칸 — 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'금액(KRW)'**
+  String get salCtAmountKrw;
+
+  /// 계약 표 칸 — 프로젝트
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트'**
+  String get salCtProject;
+
+  /// 단계 이동 — 실주 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'실주 사유'**
+  String get salLostReason;
+
+  /// 파이프라인 보드 필터 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 등록만 ({count})'**
+  String salBoardAutoOnly(String count);
+
+  /// 파이프라인 보드 카드 — 예상 금액 · 확률
+  ///
+  /// In ko, this message translates to:
+  /// **'{amount}원 · {probability}%'**
+  String salBoardCardAmount(String amount, String probability);
+
+  /// 파이프라인 보드 카드 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'기준 변경'**
+  String get salBoardCriteriaChanged;
+
+  /// 공고 수집 — 검색 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 검색(제목 · 기관)'**
+  String get salNoticeSearch;
+
+  /// 지금 수집 결과 알림 — 성공
+  ///
+  /// In ko, this message translates to:
+  /// **'수집 {from}~{to}: {fetched}건 · 신규 {inserted}'**
+  String salCollectDone(
+    String from,
+    String to,
+    String fetched,
+    String inserted,
+  );
+
+  /// 지금 수집 결과 알림 — 실패
+  ///
+  /// In ko, this message translates to:
+  /// **'수집 실패: {error}'**
+  String salCollectFailed(String error);
+
+  /// 지금 수집 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 수집'**
+  String get salCollectNow;
+
+  /// 공고 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'수집된 공고'**
+  String get salNoticesTitle;
+
+  /// 공고 표 칸 — 공고번호
+  ///
+  /// In ko, this message translates to:
+  /// **'공고번호'**
+  String get salNoticeNo;
+
+  /// 공고 표 칸 — 공고 · 수요기관
+  ///
+  /// In ko, this message translates to:
+  /// **'공고 · 수요기관'**
+  String get salNoticeOrgs;
+
+  /// 공고 표 칸 — 추정가격
+  ///
+  /// In ko, this message translates to:
+  /// **'추정가격'**
+  String get salEstPrice;
+
+  /// 공고 표 칸 — 마감
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get salNoticeCloseAt;
+
+  /// 공고 표 칸 — 적합 점수
+  ///
+  /// In ko, this message translates to:
+  /// **'적합'**
+  String get salNoticeFit;
+
+  /// 공고 → 기회 만들기 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회 {oppNo} 생성(리드)'**
+  String salOppCreatedLead(String oppNo);
+
+  /// 공고 표 동작 — 기회 만들기
+  ///
+  /// In ko, this message translates to:
+  /// **'기회 만들기'**
+  String get salOppCreateButton;
+
+  /// 수집 이력 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'수집 이력(나라장터)'**
+  String get salCollectLogTitle;
+
+  /// 시뮬레이션 — 영업기회 선택
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회'**
+  String get salOpp;
+
+  /// 적격심사 시뮬레이션 탭 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'적격심사 시뮬레이션'**
+  String get salSimTitle;
+
+  /// 시뮬레이션 — 공고일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'공고일'**
+  String get salSimNoticeDate;
+
+  /// 시뮬레이션 — 추정가격 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'추정가격(원, 비우면 공고값)'**
+  String get salSimEstPrice;
+
+  /// 시뮬레이션 — 투찰률 목록 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'투찰률 목록(%, 쉼표)'**
+  String get salSimBidRates;
+
+  /// 시뮬레이션 — 보유 기술자 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'보유 기술자(명)'**
+  String get salSimEngQualified;
+
+  /// 시뮬레이션 — 요구 기술자 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'요구 기술자(명)'**
+  String get salSimEngRequired;
+
+  /// 시뮬레이션 — 신용 등급 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'신용 등급'**
+  String get salSimCreditGrade;
+
+  /// 시뮬레이션 — 장애인 표준사업장 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 표준사업장'**
+  String get salSimDisabledWorkplace;
+
+  /// 시뮬레이션 계산 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'계산 — 추천 투찰률 {rate}'**
+  String salSimDone(String rate);
+
+  /// 시뮬레이션 KPI — 기준
+  ///
+  /// In ko, this message translates to:
+  /// **'기준'**
+  String get salSimCriteria;
+
+  /// 시뮬레이션 KPI — 통과 점수
+  ///
+  /// In ko, this message translates to:
+  /// **'통과 점수'**
+  String get salSimPassScore;
+
+  /// 시뮬레이션 KPI — 하한율
+  ///
+  /// In ko, this message translates to:
+  /// **'하한율'**
+  String get salSimLowerLimit;
+
+  /// 시뮬레이션 KPI — 수행능력 합계
+  ///
+  /// In ko, this message translates to:
+  /// **'수행능력 합계'**
+  String get salSimCapabilityTotal;
+
+  /// 시뮬레이션 KPI — 추천 투찰률
+  ///
+  /// In ko, this message translates to:
+  /// **'추천 투찰률'**
+  String get salSimRecommendedRate;
+
+  /// 시뮬레이션 표 제목 — 수행능력 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'수행능력 항목'**
+  String get salSimCapabilityItems;
+
+  /// 수행능력 표 칸 — 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'항목'**
+  String get salSimItem;
+
+  /// 수행능력 표 칸 — 입력값
+  ///
+  /// In ko, this message translates to:
+  /// **'입력값'**
+  String get salSimInput;
+
+  /// 수행능력 표 칸 — 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'비율'**
+  String get salSimRatio;
+
+  /// 수행능력 표 칸 — 점수 / 배점
+  ///
+  /// In ko, this message translates to:
+  /// **'점수 / 배점'**
+  String get salSimScoreMax;
+
+  /// 시뮬레이션 표 제목 — 투찰률 시나리오
+  ///
+  /// In ko, this message translates to:
+  /// **'투찰률 시나리오'**
+  String get salSimScenarios;
+
+  /// 시나리오 표 칸 — 투찰률
+  ///
+  /// In ko, this message translates to:
+  /// **'투찰률'**
+  String get salSimBidRate;
+
+  /// 시나리오 표 칸 — 가격 점수
+  ///
+  /// In ko, this message translates to:
+  /// **'가격 점수'**
+  String get salSimPriceScore;
+
+  /// 시나리오 표 칸 — 총점
+  ///
+  /// In ko, this message translates to:
+  /// **'총점'**
+  String get salSimTotal;
+
+  /// 시나리오 · 자동 등록 표 칸 — 판정
+  ///
+  /// In ko, this message translates to:
+  /// **'판정'**
+  String get salSimVerdict;
+
+  /// 시나리오 판정 — 하한 미달
+  ///
+  /// In ko, this message translates to:
+  /// **'하한 미달'**
+  String get salSimBelowLower;
+
+  /// 시나리오 판정 — 통과
+  ///
+  /// In ko, this message translates to:
+  /// **'통과'**
+  String get salSimPass;
+
+  /// 시나리오 판정 — 미달
+  ///
+  /// In ko, this message translates to:
+  /// **'미달'**
+  String get salSimFail;
+
+  /// 시뮬레이션 표 제목 — 실적증명서
+  ///
+  /// In ko, this message translates to:
+  /// **'실적증명서(performance_record)'**
+  String get salSimPerfRecords;
+
+  /// 실적증명서 표 칸 — 증명서
+  ///
+  /// In ko, this message translates to:
+  /// **'증명서'**
+  String get salSimCert;
+
+  /// 실적증명서 표 칸 — 지분
+  ///
+  /// In ko, this message translates to:
+  /// **'지분'**
+  String get salSimJointShare;
+
+  /// 실적증명서 표 칸 — 인정 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 금액'**
+  String get salSimCredited;
+
+  /// 영업 파이프라인 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'영업 파이프라인 · 공고'**
+  String get salPipelineTitle;
+
+  /// 영업 파이프라인 탭 — 보드
+  ///
+  /// In ko, this message translates to:
+  /// **'파이프라인 보드'**
+  String get salTabBoard;
+
+  /// 영업 파이프라인 탭 — 공고 수집
+  ///
+  /// In ko, this message translates to:
+  /// **'공고 수집'**
+  String get salTabNotices;
+
+  /// 대가 산정 — 연면적 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'연면적(m2)'**
+  String get salFeeGrossArea;
+
+  /// 대가 산정 — 구조 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'구조'**
+  String get salFeeStructure;
+
+  /// 대가 산정 — 지상 층수 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지상 층수'**
+  String get salFeeFloors;
+
+  /// 대가 산정 — 지하 층수 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지하 층수'**
+  String get salFeeBasementFloors;
+
+  /// 대가 산정 — 준공 연도 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'준공 연도'**
+  String get salFeeCompletionYear;
+
+  /// 대가 산정 — 사용 중 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사용 중'**
+  String get salFeeInUse;
+
+  /// 대가 산정 — 출장 횟수 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'출장(회)'**
+  String get salFeeTravelQty;
+
+  /// 대가 산정 — 할인율 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'할인율(%)'**
+  String get salFeeDiscountPct;
+
+  /// 대가 산정 — 제경비율 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'제경비율'**
+  String get salFeeOverheadRate;
+
+  /// 대가 산정 — 기술료율 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기술료율'**
+  String get salFeeTechFeeRate;
+
+  /// 산출내역 표 칸 — 작업
+  ///
+  /// In ko, this message translates to:
+  /// **'작업'**
+  String get salFeeWork;
+
+  /// 산출내역 표 칸 — 인·일
+  ///
+  /// In ko, this message translates to:
+  /// **'인·일'**
+  String get salFeeManDays;
+
+  /// 산출내역 표 칸 — 단가
+  ///
+  /// In ko, this message translates to:
+  /// **'단가'**
+  String get salFeeUnitPrice;
+
+  /// 산출내역 표 칸 — 수량
+  ///
+  /// In ko, this message translates to:
+  /// **'수량'**
+  String get salFeeQuantity;
+
+  /// 영업기회 등록 대화상자 제목 · 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회 등록'**
+  String get salOppCreateTitle;
+
+  /// 영업기회 등록 — 고객 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'고객'**
+  String get salClient;
+
+  /// 영업기회 등록 — 고객 미정
+  ///
+  /// In ko, this message translates to:
+  /// **'(미정)'**
+  String get salUndecided;
+
+  /// 영업기회 — 예상 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'예상 금액'**
+  String get salExpectedAmount;
+
+  /// 영업기회 등록 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회 {oppNo} 등록'**
+  String salOppCreated(String oppNo);
+
+  /// 견적 버전 만들기 대화상자 제목 · 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 버전 만들기'**
+  String get salEstCreateVersion;
+
+  /// 대가 산정 미리보기 대화상자 제목 · 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'대가 산정 미리보기'**
+  String get salFeePreview;
+
+  /// 견적 버전 만들기 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 만들기'**
+  String get salEstCreate;
+
+  /// 견적 버전 생성 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 {estimateNo} v{versionNo} — {status}'**
+  String salEstCreated(String estimateNo, String versionNo, String status);
+
+  /// 대가 산정 미리보기 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'용역비 {amount}원 ({ruleVersion})'**
+  String salFeeResult(String amount, String ruleVersion);
+
+  /// 영업기회 · 견적 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회 · 견적'**
+  String get salEstPageTitle;
+
+  /// 영업기회 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'영업기회 (SAL opportunities)'**
+  String get salOppSection;
+
+  /// 영업기회 표 칸 — 출처
+  ///
+  /// In ko, this message translates to:
+  /// **'출처'**
+  String get salSource;
+
+  /// 영업기회 표 칸 — 확률
+  ///
+  /// In ko, this message translates to:
+  /// **'확률'**
+  String get salProbability;
+
+  /// 영업기회 표 칸 — 도래일
+  ///
+  /// In ko, this message translates to:
+  /// **'도래'**
+  String get salDue;
+
+  /// 대가 산정 결과 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'대가 산정 — {ruleVersion} ({legalBasis})'**
+  String salFeeSectionTitle(String ruleVersion, String legalBasis);
+
+  /// 대가 산정 KPI — 직접인건비
+  ///
+  /// In ko, this message translates to:
+  /// **'직접인건비'**
+  String get salFeeDirectLabor;
+
+  /// 대가 산정 KPI — 직접경비
+  ///
+  /// In ko, this message translates to:
+  /// **'직접경비'**
+  String get salFeeDirectExpense;
+
+  /// 대가 산정 KPI — 제경비
+  ///
+  /// In ko, this message translates to:
+  /// **'제경비'**
+  String get salFeeOverhead;
+
+  /// 대가 산정 KPI — 기술료
+  ///
+  /// In ko, this message translates to:
+  /// **'기술료'**
+  String get salFeeTechFee;
+
+  /// 대가 산정 KPI · 견적 표 — 할인 전 용역비
+  ///
+  /// In ko, this message translates to:
+  /// **'용역비(할인 전)'**
+  String get salFeeSubtotal;
+
+  /// 견적 버전 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 버전'**
+  String get salEstVersions;
+
+  /// 견적 버전 표 칸 — 버전
+  ///
+  /// In ko, this message translates to:
+  /// **'버전'**
+  String get salVersion;
+
+  /// 견적 — 할인율
+  ///
+  /// In ko, this message translates to:
+  /// **'할인율'**
+  String get salDiscountRate;
+
+  /// 견적 — 제시 금액
+  ///
+  /// In ko, this message translates to:
+  /// **'제시 금액'**
+  String get salOfferAmount;
+
+  /// 견적 상세 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'견적 {estimateNo} v{versionNo}'**
+  String salEstTitle(String estimateNo, String versionNo);
+
+  /// 견적 상세 KPI — 용역비
+  ///
+  /// In ko, this message translates to:
+  /// **'용역비'**
+  String get salFee;
+
+  /// 견적 상세 KPI — 작성자 할인 한도
+  ///
+  /// In ko, this message translates to:
+  /// **'작성자 할인 한도'**
+  String get salAuthorDiscountLimit;
+
+  /// 견적 상세 KPI — 유효기한
+  ///
+  /// In ko, this message translates to:
+  /// **'유효기한'**
+  String get salValidUntil;
+
+  /// 견적 발행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get salEstIssue;
+
+  /// 견적 발행 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'발행 → {status}'**
+  String salEstIssued(String status);
+
+  /// 할인 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'할인 승인'**
+  String get salEstApproveDiscount;
+
+  /// 할인 승인 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'할인 승인 → {status}'**
+  String salEstDiscountApproved(String status);
+
+  /// 할인 반려 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'할인 반려'**
+  String get salEstRejectDiscount;
+
+  /// 할인 반려 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 → {status}'**
+  String salEstRejected(String status);
+
+  /// 고객 송부 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'고객 송부'**
+  String get salEstSend;
+
+  /// 수락 기록 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'수락 기록'**
+  String get salEstAccept;
+
+  /// 거절 기록 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'거절 기록'**
+  String get salEstDecline;
+
+  /// 자동 등록 판정 CREATE · KPI · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get salDueDecCreate;
+
+  /// 자동 등록 판정 ENRICH · KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 보강'**
+  String get salDueDecEnrich;
+
+  /// 자동 등록 판정 SKIP_TYPE
+  ///
+  /// In ko, this message translates to:
+  /// **'대상 종류 아님'**
+  String get salDueDecSkipType;
+
+  /// 자동 등록 판정 SKIP_DUPLICATE
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 등록됨'**
+  String get salDueDecSkipDuplicate;
+
+  /// 자동 등록 판정 SKIP_CONTRACTED · KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'수주 진행 중'**
+  String get salDueDecSkipContracted;
+
+  /// 자동 등록 판정 SKIP_OPEN
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중 기회 있음'**
+  String get salDueDecSkipOpen;
+
+  /// 자동 등록 구분 REPEAT
+  ///
+  /// In ko, this message translates to:
+  /// **'재영업(자사 실적 있음)'**
+  String get salDueRelRepeat;
+
+  /// 자동 등록 구분 NEW
+  ///
+  /// In ko, this message translates to:
+  /// **'신규'**
+  String get salDueRelNew;
+
+  /// 출처 배지 · 영업 파이프라인 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 등록'**
+  String get salDueAutoLead;
+
+  /// 근거 보기 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'근거를 불러왔습니다'**
+  String get salDueEvidenceLoaded;
+
+  /// 근거 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 등록 근거'**
+  String get salDueEvidenceTitle;
+
+  /// 근거 — 점검 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 종류'**
+  String get salDueInspectionType;
+
+  /// 근거 · 표 칸 — 도래일
+  ///
+  /// In ko, this message translates to:
+  /// **'도래일'**
+  String get salDueDate;
+
+  /// 근거 — 등록 때 남은 날
+  ///
+  /// In ko, this message translates to:
+  /// **'등록 때 남은 날'**
+  String get salDueDaysLeftAtReg;
+
+  /// 근거 — 마지막 점검일
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 점검일'**
+  String get salDueLastInspectedOn;
+
+  /// 근거 — 마지막 점검 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 점검 종류'**
+  String get salDueLastInspectionType;
+
+  /// 근거 — 주기 기준일
+  ///
+  /// In ko, this message translates to:
+  /// **'주기 기준일'**
+  String get salDueBaseDate;
+
+  /// 근거 — 기준일 출처
+  ///
+  /// In ko, this message translates to:
+  /// **'기준일 출처'**
+  String get salDueBasisFrom;
+
+  /// 근거 — 기준일 출처 APPROVAL_DATE
+  ///
+  /// In ko, this message translates to:
+  /// **'사용승인일(최초 점검)'**
+  String get salDueBasisApproval;
+
+  /// 근거 — 안전등급
+  ///
+  /// In ko, this message translates to:
+  /// **'안전등급'**
+  String get salDueSafetyGrade;
+
+  /// 근거 — 안전등급 값(등급 · 판정일)
+  ///
+  /// In ko, this message translates to:
+  /// **'{grade} ({date})'**
+  String salDueGradeOn(String grade, String date);
+
+  /// 근거 — 안전등급 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'미정'**
+  String get salDueGradeUndecided;
+
+  /// 근거 — 주기
+  ///
+  /// In ko, this message translates to:
+  /// **'주기'**
+  String get salDueCycle;
+
+  /// 근거 — 법령 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'법령 근거'**
+  String get salDueLegalRef;
+
+  /// 근거 — 자사 수행 실적
+  ///
+  /// In ko, this message translates to:
+  /// **'자사 수행 실적'**
+  String get salDueAtomPerformed;
+
+  /// 근거 — 자사 수행 실적 값
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}건 (마지막 {date})'**
+  String salDueAtomPerformedValue(String count, String date);
+
+  /// 근거 — 과거 계약
+  ///
+  /// In ko, this message translates to:
+  /// **'과거 계약'**
+  String get salDuePastContracts;
+
+  /// 근거 · 설정 KPI — 미리보기 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기 기간'**
+  String get salDueLookahead;
+
+  /// 근거 — 등록 방식
+  ///
+  /// In ko, this message translates to:
+  /// **'등록 방식'**
+  String get salDueOrigin;
+
+  /// 근거 — 등록 방식 ENRICHED
+  ///
+  /// In ko, this message translates to:
+  /// **'기존 D-180 리드에 근거 보강'**
+  String get salDueOriginEnriched;
+
+  /// 근거 — 등록 방식 · 설정 KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 등록'**
+  String get salDueOriginAuto;
+
+  /// 근거 — 멱등 키
+  ///
+  /// In ko, this message translates to:
+  /// **'멱등 키'**
+  String get salDueIdempotencyKey;
+
+  /// 설정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 등록 설정'**
+  String get salDueSettingsTitle;
+
+  /// 설정 — 켜기 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 등록 켜기'**
+  String get salDueEnable;
+
+  /// 설정 — 미리보기 기간 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기 기간(개월)'**
+  String get salDueLookaheadMonths;
+
+  /// 설정 — 대상 점검 종류 체크
+  ///
+  /// In ko, this message translates to:
+  /// **'대상: {type}'**
+  String salDueTarget(String type);
+
+  /// 설정 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'매일 02:30 (KST) 실행. 도래일이 오늘부터 기간 안인 시설물을 리드로 등록합니다.'**
+  String get salDueSettingsNote;
+
+  /// 설정 저장 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'설정 저장 — {state} · {months}개월'**
+  String salDueSettingsSaved(String state, String months);
+
+  /// 설정 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'설정'**
+  String get salDueSettings;
+
+  /// 설정 변경 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'설정 변경'**
+  String get salDueSettingsEdit;
+
+  /// 설정 KPI — 대상 점검
+  ///
+  /// In ko, this message translates to:
+  /// **'대상 점검'**
+  String get salDueTargetInspections;
+
+  /// 미리보기 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기 — 후보 {candidates}건 · 등록 예정 {created}건'**
+  String salDuePreviewDone(String candidates, String created);
+
+  /// 미리보기 버튼 · 결과 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기'**
+  String get salDuePreview;
+
+  /// 지금 실행 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'실행 — 등록 {created} · 보강 {enriched} · 진행 중 {open} · 수주 {contracted} · 중복 {duplicate}'**
+  String salDueRunDone(
+    String created,
+    String enriched,
+    String open,
+    String contracted,
+    String duplicate,
+  );
+
+  /// 지금 실행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 실행'**
+  String get salDueRunNow;
+
+  /// 결과 칸 제목 — 실행
+  ///
+  /// In ko, this message translates to:
+  /// **'실행 결과'**
+  String get salDueRunResult;
+
+  /// 미리보기 · 실행 결과 칸 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} — {from} ~ {to} ({months}개월)'**
+  String salDueItemsTitle(String kind, String from, String to, String months);
+
+  /// 결과 칸 — 꺼짐 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 등록이 꺼져 있습니다. 미리보기만 할 수 있습니다.'**
+  String get salDueDisabledBanner;
+
+  /// 결과 KPI · 실행 기록 표 칸 — 후보
+  ///
+  /// In ko, this message translates to:
+  /// **'후보'**
+  String get salDueCandidates;
+
+  /// 결과 KPI — 진행 중 기회
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중 기회'**
+  String get salDueOpenOpps;
+
+  /// 결과 KPI — 이미 등록
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 등록'**
+  String get salDueAlready;
+
+  /// 결과 표 칸 — 시설물
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get salDueFacility;
+
+  /// 결과 · 자동 등록 표 칸 — 점검
+  ///
+  /// In ko, this message translates to:
+  /// **'점검'**
+  String get salDueInspection;
+
+  /// 결과 표 칸 — 남은 날
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 날'**
+  String get salDueDaysLeft;
+
+  /// 결과 표 칸 — 기회
+  ///
+  /// In ko, this message translates to:
+  /// **'기회'**
+  String get salDueOpp;
+
+  /// 결과 표 칸 — 사유 · 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'사유 · 근거'**
+  String get salDueReasonEvidence;
+
+  /// 자동 등록 기회 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 등록된 영업기회 ({count})'**
+  String salDueLeadsTitle(String count);
+
+  /// 자동 등록 기회 — 단계 필터 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'단계 전체'**
+  String get salDueAllStages;
+
+  /// 자동 등록 기회 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'자동 등록된 영업기회가 없습니다'**
+  String get salDueLeadsEmpty;
+
+  /// 자동 등록 기회 표 칸 — 고객사
+  ///
+  /// In ko, this message translates to:
+  /// **'고객사'**
+  String get salDueClientOrg;
+
+  /// 자동 등록 기회 — 고객사 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'미연결'**
+  String get salDueUnlinked;
+
+  /// 자동 등록 기회 표 동작 — 근거 보기
+  ///
+  /// In ko, this message translates to:
+  /// **'근거'**
+  String get salDueEvidence;
+
+  /// 실행 기록 표 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'실행 기록'**
+  String get salDueRuns;
+
+  /// 실행 기록 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'실행 기록이 없습니다'**
+  String get salDueRunsEmpty;
+
+  /// 실행 기록 표 칸 — 방식
+  ///
+  /// In ko, this message translates to:
+  /// **'방식'**
+  String get salDueTrigger;
+
+  /// 실행 기록 방식 SCHEDULE
+  ///
+  /// In ko, this message translates to:
+  /// **'정기'**
+  String get salDueTriggerSchedule;
+
+  /// 실행 기록 방식 수동
+  ///
+  /// In ko, this message translates to:
+  /// **'수동'**
+  String get salDueTriggerManual;
+
+  /// 실행 기록 표 칸 — 보강
+  ///
+  /// In ko, this message translates to:
+  /// **'보강'**
+  String get salDueColEnriched;
+
+  /// 실행 기록 표 칸 — 진행 중
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중'**
+  String get salDueColOpen;
+
+  /// 실행 기록 표 칸 — 수주
+  ///
+  /// In ko, this message translates to:
+  /// **'수주'**
+  String get salDueColContracted;
+
+  /// 실행 기록 표 칸 — 중복
+  ///
+  /// In ko, this message translates to:
+  /// **'중복'**
+  String get salDueColDuplicate;
+
+  /// /sal/due-leads 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 영업'**
+  String get salDueAutoSalesTitle;
+
+  /// fac 시특법 종별 CLASS1
+  ///
+  /// In ko, this message translates to:
+  /// **'1종'**
+  String get facClass1;
+
+  /// fac 시특법 종별 CLASS2
+  ///
+  /// In ko, this message translates to:
+  /// **'2종'**
+  String get facClass2;
+
+  /// fac 시특법 종별 CLASS3
+  ///
+  /// In ko, this message translates to:
+  /// **'3종'**
+  String get facClass3;
+
+  /// fac 시특법 종별 NONE
+  ///
+  /// In ko, this message translates to:
+  /// **'해당 없음'**
+  String get facClassNone;
+
+  /// fac 시설물 목록 등록 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물 등록'**
+  String get facRegister;
+
+  /// fac 등록 방식 선택 — 주소 조회
+  ///
+  /// In ko, this message translates to:
+  /// **'주소 조회(건축물대장 자동 입력)'**
+  String get facRegisterLookupOption;
+
+  /// fac 등록 방식 선택 — 수기 입력
+  ///
+  /// In ko, this message translates to:
+  /// **'수기 입력'**
+  String get facRegisterManualOption;
+
+  /// fac 주소 조회 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'주소 조회'**
+  String get facLookupTitle;
+
+  /// fac 주소 입력 칸 · 점검 도래 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'주소'**
+  String get facAddress;
+
+  /// fac 도로명 주소 칸 이름 · 힌트
+  ///
+  /// In ko, this message translates to:
+  /// **'도로명 주소'**
+  String get facRoadAddress;
+
+  /// fac 주소 조회 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'조회'**
+  String get facLookupSubmit;
+
+  /// fac 주소 조회 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'조회 완료'**
+  String get facLookupDone;
+
+  /// fac 건축물대장 표제부가 없을 때 알림. reason = 실패 사유 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'대장 표제부 없음 — {reason} · 수기 입력으로 계속하세요'**
+  String facNoTitleSection(String reason);
+
+  /// fac 표제부 선택 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'표제부 선택'**
+  String get facPickTitleSection;
+
+  /// fac 동(건물 동) 칸 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'동'**
+  String get facDong;
+
+  /// fac 등록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get facRegisterSubmit;
+
+  /// fac 주소 조회 등록 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'등록 {name} {dong}'**
+  String facRegisteredLookup(String name, String dong);
+
+  /// fac 수기 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물 등록 (수기 입력)'**
+  String get facRegisterManualTitle;
+
+  /// fac 수기 등록 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'건물 이름'**
+  String get facBuildingName;
+
+  /// fac 주용도 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'주용도'**
+  String get facMainPurpose;
+
+  /// fac 구조 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'구조'**
+  String get facStructure;
+
+  /// fac 연면적 입력 칸 · 기본 정보
+  ///
+  /// In ko, this message translates to:
+  /// **'연면적(m2)'**
+  String get facGrossFloorAreaM2;
+
+  /// fac 수기 등록 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지상 층수'**
+  String get facFloorsAbove;
+
+  /// fac 수기 등록 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지하 층수'**
+  String get facFloorsBelow;
+
+  /// fac 사용승인일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사용승인일'**
+  String get facApprovalDate;
+
+  /// fac 수기 등록 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'등록 {name} ({status})'**
+  String facRegisteredManual(String name, String status);
+
+  /// fac 시설물 목록 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get facBuildingsTitle;
+
+  /// fac 검색 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 검색(이름 · 주소)'**
+  String get facServerSearch;
+
+  /// fac 검색 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검색'**
+  String get facSearch;
+
+  /// fac 목록 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물 목록'**
+  String get facBuildingList;
+
+  /// fac 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이름'**
+  String get facColName;
+
+  /// fac 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'연면적'**
+  String get facGrossFloorArea;
+
+  /// fac 표 칸(층)
+  ///
+  /// In ko, this message translates to:
+  /// **'층'**
+  String get facFloor;
+
+  /// fac 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get facStatus;
+
+  /// fac 표 칸 · 기본 정보
+  ///
+  /// In ko, this message translates to:
+  /// **'출처'**
+  String get facSource;
+
+  /// fac 법적 분류 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'법적 분류(시특법) 확정'**
+  String get facClassifyTitle;
+
+  /// fac 종별 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종별'**
+  String get facClassKind;
+
+  /// fac 분류 근거 메모 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 메모'**
+  String get facClassifyNote;
+
+  /// fac 분류 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'확정하면 점검 도래일을 계산합니다'**
+  String get facClassifyHint;
+
+  /// fac 분류 확정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'확정'**
+  String get facClassifySubmit;
+
+  /// fac 분류 확정 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'분류 확정 → {status}'**
+  String facClassified(String status);
+
+  /// fac 병합 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'중복 시설물 병합 — 이 시설물을 대상에 합칩니다'**
+  String get facMergeTitle;
+
+  /// fac 병합 대상 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'대상(남길 시설물)'**
+  String get facMergeTarget;
+
+  /// fac 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get facReason;
+
+  /// fac 병합 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'병합'**
+  String get facMergeSubmit;
+
+  /// fac 병합 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'병합 — 노드 {nodes} · 도면 {drawings} · 등급 {grades} · 도래 취소 {dues}'**
+  String facMerged(String nodes, String drawings, String grades, String dues);
+
+  /// fac 상세 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'법적 분류 확정'**
+  String get facClassifyButton;
+
+  /// fac 상세 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'중복 병합…'**
+  String get facMergeButton;
+
+  /// fac 상세 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'기본 정보'**
+  String get facBasicInfo;
+
+  /// fac 기본 정보 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'층수'**
+  String get facFloors;
+
+  /// fac 기본 정보 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사용 제한'**
+  String get facUseRestriction;
+
+  /// fac 예
+  ///
+  /// In ko, this message translates to:
+  /// **'예'**
+  String get facYes;
+
+  /// fac 아니오
+  ///
+  /// In ko, this message translates to:
+  /// **'아니오'**
+  String get facNo;
+
+  /// fac 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 트리'**
+  String get facTabTree;
+
+  /// fac 위치 트리 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 노드'**
+  String get facColNode;
+
+  /// fac 위치 트리 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get facColKind;
+
+  /// fac 위치 트리 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'ltree 경로'**
+  String get facColLtreePath;
+
+  /// fac 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'등급 이력'**
+  String get facTabGrades;
+
+  /// fac 등급 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'등급'**
+  String get facColGrade;
+
+  /// fac 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 종류'**
+  String get facColInspectionType;
+
+  /// fac 등급 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'수행일'**
+  String get facColPerformedOn;
+
+  /// fac 등급 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'수행자'**
+  String get facColPerformer;
+
+  /// fac 등급 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'정정'**
+  String get facColCorrection;
+
+  /// fac 정정 대상 id
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 {id}'**
+  String facCorrectionOf(String id);
+
+  /// fac 점검 도래 화면 제목 · 상세 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래'**
+  String get facDuesTitle;
+
+  /// fac 도래 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기준일'**
+  String get facColBaseDate;
+
+  /// fac 도래 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'도래일'**
+  String get facColDueDate;
+
+  /// fac 도래 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 규칙'**
+  String get facColRule;
+
+  /// fac 도래 기간 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일 이내'**
+  String facWithinDays(String days);
+
+  /// fac 도래 목록 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'법정 점검 도래 목록'**
+  String get facDueList;
+
+  /// fac 도래 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'건물'**
+  String get facColBuilding;
+
+  /// eqp QR 라벨 발급 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 라벨 발급 {code}'**
+  String eqpLabelIssued(String code);
+
+  /// eqp QR 라벨 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 라벨 — {code}'**
+  String eqpLabelDialogTitle(String code);
+
+  /// eqp QR 라벨 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'서명된 토큰(위조 라벨은 거부):'**
+  String get eqpSignedToken;
+
+  /// eqp 복사 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'복사'**
+  String get eqpCopy;
+
+  /// eqp 닫기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'닫기'**
+  String get eqpClose;
+
+  /// eqp 장비 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장비'**
+  String get eqpEquipmentTitle;
+
+  /// eqp 장비 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 목록'**
+  String get eqpTabList;
+
+  /// eqp 표 칸 · 입력 칸 · 스캔 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'장비'**
+  String get eqpColEquipment;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get eqpColType;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'모델'**
+  String get eqpColModel;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 상태'**
+  String get eqpColEquipmentStatus;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 상태'**
+  String get eqpColCalStatus;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'차기 교정일'**
+  String get eqpColNextCal;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'일 손료'**
+  String get eqpColDailyRate;
+
+  /// eqp 행 동작 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 라벨'**
+  String get eqpQrLabel;
+
+  /// eqp 장비 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 만료 임박'**
+  String get eqpTabCalDue;
+
+  /// eqp 기간 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{days}일 이내'**
+  String eqpWithinDays(String days);
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'남은 일'**
+  String get eqpColDaysLeft;
+
+  /// eqp 예약 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 예약'**
+  String get eqpReserve;
+
+  /// eqp 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트'**
+  String get eqpColProject;
+
+  /// eqp 예약 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시작일'**
+  String get eqpFrom;
+
+  /// eqp 예약 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일'**
+  String get eqpTo;
+
+  /// eqp 예약 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'예약'**
+  String get eqpReserveSubmit;
+
+  /// eqp 예약 결과 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'예약 {status}'**
+  String eqpReserved(String status);
+
+  /// eqp 예약 결과 알림 — 조건부
+  ///
+  /// In ko, this message translates to:
+  /// **'예약 {status} (조건부)'**
+  String eqpReservedConditional(String status);
+
+  /// eqp 예약 충돌 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'대체 장비 없음'**
+  String get eqpNoAlternatives;
+
+  /// eqp 예약 충돌 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'대체 장비:'**
+  String get eqpAlternatives;
+
+  /// eqp 대체 장비 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'· {code} (교정 유효 {validUntil}, 점수 {score})'**
+  String eqpAlternativeItem(String code, String validUntil, String score);
+
+  /// eqp 예약 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 예약 · 반출'**
+  String get eqpReservationsTitle;
+
+  /// eqp 예약 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'예약 목록'**
+  String get eqpReservationList;
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get eqpColPeriod;
+
+  /// eqp 표 칸 · 스캔 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get eqpColStatus;
+
+  /// eqp 예약 상태 — 조건부
+  ///
+  /// In ko, this message translates to:
+  /// **'{status} · 조건부'**
+  String eqpStatusConditional(String status);
+
+  /// eqp 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'요청'**
+  String get eqpColRequestedBy;
+
+  /// eqp 승인 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'확정'**
+  String get eqpConfirmed;
+
+  /// eqp 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get eqpApprove;
+
+  /// eqp 취소 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get eqpCancel;
+
+  /// eqp QR 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 반출 · 반납'**
+  String get eqpQrSection;
+
+  /// eqp QR 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 내용(URL 또는 토큰)'**
+  String get eqpQrInput;
+
+  /// eqp 스캔 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'스캔'**
+  String get eqpScan;
+
+  /// eqp 스캔 결과 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'가능 동작'**
+  String get eqpAllowedActions;
+
+  /// eqp 스캔 결과 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'반출 중'**
+  String get eqpCheckedOut;
+
+  /// eqp 반출 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'반출 — 사전 점검'**
+  String get eqpCheckoutTitle;
+
+  /// eqp 반출 입력 칸(NDT-RH)
+  ///
+  /// In ko, this message translates to:
+  /// **'앤빌 검정값'**
+  String get eqpAnvilValue;
+
+  /// eqp 반출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반출'**
+  String get eqpCheckout;
+
+  /// eqp 반출 결과 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반출 {result} — {status}'**
+  String eqpCheckedOutMsg(String result, String status);
+
+  /// eqp 반납 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'반납 — 사후 점검'**
+  String get eqpReturnTitle;
+
+  /// eqp 반납 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이상 있음'**
+  String get eqpAbnormal;
+
+  /// eqp 반납 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'증상'**
+  String get eqpSymptom;
+
+  /// eqp 반납 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반납'**
+  String get eqpReturn;
+
+  /// eqp 반납 결과 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반납 — 사용 {days}일 · {status}'**
+  String eqpReturnedMsg(String days, String status);
+
+  /// dem 작업 패키지 칩 뒤 — 감리자 공백
+  ///
+  /// In ko, this message translates to:
+  /// **' · 감리자 공백'**
+  String get demSupervisorGapSuffix;
+
+  /// dem 작업 패키지 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'해체 · 감리 프로젝트가 없습니다'**
+  String get demNoProjects;
+
+  /// dem 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'해체 · 감리'**
+  String get demTitle;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'작업 패키지'**
+  String get demWorkPackage;
+
+  /// dem 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'감리자'**
+  String get demTabSupervisors;
+
+  /// dem 탭 · 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리일지'**
+  String get demDailyLog;
+
+  /// dem 탭
+  ///
+  /// In ko, this message translates to:
+  /// **'도서 · 트랜스미털 · 검토의견'**
+  String get demTabDocs;
+
+  /// dem 감리자 경보 띠. kind = 자격 만료 · 퇴사
+  ///
+  /// In ko, this message translates to:
+  /// **'{kind} — {name} · 대체 감리자를 정할 때까지 일지 작성이 막힙니다'**
+  String demSupervisorAlert(String kind, String name);
+
+  /// dem 경보 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'자격 만료'**
+  String get demCredentialExpired;
+
+  /// dem 경보 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사'**
+  String get demResigned;
+
+  /// dem 절 제목 · 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'감리원'**
+  String get demSupervisor;
+
+  /// dem 지정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리원 지정 (HRQ 자격 확인)'**
+  String get demAssignTitle;
+
+  /// dem 감리원 구분
+  ///
+  /// In ko, this message translates to:
+  /// **'구분'**
+  String get demRole;
+
+  /// dem 감리원 구분 ASSISTANT
+  ///
+  /// In ko, this message translates to:
+  /// **'보조'**
+  String get demRoleAssistant;
+
+  /// dem 감리원 구분 CHIEF
+  ///
+  /// In ko, this message translates to:
+  /// **'책임'**
+  String get demRoleChief;
+
+  /// dem 지정 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시작일'**
+  String get demValidFrom;
+
+  /// dem 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get demReason;
+
+  /// dem 지정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지정'**
+  String get demAssign;
+
+  /// dem 지정 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} {role} 감리원 지정'**
+  String demAssigned(String name, String role);
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get demPeriod;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get demStatus;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'자격(배정 시 확인)'**
+  String get demQualificationAtAssign;
+
+  /// dem 자격 적격
+  ///
+  /// In ko, this message translates to:
+  /// **'적격'**
+  String get demQualified;
+
+  /// dem 자격 부적격
+  ///
+  /// In ko, this message translates to:
+  /// **'부적격'**
+  String get demNotQualified;
+
+  /// dem 해제 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'해제'**
+  String get demRelease;
+
+  /// dem 감리일지 화면 이동
+  ///
+  /// In ko, this message translates to:
+  /// **'일지 작성 · 정정 →'**
+  String get demGoToLogs;
+
+  /// dem 일지 JSON 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리일지 {date}'**
+  String demLogDialogTitle(String date);
+
+  /// dem 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'일자'**
+  String get demColDate;
+
+  /// dem 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'공정'**
+  String get demColPhase;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'진척'**
+  String get demColProgress;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'인원'**
+  String get demColWorkers;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'작성자'**
+  String get demColAuthor;
+
+  /// dem 상태 뒤 — 늦은 동기화
+  ///
+  /// In ko, this message translates to:
+  /// **' · 늦은 동기화'**
+  String get demLateSyncSuffix;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금 시각'**
+  String get demColLockedAt;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'내용 해시'**
+  String get demColContentHash;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'정정'**
+  String get demColAmendments;
+
+  /// dem 정정 수 (대기 수)
+  ///
+  /// In ko, this message translates to:
+  /// **'{total} (대기 {pending})'**
+  String demAmendmentCount(String total, String pending);
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'도서 · 리비전'**
+  String get demDocsRevisions;
+
+  /// dem 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'트랜스미털 발행'**
+  String get demIssueTransmittal;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'도서'**
+  String get demColDoc;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'분야'**
+  String get demColDiscipline;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'리비전'**
+  String get demColRevision;
+
+  /// dem 리비전 칸 — 발행 리비전
+  ///
+  /// In ko, this message translates to:
+  /// **'{rev} (발행 {issued})'**
+  String demRevIssued(String rev, String issued);
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'미결 의견'**
+  String get demColOpenComments;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get demColIssued;
+
+  /// dem 검토 요청 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'내부 검토 요청'**
+  String get demReviewRequested;
+
+  /// dem 행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검토 요청'**
+  String get demRequestReview;
+
+  /// dem 승인 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get demApprove;
+
+  /// dem 반려 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get demReject;
+
+  /// dem 행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검토의견'**
+  String get demComments;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'트랜스미털 이력'**
+  String get demTransmittalHistory;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'발행 번호'**
+  String get demColTransmittalNo;
+
+  /// dem 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'목적'**
+  String get demColPurpose;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'수신'**
+  String get demColRecipient;
+
+  /// dem 발행 불가 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인된 리비전이 없습니다'**
+  String get demNoApprovedRevisions;
+
+  /// dem 발행 대상 리비전 체크 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'{docNo} Rev.{rev} (미결 의견 {open})'**
+  String demIssueRevOption(String docNo, String rev, String open);
+
+  /// dem 발행 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'시공용(FOR_CONSTRUCTION)은 미결 검토의견이 하나라도 있으면 발행되지 않습니다.'**
+  String get demIssueNote;
+
+  /// dem 발행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'발행'**
+  String get demIssue;
+
+  /// dem 발행 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'발행 {no}'**
+  String demIssued(String no);
+
+  /// dem 검토의견 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'검토의견 — {docNo} Rev.{rev}'**
+  String demCommentsTitle(String docNo, String rev);
+
+  /// dem 빈 표
+  ///
+  /// In ko, this message translates to:
+  /// **'의견 없음'**
+  String get demNoComments;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'번호'**
+  String get demColNo;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'출처 · 중요도'**
+  String get demColSourceSeverity;
+
+  /// dem 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'내용'**
+  String get demColBody;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'회신'**
+  String get demColReplies;
+
+  /// dem 회신 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회신 → {status}'**
+  String demReplyTitle(String status);
+
+  /// dem 회신 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'회신'**
+  String get demReply;
+
+  /// dem 의견 등록 버튼 · 제목 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'의견 등록'**
+  String get demAddComment;
+
+  /// dem 의견 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'중요도'**
+  String get demSeverity;
+
+  /// dem 의견 등록 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get demRegister;
+
+  /// dem 닫기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'닫기'**
+  String get demClose;
+
+  /// dem 일지 전송 결과 뒤 — 재전송
+  ///
+  /// In ko, this message translates to:
+  /// **' (재전송 — 같은 응답)'**
+  String get demSendReplayedSuffix;
+
+  /// dem 일지 전송 결과 뒤 — 시정지시 번호
+  ///
+  /// In ko, this message translates to:
+  /// **' · 시정지시 {orders}'**
+  String demSendCorrectiveSuffix(String orders);
+
+  /// dem 일지 전송 결과 뒤 — 정정 대기
+  ///
+  /// In ko, this message translates to:
+  /// **' · 잠긴 일지 — 정정 대기로 저장'**
+  String get demSendAmendmentSuffix;
+
+  /// dem 일지 전송 실패(오프라인)
+  ///
+  /// In ko, this message translates to:
+  /// **'오프라인 — 전송 대기로 남김'**
+  String get demSendOffline;
+
+  /// dem 전송 대기분 처리 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 대기분 처리 — 성공 {ok}건'**
+  String demSendPendingDone(String ok);
+
+  /// dem 일지 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리일지 작성 · 정정'**
+  String get demLogPageTitle;
+
+  /// dem 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 대기분 지금 보내기'**
+  String get demSendPendingNow;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리 작업 패키지'**
+  String get demSupervisionWorkPackage;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'일지 작성'**
+  String get demWriteLog;
+
+  /// dem 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'공정률(%)'**
+  String get demProgressPct;
+
+  /// dem 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'작업 인원'**
+  String get demWorkers;
+
+  /// dem 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'특기 사항'**
+  String get demRemarks;
+
+  /// dem 점검표 머리줄
+  ///
+  /// In ko, this message translates to:
+  /// **'점검표 {phase} v{version} ({from} 시행)'**
+  String demChecklistHeader(String phase, String version, String from);
+
+  /// dem 점검표 머리줄 뒤 — 예시
+  ///
+  /// In ko, this message translates to:
+  /// **' — ⚠️ 예시 항목'**
+  String get demChecklistExampleSuffix;
+
+  /// dem 표 칸 · 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'항목'**
+  String get demColItem;
+
+  /// dem 점검 항목 뒤 — 사진 필수
+  ///
+  /// In ko, this message translates to:
+  /// **' (사진 필수)'**
+  String get demPhotoRequiredSuffix;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'결과'**
+  String get demColResult;
+
+  /// dem 점검 결과 PASS
+  ///
+  /// In ko, this message translates to:
+  /// **'적합'**
+  String get demResultPass;
+
+  /// dem 점검 결과 FAIL
+  ///
+  /// In ko, this message translates to:
+  /// **'부적합'**
+  String get demResultFail;
+
+  /// dem 점검 결과 NA
+  ///
+  /// In ko, this message translates to:
+  /// **'해당 없음'**
+  String get demResultNa;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'부적합 심각도'**
+  String get demColSeverity;
+
+  /// dem 임시 저장 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기에 임시 저장 — 작업 ID {id}'**
+  String demSavedLocally(String id);
+
+  /// dem 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기에 임시 저장'**
+  String get demSaveLocally;
+
+  /// dem 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'제출(서버 전송)'**
+  String get demSubmitToServer;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기기의 초안 · 전송 대기 ({count})'**
+  String demDraftsTitle(String count);
+
+  /// dem 빈 표
+  ///
+  /// In ko, this message translates to:
+  /// **'없음'**
+  String get demNone;
+
+  /// dem 초안 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 대기'**
+  String get demPendingSend;
+
+  /// dem 초안 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'임시 저장됨'**
+  String get demDraftSaved;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'작업 ID(clientOpId)'**
+  String get demColClientOpId;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시도'**
+  String get demColAttempts;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 오류'**
+  String get demColLastError;
+
+  /// dem 행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'보내기'**
+  String get demSend;
+
+  /// dem 행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get demDelete;
+
+  /// dem 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'일지 목록'**
+  String get demLogList;
+
+  /// dem 정정 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 — {date} ({status})'**
+  String demCorrectionTitle(String date, String status);
+
+  /// dem 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 요청'**
+  String get demRequestCorrection;
+
+  /// dem 입력 칸 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'새 값'**
+  String get demNewValue;
+
+  /// dem 정정 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'잠긴 일지는 원문을 바꾸지 않고 정정 대기로 남습니다. 요청자 본인은 승인할 수 없습니다.'**
+  String get demCorrectionNote;
+
+  /// dem 정정 요청 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 요청 등록'**
+  String get demCorrectionRequested;
+
+  /// dem 빈 표
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 없음'**
+  String get demNoCorrections;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'요청자'**
+  String get demColRequester;
+
+  /// dem 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시각'**
+  String get demColTime;
+
+  /// dem 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 승인'**
+  String get demCorrectionApproved;
+
+  /// dem 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 반려'**
+  String get demCorrectionRejected;
+
+  /// hrq 표 칸 — 사번
+  ///
+  /// In ko, this message translates to:
+  /// **'사번'**
+  String get hrqEmpNo;
+
+  /// hrq 표 칸 — 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'이름'**
+  String get hrqName;
+
+  /// hrq 표 칸 — 가린 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'이름(가림)'**
+  String get hrqMaskedName;
+
+  /// hrq 표 칸 — 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get hrqStatus;
+
+  /// hrq 표 칸 · 입력 칸 — 사유
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get hrqReason;
+
+  /// hrq 표 칸 — 입력 출처
+  ///
+  /// In ko, this message translates to:
+  /// **'출처'**
+  String get hrqSource;
+
+  /// hrq 표 칸 — 이력 기록 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'기록 시각'**
+  String get hrqRecordedAt;
+
+  /// hrq 버튼 · 알림 — 승인
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get hrqApprove;
+
+  /// hrq 버튼 · 알림 — 반려
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get hrqReject;
+
+  /// hrq 버튼 · 동작 이름 — 정정
+  ///
+  /// In ko, this message translates to:
+  /// **'정정'**
+  String get hrqCorrect;
+
+  /// hrq 버튼 — 이력 보기
+  ///
+  /// In ko, this message translates to:
+  /// **'이력'**
+  String get hrqHistory;
+
+  /// hrq 버튼 · 동작 이름 — 등록
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get hrqRegister;
+
+  /// hrq 버튼 · 동작 이름 — 수정
+  ///
+  /// In ko, this message translates to:
+  /// **'수정'**
+  String get hrqEdit;
+
+  /// hrq 버튼 · 동작 이름 — 종료
+  ///
+  /// In ko, this message translates to:
+  /// **'종료'**
+  String get hrqEnd;
+
+  /// hrq 확인 대화상자 버튼 — 열기(감사 기록 남는 화면)
+  ///
+  /// In ko, this message translates to:
+  /// **'열기'**
+  String get hrqOpen;
+
+  /// hrq 버튼 · CSV 동작 이름 — 새로 등록
+  ///
+  /// In ko, this message translates to:
+  /// **'새로 등록'**
+  String get hrqNewRegister;
+
+  /// hrq CSV 동작 이름 · 표 칸 — 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'오류'**
+  String get hrqError;
+
+  /// hrq 화면 제목 · 버튼 — CSV 일괄 업로드
+  ///
+  /// In ko, this message translates to:
+  /// **'CSV 일괄 업로드'**
+  String get hrqCsvUpload;
+
+  /// hrq 입력 화면 버튼 — 표준사업장 지표 화면으로
+  ///
+  /// In ko, this message translates to:
+  /// **'표준사업장 지표로'**
+  String get hrqGoStandardWorkplace;
+
+  /// hrq 권한 안내 · CSV 종류 — 장애 정보
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보'**
+  String get hrqDisabilityInfo;
+
+  /// hrq 권한 안내 · CSV 종류 — 월 임금
+  ///
+  /// In ko, this message translates to:
+  /// **'월 임금'**
+  String get hrqMonthlyWage;
+
+  /// hrq 화면 제목 · 버튼 — 장애 정보 입력
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보 입력'**
+  String get hrqDisabilityInput;
+
+  /// hrq 화면 제목 · 버튼 — 월 임금 입력
+  ///
+  /// In ko, this message translates to:
+  /// **'월 임금 입력'**
+  String get hrqWageInput;
+
+  /// hrq 장애 정보 — 근거 문서(칸 · 제목)
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 문서'**
+  String get hrqEvidenceDoc;
+
+  /// hrq 표 값 — 있음
+  ///
+  /// In ko, this message translates to:
+  /// **'있음'**
+  String get hrqHas;
+
+  /// hrq 표 값 — 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'없음'**
+  String get hrqNone;
+
+  /// hrq 인원 수 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}명'**
+  String hrqPersons(String count);
+
+  /// hrq KPI — 인원 · 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}명 · {pct}'**
+  String hrqPersonsPct(String count, String pct);
+
+  /// 장애 정도 SEVERE · 표 칸 중증
+  ///
+  /// In ko, this message translates to:
+  /// **'중증'**
+  String get hrqSevere;
+
+  /// 장애 정도 MILD
+  ///
+  /// In ko, this message translates to:
+  /// **'경증'**
+  String get hrqMild;
+
+  /// 판정 — 충족(PASS)
+  ///
+  /// In ko, this message translates to:
+  /// **'충족'**
+  String get hrqPass;
+
+  /// 판정 — 미달(FAIL)
+  ///
+  /// In ko, this message translates to:
+  /// **'미달'**
+  String get hrqFail;
+
+  /// hrq 표 칸 — 연월
+  ///
+  /// In ko, this message translates to:
+  /// **'연월'**
+  String get hrqYearMonth;
+
+  /// hrq 표 칸 — 장애 인정 시작
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 시작'**
+  String get hrqRecognizedFrom;
+
+  /// hrq 월 임금 — 지급액 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지급액(원)'**
+  String get hrqPaidAmount;
+
+  /// hrq 월 임금 — 근로시간 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'근로시간'**
+  String get hrqPaidHours;
+
+  /// hrq 시간급 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시간급(원)'**
+  String get hrqHourlyWage;
+
+  /// hrq 입력 칸 · 표 칸 — 직원
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get hrqEmployee;
+
+  /// hrq 알림 — 등록 완료
+  ///
+  /// In ko, this message translates to:
+  /// **'등록(revision {rev})'**
+  String hrqRegisteredRev(String rev);
+
+  /// hrq 알림 — 수정 완료
+  ///
+  /// In ko, this message translates to:
+  /// **'수정(revision {rev})'**
+  String hrqEditedRev(String rev);
+
+  /// hrq 알림 — 종료 완료
+  ///
+  /// In ko, this message translates to:
+  /// **'종료(revision {rev})'**
+  String hrqEndedRev(String rev);
+
+  /// hrq 알림 — 정정 완료
+  ///
+  /// In ko, this message translates to:
+  /// **'정정(revision {rev})'**
+  String hrqCorrectedRev(String rev);
+
+  /// 장애 정보 이력 구분 BASELINE
+  ///
+  /// In ko, this message translates to:
+  /// **'기존 값(이력 시작)'**
+  String get hrqEvtBaseline;
+
+  /// 입력 출처 MANUAL
+  ///
+  /// In ko, this message translates to:
+  /// **'화면 입력'**
+  String get hrqSrcManual;
+
+  /// 입력 출처 CSV
+  ///
+  /// In ko, this message translates to:
+  /// **'CSV 업로드'**
+  String get hrqSrcCsv;
+
+  /// 입력 출처 SYSTEM
+  ///
+  /// In ko, this message translates to:
+  /// **'시스템'**
+  String get hrqSrcSystem;
+
+  /// 입력 출처 BASELINE
+  ///
+  /// In ko, this message translates to:
+  /// **'기존 값'**
+  String get hrqSrcBaseline;
+
+  /// CSV 동작 NOCHANGE
+  ///
+  /// In ko, this message translates to:
+  /// **'변경 없음'**
+  String get hrqActNoChange;
+
+  /// 월 임금 입력 검사 — 지급액
+  ///
+  /// In ko, this message translates to:
+  /// **'지급액은 0 이상 정수(원)입니다'**
+  String get hrqWageErrAmount;
+
+  /// 월 임금 입력 검사 — 근로시간 범위
+  ///
+  /// In ko, this message translates to:
+  /// **'근로시간은 0 초과 744 이하입니다'**
+  String get hrqWageErrHours;
+
+  /// 월 임금 입력 검사 — 근로시간 소수
+  ///
+  /// In ko, this message translates to:
+  /// **'근로시간은 소수 1자리까지입니다'**
+  String get hrqWageErrHoursDecimal;
+
+  /// 월 임금 입력 검사 — 인가 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'최저임금 적용 제외 인가면 인가 근거(번호 · 일자)를 적어 주세요'**
+  String get hrqWageErrExemptBasis;
+
+  /// 장애 인정 기간 — 끝 날짜 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일 없음'**
+  String get hrqNoEndDate;
+
+  /// 직원 상태 ACTIVE
+  ///
+  /// In ko, this message translates to:
+  /// **'재직'**
+  String get hrqEmpActive;
+
+  /// 직원 상태 LEAVE
+  ///
+  /// In ko, this message translates to:
+  /// **'휴직'**
+  String get hrqEmpLeave;
+
+  /// 직원 상태 RESIGN_PLANNED
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사 예정'**
+  String get hrqEmpResignPlanned;
+
+  /// 직원 상태 RESIGNED
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사'**
+  String get hrqEmpResigned;
+
+  /// 자격 상태 표시 — 만료됨
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get hrqCredExpired;
+
+  /// 자격 상태 표시 — 승인 대기
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get hrqCredPending;
+
+  /// 자격 상태 표시 — 90일 안 만료
+  ///
+  /// In ko, this message translates to:
+  /// **'만료 D-{days}'**
+  String hrqCredExpiresIn(String days);
+
+  /// 인력 · 자격 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'인력 · 자격'**
+  String get hrqPeopleTitle;
+
+  /// 인력 화면 탭 — 직원 대장
+  ///
+  /// In ko, this message translates to:
+  /// **'직원 대장'**
+  String get hrqTabRoster;
+
+  /// 인력 화면 탭 · 표 칸 — 자격
+  ///
+  /// In ko, this message translates to:
+  /// **'자격'**
+  String get hrqCredential;
+
+  /// hrq 표 칸 — 분야
+  ///
+  /// In ko, this message translates to:
+  /// **'분야'**
+  String get hrqField;
+
+  /// 직원 대장 칸 — 고용 형태
+  ///
+  /// In ko, this message translates to:
+  /// **'고용'**
+  String get hrqEmployment;
+
+  /// 직원 대장 칸 — 등록 분야
+  ///
+  /// In ko, this message translates to:
+  /// **'등록 분야'**
+  String get hrqRegisteredField;
+
+  /// 직원 대장 값 — 예
+  ///
+  /// In ko, this message translates to:
+  /// **'예'**
+  String get hrqYes;
+
+  /// 직원 대장 칸 — 입사일
+  ///
+  /// In ko, this message translates to:
+  /// **'입사'**
+  String get hrqHiredOn;
+
+  /// 직원 대장 칸 — 퇴사(예정)일
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사(예정)'**
+  String get hrqResignedOn;
+
+  /// 자격 상태 거르개 — 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get hrqAll;
+
+  /// 자격 표 칸 — 자격 번호
+  ///
+  /// In ko, this message translates to:
+  /// **'번호'**
+  String get hrqCertNo;
+
+  /// 자격 표 칸 — 취득일
+  ///
+  /// In ko, this message translates to:
+  /// **'취득'**
+  String get hrqAcquired;
+
+  /// 자격 표 칸 — 만료일
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get hrqExpiresOn;
+
+  /// 자격 표 칸 — 반려 사유
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 사유'**
+  String get hrqRejectReason;
+
+  /// 자격 반려 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'자격 반려'**
+  String get hrqCredRejectTitle;
+
+  /// 등록요건 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'등록요건 (안전진단전문기관)'**
+  String get hrqComplianceTitle;
+
+  /// 등록요건 화면 — 기준일 입력
+  ///
+  /// In ko, this message translates to:
+  /// **'기준일'**
+  String get hrqBaseDate;
+
+  /// 등록요건 화면 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'⚠️ 예시 기준 — 분야 · 등급별 최소 인원. 퇴사 예정 · 자격 만료를 반영해 1년 앞을 예측합니다.'**
+  String get hrqComplianceBanner;
+
+  /// 등록요건 화면 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 충족 현황 (분야 · 등급별) — {date}'**
+  String hrqComplianceToday(String date);
+
+  /// 등록요건 — 모두 충족
+  ///
+  /// In ko, this message translates to:
+  /// **'모두 충족'**
+  String get hrqAllMet;
+
+  /// 등록요건 — 미달 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'미달 {count}명'**
+  String hrqShortBy(String count);
+
+  /// 등록요건 표 칸 — 최소 등급
+  ///
+  /// In ko, this message translates to:
+  /// **'최소 등급'**
+  String get hrqMinGrade;
+
+  /// 등록요건 표 칸 — 필요 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'필요'**
+  String get hrqRequired;
+
+  /// 등록요건 표 칸 — 배정 사번
+  ///
+  /// In ko, this message translates to:
+  /// **'배정 사번'**
+  String get hrqAssignedEmpNos;
+
+  /// 등록요건 표 칸 — 부족 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'부족'**
+  String get hrqShortage;
+
+  /// 등록요건 표 칸 — 판정
+  ///
+  /// In ko, this message translates to:
+  /// **'판정'**
+  String get hrqVerdict;
+
+  /// 등록요건 표 칸 — 법령 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'근거'**
+  String get hrqBasis;
+
+  /// 등록요건 화면 — 1년 예측 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'1년 예측 (변화점: 퇴사 예정일 · 자격 만료 · 등급 변경 · 규칙 시행일)'**
+  String get hrqForecastTitle;
+
+  /// 등록요건 — 예측 기간 안 미달 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'기간 내 미달 없음'**
+  String get hrqNoShortfall;
+
+  /// 등록요건 — 첫 미달 날짜
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 미달 {date}'**
+  String hrqFirstShortfall(String date);
+
+  /// 차트 세로 축 단위 — 명
+  ///
+  /// In ko, this message translates to:
+  /// **'명'**
+  String get hrqUnitPersons;
+
+  /// 예측 차트 계열 — 필요 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'필요 인원(명)'**
+  String get hrqSeriesRequired;
+
+  /// 예측 차트 계열 — 미달 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'미달 인원(명)'**
+  String get hrqSeriesShort;
+
+  /// 예측 표 칸 — 변화점 날짜
+  ///
+  /// In ko, this message translates to:
+  /// **'변화점'**
+  String get hrqChangePoint;
+
+  /// 월 마감 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'HRQ 월 마감 (타임시트 인·일)'**
+  String get hrqMonthCloseTitle;
+
+  /// 월 마감 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'월 마감 실행 (ADMIN)'**
+  String get hrqMonthCloseRunTitle;
+
+  /// 월 마감 대화상자 — 월 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'월(yyyy-MM)'**
+  String get hrqMonthYm;
+
+  /// 월 마감 대화상자 버튼 — 마감
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get hrqCloseSubmit;
+
+  /// 월 마감 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{ym} 마감 — {mandays} 인·일 · 잠금 {locked}건'**
+  String hrqMonthClosedMsg(String ym, String mandays, String locked);
+
+  /// 월 마감 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'월 마감 실행'**
+  String get hrqMonthCloseRun;
+
+  /// 월 마감 화면 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'마감한 달의 타임시트는 잠기고(LOCKED), 고치면 다음 열린 달에 조정으로 들어갑니다. 마감 소식은 CST 가 받아 인·일 대사만 합니다(원장에 다시 적지 않음).'**
+  String get hrqMonthCloseBanner;
+
+  /// 월 마감 화면 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'월 마감 이력'**
+  String get hrqMonthCloseHistory;
+
+  /// 월 마감 표 칸 — 월
+  ///
+  /// In ko, this message translates to:
+  /// **'월'**
+  String get hrqMonth;
+
+  /// 월 마감 상태 OPEN
+  ///
+  /// In ko, this message translates to:
+  /// **'열림'**
+  String get hrqStOpen;
+
+  /// 월 마감 상태 CLOSED
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get hrqStClosed;
+
+  /// 월 마감 상태 REOPENED
+  ///
+  /// In ko, this message translates to:
+  /// **'재오픈'**
+  String get hrqStReopened;
+
+  /// 월 마감 표 칸 — 인·일
+  ///
+  /// In ko, this message translates to:
+  /// **'인·일'**
+  String get hrqMandays;
+
+  /// 월 마감 표 칸 — 마감 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'마감'**
+  String get hrqClosedAt;
+
+  /// 월 마감 표 칸 — 재오픈 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'재오픈'**
+  String get hrqReopenedAt;
+
+  /// 월 재오픈 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'재오픈 — {ym}'**
+  String hrqReopenTitle(String ym);
+
+  /// 월 재오픈 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'재오픈'**
+  String get hrqReopen;
+
+  /// 타임시트 — 행 추가 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'행 추가'**
+  String get hrqTsAddRow;
+
+  /// 타임시트 칸 — 프로젝트
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트'**
+  String get hrqProject;
+
+  /// 타임시트 칸 — 일자
+  ///
+  /// In ko, this message translates to:
+  /// **'일자'**
+  String get hrqDate;
+
+  /// 타임시트 칸 — 작업 종류
+  ///
+  /// In ko, this message translates to:
+  /// **'작업'**
+  String get hrqWork;
+
+  /// 타임시트 칸 — 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'시간'**
+  String get hrqHours;
+
+  /// 타임시트 행 추가 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'추가'**
+  String get hrqAdd;
+
+  /// 타임시트 화면 제목(ISO 주)
+  ///
+  /// In ko, this message translates to:
+  /// **'타임시트 {week}'**
+  String hrqTsTitle(String week);
+
+  /// 타임시트 — 이전 주
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 주'**
+  String get hrqPrevWeek;
+
+  /// 타임시트 — 이번 주
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 주'**
+  String get hrqThisWeek;
+
+  /// 타임시트 — 다음 주
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 주'**
+  String get hrqNextWeek;
+
+  /// 타임시트 — 주간 입력 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'주간 입력 (열린 항목 = 임시저장 · 제출) — 합계 {total}시간'**
+  String hrqTsWeekInput(String total);
+
+  /// 타임시트 — 임시저장 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'임시저장 {count}건'**
+  String hrqTsDraftSaved(String count);
+
+  /// 타임시트 — 임시저장 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'임시저장'**
+  String get hrqTsDraft;
+
+  /// 타임시트 — 제출 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'제출 {count}건 → PM 승인 대기'**
+  String hrqTsSubmitted(String count);
+
+  /// 타임시트 — 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get hrqTsSubmit;
+
+  /// 타임시트 — 빈 표
+  ///
+  /// In ko, this message translates to:
+  /// **'입력한 행이 없습니다'**
+  String get hrqTsNoRows;
+
+  /// 타임시트 — 행 삭제 도움말
+  ///
+  /// In ko, this message translates to:
+  /// **'행 삭제'**
+  String get hrqTsDeleteRow;
+
+  /// 타임시트 — 승인 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 · 정정 (PM · ADMIN) — 선택 {count}'**
+  String hrqTsApproveSection(String count);
+
+  /// 타임시트 — 제출분 전체 선택
+  ///
+  /// In ko, this message translates to:
+  /// **'제출분 전체 선택'**
+  String get hrqTsSelectAll;
+
+  /// 타임시트 — 승인 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 {count}건'**
+  String hrqTsApproved(String count);
+
+  /// 타임시트 — 닫힌 항목 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 · 마감 · 정정된 항목'**
+  String get hrqTsClosedSection;
+
+  /// 타임시트 정정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 — {date} {project}'**
+  String hrqTsCorrectTitle(String date, String project);
+
+  /// 타임시트 정정 — 새 시간
+  ///
+  /// In ko, this message translates to:
+  /// **'새 시간'**
+  String get hrqTsNewHours;
+
+  /// 타임시트 정정 — 마감 월 조정
+  ///
+  /// In ko, this message translates to:
+  /// **'마감 월 조정(다음 열린 달에 반영)'**
+  String get hrqTsAdjustment;
+
+  /// 타임시트 정정 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 Rev.{rev} — {status}'**
+  String hrqTsCorrected(String rev, String status);
+
+  /// 타임시트 — 리비전 이력 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'리비전 이력'**
+  String get hrqRevisionHistory;
+
+  /// 장애 정보 화면 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보는 민감정보입니다. 장애 정도는 암호화해 저장하고, 목록에는 보이지 않습니다. 목록 · 상세 · 근거 문서를 열 때마다 조회 기록(감사 로그)이 남습니다.'**
+  String get hrqDisBanner;
+
+  /// 장애 정보 — 목록 절 제목(열기 전)
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 사람'**
+  String get hrqDisRegisteredPeople;
+
+  /// 장애 정보 — 목록 열기 확인
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보 목록을 엽니다. 조회 기록이 남습니다. 열까요?'**
+  String get hrqDisOpenConfirm;
+
+  /// 장애 정보 — 목록 열기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'목록 열기(조회 기록 남음)'**
+  String get hrqDisOpenList;
+
+  /// 장애 정보 — 목록 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 사람 {count}명'**
+  String hrqDisRegisteredCount(String count);
+
+  /// 장애 정보 — 빈 목록
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 장애 정보가 없습니다'**
+  String get hrqDisEmpty;
+
+  /// 장애 정보 상세 — 등록 안 됨
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 장애 정보가 없습니다.'**
+  String get hrqDisEmptySentence;
+
+  /// 장애 정보 표 칸 — 인정 끝
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 끝'**
+  String get hrqRecognizedTo;
+
+  /// 장애 정보 상태 — 유효
+  ///
+  /// In ko, this message translates to:
+  /// **'유효'**
+  String get hrqDisValid;
+
+  /// 장애 정보 상태 — 종료 · 시작 전
+  ///
+  /// In ko, this message translates to:
+  /// **'종료 · 시작 전'**
+  String get hrqDisInactive;
+
+  /// 장애 정보 — 상세 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'상세'**
+  String get hrqDetail;
+
+  /// 장애 정보 상세 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{empNo} {name} 장애 정보(조회 기록됨)'**
+  String hrqDisDetailTitle(String empNo, String name);
+
+  /// 장애 정보 — 장애 정도
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정도'**
+  String get hrqSeverity;
+
+  /// 장애 정보 — 인정 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 기간'**
+  String get hrqRecognizedPeriod;
+
+  /// 장애 정보 상세 — 이력 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이력(덮어쓰지 않고 쌓임)'**
+  String get hrqDisHistoryTitle;
+
+  /// 장애 정보 상세 — 빈 이력
+  ///
+  /// In ko, this message translates to:
+  /// **'이력 없음'**
+  String get hrqNoHistory;
+
+  /// 장애 정보 이력 칸 — 구분
+  ///
+  /// In ko, this message translates to:
+  /// **'구분'**
+  String get hrqKind;
+
+  /// 장애 정보 상세 — 빈 근거 문서
+  ///
+  /// In ko, this message translates to:
+  /// **'올린 근거 문서가 없습니다'**
+  String get hrqDisNoEvidence;
+
+  /// 근거 문서 칸 — 파일
+  ///
+  /// In ko, this message translates to:
+  /// **'파일'**
+  String get hrqFile;
+
+  /// 근거 문서 칸 — 형식
+  ///
+  /// In ko, this message translates to:
+  /// **'형식'**
+  String get hrqFormat;
+
+  /// 근거 문서 칸 — 크기
+  ///
+  /// In ko, this message translates to:
+  /// **'크기(byte)'**
+  String get hrqSizeBytes;
+
+  /// 근거 문서 칸 — 올린 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'올린 시각'**
+  String get hrqUploadedAt;
+
+  /// 근거 문서 — 받기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'받기'**
+  String get hrqDownload;
+
+  /// 장애 정보 입력 칸 — 인정 시작일
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 시작일'**
+  String get hrqRecognizedOn;
+
+  /// 장애 정보 입력 칸 — 인정 끝
+  ///
+  /// In ko, this message translates to:
+  /// **'인정 끝(없으면 빈칸)'**
+  String get hrqValidToField;
+
+  /// 장애 정보 입력 칸 — 근거 문서 올리기
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 문서 파일도 올리기(PDF · PNG · JPEG, 5 MB 이하)'**
+  String get hrqAttachEvidence;
+
+  /// 장애 정보 수정 — 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'수정 사유'**
+  String get hrqEditReason;
+
+  /// 근거 문서 올림 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 문서 저장(암호화)'**
+  String get hrqEvidenceSaved;
+
+  /// 장애 정보 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보 등록'**
+  String get hrqDisRegisterTitle;
+
+  /// 장애 정보 등록 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정도는 암호화해 저장합니다. 등록 뒤 고치면 이력이 남습니다.'**
+  String get hrqDisRegisterNote;
+
+  /// 장애 정보 수정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 정보 수정'**
+  String get hrqDisEditTitle;
+
+  /// 장애 정보 수정 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 값은 이력에 남고 새 revision 이 생깁니다.'**
+  String get hrqDisEditNote;
+
+  /// 장애 인정 종료 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 인정 종료'**
+  String get hrqDisEndTitle;
+
+  /// 장애 인정 종료 — 종료일 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종료일(이날까지 장애인으로 셈)'**
+  String get hrqDisEndOn;
+
+  /// 장애 인정 종료 — 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종료 사유'**
+  String get hrqEndReason;
+
+  /// CSV 업로드 — 입력 화면으로
+  ///
+  /// In ko, this message translates to:
+  /// **'입력 화면으로'**
+  String get hrqImpGoInput;
+
+  /// CSV 업로드 — 1단계 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'1. 종류 · 파일'**
+  String get hrqImpStep1;
+
+  /// CSV 업로드 — 월 임금 칸 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'칸: {columns}. 이미 있는 달은 정정이라 correction_reason 필수. 적용 제외 인가(true)면 exempt_basis 필수.'**
+  String hrqImpWageHelp(String columns);
+
+  /// CSV 업로드 — 장애 정보 칸 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'칸: {columns}. severity = SEVERE(중증) · MILD(경증). 이미 등록된 사람은 수정이라 reason 필수. 근거 문서는 CSV 로 못 올립니다 — 장애 정보 입력 화면에서 올리세요.'**
+  String hrqImpDisHelp(String columns);
+
+  /// CSV 업로드 — 양식 받기
+  ///
+  /// In ko, this message translates to:
+  /// **'양식 받기'**
+  String get hrqImpTemplate;
+
+  /// CSV 업로드 — 파일 고르기
+  ///
+  /// In ko, this message translates to:
+  /// **'파일 고르기'**
+  String get hrqImpPick;
+
+  /// CSV 업로드 — 내용 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'CSV 내용(파일을 고르거나 붙여 넣기)'**
+  String get hrqImpTextLabel;
+
+  /// CSV 업로드 — 수식 경고
+  ///
+  /// In ko, this message translates to:
+  /// **'⚠️ 수식처럼 보이는 칸이 있는 줄: {lines} — 서버가 이 줄을 오류로 돌려줍니다'**
+  String hrqImpFormulaWarn(String lines);
+
+  /// CSV 업로드 — 미리보기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기'**
+  String get hrqImpPreview;
+
+  /// CSV 업로드 — 2단계 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'2. 미리보기 — {kind} {rows}행 · 정상 {ok} · 오류 {errors}'**
+  String hrqImpStep2(String kind, String rows, String ok, String errors);
+
+  /// CSV 업로드 — 확정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'확정'**
+  String get hrqImpConfirm;
+
+  /// CSV 업로드 — 폐기 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'폐기'**
+  String get hrqImpDiscard;
+
+  /// CSV 업로드 — 오류 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'오류 행 {count}개 — 파일을 고친 뒤 다시 미리보기 하세요. 오류가 있으면 확정할 수 없습니다.'**
+  String hrqImpErrBanner(String count);
+
+  /// CSV 업로드 — 행 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}행'**
+  String hrqImpRows(String count);
+
+  /// CSV 미리보기 칸 — 줄 번호
+  ///
+  /// In ko, this message translates to:
+  /// **'줄'**
+  String get hrqImpLine;
+
+  /// CSV 미리보기 칸 — 동작
+  ///
+  /// In ko, this message translates to:
+  /// **'동작'**
+  String get hrqImpAction;
+
+  /// CSV 미리보기 칸 — 요약
+  ///
+  /// In ko, this message translates to:
+  /// **'요약'**
+  String get hrqImpSummary;
+
+  /// CSV 업로드 — 파일 읽음 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{file} 읽음 — 미리보기를 누르세요'**
+  String hrqImpFileRead(String file);
+
+  /// CSV 업로드 — 미리보기 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기 {rows}행 · 오류 {errors}'**
+  String hrqImpPreviewMsg(String rows, String errors);
+
+  /// CSV 업로드 — 미리보기 완료 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기 완료 — 오류 {errors}행'**
+  String hrqImpPreviewDone(String errors);
+
+  /// CSV 업로드 — 확정 확인
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}행을 저장합니다. 이력이 남고 되돌리려면 다시 정정해야 합니다. 확정할까요?'**
+  String hrqImpConfirmAsk(String count);
+
+  /// CSV 업로드 — 확정 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'확정 {applied}'**
+  String hrqImpConfirmed(String applied);
+
+  /// CSV 업로드 — 확정 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'확정 — {applied}'**
+  String hrqImpConfirmedMsg(String applied);
+
+  /// CSV 업로드 — 폐기 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'미리보기를 폐기했습니다(서버에 남은 사본도 지움)'**
+  String get hrqImpDiscarded;
+
+  /// CSV 업로드 — 적용 결과 한 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'{action} {count}행'**
+  String hrqImpAppliedItem(String action, String count);
+
+  /// 월 임금 — 앞 달
+  ///
+  /// In ko, this message translates to:
+  /// **'앞 달'**
+  String get hrqPrevMonth;
+
+  /// 월 임금 — 다음 달
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 달'**
+  String get hrqNextMonth;
+
+  /// 월 임금 — 귀속 연월 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{ym} 귀속'**
+  String hrqWageYmFor(String ym);
+
+  /// 월 임금 — 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{ym} 재직자 {count}명 · 임금 없음 {missing}명'**
+  String hrqWageSection(String ym, String count, String missing);
+
+  /// 월 임금 칸 — 최저임금 적용 제외 인가
+  ///
+  /// In ko, this message translates to:
+  /// **'적용 제외 인가'**
+  String get hrqWageExempt;
+
+  /// 월 임금 값 · 칸 — 인가
+  ///
+  /// In ko, this message translates to:
+  /// **'인가'**
+  String get hrqExemptShort;
+
+  /// 월 임금 칸 — 변경 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'변경 시각'**
+  String get hrqUpdatedAt;
+
+  /// 월 임금 입력 칸 — 근로시간
+  ///
+  /// In ko, this message translates to:
+  /// **'근로시간(소정 + 유급, 시간)'**
+  String get hrqPaidHoursField;
+
+  /// 월 임금 입력 칸 — 적용 제외 인가
+  ///
+  /// In ko, this message translates to:
+  /// **'최저임금 적용 제외 인가(최저임금법 제7조)'**
+  String get hrqMinWageExemptField;
+
+  /// 월 임금 입력 칸 — 인가 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'인가 근거(인가 번호 · 일자 — 인가면 필수)'**
+  String get hrqExemptBasisField;
+
+  /// 월 임금 입력 칸 — 근거 메모
+  ///
+  /// In ko, this message translates to:
+  /// **'근거(급여대장 등)'**
+  String get hrqBasisNoteField;
+
+  /// 월 임금 정정 — 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 사유'**
+  String get hrqCorrectReason;
+
+  /// 월 임금 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{empNo} {ym} 임금 등록'**
+  String hrqWageRegisterTitle(String empNo, String ym);
+
+  /// 월 임금 정정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{empNo} {ym} 임금 정정'**
+  String hrqWageCorrectTitle(String empNo, String ym);
+
+  /// 월 임금 정정 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 값은 이력에 남고 revision {rev} 이 생깁니다.'**
+  String hrqWageCorrectNote(String rev);
+
+  /// 월 임금 이력 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{empNo} {ym} 임금 이력'**
+  String hrqWageHistoryTitle(String empNo, String ym);
+
+  /// 표준사업장 요건 MIN_DISABLED_COUNT
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 근로자 수'**
+  String get hrqSwChkDisabledCount;
+
+  /// 표준사업장 요건 MIN_DISABLED_RATIO
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 비율(상시근로자 중)'**
+  String get hrqSwChkDisabledRatio;
+
+  /// 표준사업장 요건 MIN_SEVERE_SHARE
+  ///
+  /// In ko, this message translates to:
+  /// **'중증 비율(장애인 중)'**
+  String get hrqSwChkSevereShare;
+
+  /// 표준사업장 요건 MIN_SEVERE_COUNT_RATIO
+  ///
+  /// In ko, this message translates to:
+  /// **'중증장애인 수(상시근로자 대비)'**
+  String get hrqSwChkSevereCountRatio;
+
+  /// 표준사업장 요건 MIN_WAGE_HOURLY
+  ///
+  /// In ko, this message translates to:
+  /// **'최저임금 미만 지급 인원'**
+  String get hrqSwChkMinWage;
+
+  /// 표준사업장 판정 UNKNOWN
+  ///
+  /// In ko, this message translates to:
+  /// **'판단 불가'**
+  String get hrqSwUnknown;
+
+  /// 표준사업장 판정 EXEMPT
+  ///
+  /// In ko, this message translates to:
+  /// **'적용 제외'**
+  String get hrqSwExempt;
+
+  /// 표준사업장 요건 값 — 장애인 비율(필요 인원 있음)
+  ///
+  /// In ko, this message translates to:
+  /// **'{actual} · 필요 {required}명 (기준 {threshold}, 소수점 버림)'**
+  String hrqSwValRatioReq(String actual, String required, String threshold);
+
+  /// 표준사업장 요건 값 — 중증장애인 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{actual}명 (필요 {required}명 · 상시근로자 × {threshold} + 구간 가산)'**
+  String hrqSwValSevereCount(String actual, String required, String threshold);
+
+  /// 표준사업장 요건 값 — 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'{actual} (기준 {threshold} 이상)'**
+  String hrqSwValRatio(String actual, String threshold);
+
+  /// 표준사업장 요건 값 — 최저임금 미만 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'{actual}명 (시간급 기준 {threshold}원)'**
+  String hrqSwValWage(String actual, String threshold);
+
+  /// 표준사업장 요건 값 — 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'{actual}명 (기준 {threshold}명 이상)'**
+  String hrqSwValCount(String actual, String threshold);
+
+  /// 표준사업장 상시근로자 구간 — 이상
+  ///
+  /// In ko, this message translates to:
+  /// **'{min}명 이상'**
+  String hrqSwBandMin(String min);
+
+  /// 표준사업장 상시근로자 구간 — 범위
+  ///
+  /// In ko, this message translates to:
+  /// **'{min}~{max}명'**
+  String hrqSwBandRange(String min, String max);
+
+  /// 표준사업장 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'표준사업장 고용 지표'**
+  String get hrqSwTitle;
+
+  /// 표준사업장 — 자료 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'계산할 달이 없습니다.'**
+  String get hrqSwNoMonths;
+
+  /// 표준사업장 — 기준값 미확인 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'⚠️ 확인 필요 — 요건 수치(인원 · 비율 · 최저임금)는 법령 · 고시 원문과 대조하기 전 값입니다. 판정은 참고용입니다. 재직자는 월말 재직 인원으로 셉니다(법령의 상시근로자 산정과 다를 수 있음).'**
+  String get hrqSwUnverifiedBanner;
+
+  /// 표준사업장 — 최근 달 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{ym} 현황'**
+  String hrqSwMonthStatus(String ym);
+
+  /// 표준사업장 — 종합 판정 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'종합 {status}'**
+  String hrqSwOverallBadge(String status);
+
+  /// 표준사업장 월별 표 칸 — 종합
+  ///
+  /// In ko, this message translates to:
+  /// **'종합'**
+  String get hrqSwOverall;
+
+  /// 표준사업장 KPI — 상시근로자
+  ///
+  /// In ko, this message translates to:
+  /// **'상시근로자'**
+  String get hrqSwHeadcount;
+
+  /// 표준사업장 KPI — 장애인 근로자
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 근로자'**
+  String get hrqSwDisabledWorkers;
+
+  /// 표준사업장 KPI · 칸 — 최저임금 미만
+  ///
+  /// In ko, this message translates to:
+  /// **'최저임금 미만'**
+  String get hrqSwBelowMin;
+
+  /// 표준사업장 KPI — 임금 자료 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'임금 자료 없음'**
+  String get hrqSwWageMissing;
+
+  /// 표준사업장 — 요건별 판정 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'요건별 판정'**
+  String get hrqSwChecksTitle;
+
+  /// 표준사업장 요건 한 줄 — 화면 낭독기 문장
+  ///
+  /// In ko, this message translates to:
+  /// **'{label}: {value}, {status}'**
+  String hrqSwCheckSemantics(String label, String value, String status);
+
+  /// 표준사업장 요건 한 줄 — 화면 낭독기 문장(기준값 미확인)
+  ///
+  /// In ko, this message translates to:
+  /// **'{label}: {value}, {status}, 기준값 확인 필요'**
+  String hrqSwCheckSemanticsUnverified(
+    String label,
+    String value,
+    String status,
+  );
+
+  /// 표준사업장 — 기준값 확인 필요 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'⚠️ 확인 필요'**
+  String get hrqSwNeedsCheck;
+
+  /// 표준사업장 — 추이 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'월별 추이'**
+  String get hrqSwTrend;
+
+  /// 표준사업장 차트 세로 축
+  ///
+  /// In ko, this message translates to:
+  /// **'비율(%)'**
+  String get hrqSwRatioPct;
+
+  /// 표준사업장 차트 계열 — 장애인 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 비율(%)'**
+  String get hrqSwDisabledRatioPct;
+
+  /// 표준사업장 차트 계열 — 중증 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'중증 비율(%)'**
+  String get hrqSwSevereSharePct;
+
+  /// 표준사업장 — 월별 표 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'월별 표'**
+  String get hrqSwMonthlyTable;
+
+  /// 표준사업장 월별 표 칸 — 재직
+  ///
+  /// In ko, this message translates to:
+  /// **'재직'**
+  String get hrqSwEmployed;
+
+  /// 표준사업장 월별 표 칸 — 장애인
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인'**
+  String get hrqSwDisabled;
+
+  /// 표준사업장 월별 표 칸 — 장애인 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'장애인 비율'**
+  String get hrqSwDisabledRatio;
+
+  /// 표준사업장 월별 표 칸 — 중증 비율
+  ///
+  /// In ko, this message translates to:
+  /// **'중증 비율'**
+  String get hrqSwSevereShare;
+
+  /// 표준사업장 — 개인별 명단 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'명단'**
+  String get hrqSwRoster;
+
+  /// 표준사업장 — 기준값 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'요건 기준값(시행일별)'**
+  String get hrqSwRulesTitle;
+
+  /// 표준사업장 기준값 칸 — 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'항목'**
+  String get hrqSwItem;
+
+  /// 표준사업장 기준값 칸 — 시행일
+  ///
+  /// In ko, this message translates to:
+  /// **'시행일'**
+  String get hrqSwEffectiveFrom;
+
+  /// 표준사업장 기준값 칸 — 상시근로자 구간
+  ///
+  /// In ko, this message translates to:
+  /// **'상시 구간'**
+  String get hrqSwBand;
+
+  /// 표준사업장 기준값 칸 — 값
+  ///
+  /// In ko, this message translates to:
+  /// **'값'**
+  String get hrqSwValue;
+
+  /// 표준사업장 기준값 칸 — 가산 인원
+  ///
+  /// In ko, this message translates to:
+  /// **'가산'**
+  String get hrqSwPlus;
+
+  /// 표준사업장 기준값 — 가산 인원 값
+  ///
+  /// In ko, this message translates to:
+  /// **'+{count}명'**
+  String hrqSwPlusPersons(String count);
+
+  /// 표준사업장 기준값 칸 — 단위
+  ///
+  /// In ko, this message translates to:
+  /// **'단위'**
+  String get hrqSwUnit;
+
+  /// 표준사업장 기준값 칸 — 확인
+  ///
+  /// In ko, this message translates to:
+  /// **'확인'**
+  String get hrqSwVerified;
+
+  /// 표준사업장 기준값 — 확인한 날
+  ///
+  /// In ko, this message translates to:
+  /// **'확인됨 {date}'**
+  String hrqSwVerifiedOn(String date);
+
+  /// 표준사업장 기준값 칸 — 조문
+  ///
+  /// In ko, this message translates to:
+  /// **'조문'**
+  String get hrqSwArticle;
+
+  /// 표준사업장 기준값 칸 — 근거 메모
+  ///
+  /// In ko, this message translates to:
+  /// **'근거 메모'**
+  String get hrqSwSourceNote;
+
+  /// 표준사업장 — 개인별 명단 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{ym} 개인별 명단(이름 가림 · 조회 기록됨)'**
+  String hrqSwRosterTitle(String ym);
+
+  /// 표준사업장 명단 칸 — 장애
+  ///
+  /// In ko, this message translates to:
+  /// **'장애'**
+  String get hrqSwDisability;
+
+  /// 표준사업장 명단 칸 — 최저임금
+  ///
+  /// In ko, this message translates to:
+  /// **'최저임금'**
+  String get hrqSwMinWage;
+
+  /// 표준사업장 — 명단 열기 확인
+  ///
+  /// In ko, this message translates to:
+  /// **'개인별 명단에는 장애 정보가 있습니다. 열면 조회 기록(감사 로그)이 남습니다. 열까요?'**
+  String get hrqSwRosterConfirm;
+
+  /// aip_page 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI Job · 모델'**
+  String get aipPageTitle;
+
+  /// aip_page Job 상태 거르기 칩(전체)
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get aipAll;
+
+  /// aip_page Job 이벤트 JSON 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'Job {id} 이벤트'**
+  String aipJobEvents(String id);
+
+  /// aip_page 표 칸(서비스)
+  ///
+  /// In ko, this message translates to:
+  /// **'서비스'**
+  String get aipColService;
+
+  /// aip_page 표 칸(상태)
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get aipColStatus;
+
+  /// aip_page Job 표 칸(시도 횟수)
+  ///
+  /// In ko, this message translates to:
+  /// **'시도'**
+  String get aipColAttempts;
+
+  /// aip_page Job 표 칸(진행률)
+  ///
+  /// In ko, this message translates to:
+  /// **'진행'**
+  String get aipColProgress;
+
+  /// aip_page Job 표 칸(대기 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'대기 시각'**
+  String get aipColQueuedAt;
+
+  /// aip_page Job 표 칸(오류 코드)
+  ///
+  /// In ko, this message translates to:
+  /// **'오류'**
+  String get aipColError;
+
+  /// aip_page Job 취소 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'취소 요청'**
+  String get aipCancelRequested;
+
+  /// aip_page Job 취소 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get aipCancel;
+
+  /// aip_page 모델 레지스트리 탭 · 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'모델 레지스트리'**
+  String get aipModelRegistry;
+
+  /// aip_page 표 칸(모델)
+  ///
+  /// In ko, this message translates to:
+  /// **'모델'**
+  String get aipColModel;
+
+  /// aip_page 모델 표 칸(기반 모델)
+  ///
+  /// In ko, this message translates to:
+  /// **'기반'**
+  String get aipColBase;
+
+  /// aip_page 모델 표 칸(단계)
+  ///
+  /// In ko, this message translates to:
+  /// **'단계'**
+  String get aipColStage;
+
+  /// aip_page 모델 표 칸(QA 승인)
+  ///
+  /// In ko, this message translates to:
+  /// **'QA 승인'**
+  String get aipColQaApproval;
+
+  /// aip_page 모델 표 칸(EXEC 승인)
+  ///
+  /// In ko, this message translates to:
+  /// **'EXEC 승인'**
+  String get aipColExecApproval;
+
+  /// aip_page 모델 표 칸(배포 별칭)
+  ///
+  /// In ko, this message translates to:
+  /// **'별칭(서비스 · 트래픽)'**
+  String get aipColAliases;
+
+  /// aip_page 모델 표 칸(다음 단계 목록)
+  ///
+  /// In ko, this message translates to:
+  /// **'다음'**
+  String get aipColNext;
+
+  /// aip_page 모델 승인 완료 알림. approver = 역할 코드, to = 단계 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'{approver} 승인 ({to})'**
+  String aipApprovedMsg(String approver, String to);
+
+  /// aip_page 모델 승인 버튼. approver = 역할 코드(QA · EXEC)
+  ///
+  /// In ko, this message translates to:
+  /// **'{approver} 승인'**
+  String aipApproveButton(String approver);
+
+  /// aip_page 단계 전이 대화상자 제목. model = 모델 이름 버전
+  ///
+  /// In ko, this message translates to:
+  /// **'단계 전이 — {model}'**
+  String aipPromoteTitle(String model);
+
+  /// aip_page 단계 전이 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 단계'**
+  String get aipNextStage;
+
+  /// aip_page 단계 전이 입력 칸(canary 비율)
+  ///
+  /// In ko, this message translates to:
+  /// **'canary 트래픽(%)'**
+  String get aipCanaryTraffic;
+
+  /// aip_page 단계 전이 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'전이'**
+  String get aipPromoteSubmit;
+
+  /// aip_page 모델 행 단계 전이 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'단계 전이…'**
+  String get aipPromoteButton;
+
+  /// aip_page AI 제안 탭 · 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안'**
+  String get aipSuggestions;
+
+  /// aip_page AI 제안 칩(결정 대기 건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'결정 대기 ({n})'**
+  String aipPendingCount(String n);
+
+  /// aip_page AI 제안 칩(결정된 건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'결정됨 ({n})'**
+  String aipDecidedCount(String n);
+
+  /// aip_page AI 제안 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 결과는 언제나 \"제안\" — 기술자가 수락 · 거절해야 반영됩니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\".'**
+  String get aipSuggBanner;
+
+  /// aip_page 제안 표 칸(결함 유형)
+  ///
+  /// In ko, this message translates to:
+  /// **'유형'**
+  String get aipColType;
+
+  /// aip_page 제안 표 칸(균열 패턴)
+  ///
+  /// In ko, this message translates to:
+  /// **'패턴'**
+  String get aipColPattern;
+
+  /// aip_page 제안 표 칸(최대 균열폭)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대폭(mm)'**
+  String get aipColWidthMax;
+
+  /// aip_page 제안 표 칸(길이)
+  ///
+  /// In ko, this message translates to:
+  /// **'길이(m)'**
+  String get aipColLength;
+
+  /// aip_page 제안 표 칸(신뢰도)
+  ///
+  /// In ko, this message translates to:
+  /// **'신뢰도'**
+  String get aipColConfidence;
+
+  /// aip_page 제안 표 칸 · 거절 입력 칸(사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get aipColReason;
+
+  /// aip_page 제안 수락 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'수락'**
+  String get aipAccept;
+
+  /// aip_page 제안 거절 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 거절'**
+  String get aipRejectTitle;
+
+  /// aip_page 제안 거절 버튼 · 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'거절'**
+  String get aipReject;
+
+  /// aip_page 추론 감사 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'추론 감사 (해시 · 메타만 표시)'**
+  String get aipAuditTitle;
+
+  /// aip_page 추론 감사 탭 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'추론 감사'**
+  String get aipAuditTab;
+
+  /// aip_page 추론 감사 표 칸(시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'시각'**
+  String get aipColTime;
+
+  /// drone 비행계획 상태 DRAFT · 진행 단계(작성)
+  ///
+  /// In ko, this message translates to:
+  /// **'작성'**
+  String get droneStatusDraft;
+
+  /// drone 비행계획 상태 SUBMITTED
+  ///
+  /// In ko, this message translates to:
+  /// **'제출(승인 대기)'**
+  String get droneStatusSubmitted;
+
+  /// drone 비행계획 상태 APPROVED · 진행 단계(승인)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get droneStatusApproved;
+
+  /// drone 비행계획 상태 REJECTED
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get droneStatusRejected;
+
+  /// drone 비행계획 상태 COMPLETED
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 완료'**
+  String get droneStatusCompleted;
+
+  /// drone 비행계획 상태 CANCELLED · 취소 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'취소'**
+  String get droneStatusCancelled;
+
+  /// drone 비행계획 진행 단계(제출)
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get droneStepSubmitted;
+
+  /// drone 사전 검사 PILOT_QUALIFICATION
+  ///
+  /// In ko, this message translates to:
+  /// **'조종자 자격'**
+  String get droneCheckPilot;
+
+  /// drone 사전 검사 DRONE_INSURANCE
+  ///
+  /// In ko, this message translates to:
+  /// **'기체 보험'**
+  String get droneCheckInsurance;
+
+  /// drone 사전 검사 DRONE_CALIBRATION
+  ///
+  /// In ko, this message translates to:
+  /// **'기체 검교정 · 상태'**
+  String get droneCheckCalibration;
+
+  /// drone 사전 검사 AUTHORITY_APPROVAL
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 기관 비행승인'**
+  String get droneCheckAuthority;
+
+  /// drone 사전 검사 ALTITUDE_LIMIT
+  ///
+  /// In ko, this message translates to:
+  /// **'고도 상한'**
+  String get droneCheckAltitude;
+
+  /// drone 사전 검사 RESERVATION
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 예약'**
+  String get droneCheckReservation;
+
+  /// drone 사전 검사 CHECKOUT
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 반출'**
+  String get droneCheckCheckout;
+
+  /// drone 영상 상태 UPLOADING
+  ///
+  /// In ko, this message translates to:
+  /// **'업로드 대기'**
+  String get droneVideoUploading;
+
+  /// drone 영상 상태 STORED
+  ///
+  /// In ko, this message translates to:
+  /// **'보관(WORM)'**
+  String get droneVideoStored;
+
+  /// drone 영상 상태 REJECTED
+  ///
+  /// In ko, this message translates to:
+  /// **'거부'**
+  String get droneVideoRejected;
+
+  /// drone 프레임 위치 출처 TELEMETRY
+  ///
+  /// In ko, this message translates to:
+  /// **'영상 텔레메트리'**
+  String get droneGeoTelemetry;
+
+  /// drone 프레임 위치 출처 TRACK_INTERPOLATED
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록 보간'**
+  String get droneGeoInterpolated;
+
+  /// drone 프레임 위치 출처 NONE · 위치 없는 프레임
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 없음'**
+  String get droneGeoNone;
+
+  /// drone 프레임 카드 균열 Job · 제안 한 줄. status = Job 상태 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 검출 {status} · 제안 {n}(검토 대기 {pending}) · 결함 연결 {linked}'**
+  String droneCrackText(String status, String n, String pending, String linked);
+
+  /// drone 비행계획 목록 위 흐름 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획 → 관할 기관 비행승인 입력(승인번호 · 기간, 외부 기관 API 는 부르지 않음) → 사전 검사(조종자 자격 · 보험 · 검교정 · 예약) → 제출 → 승인(작성자 · 조종자가 아닌 PM) → 비행 기록(실제 시간 · 경로 · 로그 파일) → 영상 업로드 → 프레임 추출 → AI 균열 검토 → 결함 초안. 3D 재구성은 다음 단계입니다.'**
+  String get droneFlowNote;
+
+  /// drone 비행계획 등록 때 드론 장비 없음 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'드론(UAV) 장비가 없습니다 — 장비 · 교정 화면에서 등록하세요'**
+  String get droneNoDrones;
+
+  /// drone 비행계획 등록 버튼 · 대화상자 제목 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획 등록'**
+  String get droneCreatePlan;
+
+  /// drone 입력 칸 · 표 칸(기체)
+  ///
+  /// In ko, this message translates to:
+  /// **'기체'**
+  String get droneAircraft;
+
+  /// drone 입력 칸 · 표 칸 · 상세(현장)
+  ///
+  /// In ko, this message translates to:
+  /// **'현장'**
+  String get droneSite;
+
+  /// drone 입력 칸 · 표 칸 · 상세(시설물)
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get droneFacility;
+
+  /// drone 입력 칸 · 상세(목적)
+  ///
+  /// In ko, this message translates to:
+  /// **'목적'**
+  String get dronePurpose;
+
+  /// drone 입력 칸(비행일)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행일(KST)'**
+  String get droneFlightDate;
+
+  /// drone 비행계획 등록 입력 칸(시작 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'시작 (HH:mm)'**
+  String get droneStartHhmm;
+
+  /// drone 비행계획 등록 입력 칸(종료 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'종료 (HH:mm)'**
+  String get droneEndHhmm;
+
+  /// drone 비행계획 등록 입력 칸(최대 고도)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대 고도(m)'**
+  String get droneMaxAltM;
+
+  /// drone 비행계획 등록 입력 칸(비행 구역 좌표)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 구역 (경도,위도; … 3점 이상)'**
+  String get droneArea;
+
+  /// drone 비행계획 등록 입력 칸(예약 연결)
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 예약 연결'**
+  String get droneReservationLink;
+
+  /// drone 예약 연결 없음(선택지 · 상세)
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 안 함'**
+  String get droneNotLinked;
+
+  /// drone 비행계획 등록 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get droneRegister;
+
+  /// drone 비행계획 등록 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'조종자는 등록하는 사람(본인)입니다. 검사 결과는 등록 뒤 상세 화면에서 봅니다.'**
+  String get droneCreateNote;
+
+  /// drone 비행계획 등록 형식 오류 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'날짜 · 시각 · 구역 형식을 확인하세요'**
+  String get droneCheckFormat;
+
+  /// drone 비행계획 목록 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'드론 점검 · 비행계획'**
+  String get dronePlansTitle;
+
+  /// drone 비행계획 목록 절 제목(건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획 ({n})'**
+  String dronePlansCount(String n);
+
+  /// drone 새로고침 버튼 · tooltip
+  ///
+  /// In ko, this message translates to:
+  /// **'새로고침'**
+  String get droneRefresh;
+
+  /// drone 비행계획 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획이 없습니다'**
+  String get droneNoPlans;
+
+  /// drone 비행계획 표 칸(계획 시작)
+  ///
+  /// In ko, this message translates to:
+  /// **'계획 시작(KST)'**
+  String get droneColPlannedFrom;
+
+  /// drone 비행계획 표 칸(고도)
+  ///
+  /// In ko, this message translates to:
+  /// **'고도(m)'**
+  String get droneColAltM;
+
+  /// drone 비행계획 표 칸(관할 승인번호)
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 승인번호'**
+  String get droneColAuthorityNo;
+
+  /// drone 표 칸 · 상세(상태)
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get droneColStatus;
+
+  /// drone 관할 기관 승인 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 기관 비행승인 입력'**
+  String get droneAuthorityTitle;
+
+  /// drone 관할 기관 승인 입력 칸(기관 이름)
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 기관'**
+  String get droneAuthorityName;
+
+  /// drone 관할 기관 승인 입력 칸(승인번호)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인번호'**
+  String get droneApprovalNo;
+
+  /// drone 관할 기관 승인 입력 칸(시작일)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 시작일(KST)'**
+  String get droneApprovalFrom;
+
+  /// drone 관할 기관 승인 입력 칸(종료일)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 종료일(KST, 그날 끝까지)'**
+  String get droneApprovalTo;
+
+  /// drone 관할 기관 승인 입력 칸(항공촬영 허가번호)
+  ///
+  /// In ko, this message translates to:
+  /// **'항공촬영 허가번호'**
+  String get dronePhotoPermitNo;
+
+  /// drone 관할 기관 승인 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'입력'**
+  String get droneEnter;
+
+  /// drone 관할 기관 승인 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'외부 기관 시스템은 부르지 않습니다. 받은 승인서의 번호 · 기간을 그대로 적습니다.'**
+  String get droneAuthorityNote;
+
+  /// drone 관할 기관 승인 입력 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 기관 승인 입력'**
+  String get droneAuthorityEntered;
+
+  /// drone 반려 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획 반려'**
+  String get droneRejectTitle;
+
+  /// drone 반려 입력 칸(사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get droneReason;
+
+  /// drone 반려 대화상자 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get droneReject;
+
+  /// drone 계획 취소 확인 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'이 비행계획을 취소할까요?'**
+  String get droneCancelConfirm;
+
+  /// drone 계획 취소 확인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'취소하기'**
+  String get droneCancelOk;
+
+  /// drone 비행 기록 대화상자 제목 · 완료 알림 · 절 제목 · 진행 단계
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록'**
+  String get droneFlightRecord;
+
+  /// drone 비행 기록 입력 칸(이륙 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'이륙 (HH:mm)'**
+  String get droneTakeoffHhmm;
+
+  /// drone 비행 기록 입력 칸(착륙 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'착륙 (HH:mm)'**
+  String get droneLandingHhmm;
+
+  /// drone 비행 기록 입력 칸(경로 좌표)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 경로 (경도,위도,고도; …)'**
+  String get droneTrack;
+
+  /// drone 비행 기록 입력 칸(최대 고도)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대 고도(m, 비우면 경로 최댓값)'**
+  String get droneMaxAltOptional;
+
+  /// drone 비행 기록 입력 칸(로그 파일 첨부 여부)
+  ///
+  /// In ko, this message translates to:
+  /// **'로그 파일(PDF · 이미지 · CSV · DAT) 첨부'**
+  String get droneAttachLog;
+
+  /// drone 비행 기록 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'기록'**
+  String get droneRecordSubmit;
+
+  /// drone 비행 기록 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'조종자 본인만 기록할 수 있습니다. 구역 밖 · 승인 기간 밖 비행은 경고로 남습니다.'**
+  String get droneRecordNote;
+
+  /// drone 비행 기록 형식 오류 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'시각 · 경로 형식을 확인하세요'**
+  String get droneCheckTrackFormat;
+
+  /// drone 비행 기록 완료 알림(경고 코드 목록)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록 (경고: {warnings})'**
+  String droneRecordedWarn(String warnings);
+
+  /// drone 영상 업로드 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'영상 보관 · 프레임 추출 요청 — {file}'**
+  String droneVideoStoredMsg(String file);
+
+  /// drone 비행계획 상세 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'비행계획 — {site}'**
+  String dronePlanTitle(String site);
+
+  /// drone 상세 항목(계획 기간)
+  ///
+  /// In ko, this message translates to:
+  /// **'계획(KST)'**
+  String get dronePlanKst;
+
+  /// drone 상세 항목(최대 고도)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대 고도'**
+  String get droneMaxAlt;
+
+  /// drone 상세 항목(조종자)
+  ///
+  /// In ko, this message translates to:
+  /// **'조종자'**
+  String get dronePilot;
+
+  /// drone 상세 항목(장비 예약)
+  ///
+  /// In ko, this message translates to:
+  /// **'예약'**
+  String get droneReservation;
+
+  /// drone 상세 항목(관할 승인)
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 승인'**
+  String get droneAuthority;
+
+  /// drone 상세 관할 승인 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'미입력'**
+  String get droneNotEntered;
+
+  /// drone 상세 항목(반려 사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 사유'**
+  String get droneRejectReason;
+
+  /// drone 상세 사전 검사 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'사전 검사'**
+  String get dronePreChecks;
+
+  /// drone 사전 검사 막는 항목 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'제출 · 승인을 막는 항목: {items}'**
+  String droneBlockingItems(String items);
+
+  /// drone 사전 검사 WARN 항목 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{check} (참고)'**
+  String droneCheckWarnTitle(String check);
+
+  /// drone 상세 관할 기관 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'관할 기관 승인 입력…'**
+  String get droneAuthorityButton;
+
+  /// drone 상세 제출 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get droneSubmit;
+
+  /// drone 상세 승인 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get droneApprove;
+
+  /// drone 상세 반려 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반려…'**
+  String get droneRejectButton;
+
+  /// drone 상세 비행 기록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록…'**
+  String get droneRecordButton;
+
+  /// drone 상세 계획 취소 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'계획 취소'**
+  String get droneCancelPlan;
+
+  /// drone 상세 4-eyes 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'작성자 · 조종자는 승인할 수 없습니다(4-eyes) — 다른 PM 이 승인합니다.'**
+  String get droneFourEyes;
+
+  /// drone 비행 기록 항목(이륙 ~ 착륙)
+  ///
+  /// In ko, this message translates to:
+  /// **'이륙 ~ 착륙(KST)'**
+  String get droneTakeoffLanding;
+
+  /// drone 비행 기록 항목(실제 비행 시간)
+  ///
+  /// In ko, this message translates to:
+  /// **'실제 비행 시간'**
+  String get droneActualTime;
+
+  /// drone 비행 기록 실제 시간(분)
+  ///
+  /// In ko, this message translates to:
+  /// **'{n} 분'**
+  String droneMinutes(String n);
+
+  /// drone 비행 기록 항목(구역 이탈)
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 이탈'**
+  String get droneOutOfArea;
+
+  /// drone 비행 기록 구역 이탈 있음
+  ///
+  /// In ko, this message translates to:
+  /// **'있음'**
+  String get droneExists;
+
+  /// drone 비행 기록 구역 이탈 없음 · 로그 파일 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'없음'**
+  String get droneNone;
+
+  /// drone 비행 기록 항목(승인 기간 밖)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 기간 밖'**
+  String get droneOutsidePeriod;
+
+  /// drone 비행 기록 승인 기간 밖 예
+  ///
+  /// In ko, this message translates to:
+  /// **'예'**
+  String get droneYes;
+
+  /// drone 비행 기록 승인 기간 밖 아니오
+  ///
+  /// In ko, this message translates to:
+  /// **'아니오'**
+  String get droneNo;
+
+  /// drone 비행 기록 항목(로그 파일)
+  ///
+  /// In ko, this message translates to:
+  /// **'로그 파일'**
+  String get droneLogFile;
+
+  /// drone 상세 영상 절 제목(건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'드론 영상 ({n})'**
+  String droneVideosCount(String n);
+
+  /// drone 영상 업로드 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'영상 업로드 · 프레임 추출'**
+  String get droneUploadVideo;
+
+  /// drone 영상 표 빈 상태(비행 완료)
+  ///
+  /// In ko, this message translates to:
+  /// **'올린 영상이 없습니다'**
+  String get droneNoVideos;
+
+  /// drone 영상 표 빈 상태(승인 · 비행 전)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록을 남긴 뒤 영상을 올립니다'**
+  String get droneVideosAfterRecord;
+
+  /// drone 영상 표 칸(파일)
+  ///
+  /// In ko, this message translates to:
+  /// **'파일'**
+  String get droneColFile;
+
+  /// drone 영상 표 칸(크기)
+  ///
+  /// In ko, this message translates to:
+  /// **'크기(B)'**
+  String get droneColSizeB;
+
+  /// drone 영상 표 칸(프레임 추출 상태)
+  ///
+  /// In ko, this message translates to:
+  /// **'추출'**
+  String get droneColExtract;
+
+  /// drone 영상 표 칸(프레임 수) · 썸네일 자리 글자
+  ///
+  /// In ko, this message translates to:
+  /// **'프레임'**
+  String get droneFrame;
+
+  /// drone 상세 이력 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이력'**
+  String get droneHistory;
+
+  /// drone 이력 표 칸(시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'시각(KST)'**
+  String get droneColTimeKst;
+
+  /// drone 이력 표 칸(동작)
+  ///
+  /// In ko, this message translates to:
+  /// **'동작'**
+  String get droneColAction;
+
+  /// drone 이력 표 칸(처리자)
+  ///
+  /// In ko, this message translates to:
+  /// **'처리자'**
+  String get droneColActor;
+
+  /// drone 영상 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'드론 영상 — {file}'**
+  String droneVideoTitle(String file);
+
+  /// drone 영상 항목(크기)
+  ///
+  /// In ko, this message translates to:
+  /// **'크기'**
+  String get droneSize;
+
+  /// drone 영상 항목(촬영 시작)
+  ///
+  /// In ko, this message translates to:
+  /// **'촬영 시작(KST)'**
+  String get droneRecordedAt;
+
+  /// drone 영상 항목(연결된 비행)
+  ///
+  /// In ko, this message translates to:
+  /// **'비행'**
+  String get droneFlight;
+
+  /// drone 영상 비행 기록 연결 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'비행 기록 연결 없음(위치 = 텔레메트리만)'**
+  String get droneNoFlightLink;
+
+  /// drone 영상 항목 · 버튼(프레임 추출)
+  ///
+  /// In ko, this message translates to:
+  /// **'프레임 추출'**
+  String get droneExtract;
+
+  /// drone 영상 프레임 추출 요청 전
+  ///
+  /// In ko, this message translates to:
+  /// **'요청 전'**
+  String get droneNotRequested;
+
+  /// drone 영상 프레임 추출 상태 · 간격 · 최대 장수. job = 상태 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'{job} (간격 {ms} ms · 최대 {max}장)'**
+  String droneExtractInfo(String job, String ms, String max);
+
+  /// drone 영상 항목(거부 사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'거부 사유'**
+  String get droneRejectedReason;
+
+  /// drone 프레임 추출 요청 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'프레임 추출 요청'**
+  String get droneExtractRequested;
+
+  /// drone 영상 프레임 추출 중 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'프레임 추출 중 — 워커(ffmpeg)가 꺼져 있으면 \"대기\" 로 남습니다. 새로고침으로 확인하세요.'**
+  String get droneExtracting;
+
+  /// drone 영상 프레임 절 제목(건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'프레임 ({n})'**
+  String droneFramesCount(String n);
+
+  /// drone 프레임 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'추출된 프레임이 없습니다'**
+  String get droneNoFrames;
+
+  /// drone 프레임 카드 AI 검토 이동 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 검토 →'**
+  String get droneAiReview;
+
+  /// drone 프레임 AI 검토 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'드론 프레임 AI 검토 — #{index}'**
+  String droneFrameReviewTitle(String index);
+
+  /// drone 프레임 AI 검토 메모 띠. memo = 서버가 준 위치 문장
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안 메모에 남길 위치: {memo}'**
+  String droneMemoBanner(String memo);
+
+  /// drone 프레임 AI 검토 회차 없음 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'이 프로젝트에 현장조사 회차가 없습니다 — 결함 초안을 넣을 회차를 먼저 만드세요(조사 회차 · 구역 설정)'**
+  String get droneNoRounds;
+
+  /// drone 프레임 AI 검토 회차 고르기 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안을 넣을 조사 회차'**
+  String get droneRoundLabel;
+
+  /// drone 회차 고르기 항목. type · status = 서버 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'{no}회차 · {type} · {status}'**
+  String droneRoundText(String no, String type, String status);
+
+  /// crack_review 학습 데이터 경로 단계 UNDECIDED
+  ///
+  /// In ko, this message translates to:
+  /// **'결정 전'**
+  String get crackStageUndecided;
+
+  /// crack_review 학습 데이터 경로 단계 NOT_QUEUED
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨 큐 미등록'**
+  String get crackStageNotQueued;
+
+  /// crack_review 학습 데이터 경로 단계 LABEL_QUEUE
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨 큐(검수 대기)'**
+  String get crackStageLabelQueue;
+
+  /// crack_review 학습 데이터 경로 단계 ADJUDICATED
+  ///
+  /// In ko, this message translates to:
+  /// **'검수 승인(커밋 대기)'**
+  String get crackStageAdjudicated;
+
+  /// crack_review 학습 데이터 경로 단계 DISCARDED
+  ///
+  /// In ko, this message translates to:
+  /// **'검수 반려'**
+  String get crackStageDiscarded;
+
+  /// crack_review 학습 데이터 경로 단계 COMMITTED
+  ///
+  /// In ko, this message translates to:
+  /// **'데이터셋 커밋(학습 가능)'**
+  String get crackStageCommitted;
+
+  /// crack_review 학습 막힘 NO_PROJECT_CONSENT
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트 학습 동의 없음'**
+  String get crackBlockerNoConsent;
+
+  /// crack_review 학습 막힘 BLUR_NOT_DONE
+  ///
+  /// In ko, this message translates to:
+  /// **'얼굴 · 번호판 가림 미완료'**
+  String get crackBlockerBlur;
+
+  /// crack_review 학습 막힘 ACCEPT_NOT_SAMPLED
+  ///
+  /// In ko, this message translates to:
+  /// **'수락은 표본(20%)만 라벨 큐'**
+  String get crackBlockerSample;
+
+  /// crack_review 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 균열 검토'**
+  String get crackTitle;
+
+  /// crack_review 화면 위 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 결과는 \"제안\" 입니다. 기술자가 수락 · 수정 · 거절해야 결함 초안 · 보고서에 들어갑니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\" 로 표시됩니다.'**
+  String get crackBanner;
+
+  /// crack_review 조사 회차 고르기 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'조사 회차'**
+  String get crackRound;
+
+  /// crack_review 회차 고르기 항목. type = 조사 유형 이름, status = 서버 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'{no}회차 · {type} · {status}'**
+  String crackRoundText(String no, String type, String status);
+
+  /// crack_review 사진 절 제목(건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'검증된 현장 사진 ({n})'**
+  String crackVerifiedPhotos(String n);
+
+  /// crack_review 사진 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'해시 검증(VERIFIED)이 끝난 사진이 없습니다 — 현장 앱에서 사진을 올린 뒤 다시 보세요'**
+  String get crackNoPhotos;
+
+  /// crack_review 사진 표 칸(결함 코드)
+  ///
+  /// In ko, this message translates to:
+  /// **'결함'**
+  String get crackColDefect;
+
+  /// crack_review 사진 표 칸(사진 종류)
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get crackColKind;
+
+  /// crack_review 사진 표 칸(촬영 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'촬영'**
+  String get crackColTaken;
+
+  /// crack_review 사진 표 칸(크기)
+  ///
+  /// In ko, this message translates to:
+  /// **'크기(B)'**
+  String get crackColSizeB;
+
+  /// crack_review 사진 행 버튼(지금 검토 중)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토 중'**
+  String get crackReviewing;
+
+  /// crack_review 사진 행 버튼(검토 시작)
+  ///
+  /// In ko, this message translates to:
+  /// **'검토'**
+  String get crackReview;
+
+  /// crack_review 검출 요청 완료 알림. status = Job 상태 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 검출 요청 — {status}'**
+  String crackDetectRequested(String status);
+
+  /// crack_review 검출 요청 완료 알림(대기 순번 있음)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 검출 요청 — {status} (대기 순번 {position})'**
+  String crackDetectRequestedQueue(String status, String position);
+
+  /// crack_review Job 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 검출 Job'**
+  String get crackJobs;
+
+  /// crack_review 검출 요청 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 검출 요청'**
+  String get crackRequest;
+
+  /// crack_review 새로고침 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'새로고침'**
+  String get crackRefresh;
+
+  /// crack_review 처리 중 Job 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'처리 중인 Job {n}건 — AI 워커가 꺼져 있으면 \"대기\" 로 남습니다(ERP 다른 기능은 그대로). 새로고침으로 결과를 확인하세요.'**
+  String crackPendingJobs(String n);
+
+  /// crack_review Job 표 빈 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 검출 요청이 없습니다'**
+  String get crackNoJobs;
+
+  /// crack_review Job 표 칸(서비스)
+  ///
+  /// In ko, this message translates to:
+  /// **'서비스'**
+  String get crackColService;
+
+  /// crack_review 표 칸(상태)
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get crackColStatus;
+
+  /// crack_review Job 표 칸(시도 횟수)
+  ///
+  /// In ko, this message translates to:
+  /// **'시도'**
+  String get crackColAttempts;
+
+  /// crack_review Job 표 칸(요청 시각)
+  ///
+  /// In ko, this message translates to:
+  /// **'요청'**
+  String get crackColRequested;
+
+  /// crack_review Job 표 칸(오류 코드)
+  ///
+  /// In ko, this message translates to:
+  /// **'오류'**
+  String get crackColError;
+
+  /// crack_review 제안 절 제목(건수)
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 ({n})'**
+  String crackSuggestionsCount(String n);
+
+  /// crack_review 제안 없음 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'제안이 없습니다 — 검출이 끝나면 박스 · 유형 · 균열폭이 사진 위에 표시됩니다.'**
+  String get crackNoSuggestions;
+
+  /// crack_review 제안 표 칸 · 항목(결함 유형)
+  ///
+  /// In ko, this message translates to:
+  /// **'유형'**
+  String get crackColType;
+
+  /// crack_review 제안 표 칸(최대폭)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대폭(mm)'**
+  String get crackColWidthMax;
+
+  /// crack_review 제안 표 칸 · 항목(신뢰도)
+  ///
+  /// In ko, this message translates to:
+  /// **'신뢰도'**
+  String get crackColConfidence;
+
+  /// crack_review 제안 표 칸(결함 초안 연결)
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안'**
+  String get crackColDraft;
+
+  /// crack_review 제안 표 결함 초안 연결됨
+  ///
+  /// In ko, this message translates to:
+  /// **'✓ 연결'**
+  String get crackLinked;
+
+  /// crack_review 폭 값 없음(마커 없는 사진)
+  ///
+  /// In ko, this message translates to:
+  /// **'현장 측정 필요'**
+  String get crackMeasureOnSite;
+
+  /// crack_review 사진 불러오기 실패 자리 글자
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 원본을 불러오지 못했습니다(박스 위치만 표시)'**
+  String get crackImageFailed;
+
+  /// crack_review 사진 불러오는 중 자리 글자
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 불러오는 중…'**
+  String get crackImageLoading;
+
+  /// crack_review 사진 화면 낭독기 이름
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 사진 원본(AI 제안 박스 아래)'**
+  String get crackImageSemantic;
+
+  /// crack_review 제안 박스 화면 낭독기 이름. label = 유형 · 폭
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 박스 {label}'**
+  String crackBoxSemantic(String label);
+
+  /// crack_review 수정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 수정 후 수락'**
+  String get crackModifyTitle;
+
+  /// crack_review 수정 입력 칸(결함 유형)
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 유형'**
+  String get crackDefectType;
+
+  /// crack_review 결함 유형 CRACK
+  ///
+  /// In ko, this message translates to:
+  /// **'균열'**
+  String get crackTypeCrack;
+
+  /// crack_review 결함 유형 SPALL
+  ///
+  /// In ko, this message translates to:
+  /// **'박락'**
+  String get crackTypeSpall;
+
+  /// crack_review 결함 유형 SCALING
+  ///
+  /// In ko, this message translates to:
+  /// **'박리'**
+  String get crackTypeScaling;
+
+  /// crack_review 결함 유형 EFFLORESCENCE
+  ///
+  /// In ko, this message translates to:
+  /// **'백태'**
+  String get crackTypeEfflorescence;
+
+  /// crack_review 결함 유형 REBAR
+  ///
+  /// In ko, this message translates to:
+  /// **'철근 노출'**
+  String get crackTypeRebar;
+
+  /// crack_review 결함 유형 LEAK
+  ///
+  /// In ko, this message translates to:
+  /// **'누수'**
+  String get crackTypeLeak;
+
+  /// crack_review 수정 입력 칸(최대 균열폭)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대 균열폭(mm)'**
+  String get crackWidthMaxField;
+
+  /// crack_review 수정 입력 칸(길이)
+  ///
+  /// In ko, this message translates to:
+  /// **'길이(m)'**
+  String get crackLengthM;
+
+  /// crack_review 수정 입력 칸(균열 패턴)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 패턴'**
+  String get crackPatternField;
+
+  /// crack_review 수정 입력 칸(박스 좌표)
+  ///
+  /// In ko, this message translates to:
+  /// **'박스 px (위 행,왼쪽 열,아래 행,오른쪽 열)'**
+  String get crackBboxField;
+
+  /// crack_review 수정 입력 칸 · 항목(설명)
+  ///
+  /// In ko, this message translates to:
+  /// **'설명'**
+  String get crackDescription;
+
+  /// crack_review 수정 입력 칸(수정 사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'수정 사유'**
+  String get crackModifyReason;
+
+  /// crack_review 수정 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'수정 수락'**
+  String get crackModifySubmit;
+
+  /// crack_review 수정 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'바뀐 항목만 서버에 보냅니다(전 · 후가 피드백 diff 로 남고, 동의 · 가림이 끝난 사진은 라벨 큐로 갑니다).'**
+  String get crackModifyNote;
+
+  /// crack_review 수정 값 없음 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'바뀐 값이 없습니다 — 그대로면 \"수락\" 을 누르세요'**
+  String get crackNoChange;
+
+  /// crack_review 수정 수락 완료 알림. fields = 바뀐 칸 이름(서버 키)
+  ///
+  /// In ko, this message translates to:
+  /// **'수정 수락 ({fields})'**
+  String crackModifiedMsg(String fields);
+
+  /// crack_review 거절 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 제안 거절'**
+  String get crackRejectTitle;
+
+  /// crack_review 거절 입력 칸(사유)
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get crackReason;
+
+  /// crack_review 거절 대화상자 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'거절'**
+  String get crackReject;
+
+  /// crack_review 결함 초안 구역 없음 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'결함을 넣을 열린 구역이 없습니다'**
+  String get crackNoZones;
+
+  /// crack_review 결함 초안 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안 만들기'**
+  String get crackDraftTitle;
+
+  /// crack_review 결함 초안 입력 칸(구역)
+  ///
+  /// In ko, this message translates to:
+  /// **'구역'**
+  String get crackZone;
+
+  /// crack_review 결함 초안 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'초안 만들기'**
+  String get crackDraftSubmit;
+
+  /// crack_review 결함 초안 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'수락한 값(측정 방법 AI)으로 FLD 결함을 만들고 이 제안에 연결합니다. 도면 위치는 현장 앱에서 보정하세요.'**
+  String get crackDraftNote;
+
+  /// crack_review 결함 초안 push 거부(서버 메시지가 없을 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안 op 거부'**
+  String get crackDraftOpRejected;
+
+  /// crack_review 결함 초안 연결 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안 연결 — {id}'**
+  String crackDraftLinked(String id);
+
+  /// crack_review 제안 패널 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 {id}'**
+  String crackSuggestionId(String id);
+
+  /// crack_review 제안 항목(균열 패턴)
+  ///
+  /// In ko, this message translates to:
+  /// **'패턴'**
+  String get crackPattern;
+
+  /// crack_review 제안 항목(최대폭)
+  ///
+  /// In ko, this message translates to:
+  /// **'최대폭'**
+  String get crackWidthMax;
+
+  /// crack_review 제안 항목(길이)
+  ///
+  /// In ko, this message translates to:
+  /// **'길이'**
+  String get crackLength;
+
+  /// crack_review 제안 항목(스케일)
+  ///
+  /// In ko, this message translates to:
+  /// **'스케일'**
+  String get crackScale;
+
+  /// crack_review 수락 버튼 · 완료 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'수락'**
+  String get crackAccept;
+
+  /// crack_review 수정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'수정…'**
+  String get crackModifyButton;
+
+  /// crack_review 거절 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'거절…'**
+  String get crackRejectButton;
+
+  /// crack_review 결정 한 줄(사유 없음). at = 결정 시각
+  ///
+  /// In ko, this message translates to:
+  /// **'결정: {decision} · {at}'**
+  String crackDecision(String decision, String at);
+
+  /// crack_review 결정 한 줄(사유 있음)
+  ///
+  /// In ko, this message translates to:
+  /// **'결정: {decision} · {reason} · {at}'**
+  String crackDecisionReason(String decision, String reason, String at);
+
+  /// crack_review 결함 초안 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안 만들기…'**
+  String get crackDraftButton;
+
+  /// crack_review 결함 초안 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안: 아직 없음'**
+  String get crackDraftNone;
+
+  /// crack_review 결함 초안 연결됨
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 초안: {id} (FLD 결함 — 현장조사 화면에서 위치 · 사진 보정)'**
+  String crackDraftLinkedInfo(String id);
+
+  /// crack_review 학습 데이터 경로 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'학습 데이터 경로'**
+  String get crackTrainingPath;
+
+  /// crack_review 라벨 과제 한 줄. status = 서버 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨 과제 {id} · {status} · 우선순위 {score}'**
+  String crackLabelTask(String id, String status, String score);
+
+  /// crack_review 학습 가능 예
+  ///
+  /// In ko, this message translates to:
+  /// **'학습 가능(training_eligible): 예 — 데이터셋 커밋됨'**
+  String get crackEligibleYes;
+
+  /// crack_review 학습 가능 아니오
+  ///
+  /// In ko, this message translates to:
+  /// **'학습 가능(training_eligible): 아니오 — 검수 승인 뒤 데이터셋 커밋 때만 예'**
+  String get crackEligibleNo;
+
+  /// 균열 유형 NONE · 균열 없음 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 없음'**
+  String get labelingCrackNone;
+
+  /// 균열 유형 HORIZONTAL
+  ///
+  /// In ko, this message translates to:
+  /// **'가로 균열'**
+  String get labelingCrackHorizontal;
+
+  /// 균열 유형 VERTICAL
+  ///
+  /// In ko, this message translates to:
+  /// **'세로 균열'**
+  String get labelingCrackVertical;
+
+  /// 균열 유형 DIAGONAL
+  ///
+  /// In ko, this message translates to:
+  /// **'대각선 균열'**
+  String get labelingCrackDiagonal;
+
+  /// 균열 유형 MAP
+  ///
+  /// In ko, this message translates to:
+  /// **'망상(그물) 균열'**
+  String get labelingCrackMap;
+
+  /// 균열 유형 OTHER
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get labelingCrackOther;
+
+  /// 확신도 LOW
+  ///
+  /// In ko, this message translates to:
+  /// **'낮음'**
+  String get labelingConfLow;
+
+  /// 확신도 MEDIUM
+  ///
+  /// In ko, this message translates to:
+  /// **'보통'**
+  String get labelingConfMedium;
+
+  /// 확신도 HIGH
+  ///
+  /// In ko, this message translates to:
+  /// **'높음'**
+  String get labelingConfHigh;
+
+  /// 라벨 과제 상태 OPEN
+  ///
+  /// In ko, this message translates to:
+  /// **'대기'**
+  String get labelingStatusOpen;
+
+  /// 라벨 과제 상태 IN_PROGRESS
+  ///
+  /// In ko, this message translates to:
+  /// **'작업 중'**
+  String get labelingStatusInProgress;
+
+  /// 라벨 과제 상태 SUBMITTED
+  ///
+  /// In ko, this message translates to:
+  /// **'제출(검수 대기)'**
+  String get labelingStatusSubmitted;
+
+  /// 라벨 과제 상태 AGREED
+  ///
+  /// In ko, this message translates to:
+  /// **'이중 라벨 합의'**
+  String get labelingStatusAgreed;
+
+  /// 라벨 과제 상태 ADJUDICATION
+  ///
+  /// In ko, this message translates to:
+  /// **'불일치(검수 필요)'**
+  String get labelingStatusAdjudication;
+
+  /// 라벨 과제 상태 DONE
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get labelingStatusDone;
+
+  /// 라벨 과제 상태 DISCARDED
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get labelingStatusDiscarded;
+
+  /// 라벨링 단계 1
+  ///
+  /// In ko, this message translates to:
+  /// **'1. 균열 위치 표시'**
+  String get labelingStepLocate;
+
+  /// 라벨링 단계 2
+  ///
+  /// In ko, this message translates to:
+  /// **'2. 균열 유형 고르기'**
+  String get labelingStepType;
+
+  /// 라벨링 단계 3
+  ///
+  /// In ko, this message translates to:
+  /// **'3. 확신도 고르기'**
+  String get labelingStepConfidence;
+
+  /// 라벨링 단계 4
+  ///
+  /// In ko, this message translates to:
+  /// **'4. 확인 · 제출'**
+  String get labelingStepConfirm;
+
+  /// 박스 설명(스크린리더 · 목록)
+  ///
+  /// In ko, this message translates to:
+  /// **'박스 {n}: 가로 {x0} ~ {x1}, 세로 {y0} ~ {y1}'**
+  String labelingBoxDescribe(
+    String n,
+    String x0,
+    String x1,
+    String y0,
+    String y1,
+  );
+
+  /// 제출 전 확인 — 유형 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 유형을 고르세요.'**
+  String get labelingProblemType;
+
+  /// 제출 전 확인 — 확신도 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'확신도를 고르세요.'**
+  String get labelingProblemConfidence;
+
+  /// 제출 전 확인 — 균열 없음인데 박스 있음
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 없음에는 박스를 넣지 않습니다. 박스를 지우세요.'**
+  String get labelingProblemNoneWithBox;
+
+  /// 제출 전 확인 — 균열인데 박스 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 위치를 박스로 1개 이상 표시하세요.'**
+  String get labelingProblemNoBox;
+
+  /// 오늘 작업량 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 제출 {n}건 · 작업 {minutes}분'**
+  String labelingWorkload(String n, String minutes);
+
+  /// 검수 — 합의 비교 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'제출이 2건이 아니라 비교하지 않습니다.'**
+  String get labelingAgreementNone;
+
+  /// 검수 — 합의 요약
+  ///
+  /// In ko, this message translates to:
+  /// **'유형 같음'**
+  String get labelingSameType;
+
+  /// 검수 — 합의 요약
+  ///
+  /// In ko, this message translates to:
+  /// **'유형 다름'**
+  String get labelingDiffType;
+
+  /// 검수 — 합의 요약 줄(유형 비교 · IoU · 결과)
+  ///
+  /// In ko, this message translates to:
+  /// **'{same} · {iou} (기준 {minIou}) → {result}'**
+  String labelingAgreement(
+    String same,
+    String iou,
+    String minIou,
+    String result,
+  );
+
+  /// 검수 — 합의 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'합의'**
+  String get labelingAgreed;
+
+  /// 검수 — 합의 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'불일치'**
+  String get labelingDisagreed;
+
+  /// 라벨링 안내 — 과제 열림
+  ///
+  /// In ko, this message translates to:
+  /// **'과제를 열었습니다. {step}.'**
+  String labelingOpened(String step);
+
+  /// 라벨링 안내 — 과제 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 받을 과제가 없습니다. 잠시 뒤 다시 누르세요.'**
+  String get labelingNoTask;
+
+  /// 제출 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'제출했습니다'**
+  String get labelingSubmittedOk;
+
+  /// 라벨링 안내 — 제출 뒤
+  ///
+  /// In ko, this message translates to:
+  /// **'제출했습니다. 다음 과제를 받으려면 \"다음 과제 받기\" 를 누르세요.'**
+  String get labelingSubmittedNext;
+
+  /// 과제 반납 확인
+  ///
+  /// In ko, this message translates to:
+  /// **'이 과제를 반납할까요? 다른 사람이 이어서 합니다.'**
+  String get labelingReleaseConfirm;
+
+  /// 과제 반납 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반납'**
+  String get labelingRelease;
+
+  /// 반납 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반납했습니다'**
+  String get labelingReleasedOk;
+
+  /// 라벨링 안내 — 반납 뒤
+  ///
+  /// In ko, this message translates to:
+  /// **'반납했습니다.'**
+  String get labelingReleasedSay;
+
+  /// 라벨링 안내 — 유형 고름
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 유형: {type}.'**
+  String labelingSayType(String type);
+
+  /// 라벨링 안내 — 확신도 고름
+  ///
+  /// In ko, this message translates to:
+  /// **'확신도: {confidence}.'**
+  String labelingSayConfidence(String confidence);
+
+  /// 라벨링 안내 — 박스 지움
+  ///
+  /// In ko, this message translates to:
+  /// **'박스 {n} 을 지웠습니다. 남은 박스 {left}개.'**
+  String labelingBoxRemoved(String n, String left);
+
+  /// 라벨링 안내 — 첫 꼭짓점
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 꼭짓점을 찍었습니다. 맞은편 꼭짓점을 누르세요.'**
+  String get labelingFirstCorner;
+
+  /// 라벨링 안내 — 박스 너무 작음(누르기)
+  ///
+  /// In ko, this message translates to:
+  /// **'박스가 너무 작아 넣지 않았습니다. 다시 두 점을 누르세요.'**
+  String get labelingBoxTooSmallRetry;
+
+  /// 라벨링 안내 — 박스 넣음
+  ///
+  /// In ko, this message translates to:
+  /// **'{box} 을 넣었습니다.'**
+  String labelingBoxAdded(String box);
+
+  /// 좌표 입력 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'좌표로 박스 넣기(%)'**
+  String get labelingAddByNumbersTitle;
+
+  /// 좌표 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'왼쪽 가로 위치 %'**
+  String get labelingLeftX;
+
+  /// 좌표 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'위쪽 세로 위치 %'**
+  String get labelingTopY;
+
+  /// 좌표 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'오른쪽 가로 위치 %'**
+  String get labelingRightX;
+
+  /// 좌표 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'아래쪽 세로 위치 %'**
+  String get labelingBottomY;
+
+  /// 좌표 입력 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'넣기'**
+  String get labelingInsert;
+
+  /// 라벨링 안내 — 박스 너무 작음(좌표)
+  ///
+  /// In ko, this message translates to:
+  /// **'박스가 너무 작습니다. 한 변이 1 % 이상이어야 합니다.'**
+  String get labelingBoxTooSmall;
+
+  /// 라벨링 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 작업량'**
+  String get labelingTodayWorkload;
+
+  /// 휴식 알림 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'{every}분 넘게 일했습니다. 10분 쉬고 오세요. 쉬는 동안 과제는 그대로 남습니다.'**
+  String labelingBreakBanner(String every);
+
+  /// 휴식 기록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'쉬었습니다'**
+  String get labelingRested;
+
+  /// 라벨링 안내 — 휴식 기록
+  ///
+  /// In ko, this message translates to:
+  /// **'휴식 시간을 기록했습니다.'**
+  String get labelingBreakRecorded;
+
+  /// 안내 줄 스크린리더 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'안내: {status}'**
+  String labelingStatusSemantics(String status);
+
+  /// 과제 받기 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'과제 받기'**
+  String get labelingClaimSection;
+
+  /// 과제 받기 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'과제는 한 번에 1건씩 받습니다. 사진은 얼굴 · 번호판을 가린 뒤에만 보입니다.'**
+  String get labelingClaimInfo;
+
+  /// 다음 과제 받기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 과제 받기 (N)'**
+  String get labelingClaimNext;
+
+  /// 작업 중 과제 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'과제 {id} · {mode}'**
+  String labelingTaskTitle(String id, String mode);
+
+  /// 과제 방식 — 이중 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'이중 라벨(2명)'**
+  String get labelingDual;
+
+  /// 과제 방식 — 단일 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'단일 라벨'**
+  String get labelingSingle;
+
+  /// 이전 단계 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 (Esc)'**
+  String get labelingPrevKey;
+
+  /// 제출 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'제출 (Ctrl+Enter)'**
+  String get labelingSubmitKey;
+
+  /// 다음 단계 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 (Ctrl+Enter)'**
+  String get labelingNextKey;
+
+  /// 위치 표시 단계 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 양 끝을 감싸도록 사진 위를 두 번 누르세요(왼쪽 위 → 오른쪽 아래, 순서는 상관없음). 균열이 없으면 \"균열 없음\" 을 누릅니다.'**
+  String get labelingLocateInfo;
+
+  /// 사진 스크린리더 라벨
+  ///
+  /// In ko, this message translates to:
+  /// **'과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 {n}개.'**
+  String labelingImageSemantics(String n);
+
+  /// 사진 스크린리더 라벨(첫 꼭짓점 찍힘)
+  ///
+  /// In ko, this message translates to:
+  /// **'과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 {n}개. 첫 꼭짓점이 찍혀 있습니다.'**
+  String labelingImageSemanticsPending(String n);
+
+  /// 사진 못 불러옴 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'사진을 불러오지 못했습니다. 좌표 입력이나 \"균열 없음\" 을 쓸 수 있습니다.'**
+  String get labelingImageFailed;
+
+  /// 좌표 입력 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'좌표로 박스 넣기'**
+  String get labelingAddByNumbers;
+
+  /// 박스 지우기 버튼 tooltip
+  ///
+  /// In ko, this message translates to:
+  /// **'박스 {n} 지우기'**
+  String labelingRemoveBox(String n);
+
+  /// 확인 단계 · 검수 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'균열 유형'**
+  String get labelingCrackType;
+
+  /// 확인 단계 · 검수 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'확신도'**
+  String get labelingConfidence;
+
+  /// 확인 단계 · 검수 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'박스'**
+  String get labelingBoxes;
+
+  /// 확인 단계 — 아직 고르지 않음
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 고르지 않음'**
+  String get labelingNotChosen;
+
+  /// 확인 단계 — 박스 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}개'**
+  String labelingBoxCount(String n);
+
+  /// 확인 단계 — 제출 가능
+  ///
+  /// In ko, this message translates to:
+  /// **'제출할 수 있습니다.'**
+  String get labelingCanSubmit;
+
+  /// 단축키 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'키보드 단축키'**
+  String get labelingShortcuts;
+
+  /// 단축키 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'N 다음 과제 · 1~6 균열 유형 · Q 낮음 · W 보통 · E 높음 · Delete 마지막 박스 지우기 · Ctrl+Enter 다음 단계 · 제출 · Esc 이전 단계. Tab 으로 버튼을 옮겨 다니고 Enter · Space 로 누릅니다.'**
+  String get labelingShortcutHelp;
+
+  /// 한 글자 단축키 스위치
+  ///
+  /// In ko, this message translates to:
+  /// **'한 글자 단축키 쓰기(N · 1~6 · Q W E)'**
+  String get labelingLetterKeys;
+
+  /// 한 글자 단축키 스위치 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'음성 입력 · 스위치 기기를 쓰면 끄세요.'**
+  String get labelingLetterKeysHint;
+
+  /// 검수 큐 상태 필터 — 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'판정 전 전부'**
+  String get labelingAllBeforeDecision;
+
+  /// 검수 큐 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨 큐'**
+  String get labelingQueue;
+
+  /// 검수 큐 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'과제'**
+  String get labelingTask;
+
+  /// 검수 큐 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get labelingStatus;
+
+  /// 검수 큐 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'우선순위'**
+  String get labelingPriority;
+
+  /// 검수 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨러'**
+  String get labelingLabeler;
+
+  /// 검수 큐 표 칸 — 제출 수
+  ///
+  /// In ko, this message translates to:
+  /// **'제출'**
+  String get labelingSubmitted;
+
+  /// 검수 큐 표 칸 — 블러 처리
+  ///
+  /// In ko, this message translates to:
+  /// **'블러'**
+  String get labelingBlur;
+
+  /// 블러 완료
+  ///
+  /// In ko, this message translates to:
+  /// **'완료'**
+  String get labelingBlurDone;
+
+  /// 블러 미완료
+  ///
+  /// In ko, this message translates to:
+  /// **'미완료'**
+  String get labelingBlurNotDone;
+
+  /// 검수 큐 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'출처'**
+  String get labelingSource;
+
+  /// 검수 큐 행 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'열기'**
+  String get labelingOpen;
+
+  /// 검수 상세 구역 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'과제 {id}'**
+  String labelingTaskId(String id);
+
+  /// 검수 상세 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'이중 라벨'**
+  String get labelingDualLabel;
+
+  /// 검수 상세 — 이중 라벨 예
+  ///
+  /// In ko, this message translates to:
+  /// **'예(2명)'**
+  String get labelingYesTwo;
+
+  /// 검수 상세 — 이중 라벨 아니오
+  ///
+  /// In ko, this message translates to:
+  /// **'아니오(1명)'**
+  String get labelingNoOne;
+
+  /// 검수 상세 항목 — 지침 판
+  ///
+  /// In ko, this message translates to:
+  /// **'지침'**
+  String get labelingGuideline;
+
+  /// 검수 상세 항목
+  ///
+  /// In ko, this message translates to:
+  /// **'첫 제출자'**
+  String get labelingFirstSubmitter;
+
+  /// 라벨러 할당 버튼 · 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨러 할당'**
+  String get labelingAssign;
+
+  /// 라벨러 할당 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨러 직원 ID(UUID)'**
+  String get labelingLabelerIdField;
+
+  /// 라벨러 할당 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이중 라벨(2명)로 바꾸기'**
+  String get labelingMakeDual;
+
+  /// 라벨러 할당 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'할당'**
+  String get labelingAssignSubmit;
+
+  /// 라벨러 할당 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'할당했습니다'**
+  String get labelingAssigned;
+
+  /// 검수 상세 — 제출 비교 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'제출 비교: {text}'**
+  String labelingCompare(String text);
+
+  /// 검수 제출 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'자리'**
+  String get labelingSlot;
+
+  /// 검수 제출 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'다각형'**
+  String get labelingPolygons;
+
+  /// 검수 제출 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'걸린 시간(초)'**
+  String get labelingDurationSec;
+
+  /// 제출 선택 승인 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'이 제출로 승인했습니다'**
+  String get labelingApprovedWith;
+
+  /// 제출 선택 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이 라벨로 승인(자리 {slot})'**
+  String labelingApproveSlot(String slot);
+
+  /// 승인 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'승인했습니다'**
+  String get labelingApproved;
+
+  /// 검수 승인 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get labelingApprove;
+
+  /// 검수 반려 버튼 · 대화상자 제목 · 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get labelingReject;
+
+  /// 반려 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 사유(라벨러에게 전할 말)'**
+  String get labelingRejectReason;
+
+  /// 반려 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'반려했습니다'**
+  String get labelingRejected;
+
+  /// 검수 판정 완료 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'판정 완료: {result} · {at}'**
+  String labelingDecided(String result, String at);
+
+  /// 판정 완료 결과 — 승인
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get labelingDecisionApproved;
+
+  /// 판정 완료 결과 — 반려
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get labelingDecisionRejected;
 }
 
 class _AppLocalizationsDelegate

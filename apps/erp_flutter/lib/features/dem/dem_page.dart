@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/labels.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -19,10 +20,10 @@ class WpSelector extends StatelessWidget {
           for (final w in asList(p['workPackages']))
             ChoiceChip(
               selected: '${w['id']}' == value,
-              label: Text('${short(p['projectId'])} · ${lbl(demPackageTypeLabel, w['packageType'])} · ${lbl(demProjectStatusLabel, p['status'])}${w['supervisorGap'] == true ? ' · 감리자 공백' : ''}'),
+              label: Text('${short(p['projectId'])} · ${lbl(demPackageTypeLabel, w['packageType'])} · ${lbl(demProjectStatusLabel, p['status'])}${w['supervisorGap'] == true ? context.l10n.demSupervisorGapSuffix : ''}'),
               onSelected: (_) => onChanged('${w['id']}'),
             ),
-        if (projects.isEmpty) const Text('해체 · 감리 프로젝트가 없습니다'),
+        if (projects.isEmpty) Text(context.l10n.demNoProjects),
       ]);
 }
 
@@ -37,6 +38,8 @@ class _DemPageState extends State<DemPage> {
   String? _wp;
   int _v = 0;
   void _bump() => setState(() => _v++);
+  /// 현재 화면 언어 문자열. 요청이 끝난 뒤(화면을 떠난 뒤) 불려도 안전하게 전역 값으로 대신한다.
+  AppLocalizations get t => mounted ? context.l10n : AppLocale.strings;
 
   @override
   Widget build(BuildContext context) => Loader<List<Json>>(
@@ -45,13 +48,13 @@ class _DemPageState extends State<DemPage> {
           final allWp = [for (final p in projects) ...asList(p['workPackages'])];
           final wpId = _wp ?? (allWp.isEmpty ? null : '${allWp.first['id']}');
           final wp = allWp.where((w) => '${w['id']}' == wpId).firstOrNull;
-          return PageScaffold(title: '해체 · 감리', children: [
-            Section(title: '작업 패키지', child: WpSelector(projects: projects, value: wpId, onChanged: (v) => setState(() => _wp = v))),
+          return PageScaffold(title: t.demTitle, children: [
+            Section(title: t.demWorkPackage, child: WpSelector(projects: projects, value: wpId, onChanged: (v) => setState(() => _wp = v))),
             if (wp != null)
               Tabs(tabs: {
-                '감리자': (c) => _supervisors(c, wpId!),
-                '감리일지': (c) => _logs(c, wpId!),
-                '도서 · 트랜스미털 · 검토의견': (c) => _docs(c, wpId!),
+                t.demTabSupervisors: (c) => _supervisors(c, wpId!),
+                t.demDailyLog: (c) => _logs(c, wpId!),
+                t.demTabDocs: (c) => _docs(c, wpId!),
               }),
           ]);
         },
@@ -62,37 +65,37 @@ class _DemPageState extends State<DemPage> {
         load: () => context.api.dem.supervisors(wp),
         builder: (context, d, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (final a in asList(d['alerts']).where((a) => a['resolvedAt'] == null))
-            Banner2('${a['kind'] == 'CREDENTIAL_EXPIRED' ? '자격 만료' : '퇴사'} — ${empName(a['employeeId'])} · 대체 감리자를 정할 때까지 일지 작성이 막힙니다', tone: Tone.danger),
+            Banner2(t.demSupervisorAlert(a['kind'] == 'CREDENTIAL_EXPIRED' ? t.demCredentialExpired : t.demResigned, empName(a['employeeId'])), tone: Tone.danger),
           Section(
-            title: '감리원',
+            title: t.demSupervisor,
             actions: [
               FilledButton(
                 key: const ValueKey('dem-assign'),
                 onPressed: () async {
-                  final f = await formDialog(context, '감리원 지정 (HRQ 자격 확인)', [
-                    FSpec('employeeId', '감리원', kind: FKind.select, options: staffOptions),
-                    const FSpec('role', '구분', kind: FKind.select, options: {'ASSISTANT': '보조', 'CHIEF': '책임'}),
-                    FSpec('validFrom', '시작일', kind: FKind.date, initial: todayIso(), required: true),
-                    const FSpec('reason', '사유'),
-                  ], submit: '지정');
+                  final f = await formDialog(context, t.demAssignTitle, [
+                    FSpec('employeeId', t.demSupervisor, kind: FKind.select, options: staffOptions),
+                    FSpec('role', t.demRole, kind: FKind.select, options: {'ASSISTANT': t.demRoleAssistant, 'CHIEF': t.demRoleChief}),
+                    FSpec('validFrom', t.demValidFrom, kind: FKind.date, initial: todayIso(), required: true),
+                    FSpec('reason', t.demReason),
+                  ], submit: t.demAssign);
                   if (f == null || !context.mounted) return;
-                  await act(context, () => context.api.dem.assign(wp, f), ok: (a) => '${empName(a['employeeId'])} ${a['role'] == 'CHIEF' ? '책임' : '보조'} 감리원 지정', then: _bump);
+                  await act(context, () => context.api.dem.assign(wp, f), ok: (a) => t.demAssigned(empName(a['employeeId']), a['role'] == 'CHIEF' ? t.demRoleChief : t.demRoleAssistant), then: _bump);
                 },
-                child: const Text('지정'),
+                child: Text(t.demAssign),
               ),
             ],
             child: DataTableView<Json>(rows: asList(d['assignments']), columns: [
-              Col('감리원', (a) => empName(a['employeeId'])),
-              Col('구분', (a) => a['role'] == 'CHIEF' ? '책임' : '보조'),
-              Col('기간', (a) => a['validFrom'], text: (a) => '${a['validFrom']} ~ ${a['validTo'] ?? ''}'),
-              Col('상태', (a) => a['status'], cell: (a) => StatusBadge('${a['status']}', tone: a['status'] == 'ACTIVE' ? Tone.ok : Tone.none)),
-              Col('자격(배정 시 확인)', (a) {
+              Col(t.demSupervisor, (a) => empName(a['employeeId'])),
+              Col(t.demRole, (a) => a['role'] == 'CHIEF' ? t.demRoleChief : t.demRoleAssistant),
+              Col(t.demPeriod, (a) => a['validFrom'], text: (a) => '${a['validFrom']} ~ ${a['validTo'] ?? ''}'),
+              Col(t.demStatus, (a) => a['status'], cell: (a) => StatusBadge('${a['status']}', tone: a['status'] == 'ACTIVE' ? Tone.ok : Tone.none)),
+              Col(t.demQualificationAtAssign, (a) {
                 final s = asJson(a['hrqCheckSnapshot']);
-                return s.isEmpty ? '—' : '${s['qualified'] == true ? '적격' : '부적격'} · ${asList(s['credentials']).map((c) => '${c['typeCode']} ${c['status']}').join(', ')}';
+                return s.isEmpty ? '—' : '${s['qualified'] == true ? t.demQualified : t.demNotQualified} · ${asList(s['credentials']).map((c) => '${c['typeCode']} ${c['status']}').join(', ')}';
               }),
             ], actions: (a) => [
               if (a['status'] == 'ACTIVE')
-                TextButton(onPressed: () => act(context, () => context.api.dem.release('${a['id']}', todayIso()), ok: (_) => '해제', then: _bump), child: const Text('해제')),
+                TextButton(onPressed: () => act(context, () => context.api.dem.release('${a['id']}', todayIso()), ok: (_) => t.demRelease, then: _bump), child: Text(t.demRelease)),
             ]),
           ),
         ]),
@@ -102,21 +105,21 @@ class _DemPageState extends State<DemPage> {
         deps: [wp, _v],
         load: () => context.api.dem.dailyLogs(wp),
         builder: (context, rows, _) => Section(
-          title: '감리일지',
-          actions: [TextButton(onPressed: () => context.go('/dem/logs?wp=$wp'), child: const Text('일지 작성 · 정정 →'))],
+          title: t.demDailyLog,
+          actions: [TextButton(onPressed: () => context.go('/dem/logs?wp=$wp'), child: Text(t.demGoToLogs))],
           child: DataTableView<Json>(rows: rows, onTap: (l) async {
             final d = await context.api.dem.dailyLog('${l['id']}').catchError((_) => <String, dynamic>{});
-            if (context.mounted) await showJson(context, '감리일지 ${l['logDate']}', d);
+            if (context.mounted) await showJson(context, t.demLogDialogTitle('${l['logDate']}'), d);
           }, columns: [
-            jc('일자', 'logDate'),
-            jc('공정', 'phaseCode', fmt: (v) => lbl(demPhaseLabel, v)),
-            jc('진척', 'progressPct', fmt: (v) => v == null ? '—' : '$v%', numeric: true),
-            jc('인원', 'workersCount', numeric: true),
-            Col('작성자', (l) => empName(l['authorId'])),
-            Col('상태', (l) => l['status'], cell: (l) => StatusBadge('${l['status']}${l['lateSync'] == true ? ' · 늦은 동기화' : ''}', tone: l['status'] == 'LOCKED' ? Tone.ok : Tone.info)),
-            jc('잠금 시각', 'lockedAt', fmt: fmtDateTime),
-            jc('내용 해시', 'contentSha256', fmt: short),
-            Col('정정', (l) => l['pendingAmendments'], text: (l) => '${l['amendments'] ?? 0} (대기 ${l['pendingAmendments'] ?? 0})'),
+            jc(t.demColDate, 'logDate'),
+            jc(t.demColPhase, 'phaseCode', fmt: (v) => lbl(demPhaseLabel, v)),
+            jc(t.demColProgress, 'progressPct', fmt: (v) => v == null ? '—' : '$v%', numeric: true),
+            jc(t.demColWorkers, 'workersCount', numeric: true),
+            Col(t.demColAuthor, (l) => empName(l['authorId'])),
+            Col(t.demStatus, (l) => l['status'], cell: (l) => StatusBadge('${l['status']}${l['lateSync'] == true ? t.demLateSyncSuffix : ''}', tone: l['status'] == 'LOCKED' ? Tone.ok : Tone.info)),
+            jc(t.demColLockedAt, 'lockedAt', fmt: fmtDateTime),
+            jc(t.demColContentHash, 'contentSha256', fmt: short),
+            Col(t.demColAmendments, (l) => l['pendingAmendments'], text: (l) => t.demAmendmentCount('${l['amendments'] ?? 0}', '${l['pendingAmendments'] ?? 0}')),
           ]),
         ),
       );
@@ -129,32 +132,32 @@ class _DemPageState extends State<DemPage> {
           final revs = [for (final doc in docs) for (final r in asList(doc['revisions'])) {...r, '_doc': doc}];
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Section(
-              title: '도서 · 리비전',
-              actions: [OutlinedButton(onPressed: () => _issue(context, wp, revs), child: const Text('트랜스미털 발행'))],
+              title: t.demDocsRevisions,
+              actions: [OutlinedButton(onPressed: () => _issue(context, wp, revs), child: Text(t.demIssueTransmittal))],
               child: DataTableView<Json>(rows: revs, columns: [
-                Col('도서', (r) => '${r['docNo']} ${asJson(r['_doc'])['title']}'),
-                Col('분야', (r) => asJson(r['_doc'])['discipline']),
-                Col('리비전', (r) => '${r['revCode']}${r['issuedRev'] == null ? '' : ' (발행 ${r['issuedRev']})'}'),
-                Col('상태', (r) => r['status'], cell: (r) => StatusBadge(lbl(demRevisionStatusLabel, r['status']), tone: r['status'] == 'ISSUED' ? Tone.ok : Tone.info)),
-                Col('미결 의견', (r) => asJson(r['_doc'])['unresolvedComments'], numeric: true),
-                jc('발행', 'issuedAt', fmt: fmtDateTime),
+                Col(t.demColDoc, (r) => '${r['docNo']} ${asJson(r['_doc'])['title']}'),
+                Col(t.demColDiscipline, (r) => asJson(r['_doc'])['discipline']),
+                Col(t.demColRevision, (r) => r['issuedRev'] == null ? '${r['revCode']}' : t.demRevIssued('${r['revCode']}', '${r['issuedRev']}')),
+                Col(t.demStatus, (r) => r['status'], cell: (r) => StatusBadge(lbl(demRevisionStatusLabel, r['status']), tone: r['status'] == 'ISSUED' ? Tone.ok : Tone.info)),
+                Col(t.demColOpenComments, (r) => asJson(r['_doc'])['unresolvedComments'], numeric: true),
+                jc(t.demColIssued, 'issuedAt', fmt: fmtDateTime),
               ], actions: (r) => [
-                if (r['status'] == 'WIP') TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'request-review'), ok: (_) => '내부 검토 요청', then: _bump), child: const Text('검토 요청')),
+                if (r['status'] == 'WIP') TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'request-review'), ok: (_) => t.demReviewRequested, then: _bump), child: Text(t.demRequestReview)),
                 if (r['status'] == 'INTERNAL_REVIEW' && context.hasRole(['PM'])) ...[
-                  TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'approve'), ok: (_) => '승인', then: _bump), child: const Text('승인')),
-                  TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'reject'), ok: (_) => '반려', then: _bump), child: const Text('반려')),
+                  TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'approve'), ok: (_) => t.demApprove, then: _bump), child: Text(t.demApprove)),
+                  TextButton(onPressed: () => act(context, () => context.api.dem.revisionCommand('${r['id']}', 'reject'), ok: (_) => t.demReject, then: _bump), child: Text(t.demReject)),
                 ],
-                TextButton(onPressed: () => _comments(context, r), child: const Text('검토의견')),
+                TextButton(onPressed: () => _comments(context, r), child: Text(t.demComments)),
               ]),
             ),
             Section(
-              title: '트랜스미털 이력',
+              title: t.demTransmittalHistory,
               child: DataTableView<Json>(rows: trs, columns: [
-                jc('발행 번호', 'transmittalNo'),
-                jc('목적', 'purpose', fmt: (v) => lbl(demPurposeLabel, v)),
-                jc('수신', 'recipientName'),
-                jc('발행', 'issuedAt', fmt: fmtDateTime),
-                Col('리비전', (t) => asList(t['revisions']).map((r) => '${r['docNo']} ${r['issuedRev'] ?? r['revCode']}').join(', ')),
+                jc(t.demColTransmittalNo, 'transmittalNo'),
+                jc(t.demColPurpose, 'purpose', fmt: (v) => lbl(demPurposeLabel, v)),
+                jc(t.demColRecipient, 'recipientName'),
+                jc(t.demColIssued, 'issuedAt', fmt: fmtDateTime),
+                Col(t.demColRevision, (x) => asList(x['revisions']).map((r) => '${r['docNo']} ${r['issuedRev'] ?? r['revCode']}').join(', ')),
               ]),
             ),
           ]);
@@ -164,23 +167,23 @@ class _DemPageState extends State<DemPage> {
   Future<void> _issue(BuildContext context, String wp, List<Json> revs) async {
     final candidates = revs.where((r) => r['status'] == 'APPROVED').toList();
     if (candidates.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('승인된 리비전이 없습니다')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.demNoApprovedRevisions)));
       return;
     }
-    final f = await formDialog(context, '트랜스미털 발행', [
-      const FSpec('purpose', '목적', kind: FKind.select, options: demPurposeLabel, initial: 'FOR_CONSTRUCTION'),
-      for (final r in candidates) FSpec('rev:${r['id']}', '${r['docNo']} Rev.${r['revCode']} (미결 의견 ${asJson(r['_doc'])['unresolvedComments']})', kind: FKind.check, initial: true),
-    ], note: '시공용(FOR_CONSTRUCTION)은 미결 검토의견이 하나라도 있으면 발행되지 않습니다.', submit: '발행');
+    final f = await formDialog(context, t.demIssueTransmittal, [
+      FSpec('purpose', t.demColPurpose, kind: FKind.select, options: demPurposeLabel, initial: 'FOR_CONSTRUCTION'),
+      for (final r in candidates) FSpec('rev:${r['id']}', t.demIssueRevOption('${r['docNo']}', '${r['revCode']}', '${asJson(r['_doc'])['unresolvedComments']}'), kind: FKind.check, initial: true),
+    ], note: t.demIssueNote, submit: t.demIssue);
     if (f == null || !context.mounted) return;
     final picked = [for (final e in f.entries) if (e.key.startsWith('rev:') && e.value == true) e.key.substring(4)];
     await act(context, () => context.api.dem.issue({'workPackageId': wp, 'purpose': f['purpose'], 'revisionIds': picked, 'recipientName': '(합성) 시공사 현장소장'}),
-        ok: (t) => '발행 ${t['transmittalNo']}', then: _bump);
+        ok: (x) => t.demIssued('${x['transmittalNo']}'), then: _bump);
   }
 
   Future<void> _comments(BuildContext context, Json rev) => showDialog(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text('검토의견 — ${rev['docNo']} Rev.${rev['revCode']}'),
+          title: Text(t.demCommentsTitle('${rev['docNo']}', '${rev['revCode']}')),
           content: SizedBox(
             width: 760,
             child: SingleChildScrollView(
@@ -188,19 +191,19 @@ class _DemPageState extends State<DemPage> {
                 builder: (c, setS) => Loader<List<Json>>(
                   load: () => c.api.dem.comments('${rev['id']}'),
                   builder: (c, cs, reload) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                    DataTableView<Json>(searchable: false, rows: cs, empty: '의견 없음', columns: [
-                      jc('번호', 'commentNo'),
-                      Col('출처 · 중요도', (x) => '${x['source']} · ${x['severity']}'),
-                      jc('내용', 'body'),
-                      Col('상태', (x) => x['status'], cell: (x) => StatusBadge(lbl(demCommentStatusLabel, x['status']), tone: x['unresolved'] == true ? Tone.warn : Tone.ok)),
-                      Col('회신', (x) => asList(x['replies']).map((r) => '${r['previousStatus']}→${r['resultingStatus']}: ${r['body']}').join(' / ')),
+                    DataTableView<Json>(searchable: false, rows: cs, empty: t.demNoComments, columns: [
+                      jc(t.demColNo, 'commentNo'),
+                      Col(t.demColSourceSeverity, (x) => '${x['source']} · ${x['severity']}'),
+                      jc(t.demColBody, 'body'),
+                      Col(t.demStatus, (x) => x['status'], cell: (x) => StatusBadge(lbl(demCommentStatusLabel, x['status']), tone: x['unresolved'] == true ? Tone.warn : Tone.ok)),
+                      Col(t.demColReplies, (x) => asList(x['replies']).map((r) => '${r['previousStatus']}→${r['resultingStatus']}: ${r['body']}').join(' / ')),
                     ], actions: (x) => [
                       for (final to in demCommentNext['${x['status']}'] ?? const <String>[])
                         TextButton(
                           onPressed: () async {
-                            final f = await formDialog(c, '회신 → ${lbl(demCommentStatusLabel, to)}', [const FSpec('body', '내용', required: true)], submit: '회신');
+                            final f = await formDialog(c, t.demReplyTitle(lbl(demCommentStatusLabel, to)), [FSpec('body', t.demColBody, required: true)], submit: t.demReply);
                             if (f == null || !c.mounted) return;
-                            await act(c, () => c.api.dem.reply('${x['id']}', {'body': f['body'], 'resultingStatus': to}), ok: (_) => '회신', then: reload);
+                            await act(c, () => c.api.dem.reply('${x['id']}', {'body': f['body'], 'resultingStatus': to}), ok: (_) => t.demReply, then: reload);
                           },
                           child: Text(lbl(demCommentStatusLabel, to)),
                         ),
@@ -210,17 +213,17 @@ class _DemPageState extends State<DemPage> {
                       alignment: Alignment.centerLeft,
                       child: OutlinedButton(
                         onPressed: () async {
-                          final f = await formDialog(c, '의견 등록', [
-                            const FSpec('severity', '중요도', kind: FKind.select, options: {'MINOR': 'MINOR', 'MAJOR': 'MAJOR', 'CRITICAL': 'CRITICAL'}),
-                            const FSpec('body', '내용', required: true, kind: FKind.multiline),
-                          ], submit: '등록');
+                          final f = await formDialog(c, t.demAddComment, [
+                            FSpec('severity', t.demSeverity, kind: FKind.select, options: {'MINOR': 'MINOR', 'MAJOR': 'MAJOR', 'CRITICAL': 'CRITICAL'}),
+                            FSpec('body', t.demColBody, required: true, kind: FKind.multiline),
+                          ], submit: t.demRegister);
                           if (f == null || !c.mounted) return;
-                          await act(c, () => c.api.dem.addComment('${rev['id']}', {'source': 'INTERNAL', ...f}), ok: (_) => '의견 등록', then: () {
+                          await act(c, () => c.api.dem.addComment('${rev['id']}', {'source': 'INTERNAL', ...f}), ok: (_) => t.demAddComment, then: () {
                             reload();
                             _bump();
                           });
                         },
-                        child: const Text('의견 등록'),
+                        child: Text(t.demAddComment),
                       ),
                     ),
                   ]),
@@ -228,7 +231,7 @@ class _DemPageState extends State<DemPage> {
               ),
             ),
           ),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(t.demClose))],
         ),
       );
 }

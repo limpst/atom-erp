@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import 'labeling_api.dart';
 import 'labeling_logic.dart';
@@ -89,7 +90,7 @@ class _LabelingPageState extends State<LabelingPage> {
       _draft = LabelDraft();
       _step = LabelStep.locate;
       _startedAt = _now();
-      _say('과제를 열었습니다. ${stepTitles[_step]}.');
+      _say(context.l10n.labelingOpened('${stepTitles[_step]}'));
     });
     _focus.requestFocus();
   }
@@ -103,7 +104,7 @@ class _LabelingPageState extends State<LabelingPage> {
       final t = await _api.claimNext();
       if (!mounted) return;
       if (t == null) {
-        setState(() => _say('지금 받을 과제가 없습니다. 잠시 뒤 다시 누르세요.'));
+        setState(() => _say(context.l10n.labelingNoTask));
       } else {
         await _open(t);
       }
@@ -123,8 +124,9 @@ class _LabelingPageState extends State<LabelingPage> {
     final t = _task;
     if (t == null || _busy) return;
     setState(() => _busy = true);
+    final l = context.l10n;
     final secs = _now().difference(_startedAt).inSeconds.clamp(0, 86400);
-    final r = await act(context, () => _api.submit('${t['id']}', _draft.toJson(secs)), ok: (_) => '제출했습니다');
+    final r = await act(context, () => _api.submit('${t['id']}', _draft.toJson(secs)), ok: (_) => l.labelingSubmittedOk);
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -132,7 +134,7 @@ class _LabelingPageState extends State<LabelingPage> {
         _task = null;
         _image = null;
         _draft = LabelDraft();
-        _say('제출했습니다. 다음 과제를 받으려면 "다음 과제 받기" 를 누르세요.');
+        _say(l.labelingSubmittedNext);
       }
     });
     if (r != null) await _refresh();
@@ -141,29 +143,30 @@ class _LabelingPageState extends State<LabelingPage> {
   Future<void> _release() async {
     final t = _task;
     if (t == null) return;
-    if (!await confirm(context, '이 과제를 반납할까요? 다른 사람이 이어서 합니다.', ok: '반납')) return;
+    final l = context.l10n;
+    if (!await confirm(context, l.labelingReleaseConfirm, ok: l.labelingRelease)) return;
     if (!mounted) return;
-    final r = await act(context, () => _api.release('${t['id']}'), ok: (_) => '반납했습니다');
+    final r = await act(context, () => _api.release('${t['id']}'), ok: (_) => l.labelingReleasedOk);
     if (!mounted || r == null) return;
     setState(() {
       _task = null;
       _image = null;
       _draft = LabelDraft();
       _mine = r;
-      _say('반납했습니다.');
+      _say(l.labelingReleasedSay);
     });
   }
 
   void _setType(String code) => setState(() {
     _draft.crackType = code;
     if (code == 'NONE') _draft.boxes.clear();
-    _say('균열 유형: ${crackTypeLabels[code]}.');
+    _say(context.l10n.labelingSayType('${crackTypeLabels[code]}'));
     if (_step == LabelStep.type) _step = LabelStep.confidence;
   });
 
   void _setConfidence(String code) => setState(() {
     _draft.confidence = code;
-    _say('확신도: ${confidenceLabels[code]}.');
+    _say(context.l10n.labelingSayConfidence('${confidenceLabels[code]}'));
     if (_step == LabelStep.confidence) _step = LabelStep.confirm;
   });
 
@@ -189,36 +192,37 @@ class _LabelingPageState extends State<LabelingPage> {
 
   void _removeBox(int i) => setState(() {
     _draft.boxes.removeAt(i);
-    _say('박스 ${i + 1} 을 지웠습니다. 남은 박스 ${_draft.boxes.length}개.');
+    _say(context.l10n.labelingBoxRemoved('${i + 1}', '${_draft.boxes.length}'));
   });
 
   void _tapImage(double u, double v) => setState(() {
     final b = _draft.tap(u, v);
     if (_draft.pendingCorner != null) {
-      _say('첫 꼭짓점을 찍었습니다. 맞은편 꼭짓점을 누르세요.');
+      _say(context.l10n.labelingFirstCorner);
     } else if (b == null) {
-      _say('박스가 너무 작아 넣지 않았습니다. 다시 두 점을 누르세요.');
+      _say(context.l10n.labelingBoxTooSmallRetry);
     } else {
-      _say('${b.describe(_draft.boxes.length - 1)} 을 넣었습니다.');
+      _say(context.l10n.labelingBoxAdded(b.describe(_draft.boxes.length - 1)));
     }
   });
 
   Future<void> _addByNumbers() async {
-    final v = await formDialog(context, '좌표로 박스 넣기(%)', const [
-      FSpec('x0', '왼쪽 가로 위치 %', kind: FKind.number, required: true, hint: '0~100'),
-      FSpec('y0', '위쪽 세로 위치 %', kind: FKind.number, required: true, hint: '0~100'),
-      FSpec('x1', '오른쪽 가로 위치 %', kind: FKind.number, required: true, hint: '0~100'),
-      FSpec('y1', '아래쪽 세로 위치 %', kind: FKind.number, required: true, hint: '0~100'),
-    ], submit: '넣기');
+    final l = context.l10n;
+    final v = await formDialog(context, l.labelingAddByNumbersTitle, [
+      FSpec('x0', l.labelingLeftX, kind: FKind.number, required: true, hint: '0~100'),
+      FSpec('y0', l.labelingTopY, kind: FKind.number, required: true, hint: '0~100'),
+      FSpec('x1', l.labelingRightX, kind: FKind.number, required: true, hint: '0~100'),
+      FSpec('y1', l.labelingBottomY, kind: FKind.number, required: true, hint: '0~100'),
+    ], submit: l.labelingInsert);
     if (v == null || !mounted) return;
     double p(String k) => ((v[k] as num?)?.toDouble() ?? 0) / 100;
     final b = NormBox.fromCorners(p('x0'), p('y0'), p('x1'), p('y1'));
     setState(() {
       if (b.usable) {
         _draft.boxes.add(b);
-        _say('${b.describe(_draft.boxes.length - 1)} 을 넣었습니다.');
+        _say(l.labelingBoxAdded(b.describe(_draft.boxes.length - 1)));
       } else {
-        _say('박스가 너무 작습니다. 한 변이 1 % 이상이어야 합니다.');
+        _say(l.labelingBoxTooSmall);
       }
     });
   }
@@ -252,31 +256,32 @@ class _LabelingPageState extends State<LabelingPage> {
   Widget build(BuildContext context) {
     final every = (_mine?['breakEveryMinutes'] as num?)?.toInt() ?? 50;
     final due = breakDue(_lastBreak, _now(), every);
+    final l = context.l10n;
     return CallbackShortcuts(
       bindings: _shortcuts,
       child: Focus(
         focusNode: _focus,
         autofocus: true,
         child: PageScaffold(
-          title: '균열 라벨링 작업',
+          title: l.navAipLabeling,
           children: [
             if (_error != null) ProblemBox(_error!, onRetry: _refresh),
             Section(
-              title: '오늘 작업량',
+              title: l.labelingTodayWorkload,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(workloadText(asJson(_mine?['today'])), style: Theme.of(context).textTheme.titleMedium),
                   if (due) ...[
                     const SizedBox(height: 8),
-                    Semantics(liveRegion: true, child: Banner2('$every분 넘게 일했습니다. 10분 쉬고 오세요. 쉬는 동안 과제는 그대로 남습니다.', tone: Tone.warn)),
+                    Semantics(liveRegion: true, child: Banner2(l.labelingBreakBanner('$every'), tone: Tone.warn)),
                     const SizedBox(height: 8),
                     _BigButton(
-                      label: '쉬었습니다',
+                      label: l.labelingRested,
                       icon: Icons.self_improvement,
                       onPressed: () => setState(() {
                         _lastBreak = _now();
-                        _say('휴식 시간을 기록했습니다.');
+                        _say(l.labelingBreakRecorded);
                       }),
                     ),
                   ],
@@ -286,7 +291,7 @@ class _LabelingPageState extends State<LabelingPage> {
             Semantics(
               liveRegion: true,
               container: true,
-              label: _status.isEmpty ? null : '안내: $_status',
+              label: _status.isEmpty ? null : l.labelingStatusSemantics(_status),
               child: _status.isEmpty
                   ? const SizedBox.shrink()
                   : Padding(
@@ -302,23 +307,27 @@ class _LabelingPageState extends State<LabelingPage> {
     );
   }
 
-  Widget _idle() => Section(
-    title: '과제 받기',
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text('과제는 한 번에 1건씩 받습니다. 사진은 얼굴 · 번호판을 가린 뒤에만 보입니다.'),
-        const SizedBox(height: 12),
-        _BigButton(label: '다음 과제 받기 (N)', icon: Icons.assignment_outlined, onPressed: _busy ? null : _claim),
-      ],
-    ),
-  );
+  Widget _idle() {
+    final l = context.l10n;
+    return Section(
+      title: l.labelingClaimSection,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.labelingClaimInfo),
+          const SizedBox(height: 12),
+          _BigButton(label: l.labelingClaimNext, icon: Icons.assignment_outlined, onPressed: _busy ? null : _claim),
+        ],
+      ),
+    );
+  }
 
   Widget _work() {
     final t = _task!;
+    final l = context.l10n;
     return Section(
-      title: '과제 ${short(t['id'])} · ${t['dualLabel'] == true ? '이중 라벨(2명)' : '단일 라벨'}',
-      actions: [TextButton.icon(onPressed: _busy ? null : _release, icon: const Icon(Icons.undo), label: const Text('반납'))],
+      title: l.labelingTaskTitle(short(t['id']), t['dualLabel'] == true ? l.labelingDual : l.labelingSingle),
+      actions: [TextButton.icon(onPressed: _busy ? null : _release, icon: const Icon(Icons.undo), label: Text(l.labelingRelease))],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -335,9 +344,9 @@ class _LabelingPageState extends State<LabelingPage> {
             spacing: 12,
             runSpacing: 12,
             children: [
-              if (_step != LabelStep.locate) _BigButton(label: '이전 (Esc)', icon: Icons.arrow_back, onPressed: _prev, outlined: true),
+              if (_step != LabelStep.locate) _BigButton(label: l.labelingPrevKey, icon: Icons.arrow_back, onPressed: _prev, outlined: true),
               _BigButton(
-                label: _step == LabelStep.confirm ? '제출 (Ctrl+Enter)' : '다음 (Ctrl+Enter)',
+                label: _step == LabelStep.confirm ? l.labelingSubmitKey : l.labelingNextKey,
                 icon: _step == LabelStep.confirm ? Icons.send : Icons.arrow_forward,
                 onPressed: _busy ? null : _next,
               ),
@@ -351,15 +360,14 @@ class _LabelingPageState extends State<LabelingPage> {
   Widget _locate() {
     final img = _image;
     final n = _draft.boxes.length;
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text('균열 양 끝을 감싸도록 사진 위를 두 번 누르세요(왼쪽 위 → 오른쪽 아래, 순서는 상관없음). 균열이 없으면 "균열 없음" 을 누릅니다.'),
+        Text(l.labelingLocateInfo),
         const SizedBox(height: 8),
         Semantics(
-          label:
-              '과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 $n개.'
-              '${_draft.pendingCorner != null ? ' 첫 꼭짓점이 찍혀 있습니다.' : ''}',
+          label: _draft.pendingCorner != null ? l.labelingImageSemanticsPending('$n') : l.labelingImageSemantics('$n'),
           image: true,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 520),
@@ -377,7 +385,7 @@ class _LabelingPageState extends State<LabelingPage> {
                         DecoratedBox(
                           decoration: BoxDecoration(border: Border.all(color: Theme.of(context).colorScheme.outline)),
                           child: img == null || img.isEmpty
-                              ? const Center(child: Text('사진을 불러오지 못했습니다. 좌표 입력이나 "균열 없음" 을 쓸 수 있습니다.'))
+                              ? Center(child: Text(l.labelingImageFailed))
                               : Image.memory(img, fit: BoxFit.fill, gaplessPlayback: true, excludeFromSemantics: true),
                         ),
                         CustomPaint(painter: _BoxPainter(_draft.boxes, _draft.pendingCorner, Theme.of(context).colorScheme)),
@@ -394,9 +402,9 @@ class _LabelingPageState extends State<LabelingPage> {
           spacing: 12,
           runSpacing: 12,
           children: [
-            _BigButton(label: '좌표로 박스 넣기', icon: Icons.keyboard, onPressed: _addByNumbers, outlined: true),
+            _BigButton(label: l.labelingAddByNumbers, icon: Icons.keyboard, onPressed: _addByNumbers, outlined: true),
             _BigButton(
-              label: '균열 없음',
+              label: l.labelingCrackNone,
               icon: Icons.block,
               outlined: true,
               onPressed: () {
@@ -412,7 +420,7 @@ class _LabelingPageState extends State<LabelingPage> {
             contentPadding: EdgeInsets.zero,
             leading: const Icon(Icons.crop_square),
             title: Text(b.describe(i)),
-            trailing: IconButton(tooltip: '박스 ${i + 1} 지우기', icon: const Icon(Icons.delete_outline), onPressed: () => _removeBox(i)),
+            trailing: IconButton(tooltip: l.labelingRemoveBox('${i + 1}'), icon: const Icon(Icons.delete_outline), onPressed: () => _removeBox(i)),
           ),
       ],
     );
@@ -444,16 +452,17 @@ class _LabelingPageState extends State<LabelingPage> {
 
   Widget _confirm() {
     final probs = _draft.problems();
+    final l = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         KvList({
-          '균열 유형': crackTypeLabels[_draft.crackType] ?? '아직 고르지 않음',
-          '확신도': confidenceLabels[_draft.confidence] ?? '아직 고르지 않음',
-          '박스': '${_draft.boxes.length}개',
+          l.labelingCrackType: crackTypeLabels[_draft.crackType] ?? l.labelingNotChosen,
+          l.labelingConfidence: confidenceLabels[_draft.confidence] ?? l.labelingNotChosen,
+          l.labelingBoxes: l.labelingBoxCount('${_draft.boxes.length}'),
         }),
         const SizedBox(height: 8),
-        if (probs.isNotEmpty) Banner2(probs.join(' '), tone: Tone.danger) else const Banner2('제출할 수 있습니다.', tone: Tone.ok),
+        if (probs.isNotEmpty) Banner2(probs.join(' '), tone: Tone.danger) else Banner2(l.labelingCanSubmit, tone: Tone.ok),
       ],
     );
   }
@@ -494,25 +503,25 @@ class _ShortcutHelp extends StatelessWidget {
   final bool on;
   final ValueChanged<bool> onChanged;
   @override
-  Widget build(BuildContext context) => Section(
-    title: '키보드 단축키',
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        const Text(
-          'N 다음 과제 · 1~6 균열 유형 · Q 낮음 · W 보통 · E 높음 · Delete 마지막 박스 지우기 · '
-          'Ctrl+Enter 다음 단계 · 제출 · Esc 이전 단계. Tab 으로 버튼을 옮겨 다니고 Enter · Space 로 누릅니다.',
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('한 글자 단축키 쓰기(N · 1~6 · Q W E)'),
-          subtitle: const Text('음성 입력 · 스위치 기기를 쓰면 끄세요.'),
-          value: on,
-          onChanged: onChanged,
-        ),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Section(
+      title: l.labelingShortcuts,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.labelingShortcutHelp),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l.labelingLetterKeys),
+            subtitle: Text(l.labelingLetterKeysHint),
+            value: on,
+            onChanged: onChanged,
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _BoxPainter extends CustomPainter {

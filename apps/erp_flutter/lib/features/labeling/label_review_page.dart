@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -31,8 +32,9 @@ class _LabelReviewPageState extends State<LabelReviewPage> {
   @override
   Widget build(BuildContext context) {
     final api = context.labeling;
+    final l = context.l10n;
     return PageScaffold(
-      title: '라벨 검수 · 할당',
+      title: l.navAipLabelReview,
       children: [
         Wrap(
           spacing: 8,
@@ -40,7 +42,7 @@ class _LabelReviewPageState extends State<LabelReviewPage> {
           children: [
             for (final s in [null, 'OPEN', 'IN_PROGRESS', 'SUBMITTED', 'AGREED', 'ADJUDICATION', 'DONE', 'DISCARDED'])
               ChoiceChip(
-                label: Text(s == null ? '판정 전 전부' : labelTaskStatusLabels[s]!),
+                label: Text(s == null ? l.labelingAllBeforeDecision : labelTaskStatusLabels[s]!),
                 selected: _status == s,
                 onSelected: (_) => setState(() => _status = s),
               ),
@@ -48,26 +50,26 @@ class _LabelReviewPageState extends State<LabelReviewPage> {
         ),
         const SizedBox(height: 12),
         Section(
-          title: '라벨 큐',
+          title: l.labelingQueue,
           child: Loader<List<Json>>(
             deps: [_status, _v],
             load: () => api.queue(status: _status),
             builder: (c, rows, _) => DataTableView<Json>(
               rows: rows,
               columns: [
-                Col('과제', (r) => short(r['id'])),
+                Col(l.labelingTask, (r) => short(r['id'])),
                 Col(
-                  '상태',
+                  l.labelingStatus,
                   (r) => r['status'],
                   cell: (r) => StatusBadge(labelTaskStatusLabels['${r['status']}'] ?? '${r['status']}', tone: labelTaskTone(r['status'])),
                 ),
-                Col('우선순위', (r) => r['priorityScore'], numeric: true),
-                Col('라벨러', (r) => '${r['assigned']}/${r['needed']}'),
-                Col('제출', (r) => '${r['submitted']}/${r['needed']}'),
-                Col('블러', (r) => r['blurDone'] == true ? '완료' : '미완료'),
-                Col('출처', (r) => r['source']),
+                Col(l.labelingPriority, (r) => r['priorityScore'], numeric: true),
+                Col(l.labelingLabeler, (r) => '${r['assigned']}/${r['needed']}'),
+                Col(l.labelingSubmitted, (r) => '${r['submitted']}/${r['needed']}'),
+                Col(l.labelingBlur, (r) => r['blurDone'] == true ? l.labelingBlurDone : l.labelingBlurNotDone),
+                Col(l.labelingSource, (r) => r['source']),
               ],
-              actions: (r) => [TextButton(onPressed: () => setState(() => _selected = '${r['id']}'), child: const Text('열기'))],
+              actions: (r) => [TextButton(onPressed: () => setState(() => _selected = '${r['id']}'), child: Text(l.labelingOpen))],
             ),
           ),
         ),
@@ -95,16 +97,17 @@ class _Detail extends StatelessWidget {
     final subs = [for (final s in (task['submissions'] as List? ?? const [])) asJson(s)];
     final open = st == 'OPEN' || st == 'IN_PROGRESS';
     final reviewable = st == 'SUBMITTED' || st == 'AGREED' || st == 'ADJUDICATION';
+    final l = context.l10n;
     return Section(
-      title: '과제 ${short(id)}',
+      title: l.labelingTaskId(short(id)),
       actions: [StatusBadge(labelTaskStatusLabels[st] ?? st, tone: labelTaskTone(st))],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           KvList({
-            '이중 라벨': task['dualLabel'] == true ? '예(2명)' : '아니오(1명)',
-            '지침': task['guidelineVersion'],
-            '첫 제출자': short(task['labeledBy']),
+            l.labelingDualLabel: task['dualLabel'] == true ? l.labelingYesTwo : l.labelingNoOne,
+            l.labelingGuideline: task['guidelineVersion'],
+            l.labelingFirstSubmitter: short(task['labeledBy']),
           }),
           const SizedBox(height: 8),
           if (open)
@@ -114,17 +117,17 @@ class _Detail extends StatelessWidget {
               children: [
                 FilledButton.icon(
                   icon: const Icon(Icons.person_add_alt),
-                  label: const Text('라벨러 할당'),
+                  label: Text(l.labelingAssign),
                   onPressed: () async {
-                    final v = await formDialog(context, '라벨러 할당', const [
-                      FSpec('labelerId', '라벨러 직원 ID(UUID)', required: true),
-                      FSpec('dual', '이중 라벨(2명)로 바꾸기', kind: FKind.check),
-                    ], submit: '할당');
+                    final v = await formDialog(context, l.labelingAssign, [
+                      FSpec('labelerId', l.labelingLabelerIdField, required: true),
+                      FSpec('dual', l.labelingMakeDual, kind: FKind.check),
+                    ], submit: l.labelingAssignSubmit);
                     if (v == null || !context.mounted) return;
                     await act(
                       context,
                       () => api.assign(id, '${v['labelerId']}'.trim(), dual: v['dual'] == true),
-                      ok: (_) => '할당했습니다',
+                      ok: (_) => l.labelingAssigned,
                       then: onChanged,
                     );
                   },
@@ -132,18 +135,18 @@ class _Detail extends StatelessWidget {
               ],
             ),
           const SizedBox(height: 8),
-          Text('제출 비교: ${agreementText(task['agreement'] == null ? null : asJson(task['agreement']))}'),
+          Text(l.labelingCompare(agreementText(task['agreement'] == null ? null : asJson(task['agreement'])))),
           const SizedBox(height: 8),
           DataTableView<Json>(
             rows: subs,
             columns: [
-              Col('자리', (s) => s['slot'], numeric: true),
-              Col('라벨러', (s) => short(s['labelerId'])),
-              Col('균열 유형', (s) => crackTypeLabels['${s['crackType']}'] ?? s['crackType']),
-              Col('확신도', (s) => confidenceLabels['${s['confidence']}'] ?? s['confidence']),
-              Col('박스', (s) => (s['boxes'] as List?)?.length ?? 0, numeric: true),
-              Col('다각형', (s) => (s['polygons'] as List?)?.length ?? 0, numeric: true),
-              Col('걸린 시간(초)', (s) => s['durationSec'], numeric: true),
+              Col(l.labelingSlot, (s) => s['slot'], numeric: true),
+              Col(l.labelingLabeler, (s) => short(s['labelerId'])),
+              Col(l.labelingCrackType, (s) => crackTypeLabels['${s['crackType']}'] ?? s['crackType']),
+              Col(l.labelingConfidence, (s) => confidenceLabels['${s['confidence']}'] ?? s['confidence']),
+              Col(l.labelingBoxes, (s) => (s['boxes'] as List?)?.length ?? 0, numeric: true),
+              Col(l.labelingPolygons, (s) => (s['polygons'] as List?)?.length ?? 0, numeric: true),
+              Col(l.labelingDurationSec, (s) => s['durationSec'], numeric: true),
             ],
             actions: (s) => [
               if (reviewable)
@@ -151,10 +154,10 @@ class _Detail extends StatelessWidget {
                   onPressed: () => act(
                     context,
                     () => api.review(id, true, submissionId: '${s['id']}'),
-                    ok: (_) => '이 제출로 승인했습니다',
+                    ok: (_) => l.labelingApprovedWith,
                     then: onChanged,
                   ),
-                  child: Text('이 라벨로 승인(자리 ${s['slot']})'),
+                  child: Text(l.labelingApproveSlot('${s['slot']}')),
                 ),
             ],
           ),
@@ -166,30 +169,33 @@ class _Detail extends StatelessWidget {
               children: [
                 if (st != 'ADJUDICATION')
                   FilledButton(
-                    onPressed: () => act(context, () => api.review(id, true), ok: (_) => '승인했습니다', then: onChanged),
-                    child: const Text('승인'),
+                    onPressed: () => act(context, () => api.review(id, true), ok: (_) => l.labelingApproved, then: onChanged),
+                    child: Text(l.labelingApprove),
                   ),
                 OutlinedButton(
                   onPressed: () async {
-                    final v = await formDialog(context, '반려', const [
-                      FSpec('card', '반려 사유(라벨러에게 전할 말)', kind: FKind.multiline),
-                    ], submit: '반려');
+                    final v = await formDialog(context, l.labelingReject, [
+                      FSpec('card', l.labelingRejectReason, kind: FKind.multiline),
+                    ], submit: l.labelingReject);
                     if (v == null || !context.mounted) return;
                     await act(
                       context,
                       () => api.review(id, false, card: '${v['card'] ?? ''}'),
-                      ok: (_) => '반려했습니다',
+                      ok: (_) => l.labelingRejected,
                       then: onChanged,
                     );
                   },
-                  child: const Text('반려'),
+                  child: Text(l.labelingReject),
                 ),
               ],
             ),
           if (task['adjudication'] != null) ...[
             const SizedBox(height: 8),
             Banner2(
-              '판정 완료: ${asJson(task['adjudication'])['approved'] == true ? '승인' : '반려'} · ${fmtDateTime(asJson(task['adjudication'])['decided_at'])}',
+              l.labelingDecided(
+                asJson(task['adjudication'])['approved'] == true ? l.labelingDecisionApproved : l.labelingDecisionRejected,
+                fmtDateTime(asJson(task['adjudication'])['decided_at']),
+              ),
               tone: Tone.ok,
             ),
           ],

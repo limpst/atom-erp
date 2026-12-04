@@ -3,6 +3,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../api/fld_api.dart';
 import '../../api/http_client.dart';
+import '../../l10n/l10n.dart' show AppLocale;
 
 /// 정규화 사각형(이미지 폭 · 높이 기준 0~1)
 class NormRect {
@@ -123,6 +124,7 @@ List<FldOp> draftOps({
     if (n(v['widthMaxMm']) != null && type == 'CRK') op('DefectMeasured', measured('width_mm', n(v['widthMaxMm'])!, 'mm')),
     if (n(v['lengthM']) != null && (type == 'CRK' || type == 'RBX')) op('DefectMeasured', measured('length_m', n(v['lengthM'])!, 'm')),
     if (n(v['areaM2']) != null && type != 'CRK' && type != 'RBX') op('DefectMeasured', measured('area_m2', n(v['areaM2'])!, 'm2')),
+    // 메모는 서버(FLD 결함)에 저장되는 자료라 화면 언어로 바꾸지 않는다(한국어 원문 그대로)
     op('DefectAttributesSet', {
       'fields': {
         'memo': 'AI 제안 ${'${suggestion['id']}'.split('-').first} 에서 만든 결함 초안 — 도면 위치는 현장 앱에서 보정'
@@ -133,21 +135,27 @@ List<FldOp> draftOps({
   ];
 }
 
-/// 학습 데이터 경로 단계 표시
-const trainingStageLabel = <String, String>{
-  'UNDECIDED': '결정 전',
-  'NOT_QUEUED': '라벨 큐 미등록',
-  'LABEL_QUEUE': '라벨 큐(검수 대기)',
-  'ADJUDICATED': '검수 승인(커밋 대기)',
-  'DISCARDED': '검수 반려',
-  'COMMITTED': '데이터셋 커밋(학습 가능)',
-};
+/// 학습 데이터 경로 단계 표시 — 현재 화면 언어(AppLocale, docs/I18N.md). ko 는 예전 값 그대로
+Map<String, String> get trainingStageLabel {
+  final t = AppLocale.strings;
+  return {
+    'UNDECIDED': t.crackStageUndecided,
+    'NOT_QUEUED': t.crackStageNotQueued,
+    'LABEL_QUEUE': t.crackStageLabelQueue,
+    'ADJUDICATED': t.crackStageAdjudicated,
+    'DISCARDED': t.crackStageDiscarded,
+    'COMMITTED': t.crackStageCommitted,
+  };
+}
 
-const trainingBlockerLabel = <String, String>{
-  'NO_PROJECT_CONSENT': '프로젝트 학습 동의 없음',
-  'BLUR_NOT_DONE': '얼굴 · 번호판 가림 미완료',
-  'ACCEPT_NOT_SAMPLED': '수락은 표본(20%)만 라벨 큐',
-};
+Map<String, String> get trainingBlockerLabel {
+  final t = AppLocale.strings;
+  return {
+    'NO_PROJECT_CONSENT': t.crackBlockerNoConsent,
+    'BLUR_NOT_DONE': t.crackBlockerBlur,
+    'ACCEPT_NOT_SAMPLED': t.crackBlockerSample,
+  };
+}
 
 /// Job 이 끝났는가(더 기다릴 필요 없음). FAILED · PREEMPTED 는 서버가 다시 큐에 넣으므로 끝이 아니다
 bool jobFinished(Object? status) => const {'SUCCEEDED', 'DEAD', 'CANCELLED'}.contains('$status');

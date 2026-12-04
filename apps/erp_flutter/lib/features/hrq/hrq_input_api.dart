@@ -4,7 +4,9 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/http_client.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
+import 'hrq_l10n.dart';
 
 /// 장애 정보 · 월 임금 입력 + CSV 일괄 업로드 API(서버 V0079 · /api/v1/hrq, 2026-12-03 묶음 Q).
 /// module_apis.dart 는 공유 파일이라 이 화면들 전용 client 를 여기에 둔다.
@@ -55,27 +57,46 @@ extension HrqInputApiCtx on BuildContext {
 
 // ------------------------------------------------------------------ 표시 · 검사(순수 함수 — 단위 시험 대상)
 
-const severityLabels = <String, String>{'SEVERE': '중증', 'MILD': '경증'};
+const severityLabels = HrqLabelMap({'SEVERE': '중증', 'MILD': '경증'}, _severityTr);
 
-const disabilityEventLabels = <String, String>{
+String? _severityTr(AppLocalizations t, String c) => switch (c) { 'SEVERE' => t.hrqSevere, 'MILD' => t.hrqMild, _ => null };
+
+const disabilityEventLabels = HrqLabelMap({
   'BASELINE': '기존 값(이력 시작)',
   'REGISTER': '등록',
   'UPDATE': '수정',
   'END': '종료',
-};
+}, _eventTr);
 
-const inputSourceLabels = <String, String>{'MANUAL': '화면 입력', 'CSV': 'CSV 업로드', 'SYSTEM': '시스템', 'BASELINE': '기존 값'};
+String? _eventTr(AppLocalizations t, String c) =>
+    switch (c) { 'BASELINE' => t.hrqEvtBaseline, 'REGISTER' => t.hrqRegister, 'UPDATE' => t.hrqEdit, 'END' => t.hrqEnd, _ => null };
 
-const importActionLabels = <String, String>{
+const inputSourceLabels = HrqLabelMap({'MANUAL': '화면 입력', 'CSV': 'CSV 업로드', 'SYSTEM': '시스템', 'BASELINE': '기존 값'}, _sourceTr);
+
+String? _sourceTr(AppLocalizations t, String c) =>
+    switch (c) { 'MANUAL' => t.hrqSrcManual, 'CSV' => t.hrqSrcCsv, 'SYSTEM' => t.hrqSrcSystem, 'BASELINE' => t.hrqSrcBaseline, _ => null };
+
+const importActionLabels = HrqLabelMap({
   'CREATE': '새로 등록',
   'CORRECT': '정정',
   'REGISTER': '새로 등록',
   'UPDATE': '수정',
   'NOCHANGE': '변경 없음',
   'ERROR': '오류',
-};
+}, _actionTr);
 
-const importKindLabels = <String, String>{'WAGE': '월 임금', 'DISABILITY': '장애 정보'};
+String? _actionTr(AppLocalizations t, String c) => switch (c) {
+      'CREATE' || 'REGISTER' => t.hrqNewRegister,
+      'CORRECT' => t.hrqCorrect,
+      'UPDATE' => t.hrqEdit,
+      'NOCHANGE' => t.hrqActNoChange,
+      'ERROR' => t.hrqError,
+      _ => null,
+    };
+
+const importKindLabels = HrqLabelMap({'WAGE': '월 임금', 'DISABILITY': '장애 정보'}, _kindTr);
+
+String? _kindTr(AppLocalizations t, String c) => switch (c) { 'WAGE' => t.hrqMonthlyWage, 'DISABILITY' => t.hrqDisabilityInfo, _ => null };
 
 /// CSV 양식 머리 줄 · 예시 행(합성 값)
 const wageCsvHeader = ['emp_no', 'year_month', 'paid_amount', 'paid_hours', 'min_wage_exempt', 'exempt_basis', 'basis_note', 'correction_reason'];
@@ -112,10 +133,11 @@ String shiftYm(String ym, int months) {
 
 /// 월 임금 입력 칸 검사(서버와 같은 규칙) — 문제가 없으면 null
 String? wageFormProblem({required num? amount, required num? hours, required bool exempt, String? exemptBasis}) {
-  if (amount == null || amount < 0 || amount != amount.roundToDouble()) return '지급액은 0 이상 정수(원)입니다';
-  if (hours == null || hours <= 0 || hours > 744) return '근로시간은 0 초과 744 이하입니다';
-  if ((hours * 10) != (hours * 10).roundToDouble()) return '근로시간은 소수 1자리까지입니다';
-  if (exempt && (exemptBasis == null || exemptBasis.trim().isEmpty)) return '최저임금 적용 제외 인가면 인가 근거(번호 · 일자)를 적어 주세요';
+  final t = AppLocale.strings;
+  if (amount == null || amount < 0 || amount != amount.roundToDouble()) return t.hrqWageErrAmount;
+  if (hours == null || hours <= 0 || hours > 744) return t.hrqWageErrHours;
+  if ((hours * 10) != (hours * 10).roundToDouble()) return t.hrqWageErrHoursDecimal;
+  if (exempt && (exemptBasis == null || exemptBasis.trim().isEmpty)) return t.hrqWageErrExemptBasis;
   return null;
 }
 
@@ -126,5 +148,5 @@ num? hourlyOf(num? amount, num? hours) => amount == null || hours == null || hou
 String periodText(Json p) {
   final from = p['recognizedOn'];
   final to = p['validTo'];
-  return '${from ?? '—'} ~ ${to ?? '종료일 없음'}';
+  return '${from ?? '—'} ~ ${to ?? AppLocale.strings.hrqNoEndDate}';
 }

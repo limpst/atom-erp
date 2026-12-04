@@ -1908,4 +1908,4403 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rptQarAiReviewButton => 'AI 검토 결과';
+
+  @override
+  String get homeCurrentUser => '현재 사용자';
+
+  @override
+  String get homeSyntheticNotice => '모든 데이터는 합성(가짜) 데이터입니다.';
+
+  @override
+  String get homeCardProjects => '프로젝트 목록 · 상세';
+
+  @override
+  String get homeCardProjectsDesc => '투입 인원 · 실행예산 · EVM · 수익성 (CORE · CST)';
+
+  @override
+  String get homeCardEstimates => '견적 작성 · 발행 · 할인 승인';
+
+  @override
+  String get homeCardEstimatesDesc => '대가 산정 → 견적 버전 → 발행 · 임원 할인 승인 (SAL)';
+
+  @override
+  String get homeCardTimesheets => '타임시트';
+
+  @override
+  String get homeCardTimesheetsDesc => '주간 입력 · 제출 → PM 승인 → 정정(리비전) (HRQ)';
+
+  @override
+  String get homeCardFcdCases => '법인카드 검토 큐';
+
+  @override
+  String get homeCardFcdCasesDesc => '케이스 → 소명 요청 · 소명 → 감사 판정 (FCD)';
+
+  @override
+  String get homeCardReports => '보고서 · QAR';
+
+  @override
+  String get homeCardReportsDesc => '리비전 → QAR 검토 상태 → 발행 (RPT · QAR)';
+
+  @override
+  String get homeCardFldField => '현장조사 기록 (오프라인)';
+
+  @override
+  String get homeCardFldFieldDesc =>
+      '도면 위 결함 핀 · 균열폭/길이 → 로컬 큐 → 온라인 때 동기화 (FLD)';
+
+  @override
+  String get prjServicePreciseDiag => 'PRECISE_DIAG 정밀안전진단';
+
+  @override
+  String get prjServicePreciseInsp => 'PRECISE_INSP 정밀안전점검';
+
+  @override
+  String get prjServiceSeismicEval => 'SEISMIC_EVAL 내진성능평가';
+
+  @override
+  String get prjCreateTitle => '새 프로젝트 (core:project:create)';
+
+  @override
+  String get prjName => '이름';
+
+  @override
+  String get prjClient => '고객';
+
+  @override
+  String get prjStartDate => '시작일';
+
+  @override
+  String get prjEndDate => '종료일';
+
+  @override
+  String get prjContractAmountWon => '계약 금액(원)';
+
+  @override
+  String get prjCreateSubmit => '생성';
+
+  @override
+  String prjCreated(String projectNo) {
+    return '프로젝트 생성 $projectNo';
+  }
+
+  @override
+  String get prjStatus => '상태';
+
+  @override
+  String get prjAll => '전체';
+
+  @override
+  String get prjNew => '새 프로젝트';
+
+  @override
+  String get prjList => '프로젝트 목록';
+
+  @override
+  String get prjNo => '번호';
+
+  @override
+  String get prjPeriod => '기간';
+
+  @override
+  String get prjContractAmount => '계약 금액';
+
+  @override
+  String get prjAssign => '인원 투입';
+
+  @override
+  String get prjEmployee => '직원';
+
+  @override
+  String get prjRole => '역할';
+
+  @override
+  String get prjAssignSubmit => '투입';
+
+  @override
+  String get prjAssignDone => '투입 완료';
+
+  @override
+  String prjDetailTitle(String projectNo) {
+    return '프로젝트 $projectNo';
+  }
+
+  @override
+  String get prjTabMembers => '투입 인원';
+
+  @override
+  String get prjTabBudget => '실행예산';
+
+  @override
+  String get prjTabProfit => '수익성';
+
+  @override
+  String get prjTabLedger => '원가 원장';
+
+  @override
+  String get prjEmpNo => '사번';
+
+  @override
+  String get prjProfitTitle => '수익성 (profitability)';
+
+  @override
+  String get prjMargin => '이익';
+
+  @override
+  String get prjMarginPct => '이익률';
+
+  @override
+  String get prjMandays => '인·일';
+
+  @override
+  String get prjCostElement => '원가 요소';
+
+  @override
+  String get prjAmount => '금액';
+
+  @override
+  String get prjNoAlerts => '경보 없음';
+
+  @override
+  String get prjCode => '코드';
+
+  @override
+  String get prjGrade => '등급';
+
+  @override
+  String get prjMessage => '내용';
+
+  @override
+  String get prjLedgerTitle => '원가 원장 (append-only ledger)';
+
+  @override
+  String get prjPostingDate => '전기일';
+
+  @override
+  String get prjSource => '출처';
+
+  @override
+  String get prjHours => '시간';
+
+  @override
+  String get prjStdAmount => '표준 금액';
+
+  @override
+  String get prjActualAmount => '실 금액';
+
+  @override
+  String get prjMasked => '(가림)';
+
+  @override
+  String get prjReversal => '역분개';
+
+  @override
+  String get prjBudgetTitle => '실행예산 (CST budget revisions)';
+
+  @override
+  String get prjBudgetEmpty => '예산 리비전 없음(계약 서명 시 초안이 생깁니다)';
+
+  @override
+  String prjBudgetRevTitle(
+    String revNo,
+    String status,
+    String bac,
+    String marginPct,
+  ) {
+    return 'Rev.$revNo · $status · BAC $bac · 예상 이익률 $marginPct%';
+  }
+
+  @override
+  String prjBudgetApproved(String by, String at) {
+    return '승인 $by $at';
+  }
+
+  @override
+  String get prjSubmit => '제출';
+
+  @override
+  String prjSubmitted(String status) {
+    return '제출 → $status';
+  }
+
+  @override
+  String get prjSelfApprovalBlocked => '작성 · 상신자는 결재할 수 없습니다(CST-01)';
+
+  @override
+  String get prjApprove => '승인';
+
+  @override
+  String prjApproved(String status) {
+    return '승인 → $status';
+  }
+
+  @override
+  String get prjWeight => '비중';
+
+  @override
+  String get prjMilestone => '마일스톤';
+
+  @override
+  String get prjBudget => '예산';
+
+  @override
+  String get admSalesGroupTitle => '영업팀장 그룹';
+
+  @override
+  String get admSgAdd => '그룹 등록';
+
+  @override
+  String get admEmployee => '직원';
+
+  @override
+  String get admGroup => '그룹';
+
+  @override
+  String get admNote => '메모';
+
+  @override
+  String get admRegistered => '등록';
+
+  @override
+  String get admSgBanner =>
+      '영업팀장 그룹 소속은 견적 할인 한도 10% 를 씁니다(일반 영업 5%). 그 이상은 임원 승인.';
+
+  @override
+  String get admSgMembers => '소속 목록';
+
+  @override
+  String get admActive => '활성';
+
+  @override
+  String get admInactive => '비활성';
+
+  @override
+  String get admDeactivate => '비활성화';
+
+  @override
+  String get admActivate => '활성화';
+
+  @override
+  String get admChanged => '변경';
+
+  @override
+  String get admEditNote => '메모 수정';
+
+  @override
+  String get admSaved => '저장';
+
+  @override
+  String get admEdit => '수정';
+
+  @override
+  String get admEdited => '수정';
+
+  @override
+  String admExpertiseFormatError(String text) {
+    return '전문성 형식 오류: \"$text\" — 예: RT_PSD=3';
+  }
+
+  @override
+  String get admReviewerAdd => '검토자 등록';
+
+  @override
+  String admReviewerEdit(String name) {
+    return '검토자 수정 — $name';
+  }
+
+  @override
+  String get admMaxOpen => '동시 배정 한도';
+
+  @override
+  String get admExpertiseField => '전문성(보고서 유형=등급)';
+
+  @override
+  String get admQualificationsField => '자격(쉼표)';
+
+  @override
+  String get admQaReviewersTitle => 'QA 검토자';
+
+  @override
+  String get admReviewerList => '검토자 목록';
+
+  @override
+  String get admStep => '단계';
+
+  @override
+  String get admOpenAssignments => '진행 중 배정';
+
+  @override
+  String get admExpertise => '전문성';
+
+  @override
+  String get admQualifications => '자격';
+
+  @override
+  String get admRateStdLabor => '표준 노임 일 단가';
+
+  @override
+  String get admRateOverheadPct => '제경비율';
+
+  @override
+  String get admRateTechfeePct => '기술료율';
+
+  @override
+  String get admRateEquipDaily => '장비 손료(일)';
+
+  @override
+  String admRateRegisterTitle(String kind) {
+    return '초안 등록 (ADMIN) — $kind';
+  }
+
+  @override
+  String get admGrade => '등급';
+
+  @override
+  String get admValuePct => '값(비율, 예 1.1 = 110%)';
+
+  @override
+  String get admValueWon => '값(원)';
+
+  @override
+  String get admValidFrom => '시행일';
+
+  @override
+  String get admValidToOptional => '종료일(없으면 비움)';
+
+  @override
+  String get admSourceRef => '근거';
+
+  @override
+  String get admSourceRefInitial => '⚠️ 예시 — ';
+
+  @override
+  String get admRegister => '등록';
+
+  @override
+  String admRateRegistered(String keyCode) {
+    return '초안 등록 $keyCode';
+  }
+
+  @override
+  String get admLaborRatesTitle => '표준 노임 단가';
+
+  @override
+  String get admRateKind => '요율 종류';
+
+  @override
+  String get admRateRegisterButton => '초안 등록';
+
+  @override
+  String get admRateBanner =>
+      '초안(ADMIN) → 승인(EXEC, 등록자 본인 불가 — 4-eyes). 승인된 단가만 원가 계산에 쓰입니다.';
+
+  @override
+  String admRateList(String kind) {
+    return '$kind 목록';
+  }
+
+  @override
+  String get admValue => '값';
+
+  @override
+  String get admPeriod => '기간';
+
+  @override
+  String get admStatus => '상태';
+
+  @override
+  String get admInEffect => '시행 중';
+
+  @override
+  String get admRegisteredBy => '등록';
+
+  @override
+  String get admApprovedBy => '승인';
+
+  @override
+  String get admRejectReason => '반려 사유';
+
+  @override
+  String get admSelfApprovalBlocked => '등록자는 승인할 수 없습니다(4-eyes)';
+
+  @override
+  String get admApprove => '승인';
+
+  @override
+  String get admApproved => '승인';
+
+  @override
+  String get admReject => '반려';
+
+  @override
+  String get admRejected => '반려';
+
+  @override
+  String get admReason => '사유';
+
+  @override
+  String get admEditDraft => '초안 수정';
+
+  @override
+  String get admRetireTitle => '종료(retire)';
+
+  @override
+  String get admValidTo => '종료일';
+
+  @override
+  String get admRetire => '종료';
+
+  @override
+  String get admRetireDone => '종료일 설정';
+
+  @override
+  String get salNote => '메모';
+
+  @override
+  String get salAdd => '추가';
+
+  @override
+  String get salDelete => '삭제';
+
+  @override
+  String get salRegister => '등록';
+
+  @override
+  String get salReject => '반려';
+
+  @override
+  String get salCalc => '계산';
+
+  @override
+  String get salMove => '이동';
+
+  @override
+  String get salComment => '의견';
+
+  @override
+  String get salTitle => '제목';
+
+  @override
+  String get salNo => '번호';
+
+  @override
+  String get salStatus => '상태';
+
+  @override
+  String get salStage => '단계';
+
+  @override
+  String get salKind => '구분';
+
+  @override
+  String get salAmount => '금액';
+
+  @override
+  String get salPeriod => '기간';
+
+  @override
+  String get salRange => '구간';
+
+  @override
+  String get salStartedAt => '시작';
+
+  @override
+  String get salResult => '결과';
+
+  @override
+  String get salResultOk => '성공';
+
+  @override
+  String get salResultFail => '실패';
+
+  @override
+  String get salResultRunning => '진행';
+
+  @override
+  String get salFetched => '받음';
+
+  @override
+  String get salInserted => '신규';
+
+  @override
+  String get salError => '오류';
+
+  @override
+  String get salOn => '켜짐';
+
+  @override
+  String get salOff => '꺼짐';
+
+  @override
+  String salMonths(String months) {
+    return '$months개월';
+  }
+
+  @override
+  String salDays(String days) {
+    return '$days일';
+  }
+
+  @override
+  String salCount(String count) {
+    return '$count건';
+  }
+
+  @override
+  String get salAsOfDate => '기준일';
+
+  @override
+  String get salColSeverity => '강도';
+
+  @override
+  String get salColRule => '규칙';
+
+  @override
+  String get salColEmployee => '직원';
+
+  @override
+  String get salColGrade => '등급';
+
+  @override
+  String get salColReason => '사유';
+
+  @override
+  String get salRoleResponsible => '책임기술자';
+
+  @override
+  String get salRoleParticipant => '참여기술자';
+
+  @override
+  String get salGradeSpecial => '특급';
+
+  @override
+  String get salGradeAdvanced => '고급';
+
+  @override
+  String get salGradeIntermediate => '중급';
+
+  @override
+  String get salGradeBeginner => '초급';
+
+  @override
+  String get salHrqGradeMaster => '특급(MASTER)';
+
+  @override
+  String get salHrqGradeSenior => '고급(SENIOR)';
+
+  @override
+  String get salHrqGradeInter => '중급(INTER)';
+
+  @override
+  String get salHrqGradeJunior => '초급(JUNIOR)';
+
+  @override
+  String get salCtStatusDraft => '작성';
+
+  @override
+  String get salCtStatusPending => '고객 서명 대기';
+
+  @override
+  String get salCtStatusApproved => '서명 완료';
+
+  @override
+  String get salCtStatusActive => '수행 중';
+
+  @override
+  String get salCtStatusCompleted => '완료';
+
+  @override
+  String get salCtStatusTerminated => '해지';
+
+  @override
+  String get salFeasResigned => '퇴사(예정)';
+
+  @override
+  String get salFeasLoad150 => '투입률 150% 초과';
+
+  @override
+  String get salFeasLoad100 => '투입률 100% 초과';
+
+  @override
+  String get salFeasCapacity => '등급별 여력 부족';
+
+  @override
+  String get salFeasGrade => 'HRQ 등급이 제안 등급보다 낮음';
+
+  @override
+  String get salFeasInput => '입력 오류';
+
+  @override
+  String salFeasConc(String code) {
+    return '동시 수행 한도($code)';
+  }
+
+  @override
+  String get salSignBlockHard => '서명 차단 — 기술자 투입 불가(HARD 위반)';
+
+  @override
+  String get salSignBlockCapacity => '서명 차단 — 등급별 투입 여력 부족';
+
+  @override
+  String get salSignBlock => '서명 차단';
+
+  @override
+  String get salPeContractPeriod => '계약 기간';
+
+  @override
+  String get salViolNone => '위반 없음';
+
+  @override
+  String get salViolBlockReasons => '차단 사유';
+
+  @override
+  String get salViolSoftWarnings => '경고(SOFT — 서명은 막지 않음)';
+
+  @override
+  String get salViolHint =>
+      '제안 기술자 · 기간을 고치거나 HRQ 투입 계획을 조정한 뒤 다시 서명하세요. 계약 · 프로젝트는 만들어지지 않았습니다.';
+
+  @override
+  String get salPeNoCandidates => '지명 후보가 없습니다(HRQ 재직 · 등급 있는 기술자)';
+
+  @override
+  String get salPeAddTitle => '제안 기술자 추가';
+
+  @override
+  String get salPeEngineer => '기술자';
+
+  @override
+  String get salPeRole => '역할';
+
+  @override
+  String get salPeProposedGrade => '제안 등급';
+
+  @override
+  String get salPeGradeSameAsHrq => '(HRQ 등급과 같게)';
+
+  @override
+  String get salPeRatioPct => '투입률(%)';
+
+  @override
+  String get salPeRatioHint => '0 초과 150 이하';
+
+  @override
+  String get salPeFromDate => '투입 시작(비우면 계약 기간)';
+
+  @override
+  String get salPeToDate => '투입 끝';
+
+  @override
+  String get salPeAddNote =>
+      '서명 때 HRQ 가 퇴사 · 동시 수행 한도 · 투입률(100% 경고 · 150% 차단)을 검사합니다.';
+
+  @override
+  String salPeSaved(String count) {
+    return '제안 기술자 $count명 저장';
+  }
+
+  @override
+  String salPeRemoved(String name) {
+    return '$name 제외';
+  }
+
+  @override
+  String get salPeCheckTitle => '충돌 미리보기 — 계약 기간';
+
+  @override
+  String get salPeCheckFrom => '시작';
+
+  @override
+  String get salPeCheckTo => '끝';
+
+  @override
+  String get salPeCheckSubmit => '검사';
+
+  @override
+  String get salPeCheckNote =>
+      '저장하지 않습니다. 견적 인건비(등급별 인·일)와 제안 기술자로 HRQ 판정을 미리 봅니다.';
+
+  @override
+  String salPeWouldBlock(String code) {
+    return '지금 서명하면 막힙니다($code)';
+  }
+
+  @override
+  String get salPeSignable => '서명 가능';
+
+  @override
+  String get salPeSectionTitle => '제안 기술자 (BR-SAL-011)';
+
+  @override
+  String get salPeLocked => '잠김(계약 완료 · 실주 · 중단)';
+
+  @override
+  String get salPeCheckButton => '충돌 미리보기';
+
+  @override
+  String get salPeAddButton => '기술자 추가';
+
+  @override
+  String get salPeEmpty => '제안 기술자 없음 — 서명 때 등급별 여력만 검사합니다';
+
+  @override
+  String get salPeRatio => '투입률';
+
+  @override
+  String salPePreviewBlocked(String code, String from, String to) {
+    return '지금 서명하면 막힙니다 — $code ($from ~ $to)';
+  }
+
+  @override
+  String salPePreviewOk(String warnings, String from, String to) {
+    return '서명 가능 — HARD 0건, 경고 $warnings건 ($from ~ $to)';
+  }
+
+  @override
+  String salCtCreateTitle(String estimateNo, String versionNo) {
+    return '계약 등록 — 견적 $estimateNo v$versionNo';
+  }
+
+  @override
+  String get salCtTitle => '계약명';
+
+  @override
+  String get salCtMethod => '계약 방법';
+
+  @override
+  String get salCtMethodPrivate => '민간 계약';
+
+  @override
+  String get salCtMethodCompetitive => '경쟁 입찰';
+
+  @override
+  String get salCtMethodNegotiated => '수의계약';
+
+  @override
+  String get salCtMethodOverseas => '해외';
+
+  @override
+  String get salCtNegotiatedReason => '수의계약 사유 코드';
+
+  @override
+  String get salCtAmountWon => '계약 금액(원)';
+
+  @override
+  String get salCtSignDate => '계약일';
+
+  @override
+  String get salCtStartDate => '시작일';
+
+  @override
+  String get salCtEndDate => '종료일';
+
+  @override
+  String salCtCreated(String contractNo) {
+    return '계약 $contractNo 등록';
+  }
+
+  @override
+  String salCtSigned(String projectNo) {
+    return '서명 기록 — 프로젝트 $projectNo';
+  }
+
+  @override
+  String salCtSignedWarn(String projectNo, String count) {
+    return '서명 기록 — 프로젝트 $projectNo · HRQ 경고 $count건';
+  }
+
+  @override
+  String get salCtSection => '계약';
+
+  @override
+  String get salCtCreateButton => '계약 등록';
+
+  @override
+  String get salCtEmpty => '계약 없음';
+
+  @override
+  String get salCtEmptyNotWon => '수주(WON) 뒤 계약을 등록합니다';
+
+  @override
+  String get salCtApproved => '사내 결재 — 고객 서명 대기';
+
+  @override
+  String get salCtApproveButton => '사내 결재';
+
+  @override
+  String get salCtSignButton => '서명 기록';
+
+  @override
+  String get salCtNo => '계약번호';
+
+  @override
+  String get salCtAmountKrw => '금액(KRW)';
+
+  @override
+  String get salCtProject => '프로젝트';
+
+  @override
+  String get salLostReason => '실주 사유';
+
+  @override
+  String salBoardAutoOnly(String count) {
+    return '점검 도래 자동 등록만 ($count)';
+  }
+
+  @override
+  String salBoardCardAmount(String amount, String probability) {
+    return '$amount원 · $probability%';
+  }
+
+  @override
+  String get salBoardCriteriaChanged => '기준 변경';
+
+  @override
+  String get salNoticeSearch => '서버 검색(제목 · 기관)';
+
+  @override
+  String salCollectDone(
+    String from,
+    String to,
+    String fetched,
+    String inserted,
+  ) {
+    return '수집 $from~$to: $fetched건 · 신규 $inserted';
+  }
+
+  @override
+  String salCollectFailed(String error) {
+    return '수집 실패: $error';
+  }
+
+  @override
+  String get salCollectNow => '지금 수집';
+
+  @override
+  String get salNoticesTitle => '수집된 공고';
+
+  @override
+  String get salNoticeNo => '공고번호';
+
+  @override
+  String get salNoticeOrgs => '공고 · 수요기관';
+
+  @override
+  String get salEstPrice => '추정가격';
+
+  @override
+  String get salNoticeCloseAt => '마감';
+
+  @override
+  String get salNoticeFit => '적합';
+
+  @override
+  String salOppCreatedLead(String oppNo) {
+    return '영업기회 $oppNo 생성(리드)';
+  }
+
+  @override
+  String get salOppCreateButton => '기회 만들기';
+
+  @override
+  String get salCollectLogTitle => '수집 이력(나라장터)';
+
+  @override
+  String get salOpp => '영업기회';
+
+  @override
+  String get salSimTitle => '적격심사 시뮬레이션';
+
+  @override
+  String get salSimNoticeDate => '공고일';
+
+  @override
+  String get salSimEstPrice => '추정가격(원, 비우면 공고값)';
+
+  @override
+  String get salSimBidRates => '투찰률 목록(%, 쉼표)';
+
+  @override
+  String get salSimEngQualified => '보유 기술자(명)';
+
+  @override
+  String get salSimEngRequired => '요구 기술자(명)';
+
+  @override
+  String get salSimCreditGrade => '신용 등급';
+
+  @override
+  String get salSimDisabledWorkplace => '장애인 표준사업장';
+
+  @override
+  String salSimDone(String rate) {
+    return '계산 — 추천 투찰률 $rate';
+  }
+
+  @override
+  String get salSimCriteria => '기준';
+
+  @override
+  String get salSimPassScore => '통과 점수';
+
+  @override
+  String get salSimLowerLimit => '하한율';
+
+  @override
+  String get salSimCapabilityTotal => '수행능력 합계';
+
+  @override
+  String get salSimRecommendedRate => '추천 투찰률';
+
+  @override
+  String get salSimCapabilityItems => '수행능력 항목';
+
+  @override
+  String get salSimItem => '항목';
+
+  @override
+  String get salSimInput => '입력값';
+
+  @override
+  String get salSimRatio => '비율';
+
+  @override
+  String get salSimScoreMax => '점수 / 배점';
+
+  @override
+  String get salSimScenarios => '투찰률 시나리오';
+
+  @override
+  String get salSimBidRate => '투찰률';
+
+  @override
+  String get salSimPriceScore => '가격 점수';
+
+  @override
+  String get salSimTotal => '총점';
+
+  @override
+  String get salSimVerdict => '판정';
+
+  @override
+  String get salSimBelowLower => '하한 미달';
+
+  @override
+  String get salSimPass => '통과';
+
+  @override
+  String get salSimFail => '미달';
+
+  @override
+  String get salSimPerfRecords => '실적증명서(performance_record)';
+
+  @override
+  String get salSimCert => '증명서';
+
+  @override
+  String get salSimJointShare => '지분';
+
+  @override
+  String get salSimCredited => '인정 금액';
+
+  @override
+  String get salPipelineTitle => '영업 파이프라인 · 공고';
+
+  @override
+  String get salTabBoard => '파이프라인 보드';
+
+  @override
+  String get salTabNotices => '공고 수집';
+
+  @override
+  String get salFeeGrossArea => '연면적(m2)';
+
+  @override
+  String get salFeeStructure => '구조';
+
+  @override
+  String get salFeeFloors => '지상 층수';
+
+  @override
+  String get salFeeBasementFloors => '지하 층수';
+
+  @override
+  String get salFeeCompletionYear => '준공 연도';
+
+  @override
+  String get salFeeInUse => '사용 중';
+
+  @override
+  String get salFeeTravelQty => '출장(회)';
+
+  @override
+  String get salFeeDiscountPct => '할인율(%)';
+
+  @override
+  String get salFeeOverheadRate => '제경비율';
+
+  @override
+  String get salFeeTechFeeRate => '기술료율';
+
+  @override
+  String get salFeeWork => '작업';
+
+  @override
+  String get salFeeManDays => '인·일';
+
+  @override
+  String get salFeeUnitPrice => '단가';
+
+  @override
+  String get salFeeQuantity => '수량';
+
+  @override
+  String get salOppCreateTitle => '영업기회 등록';
+
+  @override
+  String get salClient => '고객';
+
+  @override
+  String get salUndecided => '(미정)';
+
+  @override
+  String get salExpectedAmount => '예상 금액';
+
+  @override
+  String salOppCreated(String oppNo) {
+    return '영업기회 $oppNo 등록';
+  }
+
+  @override
+  String get salEstCreateVersion => '견적 버전 만들기';
+
+  @override
+  String get salFeePreview => '대가 산정 미리보기';
+
+  @override
+  String get salEstCreate => '견적 만들기';
+
+  @override
+  String salEstCreated(String estimateNo, String versionNo, String status) {
+    return '견적 $estimateNo v$versionNo — $status';
+  }
+
+  @override
+  String salFeeResult(String amount, String ruleVersion) {
+    return '용역비 $amount원 ($ruleVersion)';
+  }
+
+  @override
+  String get salEstPageTitle => '영업기회 · 견적';
+
+  @override
+  String get salOppSection => '영업기회 (SAL opportunities)';
+
+  @override
+  String get salSource => '출처';
+
+  @override
+  String get salProbability => '확률';
+
+  @override
+  String get salDue => '도래';
+
+  @override
+  String salFeeSectionTitle(String ruleVersion, String legalBasis) {
+    return '대가 산정 — $ruleVersion ($legalBasis)';
+  }
+
+  @override
+  String get salFeeDirectLabor => '직접인건비';
+
+  @override
+  String get salFeeDirectExpense => '직접경비';
+
+  @override
+  String get salFeeOverhead => '제경비';
+
+  @override
+  String get salFeeTechFee => '기술료';
+
+  @override
+  String get salFeeSubtotal => '용역비(할인 전)';
+
+  @override
+  String get salEstVersions => '견적 버전';
+
+  @override
+  String get salVersion => '버전';
+
+  @override
+  String get salDiscountRate => '할인율';
+
+  @override
+  String get salOfferAmount => '제시 금액';
+
+  @override
+  String salEstTitle(String estimateNo, String versionNo) {
+    return '견적 $estimateNo v$versionNo';
+  }
+
+  @override
+  String get salFee => '용역비';
+
+  @override
+  String get salAuthorDiscountLimit => '작성자 할인 한도';
+
+  @override
+  String get salValidUntil => '유효기한';
+
+  @override
+  String get salEstIssue => '발행';
+
+  @override
+  String salEstIssued(String status) {
+    return '발행 → $status';
+  }
+
+  @override
+  String get salEstApproveDiscount => '할인 승인';
+
+  @override
+  String salEstDiscountApproved(String status) {
+    return '할인 승인 → $status';
+  }
+
+  @override
+  String get salEstRejectDiscount => '할인 반려';
+
+  @override
+  String salEstRejected(String status) {
+    return '반려 → $status';
+  }
+
+  @override
+  String get salEstSend => '고객 송부';
+
+  @override
+  String get salEstAccept => '수락 기록';
+
+  @override
+  String get salEstDecline => '거절 기록';
+
+  @override
+  String get salDueDecCreate => '등록';
+
+  @override
+  String get salDueDecEnrich => '근거 보강';
+
+  @override
+  String get salDueDecSkipType => '대상 종류 아님';
+
+  @override
+  String get salDueDecSkipDuplicate => '이미 등록됨';
+
+  @override
+  String get salDueDecSkipContracted => '수주 진행 중';
+
+  @override
+  String get salDueDecSkipOpen => '진행 중 기회 있음';
+
+  @override
+  String get salDueRelRepeat => '재영업(자사 실적 있음)';
+
+  @override
+  String get salDueRelNew => '신규';
+
+  @override
+  String get salDueAutoLead => '점검 도래 자동 등록';
+
+  @override
+  String get salDueEvidenceLoaded => '근거를 불러왔습니다';
+
+  @override
+  String get salDueEvidenceTitle => '점검 도래 자동 등록 근거';
+
+  @override
+  String get salDueInspectionType => '점검 종류';
+
+  @override
+  String get salDueDate => '도래일';
+
+  @override
+  String get salDueDaysLeftAtReg => '등록 때 남은 날';
+
+  @override
+  String get salDueLastInspectedOn => '마지막 점검일';
+
+  @override
+  String get salDueLastInspectionType => '마지막 점검 종류';
+
+  @override
+  String get salDueBaseDate => '주기 기준일';
+
+  @override
+  String get salDueBasisFrom => '기준일 출처';
+
+  @override
+  String get salDueBasisApproval => '사용승인일(최초 점검)';
+
+  @override
+  String get salDueSafetyGrade => '안전등급';
+
+  @override
+  String salDueGradeOn(String grade, String date) {
+    return '$grade ($date)';
+  }
+
+  @override
+  String get salDueGradeUndecided => '미정';
+
+  @override
+  String get salDueCycle => '주기';
+
+  @override
+  String get salDueLegalRef => '법령 근거';
+
+  @override
+  String get salDueAtomPerformed => '자사 수행 실적';
+
+  @override
+  String salDueAtomPerformedValue(String count, String date) {
+    return '$count건 (마지막 $date)';
+  }
+
+  @override
+  String get salDuePastContracts => '과거 계약';
+
+  @override
+  String get salDueLookahead => '미리보기 기간';
+
+  @override
+  String get salDueOrigin => '등록 방식';
+
+  @override
+  String get salDueOriginEnriched => '기존 D-180 리드에 근거 보강';
+
+  @override
+  String get salDueOriginAuto => '자동 등록';
+
+  @override
+  String get salDueIdempotencyKey => '멱등 키';
+
+  @override
+  String get salDueSettingsTitle => '점검 도래 자동 등록 설정';
+
+  @override
+  String get salDueEnable => '자동 등록 켜기';
+
+  @override
+  String get salDueLookaheadMonths => '미리보기 기간(개월)';
+
+  @override
+  String salDueTarget(String type) {
+    return '대상: $type';
+  }
+
+  @override
+  String get salDueSettingsNote =>
+      '매일 02:30 (KST) 실행. 도래일이 오늘부터 기간 안인 시설물을 리드로 등록합니다.';
+
+  @override
+  String salDueSettingsSaved(String state, String months) {
+    return '설정 저장 — $state · $months개월';
+  }
+
+  @override
+  String get salDueSettings => '설정';
+
+  @override
+  String get salDueSettingsEdit => '설정 변경';
+
+  @override
+  String get salDueTargetInspections => '대상 점검';
+
+  @override
+  String salDuePreviewDone(String candidates, String created) {
+    return '미리보기 — 후보 $candidates건 · 등록 예정 $created건';
+  }
+
+  @override
+  String get salDuePreview => '미리보기';
+
+  @override
+  String salDueRunDone(
+    String created,
+    String enriched,
+    String open,
+    String contracted,
+    String duplicate,
+  ) {
+    return '실행 — 등록 $created · 보강 $enriched · 진행 중 $open · 수주 $contracted · 중복 $duplicate';
+  }
+
+  @override
+  String get salDueRunNow => '지금 실행';
+
+  @override
+  String get salDueRunResult => '실행 결과';
+
+  @override
+  String salDueItemsTitle(String kind, String from, String to, String months) {
+    return '$kind — $from ~ $to ($months개월)';
+  }
+
+  @override
+  String get salDueDisabledBanner => '자동 등록이 꺼져 있습니다. 미리보기만 할 수 있습니다.';
+
+  @override
+  String get salDueCandidates => '후보';
+
+  @override
+  String get salDueOpenOpps => '진행 중 기회';
+
+  @override
+  String get salDueAlready => '이미 등록';
+
+  @override
+  String get salDueFacility => '시설물';
+
+  @override
+  String get salDueInspection => '점검';
+
+  @override
+  String get salDueDaysLeft => '남은 날';
+
+  @override
+  String get salDueOpp => '기회';
+
+  @override
+  String get salDueReasonEvidence => '사유 · 근거';
+
+  @override
+  String salDueLeadsTitle(String count) {
+    return '자동 등록된 영업기회 ($count)';
+  }
+
+  @override
+  String get salDueAllStages => '단계 전체';
+
+  @override
+  String get salDueLeadsEmpty => '자동 등록된 영업기회가 없습니다';
+
+  @override
+  String get salDueClientOrg => '고객사';
+
+  @override
+  String get salDueUnlinked => '미연결';
+
+  @override
+  String get salDueEvidence => '근거';
+
+  @override
+  String get salDueRuns => '실행 기록';
+
+  @override
+  String get salDueRunsEmpty => '실행 기록이 없습니다';
+
+  @override
+  String get salDueTrigger => '방식';
+
+  @override
+  String get salDueTriggerSchedule => '정기';
+
+  @override
+  String get salDueTriggerManual => '수동';
+
+  @override
+  String get salDueColEnriched => '보강';
+
+  @override
+  String get salDueColOpen => '진행 중';
+
+  @override
+  String get salDueColContracted => '수주';
+
+  @override
+  String get salDueColDuplicate => '중복';
+
+  @override
+  String get salDueAutoSalesTitle => '점검 도래 자동 영업';
+
+  @override
+  String get facClass1 => '1종';
+
+  @override
+  String get facClass2 => '2종';
+
+  @override
+  String get facClass3 => '3종';
+
+  @override
+  String get facClassNone => '해당 없음';
+
+  @override
+  String get facRegister => '시설물 등록';
+
+  @override
+  String get facRegisterLookupOption => '주소 조회(건축물대장 자동 입력)';
+
+  @override
+  String get facRegisterManualOption => '수기 입력';
+
+  @override
+  String get facLookupTitle => '주소 조회';
+
+  @override
+  String get facAddress => '주소';
+
+  @override
+  String get facRoadAddress => '도로명 주소';
+
+  @override
+  String get facLookupSubmit => '조회';
+
+  @override
+  String get facLookupDone => '조회 완료';
+
+  @override
+  String facNoTitleSection(String reason) {
+    return '대장 표제부 없음 — $reason · 수기 입력으로 계속하세요';
+  }
+
+  @override
+  String get facPickTitleSection => '표제부 선택';
+
+  @override
+  String get facDong => '동';
+
+  @override
+  String get facRegisterSubmit => '등록';
+
+  @override
+  String facRegisteredLookup(String name, String dong) {
+    return '등록 $name $dong';
+  }
+
+  @override
+  String get facRegisterManualTitle => '시설물 등록 (수기 입력)';
+
+  @override
+  String get facBuildingName => '건물 이름';
+
+  @override
+  String get facMainPurpose => '주용도';
+
+  @override
+  String get facStructure => '구조';
+
+  @override
+  String get facGrossFloorAreaM2 => '연면적(m2)';
+
+  @override
+  String get facFloorsAbove => '지상 층수';
+
+  @override
+  String get facFloorsBelow => '지하 층수';
+
+  @override
+  String get facApprovalDate => '사용승인일';
+
+  @override
+  String facRegisteredManual(String name, String status) {
+    return '등록 $name ($status)';
+  }
+
+  @override
+  String get facBuildingsTitle => '시설물';
+
+  @override
+  String get facServerSearch => '서버 검색(이름 · 주소)';
+
+  @override
+  String get facSearch => '검색';
+
+  @override
+  String get facBuildingList => '시설물 목록';
+
+  @override
+  String get facColName => '이름';
+
+  @override
+  String get facGrossFloorArea => '연면적';
+
+  @override
+  String get facFloor => '층';
+
+  @override
+  String get facStatus => '상태';
+
+  @override
+  String get facSource => '출처';
+
+  @override
+  String get facClassifyTitle => '법적 분류(시특법) 확정';
+
+  @override
+  String get facClassKind => '종별';
+
+  @override
+  String get facClassifyNote => '근거 메모';
+
+  @override
+  String get facClassifyHint => '확정하면 점검 도래일을 계산합니다';
+
+  @override
+  String get facClassifySubmit => '확정';
+
+  @override
+  String facClassified(String status) {
+    return '분류 확정 → $status';
+  }
+
+  @override
+  String get facMergeTitle => '중복 시설물 병합 — 이 시설물을 대상에 합칩니다';
+
+  @override
+  String get facMergeTarget => '대상(남길 시설물)';
+
+  @override
+  String get facReason => '사유';
+
+  @override
+  String get facMergeSubmit => '병합';
+
+  @override
+  String facMerged(String nodes, String drawings, String grades, String dues) {
+    return '병합 — 노드 $nodes · 도면 $drawings · 등급 $grades · 도래 취소 $dues';
+  }
+
+  @override
+  String get facClassifyButton => '법적 분류 확정';
+
+  @override
+  String get facMergeButton => '중복 병합…';
+
+  @override
+  String get facBasicInfo => '기본 정보';
+
+  @override
+  String get facFloors => '층수';
+
+  @override
+  String get facUseRestriction => '사용 제한';
+
+  @override
+  String get facYes => '예';
+
+  @override
+  String get facNo => '아니오';
+
+  @override
+  String get facTabTree => '위치 트리';
+
+  @override
+  String get facColNode => '위치 노드';
+
+  @override
+  String get facColKind => '종류';
+
+  @override
+  String get facColLtreePath => 'ltree 경로';
+
+  @override
+  String get facTabGrades => '등급 이력';
+
+  @override
+  String get facColGrade => '등급';
+
+  @override
+  String get facColInspectionType => '점검 종류';
+
+  @override
+  String get facColPerformedOn => '수행일';
+
+  @override
+  String get facColPerformer => '수행자';
+
+  @override
+  String get facColCorrection => '정정';
+
+  @override
+  String facCorrectionOf(String id) {
+    return '정정 $id';
+  }
+
+  @override
+  String get facDuesTitle => '점검 도래';
+
+  @override
+  String get facColBaseDate => '기준일';
+
+  @override
+  String get facColDueDate => '도래일';
+
+  @override
+  String get facColRule => '근거 규칙';
+
+  @override
+  String facWithinDays(String days) {
+    return '$days일 이내';
+  }
+
+  @override
+  String get facDueList => '법정 점검 도래 목록';
+
+  @override
+  String get facColBuilding => '건물';
+
+  @override
+  String eqpLabelIssued(String code) {
+    return 'QR 라벨 발급 $code';
+  }
+
+  @override
+  String eqpLabelDialogTitle(String code) {
+    return 'QR 라벨 — $code';
+  }
+
+  @override
+  String get eqpSignedToken => '서명된 토큰(위조 라벨은 거부):';
+
+  @override
+  String get eqpCopy => '복사';
+
+  @override
+  String get eqpClose => '닫기';
+
+  @override
+  String get eqpEquipmentTitle => '장비';
+
+  @override
+  String get eqpTabList => '장비 목록';
+
+  @override
+  String get eqpColEquipment => '장비';
+
+  @override
+  String get eqpColType => '종류';
+
+  @override
+  String get eqpColModel => '모델';
+
+  @override
+  String get eqpColEquipmentStatus => '장비 상태';
+
+  @override
+  String get eqpColCalStatus => '교정 상태';
+
+  @override
+  String get eqpColNextCal => '차기 교정일';
+
+  @override
+  String get eqpColDailyRate => '일 손료';
+
+  @override
+  String get eqpQrLabel => 'QR 라벨';
+
+  @override
+  String get eqpTabCalDue => '교정 만료 임박';
+
+  @override
+  String eqpWithinDays(String days) {
+    return '$days일 이내';
+  }
+
+  @override
+  String get eqpColDaysLeft => '남은 일';
+
+  @override
+  String get eqpReserve => '장비 예약';
+
+  @override
+  String get eqpColProject => '프로젝트';
+
+  @override
+  String get eqpFrom => '시작일';
+
+  @override
+  String get eqpTo => '종료일';
+
+  @override
+  String get eqpReserveSubmit => '예약';
+
+  @override
+  String eqpReserved(String status) {
+    return '예약 $status';
+  }
+
+  @override
+  String eqpReservedConditional(String status) {
+    return '예약 $status (조건부)';
+  }
+
+  @override
+  String get eqpNoAlternatives => '대체 장비 없음';
+
+  @override
+  String get eqpAlternatives => '대체 장비:';
+
+  @override
+  String eqpAlternativeItem(String code, String validUntil, String score) {
+    return '· $code (교정 유효 $validUntil, 점수 $score)';
+  }
+
+  @override
+  String get eqpReservationsTitle => '장비 예약 · 반출';
+
+  @override
+  String get eqpReservationList => '예약 목록';
+
+  @override
+  String get eqpColPeriod => '기간';
+
+  @override
+  String get eqpColStatus => '상태';
+
+  @override
+  String eqpStatusConditional(String status) {
+    return '$status · 조건부';
+  }
+
+  @override
+  String get eqpColRequestedBy => '요청';
+
+  @override
+  String get eqpConfirmed => '확정';
+
+  @override
+  String get eqpApprove => '승인';
+
+  @override
+  String get eqpCancel => '취소';
+
+  @override
+  String get eqpQrSection => 'QR 반출 · 반납';
+
+  @override
+  String get eqpQrInput => 'QR 내용(URL 또는 토큰)';
+
+  @override
+  String get eqpScan => '스캔';
+
+  @override
+  String get eqpAllowedActions => '가능 동작';
+
+  @override
+  String get eqpCheckedOut => '반출 중';
+
+  @override
+  String get eqpCheckoutTitle => '반출 — 사전 점검';
+
+  @override
+  String get eqpAnvilValue => '앤빌 검정값';
+
+  @override
+  String get eqpCheckout => '반출';
+
+  @override
+  String eqpCheckedOutMsg(String result, String status) {
+    return '반출 $result — $status';
+  }
+
+  @override
+  String get eqpReturnTitle => '반납 — 사후 점검';
+
+  @override
+  String get eqpAbnormal => '이상 있음';
+
+  @override
+  String get eqpSymptom => '증상';
+
+  @override
+  String get eqpReturn => '반납';
+
+  @override
+  String eqpReturnedMsg(String days, String status) {
+    return '반납 — 사용 $days일 · $status';
+  }
+
+  @override
+  String get demSupervisorGapSuffix => ' · 감리자 공백';
+
+  @override
+  String get demNoProjects => '해체 · 감리 프로젝트가 없습니다';
+
+  @override
+  String get demTitle => '해체 · 감리';
+
+  @override
+  String get demWorkPackage => '작업 패키지';
+
+  @override
+  String get demTabSupervisors => '감리자';
+
+  @override
+  String get demDailyLog => '감리일지';
+
+  @override
+  String get demTabDocs => '도서 · 트랜스미털 · 검토의견';
+
+  @override
+  String demSupervisorAlert(String kind, String name) {
+    return '$kind — $name · 대체 감리자를 정할 때까지 일지 작성이 막힙니다';
+  }
+
+  @override
+  String get demCredentialExpired => '자격 만료';
+
+  @override
+  String get demResigned => '퇴사';
+
+  @override
+  String get demSupervisor => '감리원';
+
+  @override
+  String get demAssignTitle => '감리원 지정 (HRQ 자격 확인)';
+
+  @override
+  String get demRole => '구분';
+
+  @override
+  String get demRoleAssistant => '보조';
+
+  @override
+  String get demRoleChief => '책임';
+
+  @override
+  String get demValidFrom => '시작일';
+
+  @override
+  String get demReason => '사유';
+
+  @override
+  String get demAssign => '지정';
+
+  @override
+  String demAssigned(String name, String role) {
+    return '$name $role 감리원 지정';
+  }
+
+  @override
+  String get demPeriod => '기간';
+
+  @override
+  String get demStatus => '상태';
+
+  @override
+  String get demQualificationAtAssign => '자격(배정 시 확인)';
+
+  @override
+  String get demQualified => '적격';
+
+  @override
+  String get demNotQualified => '부적격';
+
+  @override
+  String get demRelease => '해제';
+
+  @override
+  String get demGoToLogs => '일지 작성 · 정정 →';
+
+  @override
+  String demLogDialogTitle(String date) {
+    return '감리일지 $date';
+  }
+
+  @override
+  String get demColDate => '일자';
+
+  @override
+  String get demColPhase => '공정';
+
+  @override
+  String get demColProgress => '진척';
+
+  @override
+  String get demColWorkers => '인원';
+
+  @override
+  String get demColAuthor => '작성자';
+
+  @override
+  String get demLateSyncSuffix => ' · 늦은 동기화';
+
+  @override
+  String get demColLockedAt => '잠금 시각';
+
+  @override
+  String get demColContentHash => '내용 해시';
+
+  @override
+  String get demColAmendments => '정정';
+
+  @override
+  String demAmendmentCount(String total, String pending) {
+    return '$total (대기 $pending)';
+  }
+
+  @override
+  String get demDocsRevisions => '도서 · 리비전';
+
+  @override
+  String get demIssueTransmittal => '트랜스미털 발행';
+
+  @override
+  String get demColDoc => '도서';
+
+  @override
+  String get demColDiscipline => '분야';
+
+  @override
+  String get demColRevision => '리비전';
+
+  @override
+  String demRevIssued(String rev, String issued) {
+    return '$rev (발행 $issued)';
+  }
+
+  @override
+  String get demColOpenComments => '미결 의견';
+
+  @override
+  String get demColIssued => '발행';
+
+  @override
+  String get demReviewRequested => '내부 검토 요청';
+
+  @override
+  String get demRequestReview => '검토 요청';
+
+  @override
+  String get demApprove => '승인';
+
+  @override
+  String get demReject => '반려';
+
+  @override
+  String get demComments => '검토의견';
+
+  @override
+  String get demTransmittalHistory => '트랜스미털 이력';
+
+  @override
+  String get demColTransmittalNo => '발행 번호';
+
+  @override
+  String get demColPurpose => '목적';
+
+  @override
+  String get demColRecipient => '수신';
+
+  @override
+  String get demNoApprovedRevisions => '승인된 리비전이 없습니다';
+
+  @override
+  String demIssueRevOption(String docNo, String rev, String open) {
+    return '$docNo Rev.$rev (미결 의견 $open)';
+  }
+
+  @override
+  String get demIssueNote =>
+      '시공용(FOR_CONSTRUCTION)은 미결 검토의견이 하나라도 있으면 발행되지 않습니다.';
+
+  @override
+  String get demIssue => '발행';
+
+  @override
+  String demIssued(String no) {
+    return '발행 $no';
+  }
+
+  @override
+  String demCommentsTitle(String docNo, String rev) {
+    return '검토의견 — $docNo Rev.$rev';
+  }
+
+  @override
+  String get demNoComments => '의견 없음';
+
+  @override
+  String get demColNo => '번호';
+
+  @override
+  String get demColSourceSeverity => '출처 · 중요도';
+
+  @override
+  String get demColBody => '내용';
+
+  @override
+  String get demColReplies => '회신';
+
+  @override
+  String demReplyTitle(String status) {
+    return '회신 → $status';
+  }
+
+  @override
+  String get demReply => '회신';
+
+  @override
+  String get demAddComment => '의견 등록';
+
+  @override
+  String get demSeverity => '중요도';
+
+  @override
+  String get demRegister => '등록';
+
+  @override
+  String get demClose => '닫기';
+
+  @override
+  String get demSendReplayedSuffix => ' (재전송 — 같은 응답)';
+
+  @override
+  String demSendCorrectiveSuffix(String orders) {
+    return ' · 시정지시 $orders';
+  }
+
+  @override
+  String get demSendAmendmentSuffix => ' · 잠긴 일지 — 정정 대기로 저장';
+
+  @override
+  String get demSendOffline => '오프라인 — 전송 대기로 남김';
+
+  @override
+  String demSendPendingDone(String ok) {
+    return '전송 대기분 처리 — 성공 $ok건';
+  }
+
+  @override
+  String get demLogPageTitle => '감리일지 작성 · 정정';
+
+  @override
+  String get demSendPendingNow => '전송 대기분 지금 보내기';
+
+  @override
+  String get demSupervisionWorkPackage => '감리 작업 패키지';
+
+  @override
+  String get demWriteLog => '일지 작성';
+
+  @override
+  String get demProgressPct => '공정률(%)';
+
+  @override
+  String get demWorkers => '작업 인원';
+
+  @override
+  String get demRemarks => '특기 사항';
+
+  @override
+  String demChecklistHeader(String phase, String version, String from) {
+    return '점검표 $phase v$version ($from 시행)';
+  }
+
+  @override
+  String get demChecklistExampleSuffix => ' — ⚠️ 예시 항목';
+
+  @override
+  String get demColItem => '항목';
+
+  @override
+  String get demPhotoRequiredSuffix => ' (사진 필수)';
+
+  @override
+  String get demColResult => '결과';
+
+  @override
+  String get demResultPass => '적합';
+
+  @override
+  String get demResultFail => '부적합';
+
+  @override
+  String get demResultNa => '해당 없음';
+
+  @override
+  String get demColSeverity => '부적합 심각도';
+
+  @override
+  String demSavedLocally(String id) {
+    return '이 기기에 임시 저장 — 작업 ID $id';
+  }
+
+  @override
+  String get demSaveLocally => '이 기기에 임시 저장';
+
+  @override
+  String get demSubmitToServer => '제출(서버 전송)';
+
+  @override
+  String demDraftsTitle(String count) {
+    return '이 기기의 초안 · 전송 대기 ($count)';
+  }
+
+  @override
+  String get demNone => '없음';
+
+  @override
+  String get demPendingSend => '전송 대기';
+
+  @override
+  String get demDraftSaved => '임시 저장됨';
+
+  @override
+  String get demColClientOpId => '작업 ID(clientOpId)';
+
+  @override
+  String get demColAttempts => '시도';
+
+  @override
+  String get demColLastError => '마지막 오류';
+
+  @override
+  String get demSend => '보내기';
+
+  @override
+  String get demDelete => '지우기';
+
+  @override
+  String get demLogList => '일지 목록';
+
+  @override
+  String demCorrectionTitle(String date, String status) {
+    return '정정 — $date ($status)';
+  }
+
+  @override
+  String get demRequestCorrection => '정정 요청';
+
+  @override
+  String get demNewValue => '새 값';
+
+  @override
+  String get demCorrectionNote =>
+      '잠긴 일지는 원문을 바꾸지 않고 정정 대기로 남습니다. 요청자 본인은 승인할 수 없습니다.';
+
+  @override
+  String get demCorrectionRequested => '정정 요청 등록';
+
+  @override
+  String get demNoCorrections => '정정 없음';
+
+  @override
+  String get demColRequester => '요청자';
+
+  @override
+  String get demColTime => '시각';
+
+  @override
+  String get demCorrectionApproved => '정정 승인';
+
+  @override
+  String get demCorrectionRejected => '정정 반려';
+
+  @override
+  String get hrqEmpNo => '사번';
+
+  @override
+  String get hrqName => '이름';
+
+  @override
+  String get hrqMaskedName => '이름(가림)';
+
+  @override
+  String get hrqStatus => '상태';
+
+  @override
+  String get hrqReason => '사유';
+
+  @override
+  String get hrqSource => '출처';
+
+  @override
+  String get hrqRecordedAt => '기록 시각';
+
+  @override
+  String get hrqApprove => '승인';
+
+  @override
+  String get hrqReject => '반려';
+
+  @override
+  String get hrqCorrect => '정정';
+
+  @override
+  String get hrqHistory => '이력';
+
+  @override
+  String get hrqRegister => '등록';
+
+  @override
+  String get hrqEdit => '수정';
+
+  @override
+  String get hrqEnd => '종료';
+
+  @override
+  String get hrqOpen => '열기';
+
+  @override
+  String get hrqNewRegister => '새로 등록';
+
+  @override
+  String get hrqError => '오류';
+
+  @override
+  String get hrqCsvUpload => 'CSV 일괄 업로드';
+
+  @override
+  String get hrqGoStandardWorkplace => '표준사업장 지표로';
+
+  @override
+  String get hrqDisabilityInfo => '장애 정보';
+
+  @override
+  String get hrqMonthlyWage => '월 임금';
+
+  @override
+  String get hrqDisabilityInput => '장애 정보 입력';
+
+  @override
+  String get hrqWageInput => '월 임금 입력';
+
+  @override
+  String get hrqEvidenceDoc => '근거 문서';
+
+  @override
+  String get hrqHas => '있음';
+
+  @override
+  String get hrqNone => '없음';
+
+  @override
+  String hrqPersons(String count) {
+    return '$count명';
+  }
+
+  @override
+  String hrqPersonsPct(String count, String pct) {
+    return '$count명 · $pct';
+  }
+
+  @override
+  String get hrqSevere => '중증';
+
+  @override
+  String get hrqMild => '경증';
+
+  @override
+  String get hrqPass => '충족';
+
+  @override
+  String get hrqFail => '미달';
+
+  @override
+  String get hrqYearMonth => '연월';
+
+  @override
+  String get hrqRecognizedFrom => '인정 시작';
+
+  @override
+  String get hrqPaidAmount => '지급액(원)';
+
+  @override
+  String get hrqPaidHours => '근로시간';
+
+  @override
+  String get hrqHourlyWage => '시간급(원)';
+
+  @override
+  String get hrqEmployee => '직원';
+
+  @override
+  String hrqRegisteredRev(String rev) {
+    return '등록(revision $rev)';
+  }
+
+  @override
+  String hrqEditedRev(String rev) {
+    return '수정(revision $rev)';
+  }
+
+  @override
+  String hrqEndedRev(String rev) {
+    return '종료(revision $rev)';
+  }
+
+  @override
+  String hrqCorrectedRev(String rev) {
+    return '정정(revision $rev)';
+  }
+
+  @override
+  String get hrqEvtBaseline => '기존 값(이력 시작)';
+
+  @override
+  String get hrqSrcManual => '화면 입력';
+
+  @override
+  String get hrqSrcCsv => 'CSV 업로드';
+
+  @override
+  String get hrqSrcSystem => '시스템';
+
+  @override
+  String get hrqSrcBaseline => '기존 값';
+
+  @override
+  String get hrqActNoChange => '변경 없음';
+
+  @override
+  String get hrqWageErrAmount => '지급액은 0 이상 정수(원)입니다';
+
+  @override
+  String get hrqWageErrHours => '근로시간은 0 초과 744 이하입니다';
+
+  @override
+  String get hrqWageErrHoursDecimal => '근로시간은 소수 1자리까지입니다';
+
+  @override
+  String get hrqWageErrExemptBasis => '최저임금 적용 제외 인가면 인가 근거(번호 · 일자)를 적어 주세요';
+
+  @override
+  String get hrqNoEndDate => '종료일 없음';
+
+  @override
+  String get hrqEmpActive => '재직';
+
+  @override
+  String get hrqEmpLeave => '휴직';
+
+  @override
+  String get hrqEmpResignPlanned => '퇴사 예정';
+
+  @override
+  String get hrqEmpResigned => '퇴사';
+
+  @override
+  String get hrqCredExpired => '만료';
+
+  @override
+  String get hrqCredPending => '승인 대기';
+
+  @override
+  String hrqCredExpiresIn(String days) {
+    return '만료 D-$days';
+  }
+
+  @override
+  String get hrqPeopleTitle => '인력 · 자격';
+
+  @override
+  String get hrqTabRoster => '직원 대장';
+
+  @override
+  String get hrqCredential => '자격';
+
+  @override
+  String get hrqField => '분야';
+
+  @override
+  String get hrqEmployment => '고용';
+
+  @override
+  String get hrqRegisteredField => '등록 분야';
+
+  @override
+  String get hrqYes => '예';
+
+  @override
+  String get hrqHiredOn => '입사';
+
+  @override
+  String get hrqResignedOn => '퇴사(예정)';
+
+  @override
+  String get hrqAll => '전체';
+
+  @override
+  String get hrqCertNo => '번호';
+
+  @override
+  String get hrqAcquired => '취득';
+
+  @override
+  String get hrqExpiresOn => '만료';
+
+  @override
+  String get hrqRejectReason => '반려 사유';
+
+  @override
+  String get hrqCredRejectTitle => '자격 반려';
+
+  @override
+  String get hrqComplianceTitle => '등록요건 (안전진단전문기관)';
+
+  @override
+  String get hrqBaseDate => '기준일';
+
+  @override
+  String get hrqComplianceBanner =>
+      '⚠️ 예시 기준 — 분야 · 등급별 최소 인원. 퇴사 예정 · 자격 만료를 반영해 1년 앞을 예측합니다.';
+
+  @override
+  String hrqComplianceToday(String date) {
+    return '오늘 충족 현황 (분야 · 등급별) — $date';
+  }
+
+  @override
+  String get hrqAllMet => '모두 충족';
+
+  @override
+  String hrqShortBy(String count) {
+    return '미달 $count명';
+  }
+
+  @override
+  String get hrqMinGrade => '최소 등급';
+
+  @override
+  String get hrqRequired => '필요';
+
+  @override
+  String get hrqAssignedEmpNos => '배정 사번';
+
+  @override
+  String get hrqShortage => '부족';
+
+  @override
+  String get hrqVerdict => '판정';
+
+  @override
+  String get hrqBasis => '근거';
+
+  @override
+  String get hrqForecastTitle => '1년 예측 (변화점: 퇴사 예정일 · 자격 만료 · 등급 변경 · 규칙 시행일)';
+
+  @override
+  String get hrqNoShortfall => '기간 내 미달 없음';
+
+  @override
+  String hrqFirstShortfall(String date) {
+    return '첫 미달 $date';
+  }
+
+  @override
+  String get hrqUnitPersons => '명';
+
+  @override
+  String get hrqSeriesRequired => '필요 인원(명)';
+
+  @override
+  String get hrqSeriesShort => '미달 인원(명)';
+
+  @override
+  String get hrqChangePoint => '변화점';
+
+  @override
+  String get hrqMonthCloseTitle => 'HRQ 월 마감 (타임시트 인·일)';
+
+  @override
+  String get hrqMonthCloseRunTitle => '월 마감 실행 (ADMIN)';
+
+  @override
+  String get hrqMonthYm => '월(yyyy-MM)';
+
+  @override
+  String get hrqCloseSubmit => '마감';
+
+  @override
+  String hrqMonthClosedMsg(String ym, String mandays, String locked) {
+    return '$ym 마감 — $mandays 인·일 · 잠금 $locked건';
+  }
+
+  @override
+  String get hrqMonthCloseRun => '월 마감 실행';
+
+  @override
+  String get hrqMonthCloseBanner =>
+      '마감한 달의 타임시트는 잠기고(LOCKED), 고치면 다음 열린 달에 조정으로 들어갑니다. 마감 소식은 CST 가 받아 인·일 대사만 합니다(원장에 다시 적지 않음).';
+
+  @override
+  String get hrqMonthCloseHistory => '월 마감 이력';
+
+  @override
+  String get hrqMonth => '월';
+
+  @override
+  String get hrqStOpen => '열림';
+
+  @override
+  String get hrqStClosed => '마감';
+
+  @override
+  String get hrqStReopened => '재오픈';
+
+  @override
+  String get hrqMandays => '인·일';
+
+  @override
+  String get hrqClosedAt => '마감';
+
+  @override
+  String get hrqReopenedAt => '재오픈';
+
+  @override
+  String hrqReopenTitle(String ym) {
+    return '재오픈 — $ym';
+  }
+
+  @override
+  String get hrqReopen => '재오픈';
+
+  @override
+  String get hrqTsAddRow => '행 추가';
+
+  @override
+  String get hrqProject => '프로젝트';
+
+  @override
+  String get hrqDate => '일자';
+
+  @override
+  String get hrqWork => '작업';
+
+  @override
+  String get hrqHours => '시간';
+
+  @override
+  String get hrqAdd => '추가';
+
+  @override
+  String hrqTsTitle(String week) {
+    return '타임시트 $week';
+  }
+
+  @override
+  String get hrqPrevWeek => '이전 주';
+
+  @override
+  String get hrqThisWeek => '이번 주';
+
+  @override
+  String get hrqNextWeek => '다음 주';
+
+  @override
+  String hrqTsWeekInput(String total) {
+    return '주간 입력 (열린 항목 = 임시저장 · 제출) — 합계 $total시간';
+  }
+
+  @override
+  String hrqTsDraftSaved(String count) {
+    return '임시저장 $count건';
+  }
+
+  @override
+  String get hrqTsDraft => '임시저장';
+
+  @override
+  String hrqTsSubmitted(String count) {
+    return '제출 $count건 → PM 승인 대기';
+  }
+
+  @override
+  String get hrqTsSubmit => '제출';
+
+  @override
+  String get hrqTsNoRows => '입력한 행이 없습니다';
+
+  @override
+  String get hrqTsDeleteRow => '행 삭제';
+
+  @override
+  String hrqTsApproveSection(String count) {
+    return '승인 · 정정 (PM · ADMIN) — 선택 $count';
+  }
+
+  @override
+  String get hrqTsSelectAll => '제출분 전체 선택';
+
+  @override
+  String hrqTsApproved(String count) {
+    return '승인 $count건';
+  }
+
+  @override
+  String get hrqTsClosedSection => '승인 · 마감 · 정정된 항목';
+
+  @override
+  String hrqTsCorrectTitle(String date, String project) {
+    return '정정 — $date $project';
+  }
+
+  @override
+  String get hrqTsNewHours => '새 시간';
+
+  @override
+  String get hrqTsAdjustment => '마감 월 조정(다음 열린 달에 반영)';
+
+  @override
+  String hrqTsCorrected(String rev, String status) {
+    return '정정 Rev.$rev — $status';
+  }
+
+  @override
+  String get hrqRevisionHistory => '리비전 이력';
+
+  @override
+  String get hrqDisBanner =>
+      '장애 정보는 민감정보입니다. 장애 정도는 암호화해 저장하고, 목록에는 보이지 않습니다. 목록 · 상세 · 근거 문서를 열 때마다 조회 기록(감사 로그)이 남습니다.';
+
+  @override
+  String get hrqDisRegisteredPeople => '등록된 사람';
+
+  @override
+  String get hrqDisOpenConfirm => '장애 정보 목록을 엽니다. 조회 기록이 남습니다. 열까요?';
+
+  @override
+  String get hrqDisOpenList => '목록 열기(조회 기록 남음)';
+
+  @override
+  String hrqDisRegisteredCount(String count) {
+    return '등록된 사람 $count명';
+  }
+
+  @override
+  String get hrqDisEmpty => '등록된 장애 정보가 없습니다';
+
+  @override
+  String get hrqDisEmptySentence => '등록된 장애 정보가 없습니다.';
+
+  @override
+  String get hrqRecognizedTo => '인정 끝';
+
+  @override
+  String get hrqDisValid => '유효';
+
+  @override
+  String get hrqDisInactive => '종료 · 시작 전';
+
+  @override
+  String get hrqDetail => '상세';
+
+  @override
+  String hrqDisDetailTitle(String empNo, String name) {
+    return '$empNo $name 장애 정보(조회 기록됨)';
+  }
+
+  @override
+  String get hrqSeverity => '장애 정도';
+
+  @override
+  String get hrqRecognizedPeriod => '인정 기간';
+
+  @override
+  String get hrqDisHistoryTitle => '이력(덮어쓰지 않고 쌓임)';
+
+  @override
+  String get hrqNoHistory => '이력 없음';
+
+  @override
+  String get hrqKind => '구분';
+
+  @override
+  String get hrqDisNoEvidence => '올린 근거 문서가 없습니다';
+
+  @override
+  String get hrqFile => '파일';
+
+  @override
+  String get hrqFormat => '형식';
+
+  @override
+  String get hrqSizeBytes => '크기(byte)';
+
+  @override
+  String get hrqUploadedAt => '올린 시각';
+
+  @override
+  String get hrqDownload => '받기';
+
+  @override
+  String get hrqRecognizedOn => '인정 시작일';
+
+  @override
+  String get hrqValidToField => '인정 끝(없으면 빈칸)';
+
+  @override
+  String get hrqAttachEvidence => '근거 문서 파일도 올리기(PDF · PNG · JPEG, 5 MB 이하)';
+
+  @override
+  String get hrqEditReason => '수정 사유';
+
+  @override
+  String get hrqEvidenceSaved => '근거 문서 저장(암호화)';
+
+  @override
+  String get hrqDisRegisterTitle => '장애 정보 등록';
+
+  @override
+  String get hrqDisRegisterNote => '장애 정도는 암호화해 저장합니다. 등록 뒤 고치면 이력이 남습니다.';
+
+  @override
+  String get hrqDisEditTitle => '장애 정보 수정';
+
+  @override
+  String get hrqDisEditNote => '지금 값은 이력에 남고 새 revision 이 생깁니다.';
+
+  @override
+  String get hrqDisEndTitle => '장애 인정 종료';
+
+  @override
+  String get hrqDisEndOn => '종료일(이날까지 장애인으로 셈)';
+
+  @override
+  String get hrqEndReason => '종료 사유';
+
+  @override
+  String get hrqImpGoInput => '입력 화면으로';
+
+  @override
+  String get hrqImpStep1 => '1. 종류 · 파일';
+
+  @override
+  String hrqImpWageHelp(String columns) {
+    return '칸: $columns. 이미 있는 달은 정정이라 correction_reason 필수. 적용 제외 인가(true)면 exempt_basis 필수.';
+  }
+
+  @override
+  String hrqImpDisHelp(String columns) {
+    return '칸: $columns. severity = SEVERE(중증) · MILD(경증). 이미 등록된 사람은 수정이라 reason 필수. 근거 문서는 CSV 로 못 올립니다 — 장애 정보 입력 화면에서 올리세요.';
+  }
+
+  @override
+  String get hrqImpTemplate => '양식 받기';
+
+  @override
+  String get hrqImpPick => '파일 고르기';
+
+  @override
+  String get hrqImpTextLabel => 'CSV 내용(파일을 고르거나 붙여 넣기)';
+
+  @override
+  String hrqImpFormulaWarn(String lines) {
+    return '⚠️ 수식처럼 보이는 칸이 있는 줄: $lines — 서버가 이 줄을 오류로 돌려줍니다';
+  }
+
+  @override
+  String get hrqImpPreview => '미리보기';
+
+  @override
+  String hrqImpStep2(String kind, String rows, String ok, String errors) {
+    return '2. 미리보기 — $kind $rows행 · 정상 $ok · 오류 $errors';
+  }
+
+  @override
+  String get hrqImpConfirm => '확정';
+
+  @override
+  String get hrqImpDiscard => '폐기';
+
+  @override
+  String hrqImpErrBanner(String count) {
+    return '오류 행 $count개 — 파일을 고친 뒤 다시 미리보기 하세요. 오류가 있으면 확정할 수 없습니다.';
+  }
+
+  @override
+  String hrqImpRows(String count) {
+    return '$count행';
+  }
+
+  @override
+  String get hrqImpLine => '줄';
+
+  @override
+  String get hrqImpAction => '동작';
+
+  @override
+  String get hrqImpSummary => '요약';
+
+  @override
+  String hrqImpFileRead(String file) {
+    return '$file 읽음 — 미리보기를 누르세요';
+  }
+
+  @override
+  String hrqImpPreviewMsg(String rows, String errors) {
+    return '미리보기 $rows행 · 오류 $errors';
+  }
+
+  @override
+  String hrqImpPreviewDone(String errors) {
+    return '미리보기 완료 — 오류 $errors행';
+  }
+
+  @override
+  String hrqImpConfirmAsk(String count) {
+    return '$count행을 저장합니다. 이력이 남고 되돌리려면 다시 정정해야 합니다. 확정할까요?';
+  }
+
+  @override
+  String hrqImpConfirmed(String applied) {
+    return '확정 $applied';
+  }
+
+  @override
+  String hrqImpConfirmedMsg(String applied) {
+    return '확정 — $applied';
+  }
+
+  @override
+  String get hrqImpDiscarded => '미리보기를 폐기했습니다(서버에 남은 사본도 지움)';
+
+  @override
+  String hrqImpAppliedItem(String action, String count) {
+    return '$action $count행';
+  }
+
+  @override
+  String get hrqPrevMonth => '앞 달';
+
+  @override
+  String get hrqNextMonth => '다음 달';
+
+  @override
+  String hrqWageYmFor(String ym) {
+    return '$ym 귀속';
+  }
+
+  @override
+  String hrqWageSection(String ym, String count, String missing) {
+    return '$ym 재직자 $count명 · 임금 없음 $missing명';
+  }
+
+  @override
+  String get hrqWageExempt => '적용 제외 인가';
+
+  @override
+  String get hrqExemptShort => '인가';
+
+  @override
+  String get hrqUpdatedAt => '변경 시각';
+
+  @override
+  String get hrqPaidHoursField => '근로시간(소정 + 유급, 시간)';
+
+  @override
+  String get hrqMinWageExemptField => '최저임금 적용 제외 인가(최저임금법 제7조)';
+
+  @override
+  String get hrqExemptBasisField => '인가 근거(인가 번호 · 일자 — 인가면 필수)';
+
+  @override
+  String get hrqBasisNoteField => '근거(급여대장 등)';
+
+  @override
+  String get hrqCorrectReason => '정정 사유';
+
+  @override
+  String hrqWageRegisterTitle(String empNo, String ym) {
+    return '$empNo $ym 임금 등록';
+  }
+
+  @override
+  String hrqWageCorrectTitle(String empNo, String ym) {
+    return '$empNo $ym 임금 정정';
+  }
+
+  @override
+  String hrqWageCorrectNote(String rev) {
+    return '지금 값은 이력에 남고 revision $rev 이 생깁니다.';
+  }
+
+  @override
+  String hrqWageHistoryTitle(String empNo, String ym) {
+    return '$empNo $ym 임금 이력';
+  }
+
+  @override
+  String get hrqSwChkDisabledCount => '장애인 근로자 수';
+
+  @override
+  String get hrqSwChkDisabledRatio => '장애인 비율(상시근로자 중)';
+
+  @override
+  String get hrqSwChkSevereShare => '중증 비율(장애인 중)';
+
+  @override
+  String get hrqSwChkSevereCountRatio => '중증장애인 수(상시근로자 대비)';
+
+  @override
+  String get hrqSwChkMinWage => '최저임금 미만 지급 인원';
+
+  @override
+  String get hrqSwUnknown => '판단 불가';
+
+  @override
+  String get hrqSwExempt => '적용 제외';
+
+  @override
+  String hrqSwValRatioReq(String actual, String required, String threshold) {
+    return '$actual · 필요 $required명 (기준 $threshold, 소수점 버림)';
+  }
+
+  @override
+  String hrqSwValSevereCount(String actual, String required, String threshold) {
+    return '$actual명 (필요 $required명 · 상시근로자 × $threshold + 구간 가산)';
+  }
+
+  @override
+  String hrqSwValRatio(String actual, String threshold) {
+    return '$actual (기준 $threshold 이상)';
+  }
+
+  @override
+  String hrqSwValWage(String actual, String threshold) {
+    return '$actual명 (시간급 기준 $threshold원)';
+  }
+
+  @override
+  String hrqSwValCount(String actual, String threshold) {
+    return '$actual명 (기준 $threshold명 이상)';
+  }
+
+  @override
+  String hrqSwBandMin(String min) {
+    return '$min명 이상';
+  }
+
+  @override
+  String hrqSwBandRange(String min, String max) {
+    return '$min~$max명';
+  }
+
+  @override
+  String get hrqSwTitle => '표준사업장 고용 지표';
+
+  @override
+  String get hrqSwNoMonths => '계산할 달이 없습니다.';
+
+  @override
+  String get hrqSwUnverifiedBanner =>
+      '⚠️ 확인 필요 — 요건 수치(인원 · 비율 · 최저임금)는 법령 · 고시 원문과 대조하기 전 값입니다. 판정은 참고용입니다. 재직자는 월말 재직 인원으로 셉니다(법령의 상시근로자 산정과 다를 수 있음).';
+
+  @override
+  String hrqSwMonthStatus(String ym) {
+    return '$ym 현황';
+  }
+
+  @override
+  String hrqSwOverallBadge(String status) {
+    return '종합 $status';
+  }
+
+  @override
+  String get hrqSwOverall => '종합';
+
+  @override
+  String get hrqSwHeadcount => '상시근로자';
+
+  @override
+  String get hrqSwDisabledWorkers => '장애인 근로자';
+
+  @override
+  String get hrqSwBelowMin => '최저임금 미만';
+
+  @override
+  String get hrqSwWageMissing => '임금 자료 없음';
+
+  @override
+  String get hrqSwChecksTitle => '요건별 판정';
+
+  @override
+  String hrqSwCheckSemantics(String label, String value, String status) {
+    return '$label: $value, $status';
+  }
+
+  @override
+  String hrqSwCheckSemanticsUnverified(
+    String label,
+    String value,
+    String status,
+  ) {
+    return '$label: $value, $status, 기준값 확인 필요';
+  }
+
+  @override
+  String get hrqSwNeedsCheck => '⚠️ 확인 필요';
+
+  @override
+  String get hrqSwTrend => '월별 추이';
+
+  @override
+  String get hrqSwRatioPct => '비율(%)';
+
+  @override
+  String get hrqSwDisabledRatioPct => '장애인 비율(%)';
+
+  @override
+  String get hrqSwSevereSharePct => '중증 비율(%)';
+
+  @override
+  String get hrqSwMonthlyTable => '월별 표';
+
+  @override
+  String get hrqSwEmployed => '재직';
+
+  @override
+  String get hrqSwDisabled => '장애인';
+
+  @override
+  String get hrqSwDisabledRatio => '장애인 비율';
+
+  @override
+  String get hrqSwSevereShare => '중증 비율';
+
+  @override
+  String get hrqSwRoster => '명단';
+
+  @override
+  String get hrqSwRulesTitle => '요건 기준값(시행일별)';
+
+  @override
+  String get hrqSwItem => '항목';
+
+  @override
+  String get hrqSwEffectiveFrom => '시행일';
+
+  @override
+  String get hrqSwBand => '상시 구간';
+
+  @override
+  String get hrqSwValue => '값';
+
+  @override
+  String get hrqSwPlus => '가산';
+
+  @override
+  String hrqSwPlusPersons(String count) {
+    return '+$count명';
+  }
+
+  @override
+  String get hrqSwUnit => '단위';
+
+  @override
+  String get hrqSwVerified => '확인';
+
+  @override
+  String hrqSwVerifiedOn(String date) {
+    return '확인됨 $date';
+  }
+
+  @override
+  String get hrqSwArticle => '조문';
+
+  @override
+  String get hrqSwSourceNote => '근거 메모';
+
+  @override
+  String hrqSwRosterTitle(String ym) {
+    return '$ym 개인별 명단(이름 가림 · 조회 기록됨)';
+  }
+
+  @override
+  String get hrqSwDisability => '장애';
+
+  @override
+  String get hrqSwMinWage => '최저임금';
+
+  @override
+  String get hrqSwRosterConfirm =>
+      '개인별 명단에는 장애 정보가 있습니다. 열면 조회 기록(감사 로그)이 남습니다. 열까요?';
+
+  @override
+  String get aipPageTitle => 'AI Job · 모델';
+
+  @override
+  String get aipAll => '전체';
+
+  @override
+  String aipJobEvents(String id) {
+    return 'Job $id 이벤트';
+  }
+
+  @override
+  String get aipColService => '서비스';
+
+  @override
+  String get aipColStatus => '상태';
+
+  @override
+  String get aipColAttempts => '시도';
+
+  @override
+  String get aipColProgress => '진행';
+
+  @override
+  String get aipColQueuedAt => '대기 시각';
+
+  @override
+  String get aipColError => '오류';
+
+  @override
+  String get aipCancelRequested => '취소 요청';
+
+  @override
+  String get aipCancel => '취소';
+
+  @override
+  String get aipModelRegistry => '모델 레지스트리';
+
+  @override
+  String get aipColModel => '모델';
+
+  @override
+  String get aipColBase => '기반';
+
+  @override
+  String get aipColStage => '단계';
+
+  @override
+  String get aipColQaApproval => 'QA 승인';
+
+  @override
+  String get aipColExecApproval => 'EXEC 승인';
+
+  @override
+  String get aipColAliases => '별칭(서비스 · 트래픽)';
+
+  @override
+  String get aipColNext => '다음';
+
+  @override
+  String aipApprovedMsg(String approver, String to) {
+    return '$approver 승인 ($to)';
+  }
+
+  @override
+  String aipApproveButton(String approver) {
+    return '$approver 승인';
+  }
+
+  @override
+  String aipPromoteTitle(String model) {
+    return '단계 전이 — $model';
+  }
+
+  @override
+  String get aipNextStage => '다음 단계';
+
+  @override
+  String get aipCanaryTraffic => 'canary 트래픽(%)';
+
+  @override
+  String get aipPromoteSubmit => '전이';
+
+  @override
+  String get aipPromoteButton => '단계 전이…';
+
+  @override
+  String get aipSuggestions => 'AI 제안';
+
+  @override
+  String aipPendingCount(String n) {
+    return '결정 대기 ($n)';
+  }
+
+  @override
+  String aipDecidedCount(String n) {
+    return '결정됨 ($n)';
+  }
+
+  @override
+  String get aipSuggBanner =>
+      'AI 결과는 언제나 \"제안\" — 기술자가 수락 · 거절해야 반영됩니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\".';
+
+  @override
+  String get aipColType => '유형';
+
+  @override
+  String get aipColPattern => '패턴';
+
+  @override
+  String get aipColWidthMax => '최대폭(mm)';
+
+  @override
+  String get aipColLength => '길이(m)';
+
+  @override
+  String get aipColConfidence => '신뢰도';
+
+  @override
+  String get aipColReason => '사유';
+
+  @override
+  String get aipAccept => '수락';
+
+  @override
+  String get aipRejectTitle => 'AI 제안 거절';
+
+  @override
+  String get aipReject => '거절';
+
+  @override
+  String get aipAuditTitle => '추론 감사 (해시 · 메타만 표시)';
+
+  @override
+  String get aipAuditTab => '추론 감사';
+
+  @override
+  String get aipColTime => '시각';
+
+  @override
+  String get droneStatusDraft => '작성';
+
+  @override
+  String get droneStatusSubmitted => '제출(승인 대기)';
+
+  @override
+  String get droneStatusApproved => '승인';
+
+  @override
+  String get droneStatusRejected => '반려';
+
+  @override
+  String get droneStatusCompleted => '비행 완료';
+
+  @override
+  String get droneStatusCancelled => '취소';
+
+  @override
+  String get droneStepSubmitted => '제출';
+
+  @override
+  String get droneCheckPilot => '조종자 자격';
+
+  @override
+  String get droneCheckInsurance => '기체 보험';
+
+  @override
+  String get droneCheckCalibration => '기체 검교정 · 상태';
+
+  @override
+  String get droneCheckAuthority => '관할 기관 비행승인';
+
+  @override
+  String get droneCheckAltitude => '고도 상한';
+
+  @override
+  String get droneCheckReservation => '장비 예약';
+
+  @override
+  String get droneCheckCheckout => '장비 반출';
+
+  @override
+  String get droneVideoUploading => '업로드 대기';
+
+  @override
+  String get droneVideoStored => '보관(WORM)';
+
+  @override
+  String get droneVideoRejected => '거부';
+
+  @override
+  String get droneGeoTelemetry => '영상 텔레메트리';
+
+  @override
+  String get droneGeoInterpolated => '비행 기록 보간';
+
+  @override
+  String get droneGeoNone => '위치 없음';
+
+  @override
+  String droneCrackText(
+    String status,
+    String n,
+    String pending,
+    String linked,
+  ) {
+    return '균열 검출 $status · 제안 $n(검토 대기 $pending) · 결함 연결 $linked';
+  }
+
+  @override
+  String get droneFlowNote =>
+      '비행계획 → 관할 기관 비행승인 입력(승인번호 · 기간, 외부 기관 API 는 부르지 않음) → 사전 검사(조종자 자격 · 보험 · 검교정 · 예약) → 제출 → 승인(작성자 · 조종자가 아닌 PM) → 비행 기록(실제 시간 · 경로 · 로그 파일) → 영상 업로드 → 프레임 추출 → AI 균열 검토 → 결함 초안. 3D 재구성은 다음 단계입니다.';
+
+  @override
+  String get droneNoDrones => '드론(UAV) 장비가 없습니다 — 장비 · 교정 화면에서 등록하세요';
+
+  @override
+  String get droneCreatePlan => '비행계획 등록';
+
+  @override
+  String get droneAircraft => '기체';
+
+  @override
+  String get droneSite => '현장';
+
+  @override
+  String get droneFacility => '시설물';
+
+  @override
+  String get dronePurpose => '목적';
+
+  @override
+  String get droneFlightDate => '비행일(KST)';
+
+  @override
+  String get droneStartHhmm => '시작 (HH:mm)';
+
+  @override
+  String get droneEndHhmm => '종료 (HH:mm)';
+
+  @override
+  String get droneMaxAltM => '최대 고도(m)';
+
+  @override
+  String get droneArea => '비행 구역 (경도,위도; … 3점 이상)';
+
+  @override
+  String get droneReservationLink => '장비 예약 연결';
+
+  @override
+  String get droneNotLinked => '연결 안 함';
+
+  @override
+  String get droneRegister => '등록';
+
+  @override
+  String get droneCreateNote => '조종자는 등록하는 사람(본인)입니다. 검사 결과는 등록 뒤 상세 화면에서 봅니다.';
+
+  @override
+  String get droneCheckFormat => '날짜 · 시각 · 구역 형식을 확인하세요';
+
+  @override
+  String get dronePlansTitle => '드론 점검 · 비행계획';
+
+  @override
+  String dronePlansCount(String n) {
+    return '비행계획 ($n)';
+  }
+
+  @override
+  String get droneRefresh => '새로고침';
+
+  @override
+  String get droneNoPlans => '비행계획이 없습니다';
+
+  @override
+  String get droneColPlannedFrom => '계획 시작(KST)';
+
+  @override
+  String get droneColAltM => '고도(m)';
+
+  @override
+  String get droneColAuthorityNo => '관할 승인번호';
+
+  @override
+  String get droneColStatus => '상태';
+
+  @override
+  String get droneAuthorityTitle => '관할 기관 비행승인 입력';
+
+  @override
+  String get droneAuthorityName => '관할 기관';
+
+  @override
+  String get droneApprovalNo => '승인번호';
+
+  @override
+  String get droneApprovalFrom => '승인 시작일(KST)';
+
+  @override
+  String get droneApprovalTo => '승인 종료일(KST, 그날 끝까지)';
+
+  @override
+  String get dronePhotoPermitNo => '항공촬영 허가번호';
+
+  @override
+  String get droneEnter => '입력';
+
+  @override
+  String get droneAuthorityNote =>
+      '외부 기관 시스템은 부르지 않습니다. 받은 승인서의 번호 · 기간을 그대로 적습니다.';
+
+  @override
+  String get droneAuthorityEntered => '관할 기관 승인 입력';
+
+  @override
+  String get droneRejectTitle => '비행계획 반려';
+
+  @override
+  String get droneReason => '사유';
+
+  @override
+  String get droneReject => '반려';
+
+  @override
+  String get droneCancelConfirm => '이 비행계획을 취소할까요?';
+
+  @override
+  String get droneCancelOk => '취소하기';
+
+  @override
+  String get droneFlightRecord => '비행 기록';
+
+  @override
+  String get droneTakeoffHhmm => '이륙 (HH:mm)';
+
+  @override
+  String get droneLandingHhmm => '착륙 (HH:mm)';
+
+  @override
+  String get droneTrack => '비행 경로 (경도,위도,고도; …)';
+
+  @override
+  String get droneMaxAltOptional => '최대 고도(m, 비우면 경로 최댓값)';
+
+  @override
+  String get droneAttachLog => '로그 파일(PDF · 이미지 · CSV · DAT) 첨부';
+
+  @override
+  String get droneRecordSubmit => '기록';
+
+  @override
+  String get droneRecordNote =>
+      '조종자 본인만 기록할 수 있습니다. 구역 밖 · 승인 기간 밖 비행은 경고로 남습니다.';
+
+  @override
+  String get droneCheckTrackFormat => '시각 · 경로 형식을 확인하세요';
+
+  @override
+  String droneRecordedWarn(String warnings) {
+    return '비행 기록 (경고: $warnings)';
+  }
+
+  @override
+  String droneVideoStoredMsg(String file) {
+    return '영상 보관 · 프레임 추출 요청 — $file';
+  }
+
+  @override
+  String dronePlanTitle(String site) {
+    return '비행계획 — $site';
+  }
+
+  @override
+  String get dronePlanKst => '계획(KST)';
+
+  @override
+  String get droneMaxAlt => '최대 고도';
+
+  @override
+  String get dronePilot => '조종자';
+
+  @override
+  String get droneReservation => '예약';
+
+  @override
+  String get droneAuthority => '관할 승인';
+
+  @override
+  String get droneNotEntered => '미입력';
+
+  @override
+  String get droneRejectReason => '반려 사유';
+
+  @override
+  String get dronePreChecks => '사전 검사';
+
+  @override
+  String droneBlockingItems(String items) {
+    return '제출 · 승인을 막는 항목: $items';
+  }
+
+  @override
+  String droneCheckWarnTitle(String check) {
+    return '$check (참고)';
+  }
+
+  @override
+  String get droneAuthorityButton => '관할 기관 승인 입력…';
+
+  @override
+  String get droneSubmit => '제출';
+
+  @override
+  String get droneApprove => '승인';
+
+  @override
+  String get droneRejectButton => '반려…';
+
+  @override
+  String get droneRecordButton => '비행 기록…';
+
+  @override
+  String get droneCancelPlan => '계획 취소';
+
+  @override
+  String get droneFourEyes => '작성자 · 조종자는 승인할 수 없습니다(4-eyes) — 다른 PM 이 승인합니다.';
+
+  @override
+  String get droneTakeoffLanding => '이륙 ~ 착륙(KST)';
+
+  @override
+  String get droneActualTime => '실제 비행 시간';
+
+  @override
+  String droneMinutes(String n) {
+    return '$n 분';
+  }
+
+  @override
+  String get droneOutOfArea => '구역 이탈';
+
+  @override
+  String get droneExists => '있음';
+
+  @override
+  String get droneNone => '없음';
+
+  @override
+  String get droneOutsidePeriod => '승인 기간 밖';
+
+  @override
+  String get droneYes => '예';
+
+  @override
+  String get droneNo => '아니오';
+
+  @override
+  String get droneLogFile => '로그 파일';
+
+  @override
+  String droneVideosCount(String n) {
+    return '드론 영상 ($n)';
+  }
+
+  @override
+  String get droneUploadVideo => '영상 업로드 · 프레임 추출';
+
+  @override
+  String get droneNoVideos => '올린 영상이 없습니다';
+
+  @override
+  String get droneVideosAfterRecord => '비행 기록을 남긴 뒤 영상을 올립니다';
+
+  @override
+  String get droneColFile => '파일';
+
+  @override
+  String get droneColSizeB => '크기(B)';
+
+  @override
+  String get droneColExtract => '추출';
+
+  @override
+  String get droneFrame => '프레임';
+
+  @override
+  String get droneHistory => '이력';
+
+  @override
+  String get droneColTimeKst => '시각(KST)';
+
+  @override
+  String get droneColAction => '동작';
+
+  @override
+  String get droneColActor => '처리자';
+
+  @override
+  String droneVideoTitle(String file) {
+    return '드론 영상 — $file';
+  }
+
+  @override
+  String get droneSize => '크기';
+
+  @override
+  String get droneRecordedAt => '촬영 시작(KST)';
+
+  @override
+  String get droneFlight => '비행';
+
+  @override
+  String get droneNoFlightLink => '비행 기록 연결 없음(위치 = 텔레메트리만)';
+
+  @override
+  String get droneExtract => '프레임 추출';
+
+  @override
+  String get droneNotRequested => '요청 전';
+
+  @override
+  String droneExtractInfo(String job, String ms, String max) {
+    return '$job (간격 $ms ms · 최대 $max장)';
+  }
+
+  @override
+  String get droneRejectedReason => '거부 사유';
+
+  @override
+  String get droneExtractRequested => '프레임 추출 요청';
+
+  @override
+  String get droneExtracting =>
+      '프레임 추출 중 — 워커(ffmpeg)가 꺼져 있으면 \"대기\" 로 남습니다. 새로고침으로 확인하세요.';
+
+  @override
+  String droneFramesCount(String n) {
+    return '프레임 ($n)';
+  }
+
+  @override
+  String get droneNoFrames => '추출된 프레임이 없습니다';
+
+  @override
+  String get droneAiReview => 'AI 검토 →';
+
+  @override
+  String droneFrameReviewTitle(String index) {
+    return '드론 프레임 AI 검토 — #$index';
+  }
+
+  @override
+  String droneMemoBanner(String memo) {
+    return '결함 초안 메모에 남길 위치: $memo';
+  }
+
+  @override
+  String get droneNoRounds =>
+      '이 프로젝트에 현장조사 회차가 없습니다 — 결함 초안을 넣을 회차를 먼저 만드세요(조사 회차 · 구역 설정)';
+
+  @override
+  String get droneRoundLabel => '결함 초안을 넣을 조사 회차';
+
+  @override
+  String droneRoundText(String no, String type, String status) {
+    return '$no회차 · $type · $status';
+  }
+
+  @override
+  String get crackStageUndecided => '결정 전';
+
+  @override
+  String get crackStageNotQueued => '라벨 큐 미등록';
+
+  @override
+  String get crackStageLabelQueue => '라벨 큐(검수 대기)';
+
+  @override
+  String get crackStageAdjudicated => '검수 승인(커밋 대기)';
+
+  @override
+  String get crackStageDiscarded => '검수 반려';
+
+  @override
+  String get crackStageCommitted => '데이터셋 커밋(학습 가능)';
+
+  @override
+  String get crackBlockerNoConsent => '프로젝트 학습 동의 없음';
+
+  @override
+  String get crackBlockerBlur => '얼굴 · 번호판 가림 미완료';
+
+  @override
+  String get crackBlockerSample => '수락은 표본(20%)만 라벨 큐';
+
+  @override
+  String get crackTitle => 'AI 균열 검토';
+
+  @override
+  String get crackBanner =>
+      'AI 결과는 \"제안\" 입니다. 기술자가 수락 · 수정 · 거절해야 결함 초안 · 보고서에 들어갑니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\" 로 표시됩니다.';
+
+  @override
+  String get crackRound => '조사 회차';
+
+  @override
+  String crackRoundText(String no, String type, String status) {
+    return '$no회차 · $type · $status';
+  }
+
+  @override
+  String crackVerifiedPhotos(String n) {
+    return '검증된 현장 사진 ($n)';
+  }
+
+  @override
+  String get crackNoPhotos =>
+      '해시 검증(VERIFIED)이 끝난 사진이 없습니다 — 현장 앱에서 사진을 올린 뒤 다시 보세요';
+
+  @override
+  String get crackColDefect => '결함';
+
+  @override
+  String get crackColKind => '종류';
+
+  @override
+  String get crackColTaken => '촬영';
+
+  @override
+  String get crackColSizeB => '크기(B)';
+
+  @override
+  String get crackReviewing => '검토 중';
+
+  @override
+  String get crackReview => '검토';
+
+  @override
+  String crackDetectRequested(String status) {
+    return '균열 검출 요청 — $status';
+  }
+
+  @override
+  String crackDetectRequestedQueue(String status, String position) {
+    return '균열 검출 요청 — $status (대기 순번 $position)';
+  }
+
+  @override
+  String get crackJobs => '균열 검출 Job';
+
+  @override
+  String get crackRequest => '균열 검출 요청';
+
+  @override
+  String get crackRefresh => '새로고침';
+
+  @override
+  String crackPendingJobs(String n) {
+    return '처리 중인 Job $n건 — AI 워커가 꺼져 있으면 \"대기\" 로 남습니다(ERP 다른 기능은 그대로). 새로고침으로 결과를 확인하세요.';
+  }
+
+  @override
+  String get crackNoJobs => '아직 검출 요청이 없습니다';
+
+  @override
+  String get crackColService => '서비스';
+
+  @override
+  String get crackColStatus => '상태';
+
+  @override
+  String get crackColAttempts => '시도';
+
+  @override
+  String get crackColRequested => '요청';
+
+  @override
+  String get crackColError => '오류';
+
+  @override
+  String crackSuggestionsCount(String n) {
+    return 'AI 제안 ($n)';
+  }
+
+  @override
+  String get crackNoSuggestions =>
+      '제안이 없습니다 — 검출이 끝나면 박스 · 유형 · 균열폭이 사진 위에 표시됩니다.';
+
+  @override
+  String get crackColType => '유형';
+
+  @override
+  String get crackColWidthMax => '최대폭(mm)';
+
+  @override
+  String get crackColConfidence => '신뢰도';
+
+  @override
+  String get crackColDraft => '결함 초안';
+
+  @override
+  String get crackLinked => '✓ 연결';
+
+  @override
+  String get crackMeasureOnSite => '현장 측정 필요';
+
+  @override
+  String get crackImageFailed => '사진 원본을 불러오지 못했습니다(박스 위치만 표시)';
+
+  @override
+  String get crackImageLoading => '사진 불러오는 중…';
+
+  @override
+  String get crackImageSemantic => '균열 사진 원본(AI 제안 박스 아래)';
+
+  @override
+  String crackBoxSemantic(String label) {
+    return 'AI 제안 박스 $label';
+  }
+
+  @override
+  String get crackModifyTitle => 'AI 제안 수정 후 수락';
+
+  @override
+  String get crackDefectType => '결함 유형';
+
+  @override
+  String get crackTypeCrack => '균열';
+
+  @override
+  String get crackTypeSpall => '박락';
+
+  @override
+  String get crackTypeScaling => '박리';
+
+  @override
+  String get crackTypeEfflorescence => '백태';
+
+  @override
+  String get crackTypeRebar => '철근 노출';
+
+  @override
+  String get crackTypeLeak => '누수';
+
+  @override
+  String get crackWidthMaxField => '최대 균열폭(mm)';
+
+  @override
+  String get crackLengthM => '길이(m)';
+
+  @override
+  String get crackPatternField => '균열 패턴';
+
+  @override
+  String get crackBboxField => '박스 px (위 행,왼쪽 열,아래 행,오른쪽 열)';
+
+  @override
+  String get crackDescription => '설명';
+
+  @override
+  String get crackModifyReason => '수정 사유';
+
+  @override
+  String get crackModifySubmit => '수정 수락';
+
+  @override
+  String get crackModifyNote =>
+      '바뀐 항목만 서버에 보냅니다(전 · 후가 피드백 diff 로 남고, 동의 · 가림이 끝난 사진은 라벨 큐로 갑니다).';
+
+  @override
+  String get crackNoChange => '바뀐 값이 없습니다 — 그대로면 \"수락\" 을 누르세요';
+
+  @override
+  String crackModifiedMsg(String fields) {
+    return '수정 수락 ($fields)';
+  }
+
+  @override
+  String get crackRejectTitle => 'AI 제안 거절';
+
+  @override
+  String get crackReason => '사유';
+
+  @override
+  String get crackReject => '거절';
+
+  @override
+  String get crackNoZones => '결함을 넣을 열린 구역이 없습니다';
+
+  @override
+  String get crackDraftTitle => '결함 초안 만들기';
+
+  @override
+  String get crackZone => '구역';
+
+  @override
+  String get crackDraftSubmit => '초안 만들기';
+
+  @override
+  String get crackDraftNote =>
+      '수락한 값(측정 방법 AI)으로 FLD 결함을 만들고 이 제안에 연결합니다. 도면 위치는 현장 앱에서 보정하세요.';
+
+  @override
+  String get crackDraftOpRejected => '결함 초안 op 거부';
+
+  @override
+  String crackDraftLinked(String id) {
+    return '결함 초안 연결 — $id';
+  }
+
+  @override
+  String crackSuggestionId(String id) {
+    return '제안 $id';
+  }
+
+  @override
+  String get crackPattern => '패턴';
+
+  @override
+  String get crackWidthMax => '최대폭';
+
+  @override
+  String get crackLength => '길이';
+
+  @override
+  String get crackScale => '스케일';
+
+  @override
+  String get crackAccept => '수락';
+
+  @override
+  String get crackModifyButton => '수정…';
+
+  @override
+  String get crackRejectButton => '거절…';
+
+  @override
+  String crackDecision(String decision, String at) {
+    return '결정: $decision · $at';
+  }
+
+  @override
+  String crackDecisionReason(String decision, String reason, String at) {
+    return '결정: $decision · $reason · $at';
+  }
+
+  @override
+  String get crackDraftButton => '결함 초안 만들기…';
+
+  @override
+  String get crackDraftNone => '결함 초안: 아직 없음';
+
+  @override
+  String crackDraftLinkedInfo(String id) {
+    return '결함 초안: $id (FLD 결함 — 현장조사 화면에서 위치 · 사진 보정)';
+  }
+
+  @override
+  String get crackTrainingPath => '학습 데이터 경로';
+
+  @override
+  String crackLabelTask(String id, String status, String score) {
+    return '라벨 과제 $id · $status · 우선순위 $score';
+  }
+
+  @override
+  String get crackEligibleYes => '학습 가능(training_eligible): 예 — 데이터셋 커밋됨';
+
+  @override
+  String get crackEligibleNo =>
+      '학습 가능(training_eligible): 아니오 — 검수 승인 뒤 데이터셋 커밋 때만 예';
+
+  @override
+  String get labelingCrackNone => '균열 없음';
+
+  @override
+  String get labelingCrackHorizontal => '가로 균열';
+
+  @override
+  String get labelingCrackVertical => '세로 균열';
+
+  @override
+  String get labelingCrackDiagonal => '대각선 균열';
+
+  @override
+  String get labelingCrackMap => '망상(그물) 균열';
+
+  @override
+  String get labelingCrackOther => '기타';
+
+  @override
+  String get labelingConfLow => '낮음';
+
+  @override
+  String get labelingConfMedium => '보통';
+
+  @override
+  String get labelingConfHigh => '높음';
+
+  @override
+  String get labelingStatusOpen => '대기';
+
+  @override
+  String get labelingStatusInProgress => '작업 중';
+
+  @override
+  String get labelingStatusSubmitted => '제출(검수 대기)';
+
+  @override
+  String get labelingStatusAgreed => '이중 라벨 합의';
+
+  @override
+  String get labelingStatusAdjudication => '불일치(검수 필요)';
+
+  @override
+  String get labelingStatusDone => '승인';
+
+  @override
+  String get labelingStatusDiscarded => '반려';
+
+  @override
+  String get labelingStepLocate => '1. 균열 위치 표시';
+
+  @override
+  String get labelingStepType => '2. 균열 유형 고르기';
+
+  @override
+  String get labelingStepConfidence => '3. 확신도 고르기';
+
+  @override
+  String get labelingStepConfirm => '4. 확인 · 제출';
+
+  @override
+  String labelingBoxDescribe(
+    String n,
+    String x0,
+    String x1,
+    String y0,
+    String y1,
+  ) {
+    return '박스 $n: 가로 $x0 ~ $x1, 세로 $y0 ~ $y1';
+  }
+
+  @override
+  String get labelingProblemType => '균열 유형을 고르세요.';
+
+  @override
+  String get labelingProblemConfidence => '확신도를 고르세요.';
+
+  @override
+  String get labelingProblemNoneWithBox => '균열 없음에는 박스를 넣지 않습니다. 박스를 지우세요.';
+
+  @override
+  String get labelingProblemNoBox => '균열 위치를 박스로 1개 이상 표시하세요.';
+
+  @override
+  String labelingWorkload(String n, String minutes) {
+    return '오늘 제출 $n건 · 작업 $minutes분';
+  }
+
+  @override
+  String get labelingAgreementNone => '제출이 2건이 아니라 비교하지 않습니다.';
+
+  @override
+  String get labelingSameType => '유형 같음';
+
+  @override
+  String get labelingDiffType => '유형 다름';
+
+  @override
+  String labelingAgreement(
+    String same,
+    String iou,
+    String minIou,
+    String result,
+  ) {
+    return '$same · $iou (기준 $minIou) → $result';
+  }
+
+  @override
+  String get labelingAgreed => '합의';
+
+  @override
+  String get labelingDisagreed => '불일치';
+
+  @override
+  String labelingOpened(String step) {
+    return '과제를 열었습니다. $step.';
+  }
+
+  @override
+  String get labelingNoTask => '지금 받을 과제가 없습니다. 잠시 뒤 다시 누르세요.';
+
+  @override
+  String get labelingSubmittedOk => '제출했습니다';
+
+  @override
+  String get labelingSubmittedNext =>
+      '제출했습니다. 다음 과제를 받으려면 \"다음 과제 받기\" 를 누르세요.';
+
+  @override
+  String get labelingReleaseConfirm => '이 과제를 반납할까요? 다른 사람이 이어서 합니다.';
+
+  @override
+  String get labelingRelease => '반납';
+
+  @override
+  String get labelingReleasedOk => '반납했습니다';
+
+  @override
+  String get labelingReleasedSay => '반납했습니다.';
+
+  @override
+  String labelingSayType(String type) {
+    return '균열 유형: $type.';
+  }
+
+  @override
+  String labelingSayConfidence(String confidence) {
+    return '확신도: $confidence.';
+  }
+
+  @override
+  String labelingBoxRemoved(String n, String left) {
+    return '박스 $n 을 지웠습니다. 남은 박스 $left개.';
+  }
+
+  @override
+  String get labelingFirstCorner => '첫 꼭짓점을 찍었습니다. 맞은편 꼭짓점을 누르세요.';
+
+  @override
+  String get labelingBoxTooSmallRetry => '박스가 너무 작아 넣지 않았습니다. 다시 두 점을 누르세요.';
+
+  @override
+  String labelingBoxAdded(String box) {
+    return '$box 을 넣었습니다.';
+  }
+
+  @override
+  String get labelingAddByNumbersTitle => '좌표로 박스 넣기(%)';
+
+  @override
+  String get labelingLeftX => '왼쪽 가로 위치 %';
+
+  @override
+  String get labelingTopY => '위쪽 세로 위치 %';
+
+  @override
+  String get labelingRightX => '오른쪽 가로 위치 %';
+
+  @override
+  String get labelingBottomY => '아래쪽 세로 위치 %';
+
+  @override
+  String get labelingInsert => '넣기';
+
+  @override
+  String get labelingBoxTooSmall => '박스가 너무 작습니다. 한 변이 1 % 이상이어야 합니다.';
+
+  @override
+  String get labelingTodayWorkload => '오늘 작업량';
+
+  @override
+  String labelingBreakBanner(String every) {
+    return '$every분 넘게 일했습니다. 10분 쉬고 오세요. 쉬는 동안 과제는 그대로 남습니다.';
+  }
+
+  @override
+  String get labelingRested => '쉬었습니다';
+
+  @override
+  String get labelingBreakRecorded => '휴식 시간을 기록했습니다.';
+
+  @override
+  String labelingStatusSemantics(String status) {
+    return '안내: $status';
+  }
+
+  @override
+  String get labelingClaimSection => '과제 받기';
+
+  @override
+  String get labelingClaimInfo =>
+      '과제는 한 번에 1건씩 받습니다. 사진은 얼굴 · 번호판을 가린 뒤에만 보입니다.';
+
+  @override
+  String get labelingClaimNext => '다음 과제 받기 (N)';
+
+  @override
+  String labelingTaskTitle(String id, String mode) {
+    return '과제 $id · $mode';
+  }
+
+  @override
+  String get labelingDual => '이중 라벨(2명)';
+
+  @override
+  String get labelingSingle => '단일 라벨';
+
+  @override
+  String get labelingPrevKey => '이전 (Esc)';
+
+  @override
+  String get labelingSubmitKey => '제출 (Ctrl+Enter)';
+
+  @override
+  String get labelingNextKey => '다음 (Ctrl+Enter)';
+
+  @override
+  String get labelingLocateInfo =>
+      '균열 양 끝을 감싸도록 사진 위를 두 번 누르세요(왼쪽 위 → 오른쪽 아래, 순서는 상관없음). 균열이 없으면 \"균열 없음\" 을 누릅니다.';
+
+  @override
+  String labelingImageSemantics(String n) {
+    return '과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 $n개.';
+  }
+
+  @override
+  String labelingImageSemanticsPending(String n) {
+    return '과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 $n개. 첫 꼭짓점이 찍혀 있습니다.';
+  }
+
+  @override
+  String get labelingImageFailed =>
+      '사진을 불러오지 못했습니다. 좌표 입력이나 \"균열 없음\" 을 쓸 수 있습니다.';
+
+  @override
+  String get labelingAddByNumbers => '좌표로 박스 넣기';
+
+  @override
+  String labelingRemoveBox(String n) {
+    return '박스 $n 지우기';
+  }
+
+  @override
+  String get labelingCrackType => '균열 유형';
+
+  @override
+  String get labelingConfidence => '확신도';
+
+  @override
+  String get labelingBoxes => '박스';
+
+  @override
+  String get labelingNotChosen => '아직 고르지 않음';
+
+  @override
+  String labelingBoxCount(String n) {
+    return '$n개';
+  }
+
+  @override
+  String get labelingCanSubmit => '제출할 수 있습니다.';
+
+  @override
+  String get labelingShortcuts => '키보드 단축키';
+
+  @override
+  String get labelingShortcutHelp =>
+      'N 다음 과제 · 1~6 균열 유형 · Q 낮음 · W 보통 · E 높음 · Delete 마지막 박스 지우기 · Ctrl+Enter 다음 단계 · 제출 · Esc 이전 단계. Tab 으로 버튼을 옮겨 다니고 Enter · Space 로 누릅니다.';
+
+  @override
+  String get labelingLetterKeys => '한 글자 단축키 쓰기(N · 1~6 · Q W E)';
+
+  @override
+  String get labelingLetterKeysHint => '음성 입력 · 스위치 기기를 쓰면 끄세요.';
+
+  @override
+  String get labelingAllBeforeDecision => '판정 전 전부';
+
+  @override
+  String get labelingQueue => '라벨 큐';
+
+  @override
+  String get labelingTask => '과제';
+
+  @override
+  String get labelingStatus => '상태';
+
+  @override
+  String get labelingPriority => '우선순위';
+
+  @override
+  String get labelingLabeler => '라벨러';
+
+  @override
+  String get labelingSubmitted => '제출';
+
+  @override
+  String get labelingBlur => '블러';
+
+  @override
+  String get labelingBlurDone => '완료';
+
+  @override
+  String get labelingBlurNotDone => '미완료';
+
+  @override
+  String get labelingSource => '출처';
+
+  @override
+  String get labelingOpen => '열기';
+
+  @override
+  String labelingTaskId(String id) {
+    return '과제 $id';
+  }
+
+  @override
+  String get labelingDualLabel => '이중 라벨';
+
+  @override
+  String get labelingYesTwo => '예(2명)';
+
+  @override
+  String get labelingNoOne => '아니오(1명)';
+
+  @override
+  String get labelingGuideline => '지침';
+
+  @override
+  String get labelingFirstSubmitter => '첫 제출자';
+
+  @override
+  String get labelingAssign => '라벨러 할당';
+
+  @override
+  String get labelingLabelerIdField => '라벨러 직원 ID(UUID)';
+
+  @override
+  String get labelingMakeDual => '이중 라벨(2명)로 바꾸기';
+
+  @override
+  String get labelingAssignSubmit => '할당';
+
+  @override
+  String get labelingAssigned => '할당했습니다';
+
+  @override
+  String labelingCompare(String text) {
+    return '제출 비교: $text';
+  }
+
+  @override
+  String get labelingSlot => '자리';
+
+  @override
+  String get labelingPolygons => '다각형';
+
+  @override
+  String get labelingDurationSec => '걸린 시간(초)';
+
+  @override
+  String get labelingApprovedWith => '이 제출로 승인했습니다';
+
+  @override
+  String labelingApproveSlot(String slot) {
+    return '이 라벨로 승인(자리 $slot)';
+  }
+
+  @override
+  String get labelingApproved => '승인했습니다';
+
+  @override
+  String get labelingApprove => '승인';
+
+  @override
+  String get labelingReject => '반려';
+
+  @override
+  String get labelingRejectReason => '반려 사유(라벨러에게 전할 말)';
+
+  @override
+  String get labelingRejected => '반려했습니다';
+
+  @override
+  String labelingDecided(String result, String at) {
+    return '판정 완료: $result · $at';
+  }
+
+  @override
+  String get labelingDecisionApproved => '승인';
+
+  @override
+  String get labelingDecisionRejected => '반려';
 }

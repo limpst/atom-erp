@@ -11,6 +11,7 @@ import java.math.BigDecimal
 import java.sql.Date
 import java.time.LocalDate
 import java.util.UUID
+import org.springframework.beans.factory.annotation.Value
 import org.springframework.jdbc.core.JdbcTemplate
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Propagation
@@ -26,6 +27,11 @@ import org.springframework.transaction.annotation.Transactional
  * - 멱등 키 = (프로젝트 · 통화 · 평가일): 같은 날 다시 실행하면 기존 기록을 돌려준다(UNCHANGED). 평가일은 앞으로만 간다 —
  *   마지막 평가일보다 이른 날은 건너뛴다(SKIPPED_EARLIER). 환율을 정정했으면 다음 평가일에 다시 실행한다.
  * - 실행: 수동(FIN · ADMIN, cst:fx-reval:run) · 월 마감([PeriodService.close] 가 그 달 말일로 부름).
+ * - 월 마감 환율 관문(묶음 V 2026-12-04, 사용자 결정): 평가 대상 프로젝트의 통화에 평가일(그 달 말일) 유효 환율이 없으면
+ *   [PeriodService.close] 가 409 CST-409-041 로 막는다([missingRatesForPeriodClose]). "유효" = 평가일 이전(같은 날 포함) 마지막 환율이
+ *   평가일에서 `atom.cst.fx.close-rate-max-age-days`(기본 7일 = 화면의 "오래된 환율" 경고 기준) 안. 월 마감 평가 대상은
+ *   계약 환율 일자 ≤ 평가일인 계약만(그 달 말일 뒤에 고정한 계약은 그 달 평가 대상이 아니다).
+ * - 더존 전표(V0082): 원장이 움직인 평가는 같은 트랜잭션에서 [FxRevaluationVoucherService] 로 전표를 만든다(매핑 없으면 FAILED 기록만).
  * 실현 손익 · 미수 잔액 기준 평가는 설계에 없어 두지 않는다(⚠️ 확인 필요).
  */
 @Service
@@ -36,6 +42,8 @@ class FxRevaluationService(
     private val ledger: CostLedgerService,
     private val audit: AuditLog,
     private val actor: CurrentActor,
+    private val vouchers: FxRevaluationVoucherService,
+    @Value("\${atom.cst.fx.close-rate-max-age-days:7}") private val closeRateMaxAgeDays: Long,
 ) {
 
     /** 수동 실행 — projectId · currency 가 없으면 외화 계약 프로젝트 전부 */
@@ -61,11 +69,51 @@ class FxRevaluationService(
     /** 월 마감 평가 — 그 달 말일 기준, 마감 트랜잭션 안에서(PeriodService.close) */
     @Transactional(propagation = Propagation.MANDATORY)
     fun revalueForPeriodClose(period: PeriodYm): List<Map<String, Any?>> =
-        revalue(period.lastDay(), null, null, TRIGGER_PERIOD_CLOSE, "월 마감 " + period.value())
+        revalue(period.lastDay(), null, null, TRIGGER_PERIOD_CLOSE, "월 마감 " + period.value(), contractFixedBy = period.lastDay())
 
-    private fun revalue(date: LocalDate, projectId: UUID?, currency: String?, trigger: String,
-                        note: String?): List<Map<String, Any?>> {
-        val contracts = jdbc.queryForList("""
+    /**
+     * 월 마감 환율 관문(묶음 V) — 평가일(그 달 말일) 유효 환율이 없는 통화와 그 통화의 평가 대상 프로젝트. 빈 목록이면 통과.
+     * 대상 = 월 마감 평가가 실제로 환율을 쓸 프로젝트: 외화 계약(최신 Baseline) · 계약 환율 일자 ≤ 평가일 ·
+     * 그 평가일보다 늦은 평가 기록이 없음(있으면 SKIPPED_EARLIER 로 환율을 쓰지 않는다). 외화 계약이 없는 통화는 보지 않는다.
+     */
+    @Transactional(propagation = Propagation.MANDATORY)
+    fun missingRatesForPeriodClose(period: PeriodYm): List<Map<String, Any?>> {
+        val date = period.lastDay()
+        val byCurrency = LinkedHashMap<String, MutableList<Map<String, Any?>>>()
+        for (c in contracts(null, null, contractFixedBy = date)) {
+            val projectId = c["project_id"] as UUID
+            val cur = (c["contract_currency"] as String).trim()
+            val latest = latest(projectId, cur)
+            if (latest != null && (latest["valuation_date"] as Date).toLocalDate().isAfter(date)) {
+                continue
+            }
+            byCurrency.getOrPut(cur) { ArrayList() }.add(linkedMapOf("projectId" to projectId, "projectNo" to c["project_no"]))
+        }
+        val out = ArrayList<Map<String, Any?>>()
+        for ((cur, projects) in byCurrency) {
+            val rate = fx.find(cur, date)
+            if (rate?.id != null && rate.staleDays <= closeRateMaxAgeDays) {
+                continue
+            }
+            val v = LinkedHashMap<String, Any?>()
+            v["currency"] = cur
+            v["valuationDate"] = date
+            v["latestRateDate"] = rate?.rateDate
+            v["staleDays"] = rate?.staleDays
+            v["maxAgeDays"] = closeRateMaxAgeDays
+            v["reason"] = if (rate?.id == null) "NO_RATE" else "STALE_RATE"
+            v["projects"] = java.util.List.copyOf(projects)
+            out.add(v)
+        }
+        return out
+    }
+
+    fun closeRateMaxAgeDays(): Long = closeRateMaxAgeDays
+
+    private fun contracts(projectId: UUID?, currency: String?, contractFixedBy: LocalDate?):
+        List<Map<String, Any?>> {
+        val fixedBy = if (contractFixedBy == null) null else Date.valueOf(contractFixedBy)
+        return jdbc.queryForList("""
                 SELECT p.id AS project_id, p.project_no, br.id AS revision_id, br.contract_currency, br.contract_amount_orig,
                        br.contract_amount_krw, br.contract_fx_rate
                   FROM core.project p
@@ -74,7 +122,13 @@ class FxRevaluationService(
                                  ORDER BY r.rev_no DESC LIMIT 1) br ON true
                  WHERE p.deleted_at IS NULL AND br.contract_currency <> 'KRW'
                    AND (?::uuid IS NULL OR p.id = ?) AND (?::text IS NULL OR br.contract_currency = ?)
-                 ORDER BY p.project_no, p.id""".trimIndent(), projectId, projectId, currency, currency)
+                   AND (?::date IS NULL OR br.contract_fx_date <= ?)
+                 ORDER BY p.project_no, p.id""".trimIndent(), projectId, projectId, currency, currency, fixedBy, fixedBy)
+    }
+
+    private fun revalue(date: LocalDate, projectId: UUID?, currency: String?, trigger: String,
+                        note: String?, contractFixedBy: LocalDate? = null): List<Map<String, Any?>> {
+        val contracts = contracts(projectId, currency, contractFixedBy)
         if (projectId != null && contracts.isEmpty()) {
             return listOf(linkedMapOf("projectId" to projectId, "status" to STATUS_NOT_FOREIGN,
                 "message" to "승인된 실행예산의 계약 통화가 외화가 아닙니다 — 평가할 것이 없습니다"))
@@ -159,6 +213,10 @@ class FxRevaluationService(
                 "differenceKrw", diff.toPlainString(), "deltaKrw", delta.toPlainString(), "trigger", trigger))
         out["status"] = STATUS_POSTED
         out["revaluation"] = view(find(projectId, cur, date)!!)
+        if (delta.signum() != 0) {
+            // 원장이 움직였으면 더존 전표(V0082). 매핑이 없으면 FAILED 기록만 — 평가 · 마감은 막지 않는다
+            out["voucher"] = vouchers.generateAfterRevaluation(id)
+        }
         if (rate.staleDays > MultiCurrencyService.STALE_DAYS) {
             out["message"] = "평가 환율이 ${rate.staleDays}일 전 값(${rate.rateDate})입니다"
         }

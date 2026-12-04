@@ -35,6 +35,18 @@ class CstErrors private constructor() {
         const val RATE_NOT_FOUND: String = "CST-422-004"
         const val PROGRESS_LIMIT: String = "CST-422-013"
 
+        /** 월 마감: 외화 계약 프로젝트 통화에 평가일(그 달 말일) 유효 환율이 없음 — 빠진 통화 · 프로젝트를 problem+json 에 담는다(묶음 V) */
+        const val FX_CLOSE_RATE_MISSING: String = "CST-409-041"
+
+        /** 외화환산손익 → 더존 계정 매핑(V0081) 결정 상태 · 중복 */
+        const val FX_ACCOUNT_STATE: String = "CST-409-081"
+
+        /** 외화환산손익 계정 매핑 4-eyes — 등록자 ≠ 승인자 */
+        const val FX_ACCOUNT_SAME_APPROVER: String = "CST-403-081"
+
+        /** 전표 생성: 평가일에 유효한 승인된 계정 매핑이 없음 */
+        const val FX_ACCOUNT_MAPPING_MISSING: String = "CST-422-081"
+
         @JvmStatic
         fun period(ym: String?): PeriodYm =
             try {

@@ -1,0 +1,40 @@
+import '../../api/http_client.dart';
+
+/// 묶음 V(2026-12-04): 외화환산손익 → 더존 계정 매핑(V0081) · 환산손익 전표(V0082) · 월 마감 환율 관문(CST-409-041).
+/// 서버 CstFxAccountController · PeriodService. 공유 api 파일을 건드리지 않으려고 이 화면 전용 client 를 여기에 둔다.
+class CstFxAccountApi {
+  CstFxAccountApi(this.c);
+  final ApiClient c;
+
+  static const base = '/cst/fx-account-mappings';
+
+  Future<List<Json>> mappings({String? status}) => c.list(base, {if (status != null && status.isNotEmpty) 'status': status});
+  Future<Json> effective(String date) => c.obj('$base/effective', {'date': date});
+  Future<Json> register(Map<String, dynamic> body) async => asJson(await c.post(base, body));
+  Future<Json> approve(String id) async => asJson(await c.post('$base/$id:approve', const <String, dynamic>{}));
+  Future<Json> reject(String id, String reason) async => asJson(await c.post('$base/$id:reject', {'reason': reason}));
+
+  /// 평가 1건의 더존 전표 만들기(이미 있으면 그 전표). 매핑이 없으면 422 CST-422-081
+  Future<Json> voucher(String revaluationId) async => asJson(await c.post('/cst/fx-revaluations/$revaluationId:voucher', const <String, dynamic>{}));
+  Future<List<Json>> vouchers(String revaluationId) => c.list('/cst/fx-revaluations/$revaluationId/vouchers');
+}
+
+/// 월 마감 409 오류 코드 — 평가일(그 달 말일) 유효 환율이 없는 외화 통화
+const fxCloseRateMissingCode = 'CST-409-041';
+
+/// 409 problem+json 의 missingRates(통화별 · 프로젝트 목록). 다른 오류면 빈 목록
+List<Json> missingFxRates(Object error) {
+  if (error is! ProblemError || error.code != fxCloseRateMissingCode) return const [];
+  final raw = error.problem['missingRates'];
+  return raw is List ? [for (final r in raw) if (r is Map) Map<String, dynamic>.from(r)] : const [];
+}
+
+/// 통화 한 줄: "CHF — 마지막 환율 2034-01-05(85일 전) · 프로젝트 PRJ-…, PRJ-…"
+String missingFxRateLine(Json r) {
+  final projects = [for (final p in (r['projects'] as List? ?? const [])) if (p is Map) '${p['projectNo'] ?? p['projectId']}'];
+  final last = r['latestRateDate'] == null ? '입력한 환율 없음' : '마지막 환율 ${r['latestRateDate']}(${r['staleDays']}일 전)';
+  return '${r['currency']} — $last · 프로젝트 ${projects.join(', ')}';
+}
+
+const fxGainLossLabel = {'GAIN': '외화환산이익', 'LOSS': '외화환산손실'};
+const fxMappingStatusLabel = {'PENDING': '승인 대기', 'APPROVED': '승인', 'REJECTED': '반려'};

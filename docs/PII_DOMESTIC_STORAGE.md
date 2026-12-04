@@ -143,6 +143,8 @@ EN: Keeping only the disability tables in Korea under deployment plan A (Render 
 | 4 | 국내 DB 공급자 · 견적(AWS 서울 · NCP · KT Cloud) | 경영지원 |
 | 5 | 법령 원문 대조(제23조 · 제28조의8 · 제29조, 2026-09-11 시행판) | 사람(법무) |
 
+1~3 번은 법무 질의서 초안으로 묶었다: `docs/LEGAL_QUERY_PII_OVERSEAS.md`(2026-12-04, 발송은 사람).
+
 ## 한 줄 요약
 
 장애 정보 4개 표만 서울 region 소형 PostgreSQL 로 옮기는 안 (a) 를 추천한다. 앱이 Singapore 에서 평문을 다루는 문제와 안 (b) 의 성립 여부는 법무가 최종 판단한다.

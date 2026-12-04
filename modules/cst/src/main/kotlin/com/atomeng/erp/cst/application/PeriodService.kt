@@ -16,6 +16,7 @@ import org.springframework.transaction.annotation.Transactional
 /**
  * 회계기간 (BR-CST-012, FR-CST-018 일부). 귀속월 결정: 요청 월이 CLOSED 면 다음 OPEN(또는 REOPENED) 월.
  * 마감 체크리스트(이번 단계): HRQ 월 마감 수신 + 인·일 대사 MATCHED. 경비·입금 항목은 Step 7·10 이후.
+ * 외화 환율 관문(묶음 V): 체크리스트를 통과한 뒤, 외화 계약 프로젝트 통화에 말일 유효 환율이 없으면 409 CST-409-041(빠진 통화 · 프로젝트 목록).
  */
 @Service
 class PeriodService(
@@ -66,8 +67,24 @@ class PeriodService(
         if (blockers.isNotEmpty()) {
             return CloseResult(p.value(), false, java.util.List.copyOf(blockers))
         }
-        // V0073: 마감 직전(아직 OPEN) 그 달 말일 기준 외화환산손익을 그 달에 기록한다. 환율이 없는 통화는 건너뛰고 결과에 남긴다
-        val fxResults: List<Map<String, Any?>> = fxRevaluation.getIfAvailable()?.revalueForPeriodClose(p) ?: java.util.List.of()
+        val fxSvc = fxRevaluation.getIfAvailable()
+        // 묶음 V(2026-12-04, 사용자 결정): 외화 계약 프로젝트 통화에 평가일(그 달 말일) 유효 환율이 없으면 마감하지 않는다(409).
+        // 예전에는 SKIPPED_NO_RATE 로 남기고 통과시켜, 환산손익이 빠진 채 달이 닫혔다
+        if (fxSvc != null) {
+            val missing = fxSvc.missingRatesForPeriodClose(p)
+            if (missing.isNotEmpty()) {
+                val names = missing.joinToString(", ") { m ->
+                    "${m["currency"]}(" + (m["projects"] as List<*>).joinToString(" · ") { x -> "${(x as Map<*, *>)["projectNo"]}" } + ")"
+                }
+                throw DomainException(CstErrors.FX_CLOSE_RATE_MISSING,
+                    "$ym 말일(${p.lastDay()}) 유효 환율이 없는 외화 통화가 있어 마감할 수 없습니다: $names — " +
+                        "말일 전 ${fxSvc.closeRateMaxAgeDays()}일 안의 환율을 먼저 넣으세요")
+                    .with("periodYm", p.value()).with("valuationDate", p.lastDay().toString())
+                    .with("maxAgeDays", fxSvc.closeRateMaxAgeDays()).with("missingRates", missing)
+            }
+        }
+        // V0073: 마감 직전(아직 OPEN) 그 달 말일 기준 외화환산손익을 그 달에 기록한다
+        val fxResults: List<Map<String, Any?>> = fxSvc?.revalueForPeriodClose(p) ?: java.util.List.of()
         jdbc.closePeriod(p.value(), actor.actorIdOrSystem())
         jdbc.ensurePartition(p.next().value())
         outbox.publish(CstEvents.PeriodClosed(p.value()))

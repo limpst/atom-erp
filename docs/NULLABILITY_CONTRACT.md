@@ -36,7 +36,7 @@
 "반환 · 형" 은 함수의 반환 형 또는 속성의 형이다. 형 이름에서 패키지는 뺐다.
 
 <!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->
-형 308개 · 멤버 587개 · 인자 · 필드 1059개 중 null 허용 784개
+형 308개 · 멤버 587개 · 인자 · 필드 1061개 중 null 허용 785개
 그중 common 공개 port · SPI: 라이브러리 5개 · 형 15개 · 멤버 28개
 
 ### aip
@@ -329,7 +329,7 @@
 | `FacDrawingQuery.DrawingSheet` | constructor | `<init>` | `sheetId: UUID`, `buildingId: UUID`, `floorNodeId: UUID?`, `drawingKind: String`, `title: String`, `versionId: UUID?`, `versionNo: Int?`, `widthPx: Int?`, `heightPx: Int?`, `mimeType: String?`, `sha256: String?`, `sizeBytes: Long?`, `tiled: Boolean` | — |
 | `FacDueOutlookApi` | fun | `dueOutlookOf` | `buildingId: UUID?` | `List<FacDueOutlookApi.DueOutlook>` |
 | `FacDueOutlookApi` | fun | `duesBetween` | `from: LocalDate?`, `to: LocalDate?` | `List<FacDueOutlookApi.DueOutlook>` |
-| `FacDueOutlookApi.DueOutlook` | constructor | `<init>` | `dueId: UUID?`, `buildingId: UUID?`, `buildingName: String?`, `dongName: String?`, `roadAddress: String?`, `ownerClientId: UUID?`, `inspectionType: String?`, `dueDate: LocalDate?`, `dueStatus: String?`, `baseDate: LocalDate?`, `basisFrom: String?`, `dueBasis: String?`, `lawCode: String?`, `facilityClass: String?`, `ruleCode: String?`, `cycleMonths: Int?`, `legalReference: String?`, `latestGrade: String?`, `gradePerformedOn: LocalDate?`, `lastPerformedOn: LocalDate?`, `lastPerformedType: String?`, `atomPerformedCount: Int`, `lastAtomPerformedOn: LocalDate?` | — |
+| `FacDueOutlookApi.DueOutlook` | constructor | `<init>` | `dueId: UUID?`, `buildingId: UUID?`, `buildingName: String?`, `dongName: String?`, `roadAddress: String?`, `ownerClientId: UUID?`, `inspectionType: String?`, `dueDate: LocalDate?`, `dueStatus: String?`, `baseDate: LocalDate?`, `basisFrom: String?`, `dueBasis: String?`, `lawCode: String?`, `facilityClass: String?`, `ruleCode: String?`, `cycleMonths: Int?`, `legalReference: String?`, `latestGrade: String?`, `gradePerformedOn: LocalDate?`, `lastPerformedOn: LocalDate?`, `lastPerformedType: String?`, `atomPerformedCount: Int`, `lastAtomPerformedOn: LocalDate?`, `ruleVerified: Boolean`, `ruleSourceUrl: String?` | — |
 | `FacEvents.BuildingDemolished` | constructor | `<init>` | `buildingId: UUID?`, `previousStatus: String?`, `demolishedOn: LocalDate?`, `projectId: UUID?`, `cancelledDues: Int` | — |
 | `FacEvents.BuildingDemolished` | fun | `aggregateId` | — | `UUID?` |
 | `FacEvents.BuildingDemolished` | fun | `aggregateType` | — | `String` |

@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../api/fac_drawing_api.dart';
 import '../../api/labels.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -88,15 +89,16 @@ class _FldFieldPageState extends State<FldFieldPage> {
   Future<void> _pin(Offset uv) async {
     final q = context.read<FldOfflineQueue>();
     final sheet = asJson(_zone(q)?['sheet']);
-    final f = await formDialog(context, '결함 기록 — 위치 (${uv.dx.toStringAsFixed(3)}, ${uv.dy.toStringAsFixed(3)})', [
-      FSpec('typeCode', '결함 유형', kind: FKind.select, options: fldDefectTypes, initial: 'CRK'),
-      const FSpec('width_mm', '균열폭 width_mm (mm)', kind: FKind.number, hint: '예 0.3'),
-      const FSpec('length_m', '길이 length_m (m)', kind: FKind.number, hint: '예 1.2'),
-      const FSpec('area_m2', '면적 area_m2 (m2)', kind: FKind.number),
-      FSpec('method', '측정 방법', kind: FKind.select, options: {for (final m in fldMeasureMethods) m: m}, initial: 'VISUAL'),
-      const FSpec('equipmentId', '장비 ID (INSTRUMENT · GAUGE 일 때 필수)'),
-      const FSpec('memo', '메모'),
-    ], submit: '기기에 저장', note: '통신이 없어도 저장됩니다. 연결되면 서버로 보냅니다.');
+    final t = context.l10n;
+    final f = await formDialog(context, t.fldFieldPinTitle(uv.dx.toStringAsFixed(3), uv.dy.toStringAsFixed(3)), [
+      FSpec('typeCode', t.fldFieldType, kind: FKind.select, options: fldDefectTypes, initial: 'CRK'),
+      FSpec('width_mm', t.fldFieldWidth, kind: FKind.number, hint: t.fldFieldWidthHint),
+      FSpec('length_m', t.fldFieldLength, kind: FKind.number, hint: t.fldFieldLengthHint),
+      FSpec('area_m2', t.fldFieldArea, kind: FKind.number),
+      FSpec('method', t.fldFieldMethod, kind: FKind.select, options: {for (final m in fldMeasureMethods) m: m}, initial: 'VISUAL'),
+      FSpec('equipmentId', t.fldFieldEquipment),
+      FSpec('memo', t.fldFieldMemo),
+    ], submit: t.fldFieldSaveDevice, note: t.fldFieldSaveNote);
     if (f == null || !mounted) return;
     final measures = <String, num>{
       for (final k in ['width_mm', 'length_m', 'area_m2'])
@@ -116,23 +118,24 @@ class _FldFieldPageState extends State<FldFieldPage> {
       sheetId: sheet['sheetId'] as String?,
       sheetVersion: (sheet['versionNo'] as num?)?.toInt(),
     );
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('기기에 저장 — 전송 대기 ${q.pendingCount}건')));
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.fldFieldSaved(q.pendingCount))));
   }
 
   Future<void> _photo(String defectId, {required bool camera}) async {
     final q = context.read<FldOfflineQueue>();
     final m = ScaffoldMessenger.of(context);
+    final t = context.l10n;
     final picked = await widget.photoPicker(camera: camera);
     if (picked == null || !mounted) return;
     try {
       final p = await q.addPhoto(roundId: _rid!, defectId: defectId, bytes: picked.bytes, name: picked.name);
-      m.showSnackBar(SnackBar(content: Text('사진 기기에 저장 — ${p.mimeType} ${fmtBytes(p.sizeBytes)} · 업로드 대기 ${q.photoWaitingCount}장')));
+      m.showSnackBar(SnackBar(content: Text(t.fldFieldPhotoSaved(p.mimeType, fmtBytes(p.sizeBytes), q.photoWaitingCount))));
     } on ArgumentError catch (e) {
       m.showSnackBar(SnackBar(backgroundColor: const Color(0xFFB71C1C), content: Text('${e.message}', style: const TextStyle(color: Colors.white)))); // 대비 4.5:1
     }
   }
 
-  List<_DefectRow> _rows(FldOfflineQueue q) {
+  List<_DefectRow> _rows(FldOfflineQueue q, AppLocalizations t) {
     if (_rid == null || _zid == null) return const [];
     final pull = q.pulls[_rid];
     final out = <_DefectRow>[];
@@ -144,7 +147,7 @@ class _FldFieldPageState extends State<FldFieldPage> {
       out.add(_DefectRow(
         defectId: d.defectId,
         label: d.code ?? d.typeCode ?? '?',
-        state: d.mine ? '서버 반영(이 기기)' : '서버 반영(다른 기기 ${short(d.deviceId, 6)})',
+        state: d.mine ? t.fldFieldStateMine : t.fldFieldStateOther(short(d.deviceId, 6)),
         uv: Offset(uv.$1, uv.$2),
         color: d.mine ? Colors.green : Colors.blue,
         photos: photosOf(d.defectId) + d.photos.where((p) => !q.photos.any((x) => x.photoId == p)).length,
@@ -178,30 +181,31 @@ class _FldFieldPageState extends State<FldFieldPage> {
   @override
   Widget build(BuildContext context) {
     final q = context.watch<FldOfflineQueue>();
+    final t = context.l10n;
     final round = _rid == null ? null : q.rounds[_rid];
     final zones = asList(round?['zones']);
     final zone = _zone(q);
     final sheet = asJson(zone?['sheet']);
     final w = (sheet['widthPx'] as num?)?.toDouble(), h = (sheet['heightPx'] as num?)?.toDouble();
     final aspect = _sheet != null && w != null && h != null && w > 0 && h > 0 ? w / h : 1.414;
-    final rows = _rows(q);
+    final rows = _rows(q, t);
     final pull = _rid == null ? null : q.pulls[_rid];
     final roundPhotos = q.photos.where((p) => p.roundId == _rid).toList().reversed.toList();
-    return PageScaffold(title: '현장조사 기록 (오프라인)', actions: [
-      StatusBadge('전송 대기 ${q.pendingCount}', tone: q.pendingCount > 0 ? Tone.warn : Tone.ok),
-      StatusBadge('사진 대기 ${q.photoWaitingCount}', tone: q.photoWaitingCount > 0 ? Tone.warn : Tone.ok),
+    return PageScaffold(title: t.fldFieldTitle, actions: [
+      StatusBadge(t.fldFieldPendingBadge(q.pendingCount), tone: q.pendingCount > 0 ? Tone.warn : Tone.ok),
+      StatusBadge(t.fldFieldPhotoBadge(q.photoWaitingCount), tone: q.photoWaitingCount > 0 ? Tone.warn : Tone.ok),
       FilledButton.icon(
         key: const ValueKey('fld-sync'),
         onPressed: q.syncing ? null : _sync,
         icon: const Icon(Icons.sync),
-        label: Text(q.syncing ? '전송 중…' : '지금 동기화'),
+        label: Text(q.syncing ? t.fldFieldSyncing : t.fldFieldSyncNow),
       ),
-      OutlinedButton(onPressed: q.clearDone, child: const Text('반영된 항목 지우기')),
+      OutlinedButton(onPressed: q.clearDone, child: Text(t.fldFieldClearDone)),
     ], children: [
-      Banner2('기기 ID ${short(q.loaded ? q.deviceId : null, 13)} · 마지막 동기화 ${q.lastSyncAt == null ? '—' : fmtDateTime(q.lastSyncAt!.toIso8601String())}'
-          '${q.lastResult == null ? '' : ' · ${q.lastResult}'}'),
+      Banner2(t.fldFieldDeviceLine(short(q.loaded ? q.deviceId : null, 13), q.lastSyncAt == null ? '—' : fmtDateTime(q.lastSyncAt!.toIso8601String())) +
+          (q.lastResult == null ? '' : ' · ${q.lastResult}')),
       Section(
-        title: '1. 회차를 기기에 저장 (온라인일 때 · 구역 도면 그림 포함)',
+        title: t.fldFieldStep1,
         child: Wrap(spacing: 12, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
           ProjectPicker(value: _pid, onChanged: (v) => setState(() => _pid = v)),
           if (_pid != null)
@@ -212,7 +216,7 @@ class _FldFieldPageState extends State<FldFieldPage> {
                 for (final r in rounds)
                   ActionChip(
                     key: ValueKey('round-save-${r['id']}'),
-                    label: Text('${r['roundNo']}회차 ${lbl(fldSurveyTypeLabel, r['surveyType'])} 저장'),
+                    label: Text(t.fldFieldSaveRound('${r['roundNo']}', lbl(fldSurveyTypeLabel, r['surveyType']))),
                     avatar: const Icon(Icons.download, size: 16),
                     onPressed: () async {
                       final m = ScaffoldMessenger.of(context);
@@ -223,23 +227,23 @@ class _FldFieldPageState extends State<FldFieldPage> {
                         _sheetKey = null;
                         _sheet = null;
                       });
-                      m.showSnackBar(SnackBar(content: Text('${r['roundNo']}회차 기기에 저장 · 도면 그림 $n장')));
+                      m.showSnackBar(SnackBar(content: Text(t.fldFieldRoundSaved('${r['roundNo']}', n))));
                     },
                   ),
-                if (rounds.isEmpty) const Text('회차 없음'),
+                if (rounds.isEmpty) Text(t.fldFieldNoRounds),
               ]),
             ),
         ]),
       ),
       Section(
-        title: '2. 기기에 저장된 회차 · 구역 (오프라인에서도 선택 가능)',
+        title: t.fldFieldStep2,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Wrap(spacing: 8, children: [
             for (final r in q.rounds.values)
               ChoiceChip(
                 key: ValueKey('round-${r['id']}'),
                 selected: '${r['id']}' == _rid,
-                label: Text('${r['roundNo']}회차 · ${lbl(fldSurveyTypeLabel, r['surveyType'])}'),
+                label: Text(t.fldFieldRoundChip('${r['roundNo']}', lbl(fldSurveyTypeLabel, r['surveyType']))),
                 onSelected: (_) => setState(() {
                   _rid = '${r['id']}';
                   _zid = null;
@@ -247,7 +251,7 @@ class _FldFieldPageState extends State<FldFieldPage> {
                   _sheet = null;
                 }),
               ),
-            if (q.rounds.isEmpty) const Text('저장된 회차가 없습니다'),
+            if (q.rounds.isEmpty) Text(t.fldFieldNoSavedRounds),
           ]),
           const SizedBox(height: 8),
           Wrap(spacing: 8, children: [
@@ -263,21 +267,18 @@ class _FldFieldPageState extends State<FldFieldPage> {
           if (pull != null)
             Padding(
               padding: const EdgeInsets.only(top: 8),
-              child: Text(
-                  '받기(pull): 서버 seq ${pull.lastSeq}까지 · ${pull.pulledAt == null ? '아직 안 받음' : fmtDateTime(pull.pulledAt!.toIso8601String())}'
-                  ' · 열린 충돌 ${pull.openConflicts}${pull.pendingVisibility ? ' · 방금 들어온 변경은 잠시 뒤 다시 받기' : ''}'),
+              child: Text(t.fldFieldPullLine('${pull.lastSeq}', pull.pulledAt == null ? t.fldFieldNotPulled : fmtDateTime(pull.pulledAt!.toIso8601String()),
+                      pull.openConflicts) +
+                  (pull.pendingVisibility ? ' · ${t.fldFieldPullLater}' : '')),
             ),
         ]),
       ),
       if (_rid != null && _zid != null)
         Section(
-          title: '3. 도면 위를 눌러 결함 핀 기록 (도면 기준 정규화 좌표 u, v)'
-              '${sheet['title'] == null ? '' : ' — ${sheet['title']} v${sheet['versionNo'] ?? '?'}'}',
+          title: t.fldFieldStep3 + (sheet['title'] == null ? '' : ' — ${sheet['title']} v${sheet['versionNo'] ?? '?'}'),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             if (sheet['sheetId'] != null && _sheet == null)
-              const Padding(
-                  padding: EdgeInsets.only(bottom: 8),
-                  child: Text('이 구역의 도면 그림이 기기에 없습니다 — 온라인일 때 1번에서 회차를 다시 저장하세요(지금은 격자).')),
+              Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(t.fldFieldNoSheetImage)),
             SheetView(
               key: ValueKey('sheet-$_zid-$_sheetKey'),
               tapKey: const ValueKey('fld-sheet'),
@@ -287,37 +288,37 @@ class _FldFieldPageState extends State<FldFieldPage> {
               onTap: _pin,
             ),
             const SizedBox(height: 6),
-            const Wrap(spacing: 12, children: [
-              _Legend(Colors.orange, '전송 대기'),
-              _Legend(Colors.green, '서버 반영(이 기기)'),
-              _Legend(Colors.blue, '다른 기기'),
-              _Legend(Colors.amber, '충돌'),
-              _Legend(Colors.red, '거부'),
+            Wrap(spacing: 12, children: [
+              _Legend(Colors.orange, t.fldFieldLegendPending),
+              _Legend(Colors.green, t.fldFieldStateMine),
+              _Legend(Colors.blue, t.fldFieldLegendOther),
+              _Legend(Colors.amber, t.fldFieldLegendConflict),
+              _Legend(Colors.red, t.fldFieldLegendRejected),
             ]),
           ]),
         ),
       if (_rid != null && _zid != null)
         Section(
-          title: '4. 이 구역 결함 (${rows.length}) — 사진 찍기 · 고르기',
+          title: t.fldFieldStep4(rows.length),
           child: DataTableView<_DefectRow>(
             rows: rows,
-            empty: '결함 없음 — 도면을 눌러 기록하세요',
+            empty: t.fldFieldNoDefects,
             columns: [
-              Col('결함', (r) => r.label),
-              Col('상태', (r) => r.state),
-              Col('위치 u,v', (r) => r.uv == null ? '—' : '${r.uv!.dx.toStringAsFixed(3)}, ${r.uv!.dy.toStringAsFixed(3)}'),
-              Col('측정', (r) => r.measures),
-              Col('사진', (r) => r.photos, numeric: true),
+              Col(t.fldAdmColDefect, (r) => r.label),
+              Col(t.fldAdmColStatus, (r) => r.state),
+              Col(t.fldFieldColUv, (r) => r.uv == null ? '—' : '${r.uv!.dx.toStringAsFixed(3)}, ${r.uv!.dy.toStringAsFixed(3)}'),
+              Col(t.fldFieldColMeasures, (r) => r.measures),
+              Col(t.fldFieldColPhotos, (r) => r.photos, numeric: true),
             ],
             actions: (r) => [
               IconButton(
                   key: ValueKey('photo-camera-${r.defectId}'),
-                  tooltip: '카메라로 찍기',
+                  tooltip: t.fldFieldCamera,
                   onPressed: () => _photo(r.defectId, camera: true),
                   icon: const Icon(Icons.photo_camera)),
               IconButton(
                   key: ValueKey('photo-gallery-${r.defectId}'),
-                  tooltip: '갤러리 · 파일에서 고르기',
+                  tooltip: t.fldFieldGallery,
                   onPressed: () => _photo(r.defectId, camera: false),
                   icon: const Icon(Icons.photo_library)),
             ],
@@ -325,46 +326,46 @@ class _FldFieldPageState extends State<FldFieldPage> {
         ),
       if (_rid != null)
         Section(
-          title: '사진 업로드 (${roundPhotos.length}) — 끊기면 다음 동기화가 서버 offset 부터 이어 올림',
-          actions: [OutlinedButton(onPressed: q.clearVerifiedPhotos, child: const Text('검증 끝난 사진 지우기'))],
-          child: DataTableView<PhotoEntry>(rows: roundPhotos, empty: '사진 없음', columns: [
-            Col('사진', (p) => p.name ?? short(p.photoId)),
-            Col('결함', (p) => short(p.defectId)),
-            Col('형식 · 크기', (p) => '${p.mimeType} ${fmtBytes(p.sizeBytes)}'),
-            Col('진행', (p) => p.progress, text: (p) => '${(p.progress * 100).round()}% (${fmtBytes(p.offset)})', numeric: true),
-            Col('상태', (p) => p.status, cell: (p) => StatusBadge(p.status, tone: switch (p.status) {
+          title: t.fldFieldPhotosTitle(roundPhotos.length),
+          actions: [OutlinedButton(onPressed: q.clearVerifiedPhotos, child: Text(t.fldFieldClearVerified))],
+          child: DataTableView<PhotoEntry>(rows: roundPhotos, empty: t.fldAdmNoPhotos, columns: [
+            Col(t.fldFieldColPhoto, (p) => p.name ?? short(p.photoId)),
+            Col(t.fldAdmColDefect, (p) => short(p.defectId)),
+            Col(t.fldFieldColFormat, (p) => '${p.mimeType} ${fmtBytes(p.sizeBytes)}'),
+            Col(t.fldFieldColProgress, (p) => p.progress, text: (p) => '${(p.progress * 100).round()}% (${fmtBytes(p.offset)})', numeric: true),
+            Col(t.fldAdmColStatus, (p) => p.status, cell: (p) => StatusBadge(p.status, tone: switch (p.status) {
                   'VERIFIED' => Tone.ok,
                   'REJECTED' => Tone.danger,
                   'UPLOADING' => Tone.info,
                   _ => Tone.warn,
                 })),
             Col('SHA-256', (p) => short(p.sha256, 12)),
-            Col('메시지', (p) => p.message ?? ''),
+            Col(t.fldFieldColMessage, (p) => p.message ?? ''),
           ], actions: (p) => [
-            if (p.status == 'REJECTED') TextButton(onPressed: () => q.retryPhoto(p.photoId), child: const Text('다시 올리기')),
+            if (p.status == 'REJECTED') TextButton(onPressed: () => q.retryPhoto(p.photoId), child: Text(t.fldFieldRetry)),
           ]),
         ),
       Section(
-        title: '전송 큐 (${q.entries.length})',
-        child: DataTableView<QueueEntry>(rows: q.entries.reversed.toList(), empty: '기록 없음', columns: [
-          Col('이벤트', (e) => e.op.eventType),
-          Col('결함', (e) => short(e.op.defectId)),
-          Col('내용', (e) => switch (e.op.eventType) {
+        title: t.fldFieldQueueTitle(q.entries.length),
+        child: DataTableView<QueueEntry>(rows: q.entries.reversed.toList(), empty: t.fldFieldNoEntries, columns: [
+          Col(t.fldFieldColEvent, (e) => e.op.eventType),
+          Col(t.fldAdmColDefect, (e) => short(e.op.defectId)),
+          Col(t.fldFieldColContent, (e) => switch (e.op.eventType) {
                 'DefectMeasured' => '${e.op.payload['item']} = ${e.op.payload['value']} ${e.op.payload['unit']}',
                 'DefectCreated' => '${e.op.payload['typeCode']} @ ${(e.op.payload['geomNorm'] as Map)['coords']}',
-                'PhotoAttached' => '사진 ${short(e.op.payload['photoId'])} ${fmtBytes((e.op.payload['sizeBytes'] as num?)?.toInt() ?? 0)}',
+                'PhotoAttached' => t.fldFieldPhotoContent(short(e.op.payload['photoId']), fmtBytes((e.op.payload['sizeBytes'] as num?)?.toInt() ?? 0)),
                 _ => '${e.op.payload['fields'] ?? ''}',
               }),
           Col('HLC', (e) => e.op.hlc),
-          Col('상태', (e) => e.op.status, cell: (e) => StatusBadge(e.op.status, tone: switch (e.op.status) {
+          Col(t.fldAdmColStatus, (e) => e.op.status, cell: (e) => StatusBadge(e.op.status, tone: switch (e.op.status) {
                 'ACCEPTED' || 'DUPLICATE' => Tone.ok,
                 'CONFLICT' => Tone.warn,
                 'REJECTED' => Tone.danger,
                 _ => Tone.info,
               })),
-          Col('서버 메시지', (e) => e.op.message ?? ''),
+          Col(t.fldFieldColServerMessage, (e) => e.op.message ?? ''),
         ], actions: (e) => [
-          if (e.op.status == 'REJECTED') TextButton(onPressed: () => q.drop(e.op.opId), child: const Text('버리기')),
+          if (e.op.status == 'REJECTED') TextButton(onPressed: () => q.drop(e.op.opId), child: Text(t.fldFieldDrop)),
         ]),
       ),
     ]);
@@ -386,6 +387,6 @@ class _Legend extends StatelessWidget {
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         Container(width: 12, height: 12, decoration: BoxDecoration(color: color, shape: BoxShape.circle)),
         const SizedBox(width: 4),
-        Text(text),
+        Flexible(child: Text(text)), // 좁은 화면(320 px) · 긴 번역문에서 줄바꿈
       ]);
 }

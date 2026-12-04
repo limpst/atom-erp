@@ -19,6 +19,9 @@ import java.util.concurrent.atomic.AtomicInteger
  *   <li>2F 기둥 X2Y2 균열: 0.15 → 0.25 → (지금 회차 0.35mm) 연결 = 진전(PROGRESSED) 2개 → 진행 그래프 3점</li>
  *   <li>1F 기둥 X1Y1 균열: 0.20 → 0.20mm 연결 = 동일(UNCHANGED) 1개, 지금 회차 결함은 일부러 연결하지 않음 → 연결 후보 화면 연습용</li>
  * </ul>
+ * 구역 잠금 TC-FLD-011(묶음 X): 1년 전 1F X1Y1 결함은 지금 회차에서 연결도 carry 도 없다. 그래서 지금 회차의 <b>마지막 구역</b>을
+ * 잠그면 422 FLD-422-005(승계 미지정)가 난다 — 회차 매칭 화면(승계 상태 지정) 연습용이라 시드에서 미리 지정하지 않는다.
+ * DevSeedRound2 가 잠그는 계단실 구역은 마지막 구역이 아니고 그때는 지난 회차도 없어서 시드 순서는 그대로 둔다.
  */
 class DevSeedLineage(private val s: DevSeed, private val today: LocalDate) {
 

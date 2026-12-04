@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
+import '../../l10n/app_locale.dart';
 import 'blob_store.dart';
 
 BlobStore createPlatformBlobStore() => IndexedDbBlobStore();
@@ -23,7 +24,7 @@ class IndexedDbBlobStore implements BlobStore {
           if (!db.objectStoreNames.contains(_store)) db.createObjectStore(_store);
         }).toJS;
         req.onsuccess = ((web.Event _) => c.complete(req.result as web.IDBDatabase)).toJS;
-        req.onerror = ((web.Event _) => c.completeError(StateError('IndexedDB 열기 실패: ${req.error?.message}'))).toJS;
+        req.onerror = ((web.Event _) => c.completeError(StateError(AppLocale.strings.fldQIdbOpenFailed('${req.error?.message}')))).toJS;
         return c.future;
       }();
 
@@ -33,7 +34,7 @@ class IndexedDbBlobStore implements BlobStore {
     final req = op(tx.objectStore(_store));
     final c = Completer<JSAny?>();
     req.onsuccess = ((web.Event _) => c.complete(req.result)).toJS;
-    req.onerror = ((web.Event _) => c.completeError(StateError('IndexedDB $mode 실패: ${req.error?.message}'))).toJS;
+    req.onerror = ((web.Event _) => c.completeError(StateError(AppLocale.strings.fldQIdbFailed(mode, '${req.error?.message}')))).toJS;
     return c.future;
   }
 

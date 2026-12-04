@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import '../../api/fld_api.dart';
 import '../../api/http_client.dart';
+import '../../l10n/app_locale.dart';
 import 'blob_store.dart';
 
 /// 서버 사진 상한(FldProperties.Upload 기본값, 보안 검토 FLD-02b 확정 2026-10-26) — 앱도 같은 값으로 미리 막는다
@@ -114,7 +115,7 @@ Future<PhotoResult> uploadPhoto(
   final bytes = await blobs.get(e.blobKey);
   if (bytes == null) {
     e.status = 'REJECTED';
-    e.message = '기기에 원본이 없습니다(앱 저장소가 지워짐) — 다시 찍으세요';
+    e.message = AppLocale.strings.fldQOriginalMissing;
     return PhotoResult.missing;
   }
   e.attempts++;
@@ -182,7 +183,7 @@ Future<PhotoResult> uploadPhoto(
     }
   } on ProblemError catch (p) {
     if (p.status == 0) {
-      e.message = '오프라인 — ${e.offset}/${e.sizeBytes} 바이트에서 대기';
+      e.message = AppLocale.strings.fldQPhotoOffline('${e.offset}', '${e.sizeBytes}');
       return PhotoResult.offline;
     }
     if (p.code == 'FLD-409-005' && p.problem['photoState'] == 'VERIFIED') return _verified(e);

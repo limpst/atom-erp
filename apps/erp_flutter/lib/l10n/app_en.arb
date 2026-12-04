@@ -2396,5 +2396,1245 @@
   "rptQarAiReviewButton": "AI review results",
   "@rptQarAiReviewButton": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccProgressed": "Progressed",
+  "@trendSuccProgressed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccUnchanged": "Unchanged",
+  "@trendSuccUnchanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccRepaired": "Repaired",
+  "@trendSuccRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccDisappeared": "Not found",
+  "@trendSuccDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccInaccessible": "Inaccessible",
+  "@trendSuccInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccRecurred": "Recurred after repair (legacy value · outside the 5 design states)",
+  "@trendSuccRecurred": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryRepaired": "Repaired (no defect left)",
+  "@trendCarryRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessProgressing": "Progressing",
+  "@trendAssessProgressing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessStable": "Little change",
+  "@trendAssessStable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessRepaired": "Repaired",
+  "@trendAssessRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessInsufficient": "Insufficient observations",
+  "@trendAssessInsufficient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelStrong": "Strong",
+  "@trendLevelStrong": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelCandidate": "Candidate",
+  "@trendLevelCandidate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelWeak": "Weak",
+  "@trendLevelWeak": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnitMmPerYear": "mm/yr",
+  "@trendUnitMmPerYear": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceInsufficient": "No observation is linked to a previous round, so there is not enough evidence to judge progression.",
+  "@trendEvidenceInsufficient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendNotMeasured": "not measured",
+  "@trendNotMeasured": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceSentence": "{from} ~ {to} ({count} observations) crack width {widthFrom} → {widthTo} ({widthRate}), length {lengthFrom} → {lengthTo} ({lengthRate}) — assessment: {assessment}.",
+  "@trendEvidenceSentence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendTitle": "Defect progression tracking",
+  "@trendTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendIntro": "Links the same crack across inspection rounds (lineage) to show crack width · length change and progression rate (mm/yr). Only links confirmed by an engineer are saved (auto matching only proposes candidates). The 5 succession states · matching thresholds are the design (05 FSD) source values; score weights · yearly progression criteria are ⚠️ unconfirmed values.",
+  "@trendIntro": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendBuilding": "Facility",
+  "@trendBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkedCracks": "Linked cracks ({count})",
+  "@trendLinkedCracks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendListEmpty": "No defects are linked across rounds — check previous-round candidates in the defect detail and link them",
+  "@trendListEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLatest": "Latest defect",
+  "@trendColLatest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColMember": "Member",
+  "@trendColMember": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColPoints": "Observations",
+  "@trendColPoints": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColFirst": "First",
+  "@trendColFirst": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLast": "Last",
+  "@trendColLast": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLatestWidth": "Latest width (mm)",
+  "@trendColLatestWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColWidthRate": "Width rate",
+  "@trendColWidthRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLengthRate": "Length rate",
+  "@trendColLengthRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColAssessment": "Assessment",
+  "@trendColAssessment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkTitle": "Link to previous-round defect",
+  "@trendLinkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccession": "Succession state",
+  "@trendSuccession": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkSubmit": "Confirm link",
+  "@trendLinkSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkNote": "{code} ({observedOn} · round {roundNo} · width {width}mm) → this defect. Score {score} ({level}). Links are stored as events and never overwritten.",
+  "@trendLinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkReplayed": "Same link already exists",
+  "@trendLinkReplayed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkSaved": "Link saved",
+  "@trendLinkSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkTitle": "Unlink previous round — {code}",
+  "@trendUnlinkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendReason5": "Reason (5+ characters)",
+  "@trendReason5": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkSubmit": "Unlink",
+  "@trendUnlinkSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkNote": "The old link record stays (an unlink event is added).",
+  "@trendUnlinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinked": "Unlinked",
+  "@trendUnlinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryClearTitle": "Clear check state — {status}",
+  "@trendCarryClearTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendClear": "Clear",
+  "@trendClear": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryClearNote": "The old record stays (a clear event is added).",
+  "@trendCarryClearNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryCleared": "Check state cleared",
+  "@trendCarryCleared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendDetailTitle": "Defect progression — {code}",
+  "@trendDetailTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendOpenMatching": "Round matching",
+  "@trendOpenMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendBackToList": "Facility list",
+  "@trendBackToList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendTimes": "{count}",
+  "@trendTimes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendPeriod": "Period",
+  "@trendPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendWidthProgress": "Crack width progression",
+  "@trendWidthProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLengthProgress": "Length progression",
+  "@trendLengthProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessment": "Progression assessment",
+  "@trendAssessment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceDraft": "Report evidence draft: {text}",
+  "@trendEvidenceDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendChartTitle": "Progression by round",
+  "@trendChartTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendChartOne": "Only one observation — link a previous-round defect from the candidates below to draw the chart.",
+  "@trendChartOne": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendYWidth": "Crack width (mm)",
+  "@trendYWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSeriesWidth": "Crack width",
+  "@trendSeriesWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendYLength": "Length (m)",
+  "@trendYLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSeriesLength": "Length",
+  "@trendSeriesLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendObsTitle": "Observations by round",
+  "@trendObsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColObserved": "Observed on",
+  "@trendColObserved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColRound": "Round",
+  "@trendColRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColDefect": "Defect",
+  "@trendColDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColWidthMm": "Width (mm)",
+  "@trendColWidthMm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLengthM": "Length (m)",
+  "@trendColLengthM": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSuccession": "Succession",
+  "@trendColSuccession": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSincePrevRate": "Width rate vs previous",
+  "@trendColSincePrevRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendView": "View",
+  "@trendView": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkAction": "Unlink…",
+  "@trendUnlinkAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryTitle": "Next-round check state (no next defect)",
+  "@trendCarryTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColPrevDefect": "Previous defect",
+  "@trendColPrevDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColStatus": "Status",
+  "@trendColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColReason": "Reason",
+  "@trendColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSetAt": "Set at",
+  "@trendColSetAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendClearAction": "Clear…",
+  "@trendClearAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEventsTitle": "Link history (events — never deleted)",
+  "@trendEventsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColKind": "Type",
+  "@trendColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColScore": "Score",
+  "@trendColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColAt": "Time",
+  "@trendColAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandTitle": "Previous-round link candidates — based on {code} ({date})",
+  "@trendCandTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandFormula": "Score = location (same member · floor) 0.5 + drawing coordinates 0.3 + size 0.2 (⚠️ differs from the 4-term design formula). Strong ≥ {strong}, candidate ≥ {candidate} — {note}",
+  "@trendCandFormula": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandEmpty": "No candidates of the same type in previous rounds",
+  "@trendCandEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLevel": "Level",
+  "@trendColLevel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSuggested": "Suggested succession",
+  "@trendColSuggested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkedMark": "Linked",
+  "@trendLinkedMark": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkAction": "Confirm link…",
+  "@trendLinkAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTitle": "Round matching — previous-round defect succession",
+  "@fldMatchTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchIntro": "This is a 1:1 pairing proposal (Hungarian) between this round's defects and the previous round's defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · disappeared · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).",
+  "@fldMatchIntro": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNoPrevious": "There is no earlier round for this facility — zones can be locked without succession states.",
+  "@fldMatchNoPrevious": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReadOnly": "Only PM · ENG can link or set states. This view is read-only.",
+  "@fldMatchReadOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiPrevRound": "Previous round",
+  "@fldMatchKpiPrevRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiProposals": "Proposed pairs",
+  "@fldMatchKpiProposals": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiNew": "New candidates",
+  "@fldMatchKpiNew": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiUnfound": "Previous defects not found",
+  "@fldMatchKpiUnfound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiLockPending": "Left to set before lock",
+  "@fldMatchKpiLockPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchRoundLabel": "Round {roundNo} · {date}",
+  "@fldMatchRoundLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchProposalsTitle": "Proposed pairs ({count})",
+  "@fldMatchProposalsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchProposalsEmpty": "No proposed pairs",
+  "@fldMatchProposalsEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColNext": "This round's defect",
+  "@fldMatchColNext": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColPrev": "Previous defect",
+  "@fldMatchColPrev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColWidthChange": "Width previous → now (mm)",
+  "@fldMatchColWidthChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchLinkNote": "{prev} → {next}. Score {score} ({level}). Links are stored as events and never overwritten.",
+  "@fldMatchLinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchUnfoundTitle": "Previous defects not found ({count}) — set succession state",
+  "@fldMatchUnfoundTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchUnfoundEmpty": "No unmatched previous defects",
+  "@fldMatchUnfoundEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchPending": "Not set",
+  "@fldMatchPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnRepaired": "Repaired",
+  "@fldMatchBtnRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnDisappeared": "Disappeared",
+  "@fldMatchBtnDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnInaccessible": "Inaccessible…",
+  "@fldMatchBtnInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnInaccessibleSubmit": "Set inaccessible",
+  "@fldMatchBtnInaccessibleSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnEdit": "Correct…",
+  "@fldMatchBtnEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipRepaired": "Repaired, no defect left (REPAIRED)",
+  "@fldMatchTipRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipDisappeared": "Not found in this round (DISAPPEARED)",
+  "@fldMatchTipDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipInaccessible": "Could not be reached in this round (INACCESSIBLE, reason 5+ characters)",
+  "@fldMatchTipInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchInaccessibleTitle": "Set inaccessible — {code}",
+  "@fldMatchInaccessibleTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchInaccessibleNote": "Write why the location could not be reached (e.g. temporary scaffolding · finishes not removed). The reason needs 5+ characters.",
+  "@fldMatchInaccessibleNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReasonShort": "The reason needs 5+ characters",
+  "@fldMatchReasonShort": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReasonOptional": "Reason (5+ characters if inaccessible)",
+  "@fldMatchReasonOptional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchCarrySaved": "{code} — set to {status}",
+  "@fldMatchCarrySaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchCarryReplayed": "Same state already set",
+  "@fldMatchCarryReplayed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditTitle": "Correct succession state — {code}",
+  "@fldMatchEditTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditSubmit": "Correct",
+  "@fldMatchEditSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditNote": "A correction adds a new event; the old record stays.",
+  "@fldMatchEditNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchClearTitle": "Clear succession state — {code}",
+  "@fldMatchClearTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNewTitle": "New candidates — no previous defect ({count})",
+  "@fldMatchNewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNewEmpty": "No new candidates",
+  "@fldMatchNewEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchLinkedTitle": "Already linked ({count})",
+  "@fldMatchLinkedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBack": "Field survey (admin)",
+  "@fldMatchBack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmTitle": "Field survey (admin)",
+  "@fldAdmTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolveTitle": "Resolve sync conflict — {field}",
+  "@fldAdmResolveTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolution": "Resolution",
+  "@fldAdmResolution": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmMerged": "Merged value (for MERGE)",
+  "@fldAdmMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolveNote": "Server value: {server} · device value: {local} ({strategy})",
+  "@fldAdmResolveNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolve": "Resolve",
+  "@fldAdmResolve": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolved": "Resolved — {resolution}",
+  "@fldAdmResolved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoRounds": "No rounds — create one in survey round · zone setup",
+  "@fldAdmNoRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmRounds": "Rounds",
+  "@fldAdmRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmRoundChip": "Round {roundNo} · {surveyType} · {status}",
+  "@fldAdmRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmOpenMatching": "Round matching",
+  "@fldAdmOpenMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmZonesTitle": "Zone lock status",
+  "@fldAdmZonesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColZone": "Zone",
+  "@fldAdmColZone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColAssignee": "Assignee",
+  "@fldAdmColAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColStatus": "Status",
+  "@fldAdmColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDefects": "Defects",
+  "@fldAdmColDefects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDefect": "Defect",
+  "@fldAdmColDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockReady": "Ready to lock",
+  "@fldAdmLockReady": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockIssues": "{count} issues block the lock",
+  "@fldAdmLockIssues": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmIssuesTitle": "Issues blocking the lock",
+  "@fldAdmIssuesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColKind": "Type",
+  "@fldAdmColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColReason": "Reason",
+  "@fldAdmColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmClose": "Close",
+  "@fldAdmClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockCheck": "Check lock",
+  "@fldAdmLockCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLock": "Lock",
+  "@fldAdmLock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLocked": "Zone locked",
+  "@fldAdmLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmIssueCarryPending": "Succession state not set",
+  "@fldAdmIssueCarryPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmCarryBlockedTitle": "Set succession states before closing the round",
+  "@fldAdmCarryBlockedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmCarryBlockedNote": "{count} defects from the previous round have no succession state. Link them or set repaired · disappeared · inaccessible in round matching, then lock again.",
+  "@fldAdmCarryBlockedNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmGoMatching": "Go to round matching",
+  "@fldAdmGoMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmConflictsTitle": "Sync conflicts (open): {count}",
+  "@fldAdmConflictsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoConflicts": "No open conflicts",
+  "@fldAdmNoConflicts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColField": "Field",
+  "@fldAdmColField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColStrategy": "Strategy",
+  "@fldAdmColStrategy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColServer": "Server (applied first)",
+  "@fldAdmColServer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColLocal": "Device value",
+  "@fldAdmColLocal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDeviceActor": "Device · author",
+  "@fldAdmColDeviceActor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmPhotosTitle": "Photo verification status",
+  "@fldAdmPhotosTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoPhotos": "No photos",
+  "@fldAdmNoPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDeviceHash": "Device hash",
+  "@fldAdmColDeviceHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColServerHash": "Server hash",
+  "@fldAdmColServerHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmVerify": "Verify",
+  "@fldAdmVerify": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmVerified": "Verification: {result}",
+  "@fldAdmVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetTitle": "Survey round · zone setup",
+  "@fldSetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNewRound": "New survey round",
+  "@fldSetNewRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetBuilding": "Facility",
+  "@fldSetBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSurveyType": "Survey type",
+  "@fldSetSurveyType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetEvidence": "Evidence mode (photo hash chain required)",
+  "@fldSetEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetStartedOn": "Start date",
+  "@fldSetStartedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetCreateRound": "Create round",
+  "@fldSetCreateRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundCreated": "Round {roundNo} {surveyType} created",
+  "@fldSetRoundCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoFloor": "(no floor)",
+  "@fldSetNoFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAddZoneTitle": "Add zone to round {roundNo}",
+  "@fldSetAddZoneTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneName": "Zone name",
+  "@fldSetZoneName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneNameHint": "e.g. 1F-A",
+  "@fldSetZoneNameHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetFloor": "Floor",
+  "@fldSetFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAssignee": "Assigned surveyor",
+  "@fldSetAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheet": "Drawing sheet (the field app pins on this image)",
+  "@fldSetSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoSheet": "(no drawing — grid)",
+  "@fldSetNoSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAddZone": "Add zone",
+  "@fldSetAddZone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneAdded": "Zone {zone} added — assignee {assignee}",
+  "@fldSetZoneAdded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadTitle": "Upload drawing sheet — {file}",
+  "@fldSetUploadTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetName": "Drawing name",
+  "@fldSetSheetName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetKind": "Type",
+  "@fldSetKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUpload": "Upload",
+  "@fldSetUpload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadNote": "PNG · JPEG up to 20 MB, each side up to 16384 px. Pin coordinates are relative to this image (0~1).",
+  "@fldSetUploadNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetUploaded": "Drawing {title} v{version} ({width}×{height} px) registered",
+  "@fldSetSheetUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetProject": "Project",
+  "@fldSetProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundsTitle": "Survey rounds ({count})",
+  "@fldSetRoundsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundChip": "Round {roundNo} · {surveyType} · {count} zones",
+  "@fldSetRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZonesTitle": "Round {roundNo} zone setup — {surveyType}",
+  "@fldSetZonesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoZones": "No zones",
+  "@fldSetNoZones": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColSheet": "Drawing",
+  "@fldSetColSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetsTitle": "Drawing sheets of the round's building",
+  "@fldSetSheetsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadSheet": "Upload drawing",
+  "@fldSetUploadSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetsLoadFailed": "Could not read the drawing list: {error}",
+  "@fldSetSheetsLoadFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoSheets": "No drawings — upload one to attach it to a zone",
+  "@fldSetNoSheets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColVersion": "Version",
+  "@fldSetColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColSize": "Size px",
+  "@fldSetColSize": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColMode": "Mode",
+  "@fldSetColMode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetModeSingle": "Single image",
+  "@fldSetModeSingle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindPlan": "Floor plan",
+  "@fldSheetKindPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindElevation": "Elevation",
+  "@fldSheetKindElevation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindSection": "Section",
+  "@fldSheetKindSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindStruct": "Structural drawing",
+  "@fldSheetKindStruct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindEtc": "Other",
+  "@fldSheetKindEtc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsTitle": "Place pin by coordinates",
+  "@fldSheetCoordsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetU": "u (horizontal, left 0 ~ right 1)",
+  "@fldSheetU": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetV": "v (vertical, top 0 ~ bottom 1)",
+  "@fldSheetV": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsSubmit": "Pin here",
+  "@fldSheetCoordsSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsNote": "Normalized coordinates relative to the drawing image. Screen zoom does not change them.",
+  "@fldSheetCoordsNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomIn": "Zoom in",
+  "@fldSheetZoomIn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomOut": "Zoom out",
+  "@fldSheetZoomOut": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomReset": "Original size",
+  "@fldSheetZoomReset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanLeft": "Move left",
+  "@fldSheetPanLeft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanUp": "Move up",
+  "@fldSheetPanUp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanDown": "Move down",
+  "@fldSheetPanDown": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanRight": "Move right",
+  "@fldSheetPanRight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPinCoords": "Place pin by coordinates (keyboard)",
+  "@fldSheetPinCoords": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetStatus": "{percent}%  ·  {mode}  ·  zoom with two fingers · wheel · buttons, move by dragging · arrow buttons",
+  "@fldSheetStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetGrid": "Grid (no drawing image)",
+  "@fldSheetGrid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetImage": "Drawing image",
+  "@fldSheetImage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPinSemantics": "Defect pin {label}, position u {u}, v {v}",
+  "@fldSheetPinSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldTitle": "Field survey recording (offline)",
+  "@fldFieldTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPinTitle": "Record defect — position ({u}, {v})",
+  "@fldFieldPinTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldType": "Defect type",
+  "@fldFieldType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldWidth": "Crack width width_mm (mm)",
+  "@fldFieldWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldWidthHint": "e.g. 0.3",
+  "@fldFieldWidthHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLength": "Length length_m (m)",
+  "@fldFieldLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLengthHint": "e.g. 1.2",
+  "@fldFieldLengthHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldArea": "Area area_m2 (m2)",
+  "@fldFieldArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldMethod": "Measurement method",
+  "@fldFieldMethod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldEquipment": "Equipment ID (required for INSTRUMENT · GAUGE)",
+  "@fldFieldEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldMemo": "Memo",
+  "@fldFieldMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveDevice": "Save on device",
+  "@fldFieldSaveDevice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveNote": "Saved even without a connection. Sent to the server when online.",
+  "@fldFieldSaveNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaved": "Saved on device — {count} waiting to send",
+  "@fldFieldSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoSaved": "Photo saved on device — {mime} {size} · {count} waiting to upload",
+  "@fldFieldPhotoSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStateMine": "On server (this device)",
+  "@fldFieldStateMine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStateOther": "On server (other device {device})",
+  "@fldFieldStateOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPendingBadge": "Waiting to send {count}",
+  "@fldFieldPendingBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoBadge": "Photos waiting {count}",
+  "@fldFieldPhotoBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSyncing": "Sending…",
+  "@fldFieldSyncing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSyncNow": "Sync now",
+  "@fldFieldSyncNow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldClearDone": "Clear applied items",
+  "@fldFieldClearDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldDeviceLine": "Device ID {device} · last sync {at}",
+  "@fldFieldDeviceLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep1": "1. Save a round on the device (while online · includes zone drawing images)",
+  "@fldFieldStep1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveRound": "Save round {roundNo} {surveyType}",
+  "@fldFieldSaveRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRoundSaved": "Round {roundNo} saved on device · {count} drawing images",
+  "@fldFieldRoundSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoRounds": "No rounds",
+  "@fldFieldNoRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep2": "2. Rounds · zones saved on the device (selectable offline)",
+  "@fldFieldStep2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRoundChip": "Round {roundNo} · {surveyType}",
+  "@fldFieldRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoSavedRounds": "No saved rounds",
+  "@fldFieldNoSavedRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPullLine": "Pull: up to server seq {seq} · {at} · open conflicts {conflicts}",
+  "@fldFieldPullLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNotPulled": "not pulled yet",
+  "@fldFieldNotPulled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPullLater": "pull again shortly for just-arrived changes",
+  "@fldFieldPullLater": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep3": "3. Tap the drawing to pin a defect (normalized drawing coordinates u, v)",
+  "@fldFieldStep3": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoSheetImage": "This zone's drawing image is not on the device — save the round again in step 1 while online (grid for now).",
+  "@fldFieldNoSheetImage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendPending": "Waiting to send",
+  "@fldFieldLegendPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendOther": "Other device",
+  "@fldFieldLegendOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendConflict": "Conflict",
+  "@fldFieldLegendConflict": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendRejected": "Rejected",
+  "@fldFieldLegendRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep4": "4. Defects in this zone ({count}) — take · pick photos",
+  "@fldFieldStep4": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoDefects": "No defects — tap the drawing to record",
+  "@fldFieldNoDefects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColUv": "Position u,v",
+  "@fldFieldColUv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColMeasures": "Measurements",
+  "@fldFieldColMeasures": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColPhotos": "Photos",
+  "@fldFieldColPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldCamera": "Take with camera",
+  "@fldFieldCamera": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldGallery": "Pick from gallery · files",
+  "@fldFieldGallery": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotosTitle": "Photo upload ({count}) — if interrupted, the next sync resumes from the server offset",
+  "@fldFieldPhotosTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldClearVerified": "Clear verified photos",
+  "@fldFieldClearVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColPhoto": "Photo",
+  "@fldFieldColPhoto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColFormat": "Format · size",
+  "@fldFieldColFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColProgress": "Progress",
+  "@fldFieldColProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColMessage": "Message",
+  "@fldFieldColMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRetry": "Upload again",
+  "@fldFieldRetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldQueueTitle": "Send queue ({count})",
+  "@fldFieldQueueTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoEntries": "No records",
+  "@fldFieldNoEntries": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColEvent": "Event",
+  "@fldFieldColEvent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColContent": "Content",
+  "@fldFieldColContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoContent": "Photo {photo} {size}",
+  "@fldFieldPhotoContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColServerMessage": "Server message",
+  "@fldFieldColServerMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldDrop": "Discard",
+  "@fldFieldDrop": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoPart": "photos verified {verified} · waiting {waiting}",
+  "@fldQPhotoPart": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoRejected": "rejected {count}",
+  "@fldQPhotoRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPulled": "pulled {count}",
+  "@fldQPulled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQOffline": "Offline — kept in the send queue",
+  "@fldQOffline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQSendFailed": "Send failed: {error}",
+  "@fldQSendFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQSummary": "sent {sent} · applied {accepted} · conflicts {conflicts} · rejected {rejected}",
+  "@fldQSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQNotPhoto": "Not a photo format (JPEG · PNG · WebP · HEIC only)",
+  "@fldQNotPhoto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoTooBig": "Photo size {size} bytes — {max} bytes or less only",
+  "@fldQPhotoTooBig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoDup": "The same photo is already in the queue ({photoId})",
+  "@fldQPhotoDup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoOpRejected": "Photo link op rejected: {message}",
+  "@fldQPhotoOpRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQAlreadySyncing": "Already sending",
+  "@fldQAlreadySyncing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQReuploadRequested": "Server requested re-upload ({reason})",
+  "@fldQReuploadRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPullFailed": "Pull failed: {error}",
+  "@fldQPullFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQOriginalMissing": "The original is not on the device (app storage was cleared) — take the photo again",
+  "@fldQOriginalMissing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoOffline": "Offline — waiting at {offset}/{size} bytes",
+  "@fldQPhotoOffline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQIdbOpenFailed": "IndexedDB open failed: {error}",
+  "@fldQIdbOpenFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQIdbFailed": "IndexedDB {mode} failed: {error}",
+  "@fldQIdbFailed": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

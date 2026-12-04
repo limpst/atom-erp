@@ -10,6 +10,11 @@ class DefectTrendApi {
   Future<Json> timeline(String defectId) => c.obj('/fld/defects/$defectId/lineage');
   Future<Json> candidates(String defectId) => c.obj('/fld/defects/$defectId/lineage/candidates');
 
+  /// 회차 매칭 제안(TC-FLD-010 Hungarian) — 제안 짝 · 신규 후보 · 못 찾은 이전 결함(carryStatus) · carryPending ·
+  /// previousRoundId(직전 회차) · lockPending(구역 잠금 TC-FLD-011 이 보는 미지정 수). prevRoundId 가 없으면 서버는 다른 모든 회차를 본다.
+  Future<Json> matches(String roundId, {String? prevRoundId}) =>
+      c.obj('/fld/rounds/$roundId/lineage/matches', {'prevRoundId': prevRoundId});
+
   Future<Json> link(String defectId, String prevDefectId, String succession, {num? matchScore}) async =>
       asJson(await c.post('/fld/defects/$defectId/lineage', {
         'prevDefectId': prevDefectId,

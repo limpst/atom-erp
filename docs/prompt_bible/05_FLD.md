@@ -175,7 +175,7 @@ BR 씨앗 (05 FSD BR-FLD-001~011 기준):
 | BR-FLD-002 | 원본 해시 고정 · 서버 재검증 | 사진 위조 방지 | 409 FLD-409-004 |
 | BR-FLD-003 | 측정 방법 선택 필수 | 측정 근거 | REJECTED |
 | BR-FLD-004 | AI 제안은 ai.* 에만, 사람이 수락해야 반영 | AI 값 오염 방지 | — |
-| BR-FLD-005 | 이전 결함 승계 상태 지정 | 결함 진전 추적 | 잠금 422(다음) |
+| BR-FLD-005 | 이전 결함 승계 상태 지정 | 결함 진전 추적 | 회차 마지막 구역 잠금 422 `FLD-422-005`(묶음 X) |
 | BR-FLD-006 | 결함 삭제는 사유 필수(ENG 본인 24h) | 기록 보존 | REMOVE_NOT_ALLOWED |
 | BR-FLD-007 · 008 | 재료시험 공식 버전 고정 · 장비 유효성 | 계산 재현 · 소급성 | 잠정 · REJECTED |
 | BR-FLD-009 | 잠금 뒤 수정은 PM 사유 · after_lock | 완료 기록 보호 | ZONE_LOCKED · LOCK_REASON_REQUIRED |

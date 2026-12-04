@@ -121,6 +121,10 @@ class DefectLineage private constructor() {
         val totalScore: BigDecimal,
     )
 
+    /** 회차 1개 — 기준일(시작일 → 없으면 생성일 KST) · 생성 시각. 직전 회차 고르기([previousRound])에 쓴다 */
+    @JvmRecord
+    data class RoundRef(val roundId: UUID, val on: LocalDate, val createdAt: Instant)
+
     companion object {
         /**
          * 승계 상태 5종 — 05 FSD BR-FLD-005 원문 "{PROGRESSED, UNCHANGED, REPAIRED, DISAPPEARED, INACCESSIBLE}"(확인 2026-12-03).
@@ -347,6 +351,32 @@ class DefectLineage private constructor() {
             }
             return out
         }
+
+        /**
+         * 직전 회차(구역 잠금 검증 TC-FLD-011 · 회차 매칭 기본 이전 회차) — 같은 시설물의 다른 회차 중 기준일이 [me] 보다
+         * 이른 것 가운데 가장 늦은 것. 기준일이 같으면 늦게 만든 회차. 기준일이 같거나 늦은 회차는 이전 회차가 아니다
+         * (carry 는 "이 회차 전에 관측된 결함" 만 받으므로). 없으면 null.
+         */
+        @JvmStatic
+        fun previousRound(me: RoundRef, others: Collection<RoundRef>): UUID? = others
+            .filter { it.roundId != me.roundId && it.on.isBefore(me.on) }
+            .maxWithOrNull(compareBy<RoundRef> { it.on }.thenBy { it.createdAt }.thenBy { it.roundId.toString() })
+            ?.roundId
+
+        /**
+         * 이번 회차에서 승계 상태가 아직 없는 이전 결함(05 FSD B7.4 5) "carry_status 지정 대기", TC-FLD-011 "미지정 승계 0").
+         * [prev] = 직전 회차 결함(삭제 제외)의 점 목록. 다음 결함으로 이미 이어졌거나([linkedPrev]) 이번 회차 carry 가 있으면([carried])
+         * 지정된 것이다. 이번 회차 기준일([roundOn]) 이후에 관측된 결함은 carry 를 받을 수 없어 뺀다(서비스 setCarry 규칙과 같다).
+         * 결과는 id 문자열 순(결정론).
+         */
+        @JvmStatic
+        fun pendingCarry(prev: Collection<Point>, roundOn: LocalDate, linkedPrev: Set<UUID>, carried: Set<UUID>): List<UUID> =
+            prev.asSequence()
+                .filter { it.observedOn.isBefore(roundOn) && !linkedPrev.contains(it.defectId) && !carried.contains(it.defectId) }
+                .map { it.defectId }
+                .distinct()
+                .sortedBy { it.toString() }
+                .toList()
 
         /**
          * 새로 쓰는 승계 상태 검사. 연결(link)이면 [LINK_SUCCESSIONS], carry 면 [CARRY_STATUSES] 만 받는다.

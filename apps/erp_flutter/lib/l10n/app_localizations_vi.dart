@@ -1923,4 +1923,1125 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rptQarAiReviewButton => 'Kết quả AI rà soát';
+
+  @override
+  String get trendSuccProgressed => 'Tiến triển';
+
+  @override
+  String get trendSuccUnchanged => 'Không đổi';
+
+  @override
+  String get trendSuccRepaired => 'Đã sửa chữa';
+
+  @override
+  String get trendSuccDisappeared => 'Không tìm thấy';
+
+  @override
+  String get trendSuccInaccessible => 'Không tiếp cận được';
+
+  @override
+  String get trendSuccRecurred =>
+      'Tái phát sau sửa chữa (giá trị cũ · ngoài 5 trạng thái thiết kế)';
+
+  @override
+  String get trendCarryRepaired => 'Đã sửa chữa (không còn)';
+
+  @override
+  String get trendAssessProgressing => 'Đang tiến triển';
+
+  @override
+  String get trendAssessStable => 'Ít thay đổi';
+
+  @override
+  String get trendAssessRepaired => 'Đã sửa chữa';
+
+  @override
+  String get trendAssessInsufficient => 'Thiếu quan trắc';
+
+  @override
+  String get trendLevelStrong => 'Mạnh';
+
+  @override
+  String get trendLevelCandidate => 'Ứng viên';
+
+  @override
+  String get trendLevelWeak => 'Yếu';
+
+  @override
+  String get trendUnitMmPerYear => 'mm/năm';
+
+  @override
+  String get trendEvidenceInsufficient =>
+      'Không có quan trắc nào liên kết với đợt trước nên chưa đủ căn cứ để đánh giá tiến triển.';
+
+  @override
+  String get trendNotMeasured => 'chưa đo';
+
+  @override
+  String trendEvidenceSentence(
+    String from,
+    String to,
+    int count,
+    String widthFrom,
+    String widthTo,
+    String widthRate,
+    String lengthFrom,
+    String lengthTo,
+    String lengthRate,
+    String assessment,
+  ) {
+    return '$from ~ $to ($count lần quan trắc) bề rộng vết nứt $widthFrom → $widthTo ($widthRate), chiều dài $lengthFrom → $lengthTo ($lengthRate) — đánh giá: $assessment.';
+  }
+
+  @override
+  String get trendTitle => 'Theo dõi tiến triển khuyết tật';
+
+  @override
+  String get trendIntro =>
+      'Nối cùng một vết nứt qua các đợt kiểm tra (lineage) để xem thay đổi bề rộng · chiều dài và tốc độ tiến triển (mm/năm). Chỉ lưu các liên kết do kỹ sư xác nhận (ghép tự động chỉ đề xuất ứng viên). 5 trạng thái kế thừa · ngưỡng ghép là giá trị gốc của thiết kế (05 FSD); trọng số điểm · tiêu chí tiến triển theo năm là giá trị ⚠️ chưa xác nhận.';
+
+  @override
+  String get trendBuilding => 'Công trình';
+
+  @override
+  String trendLinkedCracks(int count) {
+    return 'Vết nứt đã nối ($count)';
+  }
+
+  @override
+  String get trendListEmpty =>
+      'Chưa có khuyết tật nào được nối qua các đợt — hãy xem ứng viên đợt trước trong chi tiết khuyết tật và nối lại';
+
+  @override
+  String get trendColLatest => 'Khuyết tật mới nhất';
+
+  @override
+  String get trendColMember => 'Cấu kiện';
+
+  @override
+  String get trendColPoints => 'Số lần quan trắc';
+
+  @override
+  String get trendColFirst => 'Đầu tiên';
+
+  @override
+  String get trendColLast => 'Cuối cùng';
+
+  @override
+  String get trendColLatestWidth => 'Bề rộng mới nhất (mm)';
+
+  @override
+  String get trendColWidthRate => 'Tốc độ bề rộng';
+
+  @override
+  String get trendColLengthRate => 'Tốc độ chiều dài';
+
+  @override
+  String get trendColAssessment => 'Đánh giá';
+
+  @override
+  String get trendLinkTitle => 'Nối với khuyết tật đợt trước';
+
+  @override
+  String get trendSuccession => 'Trạng thái kế thừa';
+
+  @override
+  String get trendLinkSubmit => 'Xác nhận nối';
+
+  @override
+  String trendLinkNote(
+    String code,
+    String observedOn,
+    String roundNo,
+    String width,
+    String score,
+    String level,
+  ) {
+    return '$code ($observedOn · đợt $roundNo · bề rộng ${width}mm) → khuyết tật này. Điểm $score ($level). Liên kết được lưu thành sự kiện và không bị ghi đè.';
+  }
+
+  @override
+  String get trendLinkReplayed => 'Liên kết này đã có';
+
+  @override
+  String get trendLinkSaved => 'Đã lưu liên kết';
+
+  @override
+  String trendUnlinkTitle(String code) {
+    return 'Bỏ liên kết đợt trước — $code';
+  }
+
+  @override
+  String get trendReason5 => 'Lý do (từ 5 ký tự)';
+
+  @override
+  String get trendUnlinkSubmit => 'Bỏ liên kết';
+
+  @override
+  String get trendUnlinkNote =>
+      'Bản ghi liên kết cũ vẫn được giữ (thêm sự kiện hủy).';
+
+  @override
+  String get trendUnlinked => 'Đã bỏ liên kết';
+
+  @override
+  String trendCarryClearTitle(String status) {
+    return 'Xóa trạng thái kiểm tra — $status';
+  }
+
+  @override
+  String get trendClear => 'Xóa';
+
+  @override
+  String get trendCarryClearNote =>
+      'Bản ghi cũ vẫn được giữ (thêm sự kiện xóa).';
+
+  @override
+  String get trendCarryCleared => 'Đã xóa trạng thái kiểm tra';
+
+  @override
+  String trendDetailTitle(String code) {
+    return 'Tiến triển khuyết tật — $code';
+  }
+
+  @override
+  String get trendOpenMatching => 'Ghép đợt';
+
+  @override
+  String get trendBackToList => 'Danh sách công trình';
+
+  @override
+  String trendTimes(int count) {
+    return '$count lần';
+  }
+
+  @override
+  String get trendPeriod => 'Khoảng thời gian';
+
+  @override
+  String get trendWidthProgress => 'Tiến triển bề rộng vết nứt';
+
+  @override
+  String get trendLengthProgress => 'Tiến triển chiều dài';
+
+  @override
+  String get trendAssessment => 'Đánh giá tiến triển';
+
+  @override
+  String trendEvidenceDraft(String text) {
+    return 'Bản nháp căn cứ báo cáo: $text';
+  }
+
+  @override
+  String get trendChartTitle => 'Biểu đồ tiến triển theo đợt';
+
+  @override
+  String get trendChartOne =>
+      'Chỉ có 1 lần quan trắc — nối khuyết tật đợt trước từ danh sách ứng viên bên dưới để vẽ biểu đồ.';
+
+  @override
+  String get trendYWidth => 'Bề rộng vết nứt (mm)';
+
+  @override
+  String get trendSeriesWidth => 'Bề rộng vết nứt';
+
+  @override
+  String get trendYLength => 'Chiều dài (m)';
+
+  @override
+  String get trendSeriesLength => 'Chiều dài';
+
+  @override
+  String get trendObsTitle => 'Quan trắc theo đợt';
+
+  @override
+  String get trendColObserved => 'Ngày quan trắc';
+
+  @override
+  String get trendColRound => 'Đợt';
+
+  @override
+  String get trendColDefect => 'Khuyết tật';
+
+  @override
+  String get trendColWidthMm => 'Bề rộng (mm)';
+
+  @override
+  String get trendColLengthM => 'Chiều dài (m)';
+
+  @override
+  String get trendColSuccession => 'Kế thừa';
+
+  @override
+  String get trendColSincePrevRate => 'Tốc độ bề rộng so với lần trước';
+
+  @override
+  String get trendView => 'Xem';
+
+  @override
+  String get trendUnlinkAction => 'Bỏ liên kết…';
+
+  @override
+  String get trendCarryTitle =>
+      'Trạng thái kiểm tra đợt sau (không có khuyết tật kế tiếp)';
+
+  @override
+  String get trendColPrevDefect => 'Khuyết tật trước';
+
+  @override
+  String get trendColStatus => 'Trạng thái';
+
+  @override
+  String get trendColReason => 'Lý do';
+
+  @override
+  String get trendColSetAt => 'Thời điểm chỉ định';
+
+  @override
+  String get trendClearAction => 'Xóa…';
+
+  @override
+  String get trendEventsTitle => 'Lịch sử liên kết (sự kiện — không xóa)';
+
+  @override
+  String get trendColKind => 'Loại';
+
+  @override
+  String get trendColScore => 'Điểm';
+
+  @override
+  String get trendColAt => 'Thời điểm';
+
+  @override
+  String trendCandTitle(String code, String date) {
+    return 'Ứng viên nối đợt trước — theo $code ($date)';
+  }
+
+  @override
+  String trendCandFormula(String strong, String candidate, String note) {
+    return 'Điểm = vị trí (cùng cấu kiện · tầng) 0.5 + tọa độ bản vẽ 0.3 + kích thước 0.2 (⚠️ khác công thức 4 thành phần của thiết kế). Mạnh ≥ $strong, ứng viên ≥ $candidate — $note';
+  }
+
+  @override
+  String get trendCandEmpty => 'Không có ứng viên cùng loại ở các đợt trước';
+
+  @override
+  String get trendColLevel => 'Mức';
+
+  @override
+  String get trendColSuggested => 'Kế thừa đề xuất';
+
+  @override
+  String get trendLinkedMark => 'Đã nối';
+
+  @override
+  String get trendLinkAction => 'Xác nhận nối…';
+
+  @override
+  String get fldMatchTitle => 'Ghép đợt — kế thừa khuyết tật đợt trước';
+
+  @override
+  String get fldMatchIntro =>
+      'Đây là đề xuất ghép 1:1 (Hungarian) giữa khuyết tật đợt này và đợt trước. Đề xuất không được lưu — hãy xác nhận từng cặp bằng \"Xác nhận nối\" và chọn trạng thái kế thừa. Mỗi khuyết tật đợt trước không có cặp phải được chỉ định đã sửa chữa · biến mất · không tiếp cận được thì mới khóa được khu vực cuối của đợt (BR-FLD-005 · TC-FLD-011).';
+
+  @override
+  String get fldMatchNoPrevious =>
+      'Không có đợt nào trước đợt này cho công trình — có thể khóa mà không cần chỉ định kế thừa.';
+
+  @override
+  String get fldMatchReadOnly =>
+      'Chỉ PM · ENG mới được nối hoặc chỉ định trạng thái. Hiện chỉ xem.';
+
+  @override
+  String get fldMatchKpiPrevRound => 'Đợt trước';
+
+  @override
+  String get fldMatchKpiProposals => 'Cặp đề xuất';
+
+  @override
+  String get fldMatchKpiNew => 'Ứng viên mới';
+
+  @override
+  String get fldMatchKpiUnfound => 'Khuyết tật trước không tìm thấy';
+
+  @override
+  String get fldMatchKpiLockPending => 'Còn phải chỉ định trước khi khóa';
+
+  @override
+  String fldMatchRoundLabel(String roundNo, String date) {
+    return 'Đợt $roundNo · $date';
+  }
+
+  @override
+  String fldMatchProposalsTitle(int count) {
+    return 'Cặp đề xuất ($count)';
+  }
+
+  @override
+  String get fldMatchProposalsEmpty => 'Không có cặp đề xuất';
+
+  @override
+  String get fldMatchColNext => 'Khuyết tật đợt này';
+
+  @override
+  String get fldMatchColPrev => 'Khuyết tật trước';
+
+  @override
+  String get fldMatchColWidthChange => 'Bề rộng trước → nay (mm)';
+
+  @override
+  String fldMatchLinkNote(
+    String prev,
+    String next,
+    String score,
+    String level,
+  ) {
+    return '$prev → $next. Điểm $score ($level). Liên kết được lưu thành sự kiện và không bị ghi đè.';
+  }
+
+  @override
+  String fldMatchUnfoundTitle(int count) {
+    return 'Khuyết tật trước không tìm thấy ($count) — chỉ định trạng thái kế thừa';
+  }
+
+  @override
+  String get fldMatchUnfoundEmpty => 'Không có khuyết tật trước chưa ghép';
+
+  @override
+  String get fldMatchPending => 'Chờ chỉ định';
+
+  @override
+  String get fldMatchBtnRepaired => 'Đã sửa';
+
+  @override
+  String get fldMatchBtnDisappeared => 'Biến mất';
+
+  @override
+  String get fldMatchBtnInaccessible => 'Không tiếp cận…';
+
+  @override
+  String get fldMatchBtnInaccessibleSubmit => 'Chỉ định không tiếp cận';
+
+  @override
+  String get fldMatchBtnEdit => 'Sửa…';
+
+  @override
+  String get fldMatchTipRepaired =>
+      'Đã sửa chữa, không còn khuyết tật (REPAIRED)';
+
+  @override
+  String get fldMatchTipDisappeared => 'Không tìm thấy ở đợt này (DISAPPEARED)';
+
+  @override
+  String get fldMatchTipInaccessible =>
+      'Không tiếp cận được ở đợt này (INACCESSIBLE, lý do từ 5 ký tự)';
+
+  @override
+  String fldMatchInaccessibleTitle(String code) {
+    return 'Chỉ định không tiếp cận — $code';
+  }
+
+  @override
+  String get fldMatchInaccessibleNote =>
+      'Ghi lý do không tiếp cận được (ví dụ: giàn giáo tạm · lớp hoàn thiện chưa tháo). Lý do cần từ 5 ký tự.';
+
+  @override
+  String get fldMatchReasonShort => 'Lý do cần từ 5 ký tự';
+
+  @override
+  String get fldMatchReasonOptional => 'Lý do (từ 5 ký tự nếu không tiếp cận)';
+
+  @override
+  String fldMatchCarrySaved(String code, String status) {
+    return '$code — đã chỉ định $status';
+  }
+
+  @override
+  String get fldMatchCarryReplayed => 'Trạng thái này đã có';
+
+  @override
+  String fldMatchEditTitle(String code) {
+    return 'Sửa trạng thái kế thừa — $code';
+  }
+
+  @override
+  String get fldMatchEditSubmit => 'Sửa';
+
+  @override
+  String get fldMatchEditNote =>
+      'Sửa sẽ thêm sự kiện mới; bản ghi cũ vẫn được giữ.';
+
+  @override
+  String fldMatchClearTitle(String code) {
+    return 'Xóa trạng thái kế thừa — $code';
+  }
+
+  @override
+  String fldMatchNewTitle(int count) {
+    return 'Ứng viên mới — không có khuyết tật trước ($count)';
+  }
+
+  @override
+  String get fldMatchNewEmpty => 'Không có ứng viên mới';
+
+  @override
+  String fldMatchLinkedTitle(int count) {
+    return 'Đã nối ($count)';
+  }
+
+  @override
+  String get fldMatchBack => 'Khảo sát hiện trường (quản lý)';
+
+  @override
+  String get fldAdmTitle => 'Khảo sát hiện trường (quản lý)';
+
+  @override
+  String fldAdmResolveTitle(String field) {
+    return 'Giải quyết xung đột đồng bộ — $field';
+  }
+
+  @override
+  String get fldAdmResolution => 'Cách giải quyết';
+
+  @override
+  String get fldAdmMerged => 'Giá trị hợp nhất (khi MERGE)';
+
+  @override
+  String fldAdmResolveNote(String server, String local, String strategy) {
+    return 'Giá trị máy chủ: $server · giá trị thiết bị: $local ($strategy)';
+  }
+
+  @override
+  String get fldAdmResolve => 'Giải quyết';
+
+  @override
+  String fldAdmResolved(String resolution) {
+    return 'Đã giải quyết — $resolution';
+  }
+
+  @override
+  String get fldAdmNoRounds =>
+      'Chưa có đợt — hãy tạo trong thiết lập đợt khảo sát · khu vực';
+
+  @override
+  String get fldAdmRounds => 'Đợt';
+
+  @override
+  String fldAdmRoundChip(String roundNo, String surveyType, String status) {
+    return 'Đợt $roundNo · $surveyType · $status';
+  }
+
+  @override
+  String get fldAdmOpenMatching => 'Ghép đợt';
+
+  @override
+  String get fldAdmZonesTitle => 'Trạng thái khóa khu vực';
+
+  @override
+  String get fldAdmColZone => 'Khu vực';
+
+  @override
+  String get fldAdmColAssignee => 'Người phụ trách';
+
+  @override
+  String get fldAdmColStatus => 'Trạng thái';
+
+  @override
+  String get fldAdmColDefects => 'Khuyết tật';
+
+  @override
+  String get fldAdmColDefect => 'Khuyết tật';
+
+  @override
+  String get fldAdmLockReady => 'Có thể khóa';
+
+  @override
+  String fldAdmLockIssues(int count) {
+    return '$count lý do chặn khóa';
+  }
+
+  @override
+  String get fldAdmIssuesTitle => 'Lý do chặn khóa';
+
+  @override
+  String get fldAdmColKind => 'Loại';
+
+  @override
+  String get fldAdmColReason => 'Lý do';
+
+  @override
+  String get fldAdmClose => 'Đóng';
+
+  @override
+  String get fldAdmLockCheck => 'Kiểm tra khóa';
+
+  @override
+  String get fldAdmLock => 'Khóa';
+
+  @override
+  String get fldAdmLocked => 'Đã khóa khu vực';
+
+  @override
+  String get fldAdmIssueCarryPending => 'Chưa chỉ định trạng thái kế thừa';
+
+  @override
+  String get fldAdmCarryBlockedTitle =>
+      'Hãy chỉ định trạng thái kế thừa trước khi đóng đợt';
+
+  @override
+  String fldAdmCarryBlockedNote(int count) {
+    return '$count khuyết tật của đợt trước chưa có trạng thái kế thừa. Hãy nối hoặc chỉ định đã sửa · biến mất · không tiếp cận trong ghép đợt rồi khóa lại.';
+  }
+
+  @override
+  String get fldAdmGoMatching => 'Đến ghép đợt';
+
+  @override
+  String fldAdmConflictsTitle(int count) {
+    return 'Xung đột đồng bộ (chưa giải quyết): $count';
+  }
+
+  @override
+  String get fldAdmNoConflicts => 'Không có xung đột chưa giải quyết';
+
+  @override
+  String get fldAdmColField => 'Mục';
+
+  @override
+  String get fldAdmColStrategy => 'Cách';
+
+  @override
+  String get fldAdmColServer => 'Máy chủ (áp dụng trước)';
+
+  @override
+  String get fldAdmColLocal => 'Giá trị thiết bị';
+
+  @override
+  String get fldAdmColDeviceActor => 'Thiết bị · người ghi';
+
+  @override
+  String get fldAdmPhotosTitle => 'Trạng thái xác minh ảnh';
+
+  @override
+  String get fldAdmNoPhotos => 'Không có ảnh';
+
+  @override
+  String get fldAdmColDeviceHash => 'Hash thiết bị';
+
+  @override
+  String get fldAdmColServerHash => 'Hash máy chủ';
+
+  @override
+  String get fldAdmVerify => 'Xác minh';
+
+  @override
+  String fldAdmVerified(String result) {
+    return 'Xác minh: $result';
+  }
+
+  @override
+  String get fldSetTitle => 'Thiết lập đợt khảo sát · khu vực';
+
+  @override
+  String get fldSetNewRound => 'Đợt khảo sát mới';
+
+  @override
+  String get fldSetBuilding => 'Công trình';
+
+  @override
+  String get fldSetSurveyType => 'Loại khảo sát';
+
+  @override
+  String get fldSetEvidence => 'Chế độ bằng chứng (bắt buộc chuỗi hash ảnh)';
+
+  @override
+  String get fldSetStartedOn => 'Ngày bắt đầu';
+
+  @override
+  String get fldSetCreateRound => 'Tạo đợt';
+
+  @override
+  String fldSetRoundCreated(String roundNo, String surveyType) {
+    return 'Đã tạo đợt $roundNo $surveyType';
+  }
+
+  @override
+  String get fldSetNoFloor => '(không chỉ định tầng)';
+
+  @override
+  String fldSetAddZoneTitle(String roundNo) {
+    return 'Thêm khu vực cho đợt $roundNo';
+  }
+
+  @override
+  String get fldSetZoneName => 'Tên khu vực';
+
+  @override
+  String get fldSetZoneNameHint => 'ví dụ: 1F-A';
+
+  @override
+  String get fldSetFloor => 'Tầng';
+
+  @override
+  String get fldSetAssignee => 'Người khảo sát phụ trách';
+
+  @override
+  String get fldSetSheet =>
+      'Tờ bản vẽ (ứng dụng hiện trường ghim trên ảnh này)';
+
+  @override
+  String get fldSetNoSheet => '(không có bản vẽ — lưới)';
+
+  @override
+  String get fldSetAddZone => 'Thêm khu vực';
+
+  @override
+  String fldSetZoneAdded(String zone, String assignee) {
+    return 'Đã thêm khu vực $zone — phụ trách $assignee';
+  }
+
+  @override
+  String fldSetUploadTitle(String file) {
+    return 'Tải lên tờ bản vẽ — $file';
+  }
+
+  @override
+  String get fldSetSheetName => 'Tên bản vẽ';
+
+  @override
+  String get fldSetKind => 'Loại';
+
+  @override
+  String get fldSetUpload => 'Tải lên';
+
+  @override
+  String get fldSetUploadNote =>
+      'PNG · JPEG tối đa 20 MB, mỗi cạnh tối đa 16384 px. Tọa độ ghim tính theo ảnh này (0~1).';
+
+  @override
+  String fldSetSheetUploaded(
+    String title,
+    String version,
+    String width,
+    String height,
+  ) {
+    return 'Đã đăng ký bản vẽ $title v$version ($width×$height px)';
+  }
+
+  @override
+  String get fldSetProject => 'Dự án';
+
+  @override
+  String fldSetRoundsTitle(int count) {
+    return 'Đợt khảo sát ($count)';
+  }
+
+  @override
+  String fldSetRoundChip(String roundNo, String surveyType, int count) {
+    return 'Đợt $roundNo · $surveyType · $count khu vực';
+  }
+
+  @override
+  String fldSetZonesTitle(String roundNo, String surveyType) {
+    return 'Thiết lập khu vực đợt $roundNo — $surveyType';
+  }
+
+  @override
+  String get fldSetNoZones => 'Không có khu vực';
+
+  @override
+  String get fldSetColSheet => 'Bản vẽ';
+
+  @override
+  String get fldSetSheetsTitle => 'Tờ bản vẽ của tòa nhà trong đợt';
+
+  @override
+  String get fldSetUploadSheet => 'Tải bản vẽ lên';
+
+  @override
+  String fldSetSheetsLoadFailed(String error) {
+    return 'Không đọc được danh sách bản vẽ: $error';
+  }
+
+  @override
+  String get fldSetNoSheets => 'Chưa có bản vẽ — tải lên để gắn vào khu vực';
+
+  @override
+  String get fldSetColVersion => 'Phiên bản';
+
+  @override
+  String get fldSetColSize => 'Kích thước px';
+
+  @override
+  String get fldSetColMode => 'Cách';
+
+  @override
+  String get fldSetModeSingle => 'Ảnh đơn';
+
+  @override
+  String get fldSheetKindPlan => 'Mặt bằng';
+
+  @override
+  String get fldSheetKindElevation => 'Mặt đứng';
+
+  @override
+  String get fldSheetKindSection => 'Mặt cắt';
+
+  @override
+  String get fldSheetKindStruct => 'Bản vẽ kết cấu';
+
+  @override
+  String get fldSheetKindEtc => 'Khác';
+
+  @override
+  String get fldSheetCoordsTitle => 'Ghim theo tọa độ';
+
+  @override
+  String get fldSheetU => 'u (ngang, trái 0 ~ phải 1)';
+
+  @override
+  String get fldSheetV => 'v (dọc, trên 0 ~ dưới 1)';
+
+  @override
+  String get fldSheetCoordsSubmit => 'Ghim tại đây';
+
+  @override
+  String get fldSheetCoordsNote =>
+      'Tọa độ chuẩn hóa theo ảnh bản vẽ. Không phụ thuộc mức phóng to màn hình.';
+
+  @override
+  String get fldSheetZoomIn => 'Phóng to';
+
+  @override
+  String get fldSheetZoomOut => 'Thu nhỏ';
+
+  @override
+  String get fldSheetZoomReset => 'Kích thước ban đầu';
+
+  @override
+  String get fldSheetPanLeft => 'Di chuyển sang trái';
+
+  @override
+  String get fldSheetPanUp => 'Di chuyển lên';
+
+  @override
+  String get fldSheetPanDown => 'Di chuyển xuống';
+
+  @override
+  String get fldSheetPanRight => 'Di chuyển sang phải';
+
+  @override
+  String get fldSheetPinCoords => 'Ghim theo tọa độ (bàn phím)';
+
+  @override
+  String fldSheetStatus(int percent, String mode) {
+    return '$percent%  ·  $mode  ·  phóng to bằng hai ngón · con lăn · nút, di chuyển bằng kéo · nút mũi tên';
+  }
+
+  @override
+  String get fldSheetGrid => 'Lưới (không có ảnh bản vẽ)';
+
+  @override
+  String get fldSheetImage => 'Ảnh bản vẽ';
+
+  @override
+  String fldSheetPinSemantics(String label, String u, String v) {
+    return 'Ghim khuyết tật $label, vị trí u $u, v $v';
+  }
+
+  @override
+  String get fldFieldTitle => 'Ghi nhận khảo sát hiện trường (ngoại tuyến)';
+
+  @override
+  String fldFieldPinTitle(String u, String v) {
+    return 'Ghi khuyết tật — vị trí ($u, $v)';
+  }
+
+  @override
+  String get fldFieldType => 'Loại khuyết tật';
+
+  @override
+  String get fldFieldWidth => 'Bề rộng vết nứt width_mm (mm)';
+
+  @override
+  String get fldFieldWidthHint => 'ví dụ 0.3';
+
+  @override
+  String get fldFieldLength => 'Chiều dài length_m (m)';
+
+  @override
+  String get fldFieldLengthHint => 'ví dụ 1.2';
+
+  @override
+  String get fldFieldArea => 'Diện tích area_m2 (m2)';
+
+  @override
+  String get fldFieldMethod => 'Phương pháp đo';
+
+  @override
+  String get fldFieldEquipment =>
+      'Mã thiết bị (bắt buộc với INSTRUMENT · GAUGE)';
+
+  @override
+  String get fldFieldMemo => 'Ghi chú';
+
+  @override
+  String get fldFieldSaveDevice => 'Lưu trên thiết bị';
+
+  @override
+  String get fldFieldSaveNote =>
+      'Vẫn lưu khi không có kết nối. Sẽ gửi lên máy chủ khi có mạng.';
+
+  @override
+  String fldFieldSaved(int count) {
+    return 'Đã lưu trên thiết bị — $count mục chờ gửi';
+  }
+
+  @override
+  String fldFieldPhotoSaved(String mime, String size, int count) {
+    return 'Đã lưu ảnh trên thiết bị — $mime $size · $count ảnh chờ tải lên';
+  }
+
+  @override
+  String get fldFieldStateMine => 'Đã lên máy chủ (thiết bị này)';
+
+  @override
+  String fldFieldStateOther(String device) {
+    return 'Đã lên máy chủ (thiết bị khác $device)';
+  }
+
+  @override
+  String fldFieldPendingBadge(int count) {
+    return 'Chờ gửi $count';
+  }
+
+  @override
+  String fldFieldPhotoBadge(int count) {
+    return 'Ảnh chờ $count';
+  }
+
+  @override
+  String get fldFieldSyncing => 'Đang gửi…';
+
+  @override
+  String get fldFieldSyncNow => 'Đồng bộ ngay';
+
+  @override
+  String get fldFieldClearDone => 'Xóa mục đã áp dụng';
+
+  @override
+  String fldFieldDeviceLine(String device, String at) {
+    return 'Mã thiết bị $device · đồng bộ lần cuối $at';
+  }
+
+  @override
+  String get fldFieldStep1 =>
+      '1. Lưu đợt vào thiết bị (khi có mạng · gồm ảnh bản vẽ khu vực)';
+
+  @override
+  String fldFieldSaveRound(String roundNo, String surveyType) {
+    return 'Lưu đợt $roundNo $surveyType';
+  }
+
+  @override
+  String fldFieldRoundSaved(String roundNo, int count) {
+    return 'Đã lưu đợt $roundNo trên thiết bị · $count ảnh bản vẽ';
+  }
+
+  @override
+  String get fldFieldNoRounds => 'Không có đợt';
+
+  @override
+  String get fldFieldStep2 =>
+      '2. Đợt · khu vực đã lưu trên thiết bị (chọn được khi ngoại tuyến)';
+
+  @override
+  String fldFieldRoundChip(String roundNo, String surveyType) {
+    return 'Đợt $roundNo · $surveyType';
+  }
+
+  @override
+  String get fldFieldNoSavedRounds => 'Chưa có đợt nào được lưu';
+
+  @override
+  String fldFieldPullLine(String seq, String at, int conflicts) {
+    return 'Nhận (pull): đến seq máy chủ $seq · $at · xung đột mở $conflicts';
+  }
+
+  @override
+  String get fldFieldNotPulled => 'chưa nhận';
+
+  @override
+  String get fldFieldPullLater => 'nhận lại sau ít phút cho thay đổi vừa đến';
+
+  @override
+  String get fldFieldStep3 =>
+      '3. Chạm vào bản vẽ để ghim khuyết tật (tọa độ chuẩn hóa u, v)';
+
+  @override
+  String get fldFieldNoSheetImage =>
+      'Ảnh bản vẽ của khu vực này chưa có trên thiết bị — hãy lưu lại đợt ở bước 1 khi có mạng (hiện dùng lưới).';
+
+  @override
+  String get fldFieldLegendPending => 'Chờ gửi';
+
+  @override
+  String get fldFieldLegendOther => 'Thiết bị khác';
+
+  @override
+  String get fldFieldLegendConflict => 'Xung đột';
+
+  @override
+  String get fldFieldLegendRejected => 'Bị từ chối';
+
+  @override
+  String fldFieldStep4(int count) {
+    return '4. Khuyết tật trong khu vực ($count) — chụp · chọn ảnh';
+  }
+
+  @override
+  String get fldFieldNoDefects =>
+      'Không có khuyết tật — chạm vào bản vẽ để ghi';
+
+  @override
+  String get fldFieldColUv => 'Vị trí u,v';
+
+  @override
+  String get fldFieldColMeasures => 'Số đo';
+
+  @override
+  String get fldFieldColPhotos => 'Ảnh';
+
+  @override
+  String get fldFieldCamera => 'Chụp bằng máy ảnh';
+
+  @override
+  String get fldFieldGallery => 'Chọn từ thư viện · tệp';
+
+  @override
+  String fldFieldPhotosTitle(int count) {
+    return 'Tải ảnh lên ($count) — nếu bị ngắt, lần đồng bộ sau tiếp tục từ offset của máy chủ';
+  }
+
+  @override
+  String get fldFieldClearVerified => 'Xóa ảnh đã xác minh';
+
+  @override
+  String get fldFieldColPhoto => 'Ảnh';
+
+  @override
+  String get fldFieldColFormat => 'Định dạng · kích thước';
+
+  @override
+  String get fldFieldColProgress => 'Tiến độ';
+
+  @override
+  String get fldFieldColMessage => 'Thông báo';
+
+  @override
+  String get fldFieldRetry => 'Tải lên lại';
+
+  @override
+  String fldFieldQueueTitle(int count) {
+    return 'Hàng đợi gửi ($count)';
+  }
+
+  @override
+  String get fldFieldNoEntries => 'Không có bản ghi';
+
+  @override
+  String get fldFieldColEvent => 'Sự kiện';
+
+  @override
+  String get fldFieldColContent => 'Nội dung';
+
+  @override
+  String fldFieldPhotoContent(String photo, String size) {
+    return 'Ảnh $photo $size';
+  }
+
+  @override
+  String get fldFieldColServerMessage => 'Thông báo máy chủ';
+
+  @override
+  String get fldFieldDrop => 'Bỏ';
+
+  @override
+  String fldQPhotoPart(int verified, int waiting) {
+    return 'ảnh đã xác minh $verified · chờ $waiting';
+  }
+
+  @override
+  String fldQPhotoRejected(int count) {
+    return 'bị từ chối $count';
+  }
+
+  @override
+  String fldQPulled(int count) {
+    return 'đã nhận $count';
+  }
+
+  @override
+  String get fldQOffline => 'Ngoại tuyến — giữ trong hàng đợi gửi';
+
+  @override
+  String fldQSendFailed(String error) {
+    return 'Gửi thất bại: $error';
+  }
+
+  @override
+  String fldQSummary(int sent, int accepted, int conflicts, int rejected) {
+    return 'đã gửi $sent · áp dụng $accepted · xung đột $conflicts · bị từ chối $rejected';
+  }
+
+  @override
+  String get fldQNotPhoto =>
+      'Không phải định dạng ảnh (chỉ JPEG · PNG · WebP · HEIC)';
+
+  @override
+  String fldQPhotoTooBig(String size, String max) {
+    return 'Kích thước ảnh $size byte — chỉ chấp nhận tối đa $max byte';
+  }
+
+  @override
+  String fldQPhotoDup(String photoId) {
+    return 'Ảnh này đã có trong hàng đợi ($photoId)';
+  }
+
+  @override
+  String fldQPhotoOpRejected(String message) {
+    return 'op liên kết ảnh bị từ chối: $message';
+  }
+
+  @override
+  String get fldQAlreadySyncing => 'Đang gửi';
+
+  @override
+  String fldQReuploadRequested(String reason) {
+    return 'Máy chủ yêu cầu tải lên lại ($reason)';
+  }
+
+  @override
+  String fldQPullFailed(String error) {
+    return 'Nhận thất bại: $error';
+  }
+
+  @override
+  String get fldQOriginalMissing =>
+      'Không còn ảnh gốc trên thiết bị (bộ nhớ ứng dụng đã bị xóa) — hãy chụp lại';
+
+  @override
+  String fldQPhotoOffline(String offset, String size) {
+    return 'Ngoại tuyến — đang chờ ở $offset/$size byte';
+  }
+
+  @override
+  String fldQIdbOpenFailed(String error) {
+    return 'Mở IndexedDB thất bại: $error';
+  }
+
+  @override
+  String fldQIdbFailed(String mode, String error) {
+    return 'IndexedDB $mode thất bại: $error';
+  }
 }

@@ -7,9 +7,9 @@
 - 전제: 합성 데이터만 쓴다. 서버 API 는 바꾸지 않는다.
 
 ## 현황
-- 경로: erp-web 화면 경로(`src/app/App.tsx`)는 2개만 빼고 모두 Flutter 에 있다. 없는 것은 `/cst/receivables` · `/cst/dunning` 이다.
-- 이번에 채운 것(6건, 아래 "이번에 채운 것" 표).
-- 남은 것: 큰 화면 2개(미수 · 독촉), 중간 4건, 작은 항목 약 30건. 그중 fld · aip · sal · qar 화면 항목은 다른 작업자가 고치고 있어 목록만 적었다.
+- 경로: erp-web 화면 경로(`src/app/App.tsx`)는 모두 Flutter 에 있다. 마지막 2개 `/cst/receivables` · `/cst/dunning` 은 2026-12-03 묶음 T 에서 채웠다.
+- 이번에 채운 것: 1차 6건 + 묶음 T 2건(아래 "이번에 채운 것" 표).
+- 남은 것: 중간 4건, 작은 항목 약 30건. 그중 fld · aip · sal · qar 화면 항목은 다른 작업자가 고치고 있어 목록만 적었다.
 - erp-web 은 지우지 않았다. 삭제 조건은 "결론" 절에 적었다.
 
 ## 용어 정리
@@ -24,9 +24,10 @@
 | S · M · L | 작업 크기. S = 2시간 이하, M = 반나절~1.5일, L = 2일 이상 | 에스 · 엠 · 엘 |
 
 ## 결론
-1. **erp-web 삭제는 아직 안 된다.** 미수(`/cst/receivables`) · 독촉(`/cst/dunning`) 화면이 Flutter 에 없다.
+1. **erp-web 삭제는 아직 안 된다.** 큰 화면(미수 · 독촉)은 채웠다. 남은 M 항목 4건(원장 필터 · 장비 예약 달력 · 앵커 오버레이 · Android 파일 저장)과 아래 조건이 남았다.
 2. **삭제 조건 (모두 만족해야 한다)**
-   - 아래 "Flutter 에 없음" 표의 L · M 항목이 모두 Flutter 에 있다.
+   - ☑ 미수 현황 · 통장 대사(L) · 독촉 통지(M) 화면이 Flutter 에 있다 — 2026-12-03 묶음 T, `lib/features/cst/cst_receivables_page.dart` · `cst_dunning_page.dart`, 시험 `test/cst_receivables_dunning_test.dart` 22개.
+   - ☐ 아래 "Flutter 에 없음" 표의 나머지 L · M 항목이 모두 Flutter 에 있다.
    - S 항목 중 보안 관련(4-eyes · SoD · role gate) 항목이 모두 Flutter 에 있다.
    - erp-web vitest 113개가 검사하는 동작을 Flutter widget test 가 같은 수준으로 검사한다(모듈별 1개 이상).
    - erp-web Playwright E2E 시나리오를 Flutter web 으로 한 번 돌려 통과한다(dev 서버 · 합성 시드).
@@ -44,6 +45,9 @@
 | 새 프로젝트 = SALES · PM 만. 예산 상신 = PM · ADMIN · FIN, 예산 승인 = EXEC · ADMIN · FIN 이고 작성 · 상신자 본인은 비활성(CST-01) | CORE · CST | `lib/features/projects/projects_page.dart` | `parity_test` 프로젝트 3개 |
 | FCD 가져오기 배치 목록 CSV 내보내기(BOM · formula injection 방지) | FCD | `lib/features/fcd/fcd_pages.dart`, 공용 `lib/widgets/csv_export.dart` | `parity_test` CSV 3개 |
 | 공용 부품 `RoleGate` · `selfApprovalBlock` | 공용 | `lib/widgets/role_gate.dart` | `parity_test` 4-eyes |
+| 미수 현황 · 통장 대사 `/cst/receivables`(L): aging 표 · KPI · 청구서 미수 목록(CSV) · 짝 후보(점수 풀이) · 배분 제안(FIN) · 확정 대기 확정/반려(EXEC · ADMIN) · 통장 명세 업로드(기기 미리보기 → 확정, 50 MB · Idempotency-Key 1개) · 출금 계정 확정 + 확정된 줄 사유와 함께 바꾸기(force) · 409 = 안내 + 다시 읽기 | CST | `lib/features/cst/cst_receivables_page.dart` · `cst_billing_api.dart` | `cst_receivables_dunning_test` 화면 · 업로드 · role gate · 409 |
+| 독촉 통지 `/cst/dunning`(M): L0 · L1 · L2 3단계 칩 · 상태별 KPI · 초안 만들기(FIN, 기준일) · 결재(EXEC · ADMIN, 본인 초안 불가 4-eyes) · 보냄 기록 · 보류(사유) · 본문 보기 · 409 다시 읽기 | CST | `lib/features/cst/cst_dunning_page.dart` | 같은 파일 |
+| 보고서 리비전 QAR 패널 "AI 검토 결과" 버튼 → `/qar/rounds/:roundId/ai-review`(라운드가 있을 때, QA · SYSADMIN · PM · ENG) | RPT · QAR | `lib/features/rpt/rpt_pages.dart` | 같은 파일 |
 
 ## 근거 — 대조표
 
@@ -56,9 +60,9 @@
 ### Flutter 에 없음 (채워야 erp-web 을 지울 수 있다)
 | 항목 | 모듈 | API | 크기 | 비고 |
 |---|---|---|---|---|
-| 미수 현황 · 통장 대사 화면(aging · 미결 · 매칭 후보 · 배분 제안/확정/반려 · 통장 업로드 · 출금 분류) | CST | `/cst/receivables/*` · `/cst/allocations*` · `/cst/allocation-proposals/*` · `/cst/receipts:upload` · `/cst/bank-lines*` | L | 새 파일 `features/cst/cst_receivables_page.dart` + 경로 · 메뉴 추가 |
-| 독촉 통지(4-eyes) 화면 | CST | `/cst/dunning:run` · `/cst/dunning/notices` · `:approve` · `:sent` · `/cst/dunning/invoices/{id}:hold` | M | 새 파일 `features/cst/cst_dunning_page.dart` |
-| 내 할 일 출처 "입금 배분 확정" | CST | `/cst/inbox/allocation-proposals` | S | `api/erp_api.dart` inboxSources — 미수 화면과 함께 |
+| ☑ ~~미수 현황 · 통장 대사 화면~~ — 2026-12-03 묶음 T 에서 채움 | CST | `/cst/receivables/*` · `/cst/allocations*` · `/cst/allocation-proposals/*` · `/cst/receipts:upload` · `/cst/bank-lines*` | L | `features/cst/cst_receivables_page.dart` |
+| ☑ ~~독촉 통지(4-eyes) 화면~~ — 2026-12-03 묶음 T 에서 채움 | CST | `/cst/dunning:run` · `/cst/dunning/notices` · `:approve` · `:sent` · `/cst/dunning/invoices/{id}:hold` | M | `features/cst/cst_dunning_page.dart` |
+| 내 할 일 출처 "입금 배분 확정" | CST | `/cst/inbox/allocation-proposals` | S | `api/erp_api.dart` inboxSources(공유 파일이라 묶음 T 범위 밖). 확정 · 반려는 미수 화면 "확정 대기 제안" 에서 이미 된다 |
 | 원장 필터(기간 · 원천 · 요소 · 기술자 · 정정 쌍) · 정정 쌍 배지 | CST | 클라이언트 계산 | M | `cst_pages.dart` |
 | EVM 추이 한 차트(PV · EV · AC + CPI/SPI 오른쪽 축) | CST | `/evm/snapshots` | S | 공용 `line_chart.dart` 에 오른쪽 축 |
 | 장비 예약 달력 격자(날짜 × 장비, 두 칸 눌러 기간 선택) | EQP | `/eqp/reservations` | M | `eqp_pages.dart` |
@@ -95,6 +99,8 @@
 ## 확인 방법
 - 대조는 erp-web `src/app/App.tsx` · `nav.ts` · `features/*` · `api/*.ts` 와 Flutter `lib/app/router.dart` · `nav.dart` · `features/*` · `api/*.dart` 를 화면 · 버튼 · API 단위로 읽어 만들었다(2026-12-03).
 - 이번 변경 시험: `flutter test` 77개 통과 · 5개 건너뜀(live 서버 시험) · `flutter analyze` 경고 0(info 6건은 dem · eqp · fld 기존 코드).
+- 묶음 T(2026-12-03): `flutter test` 244개 통과 · 6개 건너뜀(전 222개 + 새 22개) · `flutter analyze` 경고 0(info 4건은 dem · eqp · fld 기존 코드).
+- 묶음 T 의 서버 권한 차이(사람 결정): AI 검토 결과 API `GET /qar/rounds/{id}/ai-review` 는 `qar:suggestion:read` 이고 시드는 QA 만이다. 화면 버튼은 QA · SYSADMIN · PM · ENG 에게 보이지만 SYSADMIN · PM · ENG 는 지금 서버가 403 을 준다. 권한 시드 마이그레이션은 이번 범위가 아니다.
 
 ## 한 줄 요약
-Flutter 는 erp-web 화면 경로를 2개 빼고 모두 갖췄고, 미수 · 독촉 화면 2개와 작은 항목들을 채우면 erp-web 을 지울 수 있다.
+Flutter 는 erp-web 화면 경로를 모두 갖췄다(미수 · 독촉 포함). 남은 M 4건과 작은 항목 · 시험 · 배포 조건을 채우면 erp-web 을 지울 수 있다.

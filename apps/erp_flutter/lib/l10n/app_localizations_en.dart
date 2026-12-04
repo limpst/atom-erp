@@ -1465,4 +1465,458 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lblFldDefectTypesFin => 'Finish material (area_m2)';
+
+  @override
+  String get navCstReceivables => 'Receivables · bank reconciliation';
+
+  @override
+  String get navCstDunning => 'Dunning notices (4-eyes)';
+
+  @override
+  String get cstAgingA => 'A 0–30 days';
+
+  @override
+  String get cstAgingB => 'B 31–60 days';
+
+  @override
+  String get cstAgingC => 'C 61–90 days';
+
+  @override
+  String get cstAgingD => 'D 91–180 days';
+
+  @override
+  String get cstAgingE => 'E 181+ days';
+
+  @override
+  String cstEok(String amount) {
+    return 'KRW $amount × 100M';
+  }
+
+  @override
+  String get cstAsOf => 'As-of date';
+
+  @override
+  String get cstApply => 'Load';
+
+  @override
+  String get cstCsvExport => 'Download CSV';
+
+  @override
+  String cstConflictReloaded(String detail) {
+    return 'Someone else handled this first — the list was reloaded. ($detail)';
+  }
+
+  @override
+  String get cstRcvTitle => 'Receivables · bank reconciliation (CST)';
+
+  @override
+  String get cstRcvWhat => 'Receivables';
+
+  @override
+  String cstRcvBanner(String asOf) {
+    return 'Figures are as of $asOf. Receipts after the as-of date are not counted. Buckets: A 0–30 · B 31–60 · C 61–90 · D 91–180 · E 181+ days (D · E are dunning targets).';
+  }
+
+  @override
+  String get cstRcvAgingTitle => 'Receivables aging (days since issue)';
+
+  @override
+  String get cstRcvKpiTotal => 'Total open';
+
+  @override
+  String get cstRcvKpiOverdue => 'Over 90 days (D·E) — dunning targets';
+
+  @override
+  String get cstRcvKpiCount => 'Invoices';
+
+  @override
+  String get cstColBucket => 'Bucket';
+
+  @override
+  String get cstColCount => 'Count';
+
+  @override
+  String get cstColOpenKrw => 'Open (KRW)';
+
+  @override
+  String get cstColBar => 'Bar';
+
+  @override
+  String cstRcvOpenTitle(String count) {
+    return 'Open invoices ($count)';
+  }
+
+  @override
+  String get cstColClient => 'Client';
+
+  @override
+  String get cstColInvoiceNo => 'Invoice no.';
+
+  @override
+  String get cstColIssueDate => 'Issue date';
+
+  @override
+  String get cstColTotal => 'Total';
+
+  @override
+  String get cstColAllocated => 'Received';
+
+  @override
+  String get cstColOpen => 'Open';
+
+  @override
+  String get cstColAge => 'Age (days)';
+
+  @override
+  String get cstRcvCandTitle =>
+      'Bank receipt ↔ invoice match candidates (score = amount 50 + name 30 + date 20)';
+
+  @override
+  String get cstRcvMinScore => 'Min score';
+
+  @override
+  String get cstRcvCandEmpty =>
+      'No candidates — no unallocated receipts, or scores are below the threshold.';
+
+  @override
+  String get cstColScore => 'Score';
+
+  @override
+  String get cstColClientInvoice => 'Client · invoice';
+
+  @override
+  String get cstColPayer => 'Receipt (memo)';
+
+  @override
+  String get cstColValueDate => 'Value date';
+
+  @override
+  String get cstColRemaining => 'Receipt remaining';
+
+  @override
+  String cstRcvScoreTip(String amount, String name, String date) {
+    return 'amount $amount + name $name + date $date';
+  }
+
+  @override
+  String get cstRcvPropose => 'Propose';
+
+  @override
+  String cstRcvProposed(String score) {
+    return 'Proposal registered — score $score. Another person (admin · executive) confirms it.';
+  }
+
+  @override
+  String cstRcvPendingTitle(String count) {
+    return 'Proposals awaiting confirmation ($count) — your own proposals are excluded';
+  }
+
+  @override
+  String get cstRcvPendingEmpty => 'No proposals to confirm.';
+
+  @override
+  String get cstColAllocAmount => 'Allocation amount';
+
+  @override
+  String get cstRcvConfirm => 'Confirm';
+
+  @override
+  String get cstRcvReject => 'Reject';
+
+  @override
+  String get cstRcvRejectReason => 'Rejection reason';
+
+  @override
+  String get cstRcvConfirmed => 'Allocation confirmed — open amount reduced';
+
+  @override
+  String get cstRcvRejected => 'Rejected';
+
+  @override
+  String get cstUpTitle => 'Upload bank statement (CSV · XLSX)';
+
+  @override
+  String get cstUpNote =>
+      'Enter only an account alias (the raw account number is not accepted). Uploading the same file again stores each line once. Inflow lines become match candidates; outflow lines go to \"Confirm outflow accounts\" below.';
+
+  @override
+  String get cstUpAccount => 'Account alias';
+
+  @override
+  String get cstUpAccountHint => 'e.g. IBK-ops';
+
+  @override
+  String get cstUpPick => 'Choose file';
+
+  @override
+  String get cstUpPickUnsupported =>
+      'File picking is not supported on this device yet — upload from the web.';
+
+  @override
+  String get cstUpAccountRequired => 'Enter the account alias first';
+
+  @override
+  String get cstUpTooBig => 'Files over 50 MB cannot be uploaded';
+
+  @override
+  String cstUpPreviewTitle(String name, String size, String account) {
+    return 'Preview — $name · $size · account $account';
+  }
+
+  @override
+  String cstUpPreviewCsv(String rows) {
+    return 'First $rows lines of the CSV. Nothing has been sent to the server yet; press Confirm to store it.';
+  }
+
+  @override
+  String get cstUpPreviewXlsx =>
+      'XLSX is read by the server — the preview shows only the file name and size. Press Confirm to store it.';
+
+  @override
+  String get cstUpPreviewNotUtf8 =>
+      'Could not read as UTF-8 (may be EUC-KR). The server detects the encoding.';
+
+  @override
+  String get cstUpConfirm => 'Confirm — upload';
+
+  @override
+  String get cstUpDiscard => 'Choose again';
+
+  @override
+  String cstUpDone(String lines, String registered, String replayed) {
+    return 'Stored $lines statement lines · registered $registered receipts ($replayed lines re-uploaded)';
+  }
+
+  @override
+  String get cstUpRows => 'Lines read';
+
+  @override
+  String get cstUpInflow => 'Inflow lines · registered';
+
+  @override
+  String get cstUpOutflow => 'Outflow lines';
+
+  @override
+  String get cstUpAuto => 'Auto-confirmed (transfers)';
+
+  @override
+  String get cstUpNeedsReview => 'Needs human review';
+
+  @override
+  String cstUpMeta(
+    String kind,
+    String encoding,
+    String header,
+    String replayed,
+    String skipped,
+  ) {
+    return 'Format $kind · encoding $encoding · header row $header · re-uploaded $replayed · skipped $skipped';
+  }
+
+  @override
+  String cstUpMismatch(String count, String rows) {
+    return '$count lines with balance mismatch (line numbers $rows). The statement may be in reverse order or missing lines. It was still stored.';
+  }
+
+  @override
+  String get cstBlTitle => 'Confirm outflow accounts';
+
+  @override
+  String get cstBlNote =>
+      'A person confirms the account suggested by the rules. Transfers between own accounts are auto-confirmed and not listed. Changing a confirmed line needs a reason.';
+
+  @override
+  String get cstBlFrom => 'From';
+
+  @override
+  String get cstBlOnlyOpen => 'Unconfirmed only';
+
+  @override
+  String cstBlSummary(String count, String amount) {
+    return '$count lines · $amount';
+  }
+
+  @override
+  String get cstBlEmpty => 'No outflow lines in this period.';
+
+  @override
+  String get cstColTxDate => 'Date';
+
+  @override
+  String get cstColAccount => 'Account';
+
+  @override
+  String get cstColMemo => 'Memo';
+
+  @override
+  String get cstColOutflow => 'Outflow (KRW)';
+
+  @override
+  String get cstColSuggested => 'Suggested account';
+
+  @override
+  String get cstColConfirmedAcct => 'Confirmed account';
+
+  @override
+  String get cstBlNoSuggestion => 'No suggestion';
+
+  @override
+  String get cstBlUnconfirmed => 'Unconfirmed';
+
+  @override
+  String get cstBlPickAcct => 'Account';
+
+  @override
+  String cstBlConfirmed(String acct) {
+    return 'Confirmed as \'$acct\'';
+  }
+
+  @override
+  String get cstBlChange => 'Change';
+
+  @override
+  String cstBlForceTitle(String memo) {
+    return 'Change a confirmed line — $memo';
+  }
+
+  @override
+  String cstBlForceNote(String acct) {
+    return 'This line is already confirmed as \'$acct\'. To change it, enter a reason and confirm again (kept in the audit log).';
+  }
+
+  @override
+  String get cstBlForceReason => 'Reason';
+
+  @override
+  String get cstBlForceSubmit => 'Re-confirm with reason';
+
+  @override
+  String get cstDunTitle => 'Dunning notices (CST · 4-eyes)';
+
+  @override
+  String get cstDunWhat => 'Dunning notices';
+
+  @override
+  String get cstDunBanner =>
+      'Levels: L0 reminder at 31+ days · L1 contact notice at 61+ days · L2 formal letter at 91+ days (executive approval). Finance creates drafts; an executive or admin other than the drafter approves. Nothing is sent automatically. After sending, record it as \"Sent\".';
+
+  @override
+  String get cstDunL0 => 'L0 reminder (31+ days)';
+
+  @override
+  String get cstDunL1 => 'L1 contact notice (61+ days)';
+
+  @override
+  String get cstDunL2 => 'L2 formal letter (91+ days, executive approval)';
+
+  @override
+  String get cstDunDraft => 'Draft';
+
+  @override
+  String get cstDunApproved => 'Approved';
+
+  @override
+  String get cstDunSent => 'Sent';
+
+  @override
+  String get cstDunCancelled => 'Cancelled (paid)';
+
+  @override
+  String get cstDunKpiDraft => 'Drafts (awaiting approval)';
+
+  @override
+  String get cstDunKpiApproved => 'Approved (to send)';
+
+  @override
+  String cstDunKpiValue(String count, String amount) {
+    return '$count · KRW $amount';
+  }
+
+  @override
+  String get cstDunStatus => 'Status';
+
+  @override
+  String get cstDunLevel => 'Level';
+
+  @override
+  String get cstDunAll => 'All';
+
+  @override
+  String get cstDunRun => 'Create drafts (as of date)';
+
+  @override
+  String cstDunRunDone(
+    String asOf,
+    String created,
+    String cancelled,
+    String skipped,
+  ) {
+    return 'As of $asOf: $created drafts created · $cancelled cancelled · $skipped skipped (on hold)';
+  }
+
+  @override
+  String get cstDunListTitle => 'Notices';
+
+  @override
+  String get cstDunEmpty =>
+      'No notices. When finance presses \"Create drafts\", a draft is made for each receivable over 31 days at the as-of date.';
+
+  @override
+  String get cstDunColAge => 'Age (days)';
+
+  @override
+  String get cstDunColOpen => 'Open (KRW)';
+
+  @override
+  String get cstDunBody => 'Body';
+
+  @override
+  String get cstDunApprove => 'Approve';
+
+  @override
+  String get cstDunOwnDraft => 'Own draft';
+
+  @override
+  String get cstDunMarkSent => 'Record as sent';
+
+  @override
+  String get cstDunHold => 'Hold';
+
+  @override
+  String get cstDunApprovedMsg => 'Approved — ready to send';
+
+  @override
+  String get cstDunSentMsg => 'Recorded as sent';
+
+  @override
+  String cstDunHoldTitle(String client, String invoice) {
+    return 'Hold dunning — $client · $invoice';
+  }
+
+  @override
+  String get cstDunHoldNote =>
+      'Enter the reason (dispute, defect negotiation, etc.). While on hold, no new drafts are made for this invoice. Release is also recorded.';
+
+  @override
+  String get cstDunHoldReason => 'Hold reason';
+
+  @override
+  String get cstDunHoldSubmit => 'Confirm hold';
+
+  @override
+  String get cstDunHeldMsg => 'Dunning on hold — no new drafts will be made';
+
+  @override
+  String cstDunBodyMeta(String created, String approved, String sent) {
+    return 'Created $created · approval $approved · sent $sent';
+  }
+
+  @override
+  String get cstDunYes => 'yes';
+
+  @override
+  String get cstDunNo => 'no';
+
+  @override
+  String get rptQarAiReviewButton => 'AI review results';
 }

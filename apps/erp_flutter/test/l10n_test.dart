@@ -156,7 +156,7 @@ void main() {
       testWidgets('$lang 넓은 화면: 사이드 nav 전체 · 상단 바', (t) async {
         final st = MemoryStore()..data[LocaleState.key] = lang;
         // 세로를 길게 — 메뉴 40여 항목이 한 번에 그려져 모두 넘침 검사를 받는다
-        await _pumpApp(t, store: st, size: const Size(1280, 3200));
+        await _pumpApp(t, store: st, size: const Size(1280, 4000));
         expect(t.takeException(), isNull);
         expect(find.text(tr.appTitle), findsWidgets);
         for (final g in nav) {

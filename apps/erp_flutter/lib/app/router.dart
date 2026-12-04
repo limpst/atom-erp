@@ -5,6 +5,8 @@ import '../features/aip/aip_page.dart';
 import '../features/crack_review/crack_review_page.dart';
 import '../features/cst/cst_pages.dart';
 import '../features/cst/cst_fx_pages.dart';
+import '../features/cst/cst_receivables_page.dart';
+import '../features/cst/cst_dunning_page.dart';
 import '../features/defect_trend/defect_trend_page.dart';
 import '../features/dem/dem_log_page.dart';
 import '../features/dem/dem_page.dart';
@@ -100,6 +102,8 @@ final List<RouteDef> routes = [
   RouteDef('/cst/periods', (a) => const CstPeriodsPage()),
   RouteDef('/cst/ledger', (a) => const CostLedgerPage()),
   RouteDef('/cst/fx-rates', (a) => const CstFxPage()),
+  RouteDef('/cst/receivables', (a) => CstReceivablesPage(initialAsOf: a.query['asOf'])),
+  RouteDef('/cst/dunning', (a) => CstDunningPage(initialAsOf: a.query['asOf'])),
   RouteDef('/rpt/glossary', (a) => const ReportGlossaryPage()),
   RouteDef('/aip', (a) => AipPage(initialTab: a.query['tab'])),
   RouteDef('/aip/crack-review', (a) => CrackReviewPage(initialProject: a.query['project'], initialRound: a.query['round'])),

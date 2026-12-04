@@ -70,11 +70,21 @@ interface RptRevisionQuery {
      * 블록: 표는 columns/rows, 바인딩 문장은 bound(스냅샷 경로).
      * rowCodes = 표 행마다 언어와 무관한 코드 [동, 층, 부재 코드, 결함 코드] — 칸을 번역 용어로 쓴 다국어 결함물량표(en · vi · ru)만
      * 싣는다. 비어 있으면 칸 값이 곧 코드다(ko · 사람이 고친 표). QAR 자동검사가 스냅샷 키와 맞출 때 쓴다(2026-12-04).
+     * boundValues = 바인딩 문장 안 수치의 구조화 값(스냅샷 경로 · 값 · 본문 안 위치) — 번역 언어(en · vi · ru)의 잠금 바인딩
+     * 문장만 싣는다(ko 는 싣지 않는다 — 본문 해시 · 골든 불변). QAR AC-NUM-001 이 문구 틀과 무관하게 비교한다(2026-12-04 묶음 AD).
      */
     @JvmRecord
     data class Block(val blockId: UUID?, val sectionKey: String?, val orderNo: Int, val kind: String?, val text: String?,
                      val locked: Boolean, val source: String?, val columns: List<String?>, val rows: List<List<String?>>,
-                     val bound: List<String?>, val rowCodes: List<List<String?>> = listOf())
+                     val bound: List<String?>, val rowCodes: List<List<String?>> = listOf(),
+                     val boundValues: List<BoundValue> = listOf())
+
+    /**
+     * 바인딩 문장 안 수치 1개: path = 스냅샷 경로(예 `defects.length`), value = 본문에 쓴 글자 그대로(예 "7"),
+     * [start, end) = 블록 text 안 위치(UTF-16 index). 본문의 그 위치 글자가 value 와 다르면 본문이 바뀐 것이다.
+     */
+    @JvmRecord
+    data class BoundValue(val path: String?, val value: String?, val start: Int, val end: Int)
 
     @JvmRecord
     data class Section(val sectionKey: String?, val title: String?, val orderNo: Int, val source: String?,
@@ -103,8 +113,9 @@ interface RptRevisionQuery {
     @JvmRecord
     data class DrawingSheet(val buildingCode: String?, val floorCode: String?, val entityCount: Int)
 
+    /** language = 리비전 언어(ko · en · vi · ru, rpt.report_revision.language). null 이면 ko 로 본다(예전 호출) */
     @JvmRecord
     data class RevisionContent(val revision: RevisionInfo?, val facilityName: String?, val sections: List<Section>,
                                val grade: Grade?, val memberGroups: List<MemberGroup>, val defects: List<Defect>,
-                               val drawings: List<DrawingSheet>)
+                               val drawings: List<DrawingSheet>, val language: String? = null)
 }

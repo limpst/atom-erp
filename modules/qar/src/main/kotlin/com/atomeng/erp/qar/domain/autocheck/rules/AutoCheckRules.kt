@@ -39,21 +39,40 @@ class AutoCheckRules private constructor() {
             val out = mutableListOf<Finding>()
             val rows = ctx.quantityRows()
             val totalDefects = ctx.defects().size
+            val language = ctx.language()
+            val ko = language == null || language.equals("ko", ignoreCase = true)
             for (b in ctx.blocks()) {
                 // 1) 바인딩 문장: 스냅샷 경로 직접 대조(정확 일치 — 수동 변조 의심)
-                if (b.bound.contains("defects.length")) {
-                    val m = BOUND_COUNT.matcher(b.text)
-                    if (m.find() && Integer.parseInt(m.group(1)) != totalDefects) {
-                        out.add(Finding.of(ctx.textAnchor(b, m.start(), m.end()), mapOf("kind" to "snapshot",
-                            "path" to "defects.length"), totalDefects.toString(), m.group(1),
-                            "바인딩 값이 스냅샷과 다릅니다(수동 변조 의심)"))
+                if (b.boundValues.isNotEmpty()) {
+                    // 번역 언어: rpt 가 실은 구조화 값(경로 · 값 · 위치)으로 비교 — 문구 틀(언어)과 무관(묶음 AD)
+                    checkBoundValues(ctx, b, totalDefects, out)
+                } else if (b.bound.contains("defects.length")) {
+                    if (ko) {
+                        val m = BOUND_COUNT.matcher(b.text)
+                        if (m.find() && Integer.parseInt(m.group(1)) != totalDefects) {
+                            out.add(Finding.of(ctx.textAnchor(b, m.start(), m.end()), mapOf("kind" to "snapshot",
+                                "path" to "defects.length"), totalDefects.toString(), m.group(1),
+                                "바인딩 값이 스냅샷과 다릅니다(수동 변조 의심)"))
+                        }
+                    } else {
+                        out.add(Finding.info(ctx.blockAnchor(b),
+                            "바인딩 수치의 구조화 값이 없어 자동 비교하지 못했습니다(언어 $language, 다시 compose 하면 생김) — 수동 확인"))
                     }
                 }
                 if (!narrative(b)) {
                     continue
                 }
-                // 2) 자유 텍스트 수치: 문맥(층 · 부재 · 결함유형) → 물량표 셀 → 비교
-                for (m in NumberExtractor.extract(b.text)) {
+                // 2) 자유 텍스트 수치: 문맥(층 · 부재 · 결함유형) → 물량표 셀 → 비교. ko 는 예전 추출기 그대로, en · vi 는 언어별 낱말
+                val mentions = NumberExtractor.extract(b.text, language)
+                if (mentions == null) {
+                    val text = b.text   // 다른 모듈 property 라 smart cast 불가 → 지역 변수
+                    if (text != null && DIGIT.matcher(text).find()) {
+                        out.add(Finding.info(ctx.blockAnchor(b),
+                            "본문 수치 자동 비교를 지원하지 않는 언어입니다($language) — 수동 확인"))
+                    }
+                    continue
+                }
+                for (m in mentions) {
                     when (m.unit) {
                         NumberExtractor.Unit.COUNT -> checkCount(ctx, params, b, m, rows, totalDefects, out)
                         NumberExtractor.Unit.M -> checkLength(ctx, params, b, m, rows, out)
@@ -131,8 +150,31 @@ class AutoCheckRules private constructor() {
             }
         }
 
+        /**
+         * 구조화 바인딩 값: ① 본문의 그 위치 글자 = 값(다르면 잠금 본문이 바뀐 것 — 수동 변조 의심)
+         * ② `defects.length` 값 = 스냅샷 결함 수. 둘 다 BLOCKING, 메시지 · 기대값 모양은 ko 바인딩 검사와 같다.
+         */
+        private fun checkBoundValues(ctx: ReviewContext, b: Block, totalDefects: Int, out: MutableList<Finding>) {
+            val text = b.text ?: ""
+            for (v in b.boundValues) {
+                val inRange = v.start >= 0 && v.end <= text.length && v.start < v.end
+                val anchor = if (inRange) ctx.textAnchor(b, v.start, v.end) else ctx.blockAnchor(b)
+                val shown = if (inRange) text.substring(v.start, v.end) else null
+                if (shown == null || shown != v.value) {
+                    out.add(Finding.of(anchor, mapOf("kind" to "snapshot", "path" to v.path), v.value, shown ?: "위치 없음",
+                        "바인딩 값 위치의 본문이 구조화 값과 다릅니다(수동 변조 의심)"))
+                    continue
+                }
+                if ("defects.length" == v.path && v.value?.toIntOrNull() != totalDefects) {
+                    out.add(Finding.of(anchor, mapOf("kind" to "snapshot", "path" to "defects.length"),
+                        totalDefects.toString(), v.value, "바인딩 값이 스냅샷과 다릅니다(수동 변조 의심)"))
+                }
+            }
+        }
+
         companion object {
             private val BOUND_COUNT: Pattern = Pattern.compile("결함\\s*(\\d+)\\s*건")
+            private val DIGIT: Pattern = Pattern.compile("\\d")
         }
     }
 

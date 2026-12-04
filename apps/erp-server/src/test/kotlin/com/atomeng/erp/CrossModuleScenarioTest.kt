@@ -372,6 +372,32 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
         // ------------------------------------------------------------ 8. QAR AI 검토 · 승인 ⇒ RPT 발행 ⇒ FAC 등급
         val review = call(postJson("/api/v1/qar/reviews", "{\"revisionId\":\"$rev\"}"), pm, "PM", 201)
         val reviewId = id(review)
+        // 묶음 AD(2026-12-04): en 본문 수치 불일치를 일부러 넣으면 AC-NUM-001 BLOCKING — 예전에는 한국어 정규식("결함 N건")만 있어
+        // en 보고서는 검사 없이 통과했다. (1) 잠금 개요의 결함 수 글자만 바꿈 → rpt 구조화 값(boundValues)과 다름
+        // (2) 종합 의견(사람이 고치는 문장)의 총수 → en 낱말("N defect(s)")로 읽어 스냅샷 결함 수와 비교. DB 를 직접 고친 뒤 되돌린다.
+        val blockOf = { key: String ->
+            jdbc.queryForMap("SELECT b.id, b.text FROM rpt.block b WHERE b.revision_id = ? AND b.section_key = ? " +
+                "ORDER BY b.order_no LIMIT 1", rev, key)
+        }
+        val overviewBlock = blockOf("ch1.overview")
+        val opinionBlock = blockOf("ch7.opinion")
+        val overviewText = overviewBlock["text"] as String
+        val opinionText = opinionBlock["text"] as String
+        assertThat(overviewText).contains("1 defect(s)")
+        assertThat(opinionText).startsWith("1 defect(s) were surveyed")
+        jdbc.update("UPDATE rpt.block SET text = ? WHERE id = ?", overviewText.replace("1 defect(s)", "3 defect(s)"),
+            overviewBlock["id"])
+        jdbc.update("UPDATE rpt.block SET text = ? WHERE id = ?", opinionText.replace("1 defect(s)", "2 defect(s)"),
+            opinionBlock["id"])
+        val tampered = call(post("/api/v1/qar/reviews/$reviewId/autocheck-runs"), pm, "PM", 201)
+        val numBlocking = tampered.get("results").filter {
+            it.get("ruleId").asText() == "AC-NUM-001" && it.get("severity").asText() == "BLOCKING"
+        }
+        assertThat(numBlocking.map { it.at("/reportAnchor/blockId").asText() + " " + it.at("/reportAnchor/quote").asText() })
+            .`as`(tampered.toString())
+            .containsExactlyInAnyOrder("${overviewBlock["id"]} 3", "${opinionBlock["id"]} 2 defect(s)")
+        jdbc.update("UPDATE rpt.block SET text = ? WHERE id = ?", overviewText, overviewBlock["id"])
+        jdbc.update("UPDATE rpt.block SET text = ? WHERE id = ?", opinionText, opinionBlock["id"])
         val autocheck = call(post("/api/v1/qar/reviews/$reviewId/autocheck-runs"), pm, "PM", 201)
         assertThat(autocheck.get("blocking").asInt()).`as`(autocheck.toString()).isZero()   // en 리비전 그대로 통과(묶음 W)
         val roundQ = UUID.fromString(review.get("round").get("id").asText())

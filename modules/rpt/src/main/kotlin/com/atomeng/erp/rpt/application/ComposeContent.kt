@@ -36,11 +36,18 @@ internal object ComposeContent {
         val floors = HashSet<String>()
         doc.memberGroups.forEach { x -> floors.add(x.buildingCode + "/" + x.floorCode) }
         val meta = doc.meta!!
-        content["ch1.overview"] = java.util.List.of(SectionService.NewBlock.locked("PARAGRAPH",
-            g.format("overview", meta.facilityName, g.reportType(type.name), meta.inspectionDate,
-                doc.buildings.size, floors.size, doc.memberGroups.size, doc.defects.size,
-                snapshotVer, snapshotSha.substring(0, 12)),
-            java.util.Map.of("bound", java.util.List.of("meta.facilityName", "meta.inspectionDate", "defects.length"))))
+        val overviewArgs = arrayOf<Any?>(meta.facilityName, g.reportType(type.name), meta.inspectionDate,
+            doc.buildings.size, floors.size, doc.memberGroups.size, doc.defects.size,
+            snapshotVer, snapshotSha.substring(0, 12))
+        val overview = g.format("overview", *overviewArgs)
+        val overviewBound = java.util.List.of("meta.facilityName", "meta.inspectionDate", "defects.length")
+        content["ch1.overview"] = java.util.List.of(SectionService.NewBlock.locked("PARAGRAPH", overview,
+            if (!g.localizeCodes) {
+                java.util.Map.of("bound", overviewBound)
+            } else {
+                java.util.Map.of("bound", overviewBound, BOUND_VALUES,
+                    boundValues(g.text("overview"), overviewArgs, overview, OVERVIEW_DEFECTS_ARG, "defects.length"))
+            }))
         val qrows = ArrayList<List<String?>>()
         val qcodes = ArrayList<List<String?>>()
         for (r in QuantityAggregator.aggregate(doc)) {
@@ -101,4 +108,41 @@ internal object ComposeContent {
 
     /** 표 블록 data 키: 행마다 [동, 층, 부재 코드, 결함 코드] — rpt::api `Block.rowCodes` 로 나간다 */
     const val ROW_CODES: String = "rowCodes"
+
+    /** 바인딩 문장 data 키: [{path, value, start, end}] — rpt::api `Block.boundValues` 로 나간다 */
+    const val BOUND_VALUES: String = "boundValues"
+
+    /** 용어집 overview 문구의 결함 수(`defects.length`) 인자 순번(0부터) — [build] 의 overviewArgs 순서 */
+    const val OVERVIEW_DEFECTS_ARG: Int = 6
+
+    private val SPEC = Regex("%(\\d+\\$)?[-#+ 0,(]*\\d*(\\.\\d+)?[a-zA-Z%]")
+
+    /**
+     * 번역 언어의 잠금 바인딩 문장에 싣는 구조화 값(2026-12-04 묶음 AD). 문구 틀(template)에서 [argIndex] 번째 서식 지정자
+     * 앞까지를 같은 인자로 서식해 시작 위치를 얻고, 그 지정자 하나로 값을 서식해 끝 위치를 얻는다.
+     * 결과 본문(text)의 그 위치가 값과 같을 때만 싣는다 — 위치 지정(`%1$s`) 같은 틀이면 빈 목록(QAR 은 INFO 로 남긴다).
+     */
+    internal fun boundValues(template: String, args: Array<Any?>, text: String, argIndex: Int, path: String):
+        List<Map<String, Any?>> {
+        var n = 0
+        for (m in SPEC.findAll(template)) {
+            if (m.value == "%%") {
+                continue
+            }
+            if (m.groupValues[1].isNotEmpty()) {
+                return listOf()
+            }
+            if (n == argIndex) {
+                val start = template.substring(0, m.range.first).format(*args.copyOfRange(0, n)).length
+                val value = m.value.format(args[n])
+                val end = start + value.length
+                if (end > text.length || text.substring(start, end) != value) {
+                    return listOf()
+                }
+                return listOf(mapOf("path" to path, "value" to value, "start" to start, "end" to end))
+            }
+            n++
+        }
+        return listOf()
+    }
 }

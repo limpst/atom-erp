@@ -64,6 +64,9 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
 
     fun reportType(): String? = content.revision!!.reportType
 
+    /** 리비전 언어(ko · en · vi · ru). null = 언어 열 이전 · 단위 시험 픽스처 → ko 로 본다 */
+    fun language(): String? = content.language
+
     fun sections(): List<Section> = content.sections
 
     fun blocks(): List<Block> {

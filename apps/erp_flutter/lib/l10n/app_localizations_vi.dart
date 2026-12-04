@@ -9368,4 +9368,179 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get errTusNoOffset => 'Thiếu header Upload-Offset';
+
+  @override
+  String get navCstFxAccountMappings =>
+      'Ánh xạ tài khoản lãi/lỗ tỷ giá (Douzone)';
+
+  @override
+  String get cstFxaTitle => 'Ánh xạ tài khoản lãi/lỗ tỷ giá (Douzone)';
+
+  @override
+  String get cstFxaRegisterBtn => 'Đăng ký ánh xạ';
+
+  @override
+  String get cstFxaBanner =>
+      'Liên kết lãi · lỗ chênh lệch tỷ giá (chưa thực hiện) với mã tài khoản Douzone. Kế toán nhập giá trị và EXEC phê duyệt. Dòng chưa phê duyệt và dòng bị từ chối không được dùng cho chứng từ. Tài khoản đối ứng (tài sản hợp đồng · phải thu ngoại tệ) cũng nhập theo cách này — thiếu một trong ba thì chứng từ chỉ ghi lại FAILED (đánh giá · khóa sổ vẫn tiến hành).';
+
+  @override
+  String get cstFxaRegisterDialog =>
+      'Đăng ký ánh xạ tài khoản lãi/lỗ tỷ giá (Tài chính/Hỗ trợ quản lý)';
+
+  @override
+  String get cstFxaAccountRole => 'Vai trò tài khoản';
+
+  @override
+  String get cstFxaEffectiveFrom => 'Ngày hiệu lực';
+
+  @override
+  String get cstFxaAccountCode => 'Mã tài khoản Douzone';
+
+  @override
+  String get cstFxaAccountCodeHint => 'Chữ · số · -, tối đa 20 ký tự';
+
+  @override
+  String get cstFxaAccountName => 'Tên tài khoản';
+
+  @override
+  String get cstFxaCompanyCode => 'Mã công ty (để trống = mặc định)';
+
+  @override
+  String get cstFxaCompanyCodeHint => 'Mã công ty Douzone';
+
+  @override
+  String get cstFxaSource => 'Căn cứ';
+
+  @override
+  String get cstFxaSourceHint =>
+      'VD: ngày in hệ thống tài khoản Douzone · người kiểm tra';
+
+  @override
+  String get cstFxaNote => 'Ghi chú';
+
+  @override
+  String get cstFxaRegisterSubmit => 'Đăng ký';
+
+  @override
+  String get cstFxaRegisterNote =>
+      'Dòng đã đăng ký đang chờ phê duyệt. Chỉ được dùng cho chứng từ sau khi EXEC phê duyệt. Người đăng ký không thể tự phê duyệt (4-eyes).';
+
+  @override
+  String cstFxaRegistered(String role, String code) {
+    return 'Đã đăng ký $role $code — chờ phê duyệt';
+  }
+
+  @override
+  String cstFxaApproveConfirm(
+    String role,
+    String code,
+    String name,
+    String from,
+  ) {
+    return 'Phê duyệt $role → $code $name (hiệu lực $from).';
+  }
+
+  @override
+  String get cstFxaApproveBtn => 'Phê duyệt';
+
+  @override
+  String get cstFxaApproved => 'Đã phê duyệt — verified';
+
+  @override
+  String cstFxaRejectDialog(String code, String name) {
+    return 'Từ chối — $code $name';
+  }
+
+  @override
+  String get cstFxaReason => 'Lý do';
+
+  @override
+  String get cstFxaRejectBtn => 'Từ chối';
+
+  @override
+  String get cstFxaRejected => 'Đã từ chối';
+
+  @override
+  String cstFxaEffectiveTitle(String company) {
+    return 'Ánh xạ áp dụng hôm nay (công ty $company)';
+  }
+
+  @override
+  String cstFxaEffectiveValue(String code, String name, String from) {
+    return '$code $name (hiệu lực $from)';
+  }
+
+  @override
+  String get cstFxaEffectiveNone => 'Không có — không thể tạo chứng từ';
+
+  @override
+  String get cstFxaHistory => 'Lịch sử ánh xạ';
+
+  @override
+  String get cstFxaStatus => 'Trạng thái';
+
+  @override
+  String get cstFxaAll => 'Tất cả';
+
+  @override
+  String get cstFxaEmpty =>
+      'Chưa có ánh xạ nào — kế toán phải nhập thì mới tạo được chứng từ lãi/lỗ tỷ giá';
+
+  @override
+  String get cstFxaColCompany => 'Công ty';
+
+  @override
+  String get cstFxaColAccountCode => 'Mã tài khoản';
+
+  @override
+  String get cstFxaColDecided => 'Quyết định';
+
+  @override
+  String get cstFxaYes => 'Có';
+
+  @override
+  String get cstFxaNoWarn => 'Không ⚠️';
+
+  @override
+  String get cstFxaRoleGain => 'Lãi chênh lệch tỷ giá';
+
+  @override
+  String get cstFxaRoleLoss => 'Lỗ chênh lệch tỷ giá';
+
+  @override
+  String get cstFxaRoleCounterAsset =>
+      'Tài khoản đối ứng (tài sản hợp đồng · phải thu ngoại tệ)';
+
+  @override
+  String get cstFxaStPending => 'Chờ phê duyệt';
+
+  @override
+  String get cstFxaStApproved => 'Đã phê duyệt';
+
+  @override
+  String get cstFxaStRejected => 'Bị từ chối';
+
+  @override
+  String get cstFxaGateTitle => 'Không thể khóa sổ — thiếu tỷ giá cuối tháng';
+
+  @override
+  String cstFxaGateBody(String date, String days) {
+    return 'Các ngoại tệ này không có tỷ giá trong vòng $days ngày tính đến $date. Hãy nhập tỷ giá rồi khóa sổ lại.';
+  }
+
+  @override
+  String get cstFxaGateGo => 'Nhập tỷ giá';
+
+  @override
+  String get cstFxaNoRateEntered => 'Chưa nhập tỷ giá';
+
+  @override
+  String cstFxaLastRate(String date, String days) {
+    return 'tỷ giá gần nhất $date ($days ngày trước)';
+  }
+
+  @override
+  String cstFxaMissingRateLine(String currency, String last, String projects) {
+    return '$currency — $last · dự án $projects';
+  }
 }

@@ -11084,5 +11084,201 @@
   "errTusNoOffset": "The Upload-Offset header is missing",
   "@errTusNoOffset": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "navCstFxAccountMappings": "FX gain/loss account mapping (Douzone)",
+  "@navCstFxAccountMappings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaTitle": "FX gain/loss account mapping (Douzone)",
+  "@cstFxaTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterBtn": "Register mapping",
+  "@cstFxaRegisterBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaBanner": "Links FX translation gain · FX translation loss (unrealized) to Douzone account codes. Finance enters the values and EXEC approves them. Rows not yet approved and rejected rows are not used in vouchers. The counter account (foreign-currency contract assets · receivables) is entered the same way — if any of the three is missing, the voucher only leaves a FAILED record (valuation · closing go ahead as usual).",
+  "@cstFxaBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterDialog": "Register FX gain/loss account mapping (Finance/Management support)",
+  "@cstFxaRegisterDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountRole": "Account role",
+  "@cstFxaAccountRole": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveFrom": "Effective from",
+  "@cstFxaEffectiveFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountCode": "Douzone account code",
+  "@cstFxaAccountCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountCodeHint": "Letters · digits · -, up to 20 characters",
+  "@cstFxaAccountCodeHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountName": "Account name",
+  "@cstFxaAccountName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaCompanyCode": "Company code (blank = default)",
+  "@cstFxaCompanyCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaCompanyCodeHint": "Douzone company code",
+  "@cstFxaCompanyCodeHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaSource": "Source",
+  "@cstFxaSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaSourceHint": "e.g. Douzone chart-of-accounts print date · who checked it",
+  "@cstFxaSourceHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNote": "Memo",
+  "@cstFxaNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterSubmit": "Register",
+  "@cstFxaRegisterSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterNote": "A registered row is pending approval. It is used in vouchers only after EXEC approves it. The person who registered it cannot approve it (4-eyes).",
+  "@cstFxaRegisterNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegistered": "{role} {code} registered — pending approval",
+  "@cstFxaRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproveConfirm": "Approve {role} → {code} {name} (effective {from}).",
+  "@cstFxaApproveConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproveBtn": "Approve",
+  "@cstFxaApproveBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproved": "Approved — verified",
+  "@cstFxaApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejectDialog": "Reject — {code} {name}",
+  "@cstFxaRejectDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaReason": "Reason",
+  "@cstFxaReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejectBtn": "Reject",
+  "@cstFxaRejectBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejected": "Rejected",
+  "@cstFxaRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveTitle": "Mappings in effect today (company {company})",
+  "@cstFxaEffectiveTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveValue": "{code} {name} (effective {from})",
+  "@cstFxaEffectiveValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveNone": "None — vouchers cannot be created",
+  "@cstFxaEffectiveNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaHistory": "Mapping history",
+  "@cstFxaHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStatus": "Status",
+  "@cstFxaStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAll": "All",
+  "@cstFxaAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEmpty": "No mappings registered — finance must enter them before FX gain/loss vouchers can be created",
+  "@cstFxaEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColCompany": "Company",
+  "@cstFxaColCompany": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColAccountCode": "Account code",
+  "@cstFxaColAccountCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColDecided": "Decision",
+  "@cstFxaColDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaYes": "Yes",
+  "@cstFxaYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNoWarn": "No ⚠️",
+  "@cstFxaNoWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleGain": "FX translation gain",
+  "@cstFxaRoleGain": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleLoss": "FX translation loss",
+  "@cstFxaRoleLoss": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleCounterAsset": "Counter account (foreign-currency contract assets · receivables)",
+  "@cstFxaRoleCounterAsset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStPending": "Pending approval",
+  "@cstFxaStPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStApproved": "Approved",
+  "@cstFxaStApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStRejected": "Rejected",
+  "@cstFxaStRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateTitle": "Cannot close — no month-end rate",
+  "@cstFxaGateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateBody": "These foreign currencies have no rate within {days} days of {date}. Enter the rates and close again.",
+  "@cstFxaGateBody": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateGo": "Enter rates",
+  "@cstFxaGateGo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNoRateEntered": "No rate entered",
+  "@cstFxaNoRateEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaLastRate": "last rate {date} ({days} days ago)",
+  "@cstFxaLastRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaMissingRateLine": "{currency} — {last} · projects {projects}",
+  "@cstFxaMissingRateLine": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

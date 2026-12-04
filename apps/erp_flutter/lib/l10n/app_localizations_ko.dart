@@ -9254,4 +9254,174 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get errTusNoOffset => 'Upload-Offset 머리가 없습니다';
+
+  @override
+  String get navCstFxAccountMappings => '환산손익 계정 매핑 (더존)';
+
+  @override
+  String get cstFxaTitle => '환산손익 계정 매핑 (더존)';
+
+  @override
+  String get cstFxaRegisterBtn => '매핑 등록';
+
+  @override
+  String get cstFxaBanner =>
+      '외화환산이익 · 외화환산손실(미실현)을 더존 계정과목 코드에 연결합니다. 값은 회계 담당이 넣고 EXEC 가 승인합니다. 승인 전 행과 반려한 행은 전표에 쓰지 않습니다. 상대 계정(외화 계약자산 · 채권)도 같은 방법으로 넣습니다 — 세 칸 중 하나라도 없으면 전표는 FAILED 기록만 남습니다(평가 · 마감은 그대로).';
+
+  @override
+  String get cstFxaRegisterDialog => '환산손익 계정 매핑 등록 (재무/경영지원)';
+
+  @override
+  String get cstFxaAccountRole => '계정 역할';
+
+  @override
+  String get cstFxaEffectiveFrom => '시행일';
+
+  @override
+  String get cstFxaAccountCode => '더존 계정과목 코드';
+
+  @override
+  String get cstFxaAccountCodeHint => '영문 · 숫자 · - 20자 이내';
+
+  @override
+  String get cstFxaAccountName => '계정명';
+
+  @override
+  String get cstFxaCompanyCode => '회사 코드(비우면 기본)';
+
+  @override
+  String get cstFxaCompanyCodeHint => '더존 회사 코드';
+
+  @override
+  String get cstFxaSource => '근거';
+
+  @override
+  String get cstFxaSourceHint => '예: 더존 계정과목표 출력일 · 확인한 사람';
+
+  @override
+  String get cstFxaNote => '메모';
+
+  @override
+  String get cstFxaRegisterSubmit => '등록';
+
+  @override
+  String get cstFxaRegisterNote =>
+      '등록한 행은 승인 대기입니다. EXEC 가 승인해야 전표에 쓰입니다. 등록한 사람은 승인할 수 없습니다(4-eyes).';
+
+  @override
+  String cstFxaRegistered(String role, String code) {
+    return '$role $code 등록 — 승인 대기';
+  }
+
+  @override
+  String cstFxaApproveConfirm(
+    String role,
+    String code,
+    String name,
+    String from,
+  ) {
+    return '$role → $code $name (시행 $from) 를 승인합니다.';
+  }
+
+  @override
+  String get cstFxaApproveBtn => '승인';
+
+  @override
+  String get cstFxaApproved => '승인 — verified';
+
+  @override
+  String cstFxaRejectDialog(String code, String name) {
+    return '반려 — $code $name';
+  }
+
+  @override
+  String get cstFxaReason => '사유';
+
+  @override
+  String get cstFxaRejectBtn => '반려';
+
+  @override
+  String get cstFxaRejected => '반려';
+
+  @override
+  String cstFxaEffectiveTitle(String company) {
+    return '오늘 적용 매핑 (회사 $company)';
+  }
+
+  @override
+  String cstFxaEffectiveValue(String code, String name, String from) {
+    return '$code $name (시행 $from)';
+  }
+
+  @override
+  String get cstFxaEffectiveNone => '없음 — 전표를 만들 수 없습니다';
+
+  @override
+  String get cstFxaHistory => '매핑 기록';
+
+  @override
+  String get cstFxaStatus => '상태';
+
+  @override
+  String get cstFxaAll => '전체';
+
+  @override
+  String get cstFxaEmpty => '등록한 매핑이 없습니다 — 회계 담당이 넣어야 환산손익 전표를 만들 수 있습니다';
+
+  @override
+  String get cstFxaColCompany => '회사';
+
+  @override
+  String get cstFxaColAccountCode => '계정 코드';
+
+  @override
+  String get cstFxaColDecided => '결정';
+
+  @override
+  String get cstFxaYes => '예';
+
+  @override
+  String get cstFxaNoWarn => '아니오 ⚠️';
+
+  @override
+  String get cstFxaRoleGain => '외화환산이익';
+
+  @override
+  String get cstFxaRoleLoss => '외화환산손실';
+
+  @override
+  String get cstFxaRoleCounterAsset => '상대 계정(외화 계약자산 · 채권)';
+
+  @override
+  String get cstFxaStPending => '승인 대기';
+
+  @override
+  String get cstFxaStApproved => '승인';
+
+  @override
+  String get cstFxaStRejected => '반려';
+
+  @override
+  String get cstFxaGateTitle => '마감 불가 — 말일 환율 없음';
+
+  @override
+  String cstFxaGateBody(String date, String days) {
+    return '$date 기준 $days일 안의 환율이 없는 외화 통화입니다. 환율을 넣은 뒤 다시 마감하세요.';
+  }
+
+  @override
+  String get cstFxaGateGo => '환율 입력';
+
+  @override
+  String get cstFxaNoRateEntered => '입력한 환율 없음';
+
+  @override
+  String cstFxaLastRate(String date, String days) {
+    return '마지막 환율 $date($days일 전)';
+  }
+
+  @override
+  String cstFxaMissingRateLine(String currency, String last, String projects) {
+    return '$currency — $last · 프로젝트 $projects';
+  }
 }

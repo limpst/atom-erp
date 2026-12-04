@@ -13727,5 +13727,274 @@
   "errTusNoOffset": "Upload-Offset 머리가 없습니다",
   "@errTusNoOffset": {
     "description": "이어 올리기(tus) HEAD 응답에 Upload-Offset 머리가 없음 — 앱이 만든 오류 문구"
+  },
+  "navCstFxAccountMappings": "환산손익 계정 매핑 (더존)",
+  "@navCstFxAccountMappings": {
+    "description": "/cst/fx-account-mappings"
+  },
+  "cstFxaTitle": "환산손익 계정 매핑 (더존)",
+  "@cstFxaTitle": {
+    "description": "/cst/fx-account-mappings 화면 제목"
+  },
+  "cstFxaRegisterBtn": "매핑 등록",
+  "@cstFxaRegisterBtn": {
+    "description": "환산손익 계정 매핑 — 등록 버튼(FIN · ADMIN)"
+  },
+  "cstFxaBanner": "외화환산이익 · 외화환산손실(미실현)을 더존 계정과목 코드에 연결합니다. 값은 회계 담당이 넣고 EXEC 가 승인합니다. 승인 전 행과 반려한 행은 전표에 쓰지 않습니다. 상대 계정(외화 계약자산 · 채권)도 같은 방법으로 넣습니다 — 세 칸 중 하나라도 없으면 전표는 FAILED 기록만 남습니다(평가 · 마감은 그대로).",
+  "@cstFxaBanner": {
+    "description": "환산손익 계정 매핑 — 안내 띠"
+  },
+  "cstFxaRegisterDialog": "환산손익 계정 매핑 등록 (재무/경영지원)",
+  "@cstFxaRegisterDialog": {
+    "description": "등록 대화상자 제목"
+  },
+  "cstFxaAccountRole": "계정 역할",
+  "@cstFxaAccountRole": {
+    "description": "입력 칸 · 표 칸 — 계정 역할(이익 · 손실 · 상대 계정)"
+  },
+  "cstFxaEffectiveFrom": "시행일",
+  "@cstFxaEffectiveFrom": {
+    "description": "입력 칸 · 표 칸 — 시행일"
+  },
+  "cstFxaAccountCode": "더존 계정과목 코드",
+  "@cstFxaAccountCode": {
+    "description": "입력 칸 — 더존 계정과목 코드"
+  },
+  "cstFxaAccountCodeHint": "영문 · 숫자 · - 20자 이내",
+  "@cstFxaAccountCodeHint": {
+    "description": "입력 칸 도움말 — 계정 코드 형식"
+  },
+  "cstFxaAccountName": "계정명",
+  "@cstFxaAccountName": {
+    "description": "입력 칸 · 표 칸 — 계정명"
+  },
+  "cstFxaCompanyCode": "회사 코드(비우면 기본)",
+  "@cstFxaCompanyCode": {
+    "description": "입력 칸 — 회사 코드"
+  },
+  "cstFxaCompanyCodeHint": "더존 회사 코드",
+  "@cstFxaCompanyCodeHint": {
+    "description": "입력 칸 도움말 — 회사 코드"
+  },
+  "cstFxaSource": "근거",
+  "@cstFxaSource": {
+    "description": "입력 칸 · 표 칸 — 근거"
+  },
+  "cstFxaSourceHint": "예: 더존 계정과목표 출력일 · 확인한 사람",
+  "@cstFxaSourceHint": {
+    "description": "입력 칸 도움말 — 근거"
+  },
+  "cstFxaNote": "메모",
+  "@cstFxaNote": {
+    "description": "입력 칸 — 메모"
+  },
+  "cstFxaRegisterSubmit": "등록",
+  "@cstFxaRegisterSubmit": {
+    "description": "등록 대화상자 — 보내기 버튼"
+  },
+  "cstFxaRegisterNote": "등록한 행은 승인 대기입니다. EXEC 가 승인해야 전표에 쓰입니다. 등록한 사람은 승인할 수 없습니다(4-eyes).",
+  "@cstFxaRegisterNote": {
+    "description": "등록 대화상자 — 안내"
+  },
+  "cstFxaRegistered": "{role} {code} 등록 — 승인 대기",
+  "@cstFxaRegistered": {
+    "description": "알림 — 등록 끝",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaApproveConfirm": "{role} → {code} {name} (시행 {from}) 를 승인합니다.",
+  "@cstFxaApproveConfirm": {
+    "description": "승인 확인 문구",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaApproveBtn": "승인",
+  "@cstFxaApproveBtn": {
+    "description": "버튼 — 승인(EXEC)"
+  },
+  "cstFxaApproved": "승인 — verified",
+  "@cstFxaApproved": {
+    "description": "알림 — 승인 끝"
+  },
+  "cstFxaRejectDialog": "반려 — {code} {name}",
+  "@cstFxaRejectDialog": {
+    "description": "반려 대화상자 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaReason": "사유",
+  "@cstFxaReason": {
+    "description": "반려 대화상자 — 사유 칸"
+  },
+  "cstFxaRejectBtn": "반려",
+  "@cstFxaRejectBtn": {
+    "description": "버튼 — 반려(EXEC)"
+  },
+  "cstFxaRejected": "반려",
+  "@cstFxaRejected": {
+    "description": "알림 — 반려 끝"
+  },
+  "cstFxaEffectiveTitle": "오늘 적용 매핑 (회사 {company})",
+  "@cstFxaEffectiveTitle": {
+    "description": "절 제목 — 오늘 유효한 매핑",
+    "placeholders": {
+      "company": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaEffectiveValue": "{code} {name} (시행 {from})",
+  "@cstFxaEffectiveValue": {
+    "description": "오늘 적용 매핑 — 값",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaEffectiveNone": "없음 — 전표를 만들 수 없습니다",
+  "@cstFxaEffectiveNone": {
+    "description": "오늘 적용 매핑 — 값 없음"
+  },
+  "cstFxaHistory": "매핑 기록",
+  "@cstFxaHistory": {
+    "description": "절 제목 — 매핑 기록 표"
+  },
+  "cstFxaStatus": "상태",
+  "@cstFxaStatus": {
+    "description": "상태 거르기 · 표 칸"
+  },
+  "cstFxaAll": "전체",
+  "@cstFxaAll": {
+    "description": "상태 거르기 — 전체"
+  },
+  "cstFxaEmpty": "등록한 매핑이 없습니다 — 회계 담당이 넣어야 환산손익 전표를 만들 수 있습니다",
+  "@cstFxaEmpty": {
+    "description": "표 — 빈 목록"
+  },
+  "cstFxaColCompany": "회사",
+  "@cstFxaColCompany": {
+    "description": "표 칸 — 회사"
+  },
+  "cstFxaColAccountCode": "계정 코드",
+  "@cstFxaColAccountCode": {
+    "description": "표 칸 — 계정 코드"
+  },
+  "cstFxaColDecided": "결정",
+  "@cstFxaColDecided": {
+    "description": "표 칸 — 결정 시각 · 반려 사유"
+  },
+  "cstFxaYes": "예",
+  "@cstFxaYes": {
+    "description": "verified 칸 — 예"
+  },
+  "cstFxaNoWarn": "아니오 ⚠️",
+  "@cstFxaNoWarn": {
+    "description": "verified 칸 — 아니오(확인 필요)"
+  },
+  "cstFxaRoleGain": "외화환산이익",
+  "@cstFxaRoleGain": {
+    "description": "계정 역할 GAIN"
+  },
+  "cstFxaRoleLoss": "외화환산손실",
+  "@cstFxaRoleLoss": {
+    "description": "계정 역할 LOSS"
+  },
+  "cstFxaRoleCounterAsset": "상대 계정(외화 계약자산 · 채권)",
+  "@cstFxaRoleCounterAsset": {
+    "description": "계정 역할 COUNTER_ASSET"
+  },
+  "cstFxaStPending": "승인 대기",
+  "@cstFxaStPending": {
+    "description": "매핑 상태 PENDING"
+  },
+  "cstFxaStApproved": "승인",
+  "@cstFxaStApproved": {
+    "description": "매핑 상태 APPROVED"
+  },
+  "cstFxaStRejected": "반려",
+  "@cstFxaStRejected": {
+    "description": "매핑 상태 REJECTED"
+  },
+  "cstFxaGateTitle": "마감 불가 — 말일 환율 없음",
+  "@cstFxaGateTitle": {
+    "description": "월 마감 409(CST-409-041) 대화상자 제목"
+  },
+  "cstFxaGateBody": "{date} 기준 {days}일 안의 환율이 없는 외화 통화입니다. 환율을 넣은 뒤 다시 마감하세요.",
+  "@cstFxaGateBody": {
+    "description": "월 마감 409 대화상자 — 안내",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaGateGo": "환율 입력",
+  "@cstFxaGateGo": {
+    "description": "월 마감 409 대화상자 — 환율 입력 화면으로"
+  },
+  "cstFxaNoRateEntered": "입력한 환율 없음",
+  "@cstFxaNoRateEntered": {
+    "description": "빠진 환율 줄 — 환율이 하나도 없음"
+  },
+  "cstFxaLastRate": "마지막 환율 {date}({days}일 전)",
+  "@cstFxaLastRate": {
+    "description": "빠진 환율 줄 — 마지막 환율 날짜",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cstFxaMissingRateLine": "{currency} — {last} · 프로젝트 {projects}",
+  "@cstFxaMissingRateLine": {
+    "description": "빠진 환율 줄(통화 · 마지막 환율 · 프로젝트 목록)",
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      },
+      "projects": {
+        "type": "String"
+      }
+    }
   }
 }

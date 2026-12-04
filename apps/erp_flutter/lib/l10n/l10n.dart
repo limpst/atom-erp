@@ -81,6 +81,7 @@ String? navItemLabelOrNull(AppLocalizations t, NavItem i) => switch (i.path ?? i
       '/cst/fx-rates' => t.navCstFxRates,
       '/cst/receivables' => t.navCstReceivables,
       '/cst/dunning' => t.navCstDunning,
+      '/cst/fx-account-mappings' => t.navCstFxAccountMappings,
       '/sal/pipeline' => t.navSalPipeline,
       '/sal/estimates' => t.navSalEstimates,
       '/sal/due-leads' => t.navSalDueLeads,

@@ -124,14 +124,14 @@ List<AgingBar> agingBars(List<Json> rows) {
   return (total, overdue, count);
 }
 
-/// 오늘 yyyy-MM-dd(기기 날짜) — 미수 · 독촉 화면 기준일 기본값(묶음 AB, Android 점검 결함 G).
-/// 예전 기본값은 [lastDayOfPrevMonth] 였다(12-04 에 열면 2026-11-30). 기준일을 바꾸면 그 날로 다시 계산한다.
+/// 오늘 yyyy-MM-dd(기기 날짜) — 미수 화면 기준일 기본값(묶음 AB, Android 점검 결함 G).
+/// 독촉 화면은 묶음 AG(2026-12-04 사용자 결정)에서 [lastDayOfPrevMonth](월 마감 기준)로 되돌렸다. 기준일을 바꾸면 그 날로 다시 계산한다.
 String todayYmd([DateTime? now]) {
   final n = now ?? DateTime.now();
   return '${n.year.toString().padLeft(4, '0')}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
 }
 
-/// 지난달 말일 yyyy-MM-dd(같은 기준일이면 언제 계산해도 같은 숫자)
+/// 지난달 말일 yyyy-MM-dd(같은 기준일이면 언제 계산해도 같은 숫자) — 독촉 화면 기준일 기본값(월 마감 기준, 묶음 AG)
 String lastDayOfPrevMonth([DateTime? now]) {
   final n = now ?? DateTime.now();
   final d = DateTime(n.year, n.month, 0);

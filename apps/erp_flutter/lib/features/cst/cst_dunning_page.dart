@@ -57,7 +57,8 @@ class _CstDunningPageState extends State<CstDunningPage> {
   @override
   void initState() {
     super.initState();
-    _asOfC = TextEditingController(text: widget.initialAsOf ?? todayYmd());
+    // 독촉 기준일 기본값 = 지난달 말일(월 마감 기준, 2026-12-04 묶음 AG 사용자 결정). 미수 화면은 오늘(todayYmd) 그대로.
+    _asOfC = TextEditingController(text: widget.initialAsOf ?? lastDayOfPrevMonth());
   }
 
   @override

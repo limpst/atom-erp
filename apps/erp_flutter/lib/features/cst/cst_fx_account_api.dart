@@ -1,4 +1,5 @@
 import '../../api/http_client.dart';
+import '../../l10n/l10n.dart';
 
 /// 묶음 V(2026-12-04): 외화환산손익 → 더존 계정 매핑(V0081) · 환산손익 전표(V0082) · 월 마감 환율 관문(CST-409-041).
 /// 서버 CstFxAccountController · PeriodService. 공유 api 파일을 건드리지 않으려고 이 화면 전용 client 를 여기에 둔다.
@@ -29,21 +30,31 @@ List<Json> missingFxRates(Object error) {
   return raw is List ? [for (final r in raw) if (r is Map) Map<String, dynamic>.from(r)] : const [];
 }
 
-/// 통화 한 줄: "CHF — 마지막 환율 2034-01-05(85일 전) · 프로젝트 PRJ-…, PRJ-…"
+/// 통화 한 줄: "CHF — 마지막 환율 2034-01-05(85일 전) · 프로젝트 PRJ-…, PRJ-…" (화면 언어, 묶음 AG)
 String missingFxRateLine(Json r) {
+  final t = AppLocale.strings;
   final projects = [for (final p in (r['projects'] as List? ?? const [])) if (p is Map) '${p['projectNo'] ?? p['projectId']}'];
-  final last = r['latestRateDate'] == null ? '입력한 환율 없음' : '마지막 환율 ${r['latestRateDate']}(${r['staleDays']}일 전)';
-  return '${r['currency']} — $last · 프로젝트 ${projects.join(', ')}';
+  final last = r['latestRateDate'] == null ? t.cstFxaNoRateEntered : t.cstFxaLastRate('${r['latestRateDate']}', '${r['staleDays']}');
+  return t.cstFxaMissingRateLine('${r['currency']}', last, projects.join(', '));
 }
 
-const fxGainLossLabel = {'GAIN': '외화환산이익', 'LOSS': '외화환산손실'};
+/// 이익 · 손실 이름(화면 언어). 묶음 AG 부터 const 표가 아니라 getter — 키 순서 · ko 값은 예전과 같다.
+Map<String, String> get fxGainLossLabel {
+  final t = AppLocale.strings;
+  return {'GAIN': t.cstFxaRoleGain, 'LOSS': t.cstFxaRoleLoss};
+}
 
 /// 계정 역할(묶음 AA, 서버 V0088 account_role) — 이익 · 손실 + 상대 계정(평가 대상 외화 자산)
-const fxAccountRoleLabel = {...fxGainLossLabel, 'COUNTER_ASSET': '상대 계정(외화 계약자산 · 채권)'};
+Map<String, String> get fxAccountRoleLabel => {...fxGainLossLabel, 'COUNTER_ASSET': AppLocale.strings.cstFxaRoleCounterAsset};
 
 /// 행의 계정 역할 — 새 칸 accountRole, 옛 서버 응답이면 gainLoss
 String? fxAccountRoleOf(Map<String, dynamic> r) => (r['accountRole'] ?? r['gainLoss']) as String?;
 
 /// 계정 역할 표시 이름(모르는 값은 그대로)
 String fxAccountRoleText(Map<String, dynamic> r) => fxAccountRoleLabel[fxAccountRoleOf(r)] ?? fxAccountRoleOf(r) ?? '';
-const fxMappingStatusLabel = {'PENDING': '승인 대기', 'APPROVED': '승인', 'REJECTED': '반려'};
+
+/// 매핑 상태 이름(화면 언어)
+Map<String, String> get fxMappingStatusLabel {
+  final t = AppLocale.strings;
+  return {'PENDING': t.cstFxaStPending, 'APPROVED': t.cstFxaStApproved, 'REJECTED': t.cstFxaStRejected};
+}

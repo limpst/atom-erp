@@ -16819,6 +16819,305 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'Upload-Offset 머리가 없습니다'**
   String get errTusNoOffset;
+
+  /// /cst/fx-account-mappings
+  ///
+  /// In ko, this message translates to:
+  /// **'환산손익 계정 매핑 (더존)'**
+  String get navCstFxAccountMappings;
+
+  /// /cst/fx-account-mappings 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'환산손익 계정 매핑 (더존)'**
+  String get cstFxaTitle;
+
+  /// 환산손익 계정 매핑 — 등록 버튼(FIN · ADMIN)
+  ///
+  /// In ko, this message translates to:
+  /// **'매핑 등록'**
+  String get cstFxaRegisterBtn;
+
+  /// 환산손익 계정 매핑 — 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'외화환산이익 · 외화환산손실(미실현)을 더존 계정과목 코드에 연결합니다. 값은 회계 담당이 넣고 EXEC 가 승인합니다. 승인 전 행과 반려한 행은 전표에 쓰지 않습니다. 상대 계정(외화 계약자산 · 채권)도 같은 방법으로 넣습니다 — 세 칸 중 하나라도 없으면 전표는 FAILED 기록만 남습니다(평가 · 마감은 그대로).'**
+  String get cstFxaBanner;
+
+  /// 등록 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'환산손익 계정 매핑 등록 (재무/경영지원)'**
+  String get cstFxaRegisterDialog;
+
+  /// 입력 칸 · 표 칸 — 계정 역할(이익 · 손실 · 상대 계정)
+  ///
+  /// In ko, this message translates to:
+  /// **'계정 역할'**
+  String get cstFxaAccountRole;
+
+  /// 입력 칸 · 표 칸 — 시행일
+  ///
+  /// In ko, this message translates to:
+  /// **'시행일'**
+  String get cstFxaEffectiveFrom;
+
+  /// 입력 칸 — 더존 계정과목 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'더존 계정과목 코드'**
+  String get cstFxaAccountCode;
+
+  /// 입력 칸 도움말 — 계정 코드 형식
+  ///
+  /// In ko, this message translates to:
+  /// **'영문 · 숫자 · - 20자 이내'**
+  String get cstFxaAccountCodeHint;
+
+  /// 입력 칸 · 표 칸 — 계정명
+  ///
+  /// In ko, this message translates to:
+  /// **'계정명'**
+  String get cstFxaAccountName;
+
+  /// 입력 칸 — 회사 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'회사 코드(비우면 기본)'**
+  String get cstFxaCompanyCode;
+
+  /// 입력 칸 도움말 — 회사 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'더존 회사 코드'**
+  String get cstFxaCompanyCodeHint;
+
+  /// 입력 칸 · 표 칸 — 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'근거'**
+  String get cstFxaSource;
+
+  /// 입력 칸 도움말 — 근거
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 더존 계정과목표 출력일 · 확인한 사람'**
+  String get cstFxaSourceHint;
+
+  /// 입력 칸 — 메모
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get cstFxaNote;
+
+  /// 등록 대화상자 — 보내기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'등록'**
+  String get cstFxaRegisterSubmit;
+
+  /// 등록 대화상자 — 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'등록한 행은 승인 대기입니다. EXEC 가 승인해야 전표에 쓰입니다. 등록한 사람은 승인할 수 없습니다(4-eyes).'**
+  String get cstFxaRegisterNote;
+
+  /// 알림 — 등록 끝
+  ///
+  /// In ko, this message translates to:
+  /// **'{role} {code} 등록 — 승인 대기'**
+  String cstFxaRegistered(String role, String code);
+
+  /// 승인 확인 문구
+  ///
+  /// In ko, this message translates to:
+  /// **'{role} → {code} {name} (시행 {from}) 를 승인합니다.'**
+  String cstFxaApproveConfirm(
+    String role,
+    String code,
+    String name,
+    String from,
+  );
+
+  /// 버튼 — 승인(EXEC)
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get cstFxaApproveBtn;
+
+  /// 알림 — 승인 끝
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 — verified'**
+  String get cstFxaApproved;
+
+  /// 반려 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 — {code} {name}'**
+  String cstFxaRejectDialog(String code, String name);
+
+  /// 반려 대화상자 — 사유 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get cstFxaReason;
+
+  /// 버튼 — 반려(EXEC)
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get cstFxaRejectBtn;
+
+  /// 알림 — 반려 끝
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get cstFxaRejected;
+
+  /// 절 제목 — 오늘 유효한 매핑
+  ///
+  /// In ko, this message translates to:
+  /// **'오늘 적용 매핑 (회사 {company})'**
+  String cstFxaEffectiveTitle(String company);
+
+  /// 오늘 적용 매핑 — 값
+  ///
+  /// In ko, this message translates to:
+  /// **'{code} {name} (시행 {from})'**
+  String cstFxaEffectiveValue(String code, String name, String from);
+
+  /// 오늘 적용 매핑 — 값 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'없음 — 전표를 만들 수 없습니다'**
+  String get cstFxaEffectiveNone;
+
+  /// 절 제목 — 매핑 기록 표
+  ///
+  /// In ko, this message translates to:
+  /// **'매핑 기록'**
+  String get cstFxaHistory;
+
+  /// 상태 거르기 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get cstFxaStatus;
+
+  /// 상태 거르기 — 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get cstFxaAll;
+
+  /// 표 — 빈 목록
+  ///
+  /// In ko, this message translates to:
+  /// **'등록한 매핑이 없습니다 — 회계 담당이 넣어야 환산손익 전표를 만들 수 있습니다'**
+  String get cstFxaEmpty;
+
+  /// 표 칸 — 회사
+  ///
+  /// In ko, this message translates to:
+  /// **'회사'**
+  String get cstFxaColCompany;
+
+  /// 표 칸 — 계정 코드
+  ///
+  /// In ko, this message translates to:
+  /// **'계정 코드'**
+  String get cstFxaColAccountCode;
+
+  /// 표 칸 — 결정 시각 · 반려 사유
+  ///
+  /// In ko, this message translates to:
+  /// **'결정'**
+  String get cstFxaColDecided;
+
+  /// verified 칸 — 예
+  ///
+  /// In ko, this message translates to:
+  /// **'예'**
+  String get cstFxaYes;
+
+  /// verified 칸 — 아니오(확인 필요)
+  ///
+  /// In ko, this message translates to:
+  /// **'아니오 ⚠️'**
+  String get cstFxaNoWarn;
+
+  /// 계정 역할 GAIN
+  ///
+  /// In ko, this message translates to:
+  /// **'외화환산이익'**
+  String get cstFxaRoleGain;
+
+  /// 계정 역할 LOSS
+  ///
+  /// In ko, this message translates to:
+  /// **'외화환산손실'**
+  String get cstFxaRoleLoss;
+
+  /// 계정 역할 COUNTER_ASSET
+  ///
+  /// In ko, this message translates to:
+  /// **'상대 계정(외화 계약자산 · 채권)'**
+  String get cstFxaRoleCounterAsset;
+
+  /// 매핑 상태 PENDING
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기'**
+  String get cstFxaStPending;
+
+  /// 매핑 상태 APPROVED
+  ///
+  /// In ko, this message translates to:
+  /// **'승인'**
+  String get cstFxaStApproved;
+
+  /// 매핑 상태 REJECTED
+  ///
+  /// In ko, this message translates to:
+  /// **'반려'**
+  String get cstFxaStRejected;
+
+  /// 월 마감 409(CST-409-041) 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'마감 불가 — 말일 환율 없음'**
+  String get cstFxaGateTitle;
+
+  /// 월 마감 409 대화상자 — 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'{date} 기준 {days}일 안의 환율이 없는 외화 통화입니다. 환율을 넣은 뒤 다시 마감하세요.'**
+  String cstFxaGateBody(String date, String days);
+
+  /// 월 마감 409 대화상자 — 환율 입력 화면으로
+  ///
+  /// In ko, this message translates to:
+  /// **'환율 입력'**
+  String get cstFxaGateGo;
+
+  /// 빠진 환율 줄 — 환율이 하나도 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'입력한 환율 없음'**
+  String get cstFxaNoRateEntered;
+
+  /// 빠진 환율 줄 — 마지막 환율 날짜
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막 환율 {date}({days}일 전)'**
+  String cstFxaLastRate(String date, String days);
+
+  /// 빠진 환율 줄(통화 · 마지막 환율 · 프로젝트 목록)
+  ///
+  /// In ko, this message translates to:
+  /// **'{currency} — {last} · 프로젝트 {projects}'**
+  String cstFxaMissingRateLine(String currency, String last, String projects);
 }
 
 class _AppLocalizationsDelegate

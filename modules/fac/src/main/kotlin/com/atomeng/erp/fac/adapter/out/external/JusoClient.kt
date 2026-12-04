@@ -21,7 +21,7 @@ class JusoClient(private val http: RestClient, private val props: FacExternalPro
         if (key == null || key.isBlankJava()) {
             throw ExternalUnavailable("NOT_CONFIGURED", null)
         }
-        val body: JsonNode? = Retry.call("juso", 2, Duration.ofMillis(100)) {
+        val body: JsonNode? = Retry.read("juso", 2, Duration.ofMillis(100)) {
             http.get()
                 .uri { b ->
                     b.path("/addrLinkApi.do")

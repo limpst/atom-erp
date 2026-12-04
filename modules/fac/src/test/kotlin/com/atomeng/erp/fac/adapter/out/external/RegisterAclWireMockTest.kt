@@ -1,6 +1,10 @@
 package com.atomeng.erp.fac.adapter.out.external
 
+import com.atomeng.erp.fac.application.port.RegisterPorts.ExternalUnavailable
 import com.atomeng.erp.fac.domain.register.RegisterModels.Pnu
+import com.fasterxml.jackson.core.JsonParseException
+import com.fasterxml.jackson.core.io.JsonEOFException
+import com.fasterxml.jackson.databind.JsonNode
 import com.github.tomakehurst.wiremock.WireMockServer
 import com.github.tomakehurst.wiremock.client.WireMock.aResponse
 import com.github.tomakehurst.wiremock.client.WireMock.equalTo
@@ -9,19 +13,29 @@ import com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor
 import com.github.tomakehurst.wiremock.client.WireMock.okJson
 import com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration
+import com.github.tomakehurst.wiremock.http.Fault
 import com.github.tomakehurst.wiremock.stubbing.Scenario
+import java.io.IOException
 import java.math.BigDecimal
 import java.time.Clock
 import java.time.Duration
 import java.time.LocalDate
 import java.util.concurrent.atomic.AtomicInteger
 import org.assertj.core.api.Assertions.assertThat
+import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.assertj.core.api.Assertions.catchThrowable
 import org.assertj.core.api.ThrowingConsumer
 import org.junit.jupiter.api.AfterAll
 import org.junit.jupiter.api.BeforeAll
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.DisplayName
 import org.junit.jupiter.api.Test
+import org.springframework.http.HttpHeaders
+import org.springframework.http.HttpInputMessage
+import org.springframework.http.HttpStatus
+import org.springframework.http.converter.HttpMessageNotReadableException
+import org.springframework.web.client.HttpClientErrorException
+import org.springframework.web.client.RestClientException
 
 /**
  * 02-IMPL Step 3 ACL — WireMock 대역(합성 응답). ⚠️ 응답 스키마는 공공데이터포털·도로명주소 명세 최신본 확인 필요.
@@ -113,6 +127,69 @@ internal class RegisterAclWireMockTest {
     }
 
     @Test
+    @DisplayName("묶음 W: 응답 본문 읽기 중 끊김(MALFORMED_RESPONSE_CHUNK) → 읽기 전용 GET 은 같은 정책으로 재시도해 회복")
+    fun bodyInterruptedThenRecover() {
+        val p = pnu()
+        stubAll(p, "{\"item\":$TITLE_A}", 1)
+        wm.stubFor(get(urlPathEqualTo("/hub/getBrTitleInfo")).inScenario("cut")
+            .whenScenarioStateIs(Scenario.STARTED).willReturn(aResponse().withFault(Fault.MALFORMED_RESPONSE_CHUNK))
+            .willSetStateTo("second"))
+        wm.stubFor(get(urlPathEqualTo("/hub/getBrTitleInfo")).inScenario("cut")
+            .whenScenarioStateIs("second").willReturn(okJson(hub("{\"item\":$TITLE_A}", 1))))
+        val r = client(3, 1000, "k").lookup(p)
+        assertThat(r.available).isTrue()
+        assertThat(r.titles).singleElement().extracting("dongName").isEqualTo("A동")
+        wm.verify(2, getRequestedFor(urlPathEqualTo("/hub/getBrTitleInfo")))
+    }
+
+    @Test
+    @DisplayName("묶음 W: 본문 끊김이 계속되면 maxAttempts 회 뒤 unavailable(TIMEOUT) — 예외 없이 수기 모드, 도로명주소도 같은 정책")
+    fun bodyInterruptedEveryTime() {
+        val p = pnu()
+        wm.stubFor(get(urlPathEqualTo("/hub/getBrRecapTitleInfo"))
+            .willReturn(aResponse().withStatus(200).withFault(Fault.MALFORMED_RESPONSE_CHUNK)))
+        val r = client(3, 1000, "k").lookup(p)
+        assertThat(r.available).isFalse()
+        assertThat(r.failureReason).isEqualTo("TIMEOUT")
+        wm.verify(3, getRequestedFor(urlPathEqualTo("/hub/getBrRecapTitleInfo")))
+
+        wm.stubFor(get(urlPathEqualTo("/juso/addrLinkApi.do"))
+            .willReturn(aResponse().withStatus(200).withFault(Fault.MALFORMED_RESPONSE_CHUNK)))
+        val juso = JusoClient(FacExternalConfig.restClient(wm.baseUrl() + "/juso", Duration.ofSeconds(1),
+            STABLE_READ_TIMEOUT), FacExternalProperties.Juso(wm.baseUrl() + "/juso", "k", null, null))
+        assertThatThrownBy { juso.normalize("합성로 9") }.isInstanceOfSatisfying(ExternalUnavailable::class.java) { e ->
+            assertThat(e.reason()).isEqualTo("TIMEOUT")
+        }
+        wm.verify(2, getRequestedFor(urlPathEqualTo("/juso/addrLinkApi.do")))
+    }
+
+    @Test
+    @DisplayName("묶음 W: 쓰기용 Retry.call 은 본문 끊김을 다시 하지 않는다(1회) · 판정 — I/O 끊김 · 본문 끝남만, 문법 오류 · 4xx 는 아님")
+    fun writeCallDoesNotRetryBodyInterruption() {
+        wm.stubFor(get(urlPathEqualTo("/hub/write-probe"))
+            .willReturn(aResponse().withStatus(200).withFault(Fault.MALFORMED_RESPONSE_CHUNK)))
+        val http = FacExternalConfig.restClient(wm.baseUrl() + "/hub", Duration.ofSeconds(1), STABLE_READ_TIMEOUT)
+        val err = catchThrowable {
+            Retry.call("write-probe", 3, Duration.ofMillis(10)) {
+                http.get().uri("/write-probe").retrieve().body(JsonNode::class.java)
+            }
+        }
+        assertThat(err).isInstanceOf(RestClientException::class.java).isNotInstanceOf(ExternalUnavailable::class.java)
+        assertThat(Retry.bodyReadInterrupted(err as RuntimeException)).`as`(err.toString()).isTrue()
+        wm.verify(1, getRequestedFor(urlPathEqualTo("/hub/write-probe")))
+
+        assertThat(Retry.bodyReadInterrupted(RestClientException("x", IOException("closed")))).isTrue()
+        assertThat(Retry.bodyReadInterrupted(RestClientException("x",
+            HttpMessageNotReadableException("cut", JsonEOFException(null, null, "eof"), EMPTY_INPUT)))).isTrue()
+        assertThat(Retry.bodyReadInterrupted(RestClientException("x",
+            HttpMessageNotReadableException("bad", JsonParseException(null, "bad json"), EMPTY_INPUT)))).isFalse()
+        assertThat(Retry.bodyReadInterrupted(RestClientException("x"))).isFalse()
+        assertThat(Retry.bodyReadInterrupted(HttpClientErrorException.create(HttpStatus.BAD_REQUEST, "bad",
+            HttpHeaders(), ByteArray(0), null))).isFalse()
+        assertThat(Retry.bodyReadInterrupted(IllegalStateException(IOException("closed")))).isFalse()
+    }
+
+    @Test
     @DisplayName("Step3: 같은 PNU 2회 조회 → 외부 호출 1회(24h 캐시)")
     fun cacheHit() {
         val p = pnu()
@@ -187,6 +264,12 @@ internal class RegisterAclWireMockTest {
          * 그래서 timeout 을 보는 시험([TIMEOUT_PROBE_READ_TIMEOUT])만 짧게 두고, 나머지는 길게 둔다. 운영 설정 · 클라이언트는 그대로.
          */
         val STABLE_READ_TIMEOUT: Duration = Duration.ofSeconds(10)
+
+        /** 판정 시험용 빈 입력(HttpMessageNotReadableException 생성자 인자) */
+        val EMPTY_INPUT: HttpInputMessage = object : HttpInputMessage {
+            override fun getBody(): java.io.InputStream = java.io.ByteArrayInputStream(ByteArray(0))
+            override fun getHeaders(): HttpHeaders = HttpHeaders()
+        }
 
         /** 타임아웃 시험 전용: WireMock 지연 800ms 보다 확실히 짧다(부하가 높으면 더 일찍 끊길 뿐 결과는 같다) */
         val TIMEOUT_PROBE_READ_TIMEOUT: Duration = Duration.ofMillis(250)

@@ -94,6 +94,7 @@ class RptRevisionQueryService(
                 val columns = ArrayList<String>()
                 val rows = ArrayList<List<String>>()
                 val bound = ArrayList<String>()
+                val rowCodes = ArrayList<List<String?>>()
                 if (data != null) {
                     data.path("columns").forEach { c -> columns.add(c.asText()) }
                     data.path("rows").forEach { r ->
@@ -102,11 +103,14 @@ class RptRevisionQueryService(
                         rows.add(java.util.List.copyOf(row))
                     }
                     data.path("bound").forEach { x -> bound.add(x.asText()) }
+                    data.path(ComposeContent.ROW_CODES).forEach { r ->
+                        rowCodes.add(java.util.Collections.unmodifiableList(r.map { x -> if (x.isNull) null else x.asText() }))
+                    }
                 }
                 blocks.add(Block(RptJdbc.uuid(b, "id"), RptJdbc.str(b, "section_key"), RptJdbc.integer(b, "order_no"),
                     RptJdbc.str(b, "kind"), RptJdbc.str(b, "text"), true == b["locked"],
                     RptJdbc.str(b, "source"), java.util.List.copyOf(columns), java.util.List.copyOf(rows),
-                    java.util.List.copyOf(bound)))
+                    java.util.List.copyOf(bound), java.util.List.copyOf(rowCodes)))
             }
             sections.add(Section(RptJdbc.str(s, "section_key"), RptJdbc.str(s, "title"),
                 RptJdbc.integer(s, "order_no"), RptJdbc.str(s, "source"), java.util.List.copyOf(blocks)))

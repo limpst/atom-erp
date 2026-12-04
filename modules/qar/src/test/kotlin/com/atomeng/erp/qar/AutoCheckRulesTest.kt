@@ -83,6 +83,33 @@ internal class AutoCheckRulesTest {
     }
 
     @Test
+    @DisplayName("다국어(en) 물량표: 칸은 번역 라벨(Column/Crack), 코드는 rowCodes → AC-NUM-001 · 002 는 코드로 비교(BLOCKING 0)")
+    fun localizedQuantityTableComparesCodes() {
+        val labels = listOf(listOf("B01", "1F", "Column", "Crack", "2", "2.40", "0.00"),
+            listOf("B01", "2F", "Column", "Crack", "2", "2.40", "0.00"))
+        val codes = listOf(listOf<String?>("B01", "1F", "COLUMN", "CRACK"), listOf<String?>("B01", "2F", "COLUMN", "CRACK"))
+        val base = Fixtures.content(CLEAN, Fixtures.defects(), labels, Fixtures.grade("C", "C", null, listOf()))
+        // rowCodes 없음(예전 동작): 라벨 키 "B01/1F/Column/Crack" 이 스냅샷 키와 달라 행 없음 2 + 누락 2
+        assertThat(of(run(base, ExternalEvidence.NONE), "AC-NUM-002", Severity.BLOCKING)).hasSize(4)
+        val withCodes = withQuantityCodes(base, codes)
+        val rs = run(withCodes, ExternalEvidence.NONE)
+        assertThat(rs.filter { r -> r.ruleId.startsWith("AC-NUM") && r.severity != Severity.INFO }).isEmpty()
+        assertThat(ReviewContext(withCodes, AS_OF, ExternalEvidence.NONE).quantityRows().map { it.key() })
+            .containsExactly("B01/1F/COLUMN/CRACK", "B01/2F/COLUMN/CRACK")
+        // 값이 틀리면 코드 키로 정확히 짚는다(원천 셀 key = 코드)
+        val wrong = withQuantityCodes(Fixtures.content(CLEAN, Fixtures.defects(),
+            listOf(labels[0], listOf("B01", "2F", "Column", "Crack", "3", "2.40", "0.00")),
+            Fixtures.grade("C", "C", null, listOf())), codes)
+        assertThat(of(run(wrong, ExternalEvidence.NONE), "AC-NUM-002", Severity.BLOCKING).map { it.finding.sourceRef })
+            .singleElement().satisfies(ThrowingConsumer { s ->
+                assertThat(s).containsEntry("key", "B01/2F/COLUMN/CRACK").containsEntry("field", "count")
+            })
+        // rowCodes 행 수가 표와 다르면 쓰지 않는다(칸 값 그대로 — 예전 동작)
+        assertThat(of(run(withQuantityCodes(base, codes.subList(0, 1)), ExternalEvidence.NONE), "AC-NUM-002",
+            Severity.BLOCKING)).hasSize(4)
+    }
+
+    @Test
     @DisplayName("AC-GRD-001 · 002: 근거 없는 부재 등급 · 확정 전 · override 사유 부족 · 스냅샷에 없는 근거 결함")
     fun grades() {
         val noEvidence = RptRevisionQuery.Grade("C", "C", null, listOf(), BigDecimal.ONE,
@@ -246,6 +273,14 @@ internal class AutoCheckRulesTest {
         fun run(c: RevisionContent, ev: ExternalEvidence): List<Result> =
             AutoCheckEngine(AutoCheckRules.all(), Duration.ofSeconds(10))
                 .run(ReviewContext(c, AS_OF, ev), defs2026())
+
+        /** 물량표 블록에 rowCodes(rpt 다국어 compose 가 싣는 코드)를 붙인 본문 */
+        @JvmStatic
+        fun withQuantityCodes(c: RevisionContent, codes: List<List<String?>>): RevisionContent =
+            RevisionContent(c.revision, c.facilityName, c.sections.map { s ->
+                if (s.sectionKey != "ch4.quantities") s else RptRevisionQuery.Section(s.sectionKey, s.title, s.orderNo,
+                    s.source, s.blocks.map { b -> b.copy(rowCodes = codes) })
+            }, c.grade, c.memberGroups, c.defects, c.drawings)
 
         @JvmStatic
         fun of(rs: List<Result>, rule: String, s: Severity): List<Result> =

@@ -14,7 +14,7 @@ import 'app_locale.dart';
 /// |---|---|---|---|---|---|
 /// | ko | 1,234,567 | 1,234,567원 | 2026-12-03 | 2026-12-03 14:05 | 12.35 |
 /// | en | 1,234,567 | KRW 1,234,567 | Dec 3, 2026 | Dec 3, 2026 14:05 | 12.35 |
-/// | vi | 1.234.567 | 1.234.567 ₩ | 03/12/2026 | 03/12/2026 14:05 | 12,35 |
+/// | vi | 1.234.567 | 1.234.567 KRW | 03/12/2026 | 03/12/2026 14:05 | 12,35 |
 ///
 /// ko 결과는 묶음 R 전과 문자 단위로 같다(기존 시험 기대값). 반올림은 Dart `round()` · `toStringAsFixed` 그대로이고,
 /// 언어별로 바뀌는 것은 천 단위 · 소수 구분자(intl NumberSymbols)와 날짜 모양(intl DateFormat)뿐이다.
@@ -59,7 +59,7 @@ String formatAmount(Object? v, {String? lang}) {
   return '${neg ? '-' : ''}${localizeDigits(digits, _lang(lang))}';
 }
 
-/// 원화 금액(통화 표시 포함): ko 1,234,567원 · en KRW 1,234,567 · vi 1.234.567 ₩ (vi 도 원화 기호, 구분자만 vi)
+/// 원화 금액(통화 표시 포함): ko 1,234,567원 · en KRW 1,234,567 · vi 1.234.567 KRW (vi 는 통화 코드 KRW — [_viSymbol], 구분자만 vi)
 String formatKrw(Object? v, {String? lang}) {
   final l = _lang(lang);
   final a = formatAmount(v, lang: l);
@@ -68,7 +68,7 @@ String formatKrw(Object? v, {String? lang}) {
   final body = neg ? a.substring(1) : a;
   return switch (l) {
     'en' => '${neg ? '-' : ''}KRW $body',
-    'vi' => '$a ₩',
+    'vi' => '$a ${_viSymbol['KRW'] ?? 'KRW'}',
     _ => '$a원',
   };
 }
@@ -89,11 +89,11 @@ String formatDecimal(Object? v, {int digits = 2, String? lang}) {
 int currencyMinorDigits(String? currency) =>
     const {'KRW': 0, 'VND': 0, 'JPY': 0, 'USD': 2, 'KGS': 2, 'EUR': 2}[currency] ?? 2;
 
-/// vi 에서 통화 코드 대신 쓰는 기호(그 밖의 통화는 코드)
-const _viSymbol = {'KRW': '₩', 'VND': '₫'};
+/// vi 에서 통화 코드 대신 쓰는 기호(그 밖의 통화는 코드). 원화는 2026-12-04 묶음 W 부터 기호 ₩ 대신 코드 KRW(이 표 한 곳).
+const _viSymbol = {'VND': '₫'};
 
 /// 통화 금액: 통화별 자릿수(ISO 4217) + 언어별 구분자 + 통화 표시.
-/// ko "1,234.50 USD"(예전 그대로) · en "USD 1,234.50" · vi "1.234,50 USD" · "1.000.000 ₫" · "17.163.568 ₩".
+/// ko "1,234.50 USD"(예전 그대로) · en "USD 1,234.50" · vi "1.234,50 USD" · "1.000.000 ₫" · "17.163.568 KRW".
 String formatCurrency(Object? v, String? currency, {String? lang}) {
   if (v == null) return '—';
   final n = _num(v);

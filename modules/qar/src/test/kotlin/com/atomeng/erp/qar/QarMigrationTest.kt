@@ -32,6 +32,10 @@ internal class QarMigrationTest {
             "AND permission = 'qar:approval:approve'", String::class.java)).isEqualTo("PROJECT")
         assertThat(jdbc.queryForList("SELECT role FROM core.role_permission WHERE permission = 'qar:suggestion:decide'",
             String::class.java)).containsExactly("QA")
+        // V0083(2026-12-04 묶음 W): AI 검토 결과 조회는 QA(ALL) + PM · ENG(PROJECT) + SYSADMIN(ALL), 결정은 그대로 QA 만
+        assertThat(jdbc.queryForList("SELECT role || ':' || scope FROM core.role_permission " +
+            "WHERE permission = 'qar:suggestion:read'", String::class.java))
+            .containsExactlyInAnyOrder("QA:ALL", "PM:PROJECT", "ENG:PROJECT", "SYSADMIN:ALL")
     }
 
     @Test

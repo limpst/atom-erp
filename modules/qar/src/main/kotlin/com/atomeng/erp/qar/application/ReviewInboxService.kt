@@ -36,4 +36,34 @@ class ReviewInboxService(private val jdbc: JdbcTemplate, private val access: Qar
         }
         return out
     }
+
+    /**
+     * 내가 결정할 AI 지적(2026-12-04 묶음 W) — 현재 라운드 QA 담당(QA_REVIEW 활성 배정)이고 검토가 QA_REVIEWING 인 라운드마다
+     * 미결정(decision 없음) · 가드 통과 지적 수. [AiReviewService.decide] 가 받는 조건과 같다(그 밖은 결정 불가라 보이지 않는다).
+     * 행마다 qar:suggestion:decide 범위 검사.
+     */
+    fun myAiDecisions(): List<Map<String, Any?>> {
+        val me: UUID = AtomAuthentication.currentPrincipal().map { it.employeeId }.orElse(null) ?: return listOf()
+        val out = mutableListOf<Map<String, Any?>>()
+        for (r in jdbc.queryForList("""
+                SELECT rr.id AS "roundId", r.id AS "reviewId", r.report_id AS "reportId", r.project_id AS "projectId",
+                       r.report_type AS "reportType", rr.round_no AS "roundNo", rr.rev_no AS "revNo", a.due_at AS "dueAt",
+                       count(f.id) AS "open", min(f.created_at) AS "since"
+                  FROM qar.review_assignment a
+                  JOIN qar.review_round rr ON rr.id = a.round_id
+                  JOIN qar.review r ON r.id = rr.review_id AND r.current_round = rr.round_no
+                  JOIN qar.ai_finding f ON f.round_id = rr.id AND f.guard_passed AND f.decision IS NULL
+                 WHERE a.assignee_id = ? AND a.step_code = 'QA_REVIEW' AND a.completed_at IS NULL
+                   AND r.deleted_at IS NULL AND r.status = 'QA_REVIEWING'
+                 GROUP BY rr.id, r.id, a.due_at
+                 ORDER BY min(f.created_at), rr.id""".trimIndent(), me)) {
+            try {
+                access.requireProject("qar:suggestion:decide", r["projectId"] as UUID?)
+                out.add(r)
+            } catch (e: DomainException) {
+                // 범위 밖 — 보여 주지 않는다
+            }
+        }
+        return out
+    }
 }

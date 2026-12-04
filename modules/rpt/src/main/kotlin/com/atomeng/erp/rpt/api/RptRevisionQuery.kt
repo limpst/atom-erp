@@ -66,11 +66,15 @@ interface RptRevisionQuery {
                             val contentHash: String?, val renderedPdfSha256: String?, val renderFresh: Boolean,
                             val inspectionDate: LocalDate?)
 
-    /** 블록: 표는 columns/rows, 바인딩 문장은 bound(스냅샷 경로) */
+    /**
+     * 블록: 표는 columns/rows, 바인딩 문장은 bound(스냅샷 경로).
+     * rowCodes = 표 행마다 언어와 무관한 코드 [동, 층, 부재 코드, 결함 코드] — 칸을 번역 용어로 쓴 다국어 결함물량표(en · vi · ru)만
+     * 싣는다. 비어 있으면 칸 값이 곧 코드다(ko · 사람이 고친 표). QAR 자동검사가 스냅샷 키와 맞출 때 쓴다(2026-12-04).
+     */
     @JvmRecord
     data class Block(val blockId: UUID?, val sectionKey: String?, val orderNo: Int, val kind: String?, val text: String?,
                      val locked: Boolean, val source: String?, val columns: List<String?>, val rows: List<List<String?>>,
-                     val bound: List<String?>)
+                     val bound: List<String?>, val rowCodes: List<List<String?>> = listOf())
 
     @JvmRecord
     data class Section(val sectionKey: String?, val title: String?, val orderNo: Int, val source: String?,

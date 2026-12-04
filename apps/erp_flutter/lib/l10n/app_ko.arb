@@ -2667,5 +2667,33 @@
   "rptQarAiReviewButton": "AI 검토 결과",
   "@rptQarAiReviewButton": {
     "description": "보고서 리비전 QAR 패널 → /qar/rounds/:roundId/ai-review"
+  },
+  "inboxSrcCstAllocation": "입금 배분 확정",
+  "@inboxSrcCstAllocation": {
+    "description": "내 할 일 출처 — CST 입금 ↔ 청구 배분 제안 확정 대기(EXEC · ADMIN)"
+  },
+  "inboxSrcAipLabelReview": "라벨 검수",
+  "@inboxSrcAipLabelReview": {
+    "description": "내 할 일 출처 — AIP 제출이 다 모인 라벨 과제 검수(QA · SYSADMIN)"
+  },
+  "inboxSrcAipMyLabelTasks": "내 라벨 과제",
+  "@inboxSrcAipMyLabelTasks": {
+    "description": "내 할 일 출처 — AIP 나에게 배정된 아직 제출 안 한 라벨 과제(LABELER)"
+  },
+  "inboxSrcEqpFlightPlan": "드론 비행계획 승인",
+  "@inboxSrcEqpFlightPlan": {
+    "description": "내 할 일 출처 — EQP 제출된 드론 비행계획 승인 대기(PM 투입 프로젝트 · ADMIN)"
+  },
+  "inboxSrcSalDueLead": "점검 도래 자동 리드",
+  "@inboxSrcSalDueLead": {
+    "description": "내 할 일 출처 — SAL 점검 도래 자동 등록 리드(LEAD, 담당 미배정 · 내 담당, SALES)"
+  },
+  "inboxSrcQarAiDecision": "AI 검토 결정",
+  "@inboxSrcQarAiDecision": {
+    "description": "내 할 일 출처 — QAR 현재 라운드 QA 담당이 결정할 AI 지적(QA)"
+  },
+  "inboxSrcHrqDisabilityExpiry": "장애 인정 기간 만료 임박",
+  "@inboxSrcHrqDisabilityExpiry": {
+    "description": "내 할 일 출처 — HRQ 장애 정보 인정 끝이 30일 안(ADMIN)"
   }
 }

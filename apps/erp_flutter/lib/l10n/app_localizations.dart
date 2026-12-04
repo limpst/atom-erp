@@ -3712,6 +3712,48 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'AI 검토 결과'**
   String get rptQarAiReviewButton;
+
+  /// 내 할 일 출처 — CST 입금 ↔ 청구 배분 제안 확정 대기(EXEC · ADMIN)
+  ///
+  /// In ko, this message translates to:
+  /// **'입금 배분 확정'**
+  String get inboxSrcCstAllocation;
+
+  /// 내 할 일 출처 — AIP 제출이 다 모인 라벨 과제 검수(QA · SYSADMIN)
+  ///
+  /// In ko, this message translates to:
+  /// **'라벨 검수'**
+  String get inboxSrcAipLabelReview;
+
+  /// 내 할 일 출처 — AIP 나에게 배정된 아직 제출 안 한 라벨 과제(LABELER)
+  ///
+  /// In ko, this message translates to:
+  /// **'내 라벨 과제'**
+  String get inboxSrcAipMyLabelTasks;
+
+  /// 내 할 일 출처 — EQP 제출된 드론 비행계획 승인 대기(PM 투입 프로젝트 · ADMIN)
+  ///
+  /// In ko, this message translates to:
+  /// **'드론 비행계획 승인'**
+  String get inboxSrcEqpFlightPlan;
+
+  /// 내 할 일 출처 — SAL 점검 도래 자동 등록 리드(LEAD, 담당 미배정 · 내 담당, SALES)
+  ///
+  /// In ko, this message translates to:
+  /// **'점검 도래 자동 리드'**
+  String get inboxSrcSalDueLead;
+
+  /// 내 할 일 출처 — QAR 현재 라운드 QA 담당이 결정할 AI 지적(QA)
+  ///
+  /// In ko, this message translates to:
+  /// **'AI 검토 결정'**
+  String get inboxSrcQarAiDecision;
+
+  /// 내 할 일 출처 — HRQ 장애 정보 인정 끝이 30일 안(ADMIN)
+  ///
+  /// In ko, this message translates to:
+  /// **'장애 인정 기간 만료 임박'**
+  String get inboxSrcHrqDisabilityExpiry;
 }
 
 class _AppLocalizationsDelegate

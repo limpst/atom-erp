@@ -105,7 +105,8 @@ void main() {
       expect(find.text('6개월'), findsOneWidget);
       expect(find.text('OPP-2041-0001'), findsOneWidget);
       expect(find.text('OPP-2041-0002'), findsNothing, reason: 'autoLead=true 로 조회');
-      expect(s.calls('GET', '/api/v1/sal/opportunities').single.url.queryParameters['autoLead'], 'true');
+      // 머리글 "내 할 일" 배지도 SALES 출처(점검 도래 자동 리드, stage=LEAD)로 같은 API 를 부른다(묶음 W) → 화면 호출만 본다
+      expect(s.calls('GET', '/api/v1/sal/opportunities').where((r) => r.url.queryParameters['stage'] == null).single.url.queryParameters['autoLead'], 'true');
       // SALES 는 설정 변경 버튼 없음(EXEC · SYSADMIN 만)
       expect(find.byKey(const ValueKey('due-lead-settings')), findsNothing);
 

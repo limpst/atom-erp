@@ -42,11 +42,13 @@ internal object ComposeContent {
                 snapshotVer, snapshotSha.substring(0, 12)),
             java.util.Map.of("bound", java.util.List.of("meta.facilityName", "meta.inspectionDate", "defects.length"))))
         val qrows = ArrayList<List<String?>>()
+        val qcodes = ArrayList<List<String?>>()
         for (r in QuantityAggregator.aggregate(doc)) {
             qrows.add(java.util.List.of(r.buildingCode, r.floorCode, g.memberType(r.memberType), g.defectType(r.defectType),
                 r.count.toString(), r.lengthM.toPlainString(), r.areaM2.toPlainString()))
+            qcodes.add(listOf(r.buildingCode, r.floorCode, r.memberType, r.defectType))
         }
-        content["ch4.quantities"] = java.util.List.of(SectionService.NewBlock.table(g.columns("quantities"), qrows))
+        content["ch4.quantities"] = java.util.List.of(quantityTable(g, qrows, qcodes))
         val drawingBlocks = ArrayList<SectionService.NewBlock>()
         for (d in drawings) {
             drawingBlocks.add(SectionService.NewBlock.image(caption(g, d), d.key))
@@ -80,4 +82,23 @@ internal object ComposeContent {
             g.format("opinion", doc.defects.size)))
         return content
     }
+
+    /**
+     * 결함물량표 블록. 부재 · 결함 칸을 그 언어 용어로 바꾸는 언어(localizeCodes=true — en · vi · ru)는 행마다 코드
+     * (동 · 층 · 부재 코드 · 결함 코드)를 `data.rowCodes` 에 같이 싣는다 — QAR 자동검사(AC-NUM-001 · 002)가 번역 라벨이 아니라
+     * 언어와 무관한 코드로 스냅샷과 맞춰 보게(2026-12-04 묶음 W). ko(localizeCodes=false)는 칸이 이미 코드라 싣지 않는다
+     * (ko 본문 · 본문 해시 · 골든은 예전과 같다 — `KoGlossaryParityTest`).
+     */
+    internal fun quantityTable(g: ReportGlossary, rows: List<List<String?>>, codes: List<List<String?>>):
+        SectionService.NewBlock {
+        val t = SectionService.NewBlock.table(g.columns("quantities"), rows)
+        if (!g.localizeCodes) {
+            return t
+        }
+        return SectionService.NewBlock(t.kind, t.text, java.util.Map.of("columns", t.data!!["columns"], "rows", rows,
+            ROW_CODES, codes), t.locked)
+    }
+
+    /** 표 블록 data 키: 행마다 [동, 층, 부재 코드, 결함 코드] — rpt::api `Block.rowCodes` 로 나간다 */
+    const val ROW_CODES: String = "rowCodes"
 }

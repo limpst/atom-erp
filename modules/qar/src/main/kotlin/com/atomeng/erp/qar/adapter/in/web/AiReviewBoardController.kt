@@ -18,7 +18,8 @@ import org.springframework.web.bind.annotation.RestController
 /**
  * 보고서 AI 검토 화면 API (Notion 설계 차별화 F, V0063) — /api/v1/qar.
  * 권한(V0024 기존 세부 권한, QA 는 ALL · 프로젝트 범위는 서비스가 검토 → 프로젝트로 확인):
- * 화면 = qar:suggestion:read, 조치 메모 = qar:suggestion:decide, 다시 검토 요청 = qar:ai-job:run.
+ * 화면 = qar:suggestion:read(V0083: + PM · ENG PROJECT · SYSADMIN ALL), 조치 메모 = qar:suggestion:decide,
+ * 다시 검토 요청 = qar:ai-job:run.
  * 채택 · 기각은 기존 POST /ai-findings/{id}/decision.
  */
 @RestController
@@ -32,7 +33,7 @@ internal class AiReviewBoardController(private val board: AiReviewBoardService) 
     data class RerunRequest(@field:NotBlank @field:Size(max = 500) val reason: String?)
 
     @GetMapping("/rounds/{roundId}/ai-review")
-    @RequirePermission("qar:suggestion:read")
+    @RequirePermission(value = "qar:suggestion:read", scopeCheckedInService = true)   // 라운드 → 검토 → 프로젝트(QarAccess)
     fun board(@PathVariable roundId: UUID): Map<String, Any?> = board.board(roundId)
 
     @PostMapping("/ai-findings/{id}/notes")

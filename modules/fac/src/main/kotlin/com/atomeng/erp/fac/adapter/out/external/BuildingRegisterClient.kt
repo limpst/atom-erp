@@ -18,7 +18,7 @@ import org.springframework.web.client.RestClient
 
 /**
  * 건축HUB 건축물대장 ACL (FR-FAC-002, 02-IMPL Step 3). 총괄표제부·표제부·층별개요 3개 오퍼레이션.
- *  - 재시도: 타임아웃·5xx 최대 maxAttempts 회(지수 백오프) → 실패 시 예외 대신 unavailable → 수기 모드(TC-FAC-002)
+ *  - 재시도: 타임아웃·5xx·본문 읽기 끊김(GET) 최대 maxAttempts 회(지수 백오프) → 실패 시 예외 대신 unavailable → 수기 모드(TC-FAC-002)
  *  - 캐시: PNU 별 성공 결과 24h (운영은 Redis `fac:reg:{pnu}` — 지금은 프로세스 메모리)
  *  - 일일 쿼터: 조회 1회 = 호출 3건, 한도 초과 시 QUOTA_EXCEEDED (운영은 Redis 카운터)
  *
@@ -64,7 +64,7 @@ class BuildingRegisterClient(
     }
 
     private fun call(operation: String, pnu: Pnu): JsonNode {
-        val root: JsonNode? = Retry.call("building-register/$operation", props.maxAttempts()!!, props.initialBackoff()) {
+        val root: JsonNode? = Retry.read("building-register/$operation", props.maxAttempts()!!, props.initialBackoff()) {
             http.get().uri { b ->
                 b.path("/$operation")
                     .queryParam("serviceKey", props.serviceKey())

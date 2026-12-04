@@ -83,13 +83,20 @@ data class ReviewContext(val content: RevisionContent, val asOf: LocalDate?, val
     fun quantityTable(): Optional<Block> =
         section(QUANTITY_SECTION).flatMap { s -> s.blocks.stream().filter { b -> "TABLE" == b.kind }.findFirst() }
 
+    /**
+     * 물량표 행. 동 · 층 · 부재 · 결함은 언어와 무관한 코드로 둔다: 다국어 보고서(en · vi · ru)는 칸에 번역 용어를 쓰고
+     * 코드를 rpt::api `Block.rowCodes` 에 같이 싣는다 → 그 코드를 쓴다. rowCodes 가 없거나 행 수가 다르면(ko · 예전 리비전)
+     * 칸 값이 곧 코드다(예전과 같음). 개소 · 길이 · 면적은 언제나 칸 값(2026-12-04 묶음 W — en 리비전 AC-NUM-002 오탐 수정).
+     */
     fun quantityRows(): List<QuantityRow> {
         val out = mutableListOf<QuantityRow>()
         quantityTable().ifPresent { t ->
+            val codes = if (t.rowCodes.size == t.rows.size && t.rowCodes.all { it.size >= 4 }) t.rowCodes else null
             var i = 0
             for (r in t.rows) {
                 if (r.size >= 7) {
-                    out.add(QuantityRow(i, r[0], r[1], r[2], r[3], r[4], r[5], r[6]))
+                    val k = codes?.get(i) ?: r
+                    out.add(QuantityRow(i, k[0], k[1], k[2], k[3], r[4], r[5], r[6]))
                 }
                 i++
             }

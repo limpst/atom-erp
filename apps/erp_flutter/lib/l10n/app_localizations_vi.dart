@@ -1923,4 +1923,26 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rptQarAiReviewButton => 'Kết quả AI rà soát';
+
+  @override
+  String get inboxSrcCstAllocation => 'Xác nhận phân bổ tiền nhận';
+
+  @override
+  String get inboxSrcAipLabelReview => 'Duyệt nhãn';
+
+  @override
+  String get inboxSrcAipMyLabelTasks => 'Nhiệm vụ gán nhãn của tôi';
+
+  @override
+  String get inboxSrcEqpFlightPlan => 'Phê duyệt kế hoạch bay drone';
+
+  @override
+  String get inboxSrcSalDueLead =>
+      'Khách hàng tiềm năng tự động (sắp đến hạn kiểm tra)';
+
+  @override
+  String get inboxSrcQarAiDecision => 'Quyết định rà soát AI';
+
+  @override
+  String get inboxSrcHrqDisabilityExpiry => 'Sắp hết hạn công nhận khuyết tật';
 }

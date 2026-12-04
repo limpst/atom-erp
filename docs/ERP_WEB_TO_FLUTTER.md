@@ -101,6 +101,7 @@
 - 이번 변경 시험: `flutter test` 77개 통과 · 5개 건너뜀(live 서버 시험) · `flutter analyze` 경고 0(info 6건은 dem · eqp · fld 기존 코드).
 - 묶음 T(2026-12-03): `flutter test` 244개 통과 · 6개 건너뜀(전 222개 + 새 22개) · `flutter analyze` 경고 0(info 4건은 dem · eqp · fld 기존 코드).
 - 묶음 T 의 서버 권한 차이(사람 결정): AI 검토 결과 API `GET /qar/rounds/{id}/ai-review` 는 `qar:suggestion:read` 이고 시드는 QA 만이다. 화면 버튼은 QA · SYSADMIN · PM · ENG 에게 보이지만 SYSADMIN · PM · ENG 는 지금 서버가 403 을 준다. 권한 시드 마이그레이션은 이번 범위가 아니다.
+  - 2026-12-04 묶음 W: `V0083` 으로 해소 — PM · ENG(PROJECT, 투입 프로젝트만) · SYSADMIN(ALL)에 `qar:suggestion:read` 시드. 버튼 역할(QA · SYSADMIN · PM · ENG)과 서버 권한이 같다. 결정 · 조치 메모는 그대로 QA.
 
 ## 한 줄 요약
 Flutter 는 erp-web 화면 경로를 모두 갖췄다(미수 · 독촉 포함). 남은 M 4건과 작은 항목 · 시험 · 배포 조건을 채우면 erp-web 을 지울 수 있다.

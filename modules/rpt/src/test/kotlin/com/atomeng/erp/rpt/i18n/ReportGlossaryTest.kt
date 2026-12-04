@@ -67,12 +67,47 @@ class ReportGlossaryTest {
             val grade = GradeEngineGoldenTest.ENGINE.compute(doc, GradeEngineGoldenTest.ruleAt(asOf))
             val content = ComposeContent.build(g, doc, grade, ReportType.RT_PRC, 1, "f".repeat(64),
                 KoGlossaryParityTest.drawings(doc))
-            val all = content.values.flatten().joinToString("\n") { b -> b.text + " " + b.data }
+            // 보이는 본문(text · columns · rows)만 — data.rowCodes 는 QAR 비교용 코드라 화면 · HWPX 에 나오지 않는다(묶음 W)
+            val all = content.values.flatten().joinToString("\n") { b ->
+                b.text + " " + b.data?.filterKeys { it != ComposeContent.ROW_CODES }
+            }
             assertThat(HANGUL.containsMatchIn(all)).`as`("$lang $id: $all").isFalse()
             assertThat(all).doesNotContain("COLUMN").doesNotContain("CRACK")
         }
         assertThat(g.memberType("COLUMN")).isNotEqualTo("COLUMN")
         assertThat(g.grade("A")).isNotEqualTo("A")
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = ["ko", "en", "vi", "ru"])
+    @DisplayName("i18n: 결함물량표 rowCodes — 번역 언어는 행마다 [동, 층, 부재 코드, 결함 코드] 를 싣고, ko 는 싣지 않는다(칸 = 코드)")
+    fun quantityRowCodes(lang: String) {
+        val g = ReportGlossaries.of(lang)
+        for (id in GradeEngineGoldenTest.CASES) {
+            val c = GradeEngineGoldenTest.resource("cases/$id.json")
+            val asOf = LocalDate.parse(c.get("asOf").asText())
+            val doc = KoGlossaryParityTest.withMeta(GradeEngineGoldenTest.snapshot(c), "Synthetic Tower", asOf)
+            val grade = GradeEngineGoldenTest.ENGINE.compute(doc, GradeEngineGoldenTest.ruleAt(asOf))
+            val table = ComposeContent.build(g, doc, grade, ReportType.RT_PRC, 1, "f".repeat(64),
+                KoGlossaryParityTest.drawings(doc))["ch4.quantities"]!!.single()
+            val data = table.data!!
+            @Suppress("UNCHECKED_CAST")   // ComposeContent 가 넣은 rows · rowCodes(List<List<String?>>)
+            val rows = data["rows"] as List<List<String?>>
+            @Suppress("UNCHECKED_CAST")
+            val codes = data[ComposeContent.ROW_CODES] as List<List<String?>>?
+            if (lang == "ko") {
+                assertThat(data).`as`("ko $id").doesNotContainKey(ComposeContent.ROW_CODES)
+                continue
+            }
+            assertThat(codes).`as`("$lang $id").hasSameSizeAs(rows)
+            for (i in rows.indices) {
+                assertThat(codes!![i].subList(0, 2)).isEqualTo(rows[i].subList(0, 2))   // 동 · 층은 칸과 같다
+                assertThat(g.memberType(codes[i][2])).isEqualTo(rows[i][2])             // 칸 = 코드의 번역
+                assertThat(g.defectType(codes[i][3])).isEqualTo(rows[i][3])
+            }
+            assertThat(codes!!.map { it[2] + "/" + it[3] }.toSet()).isEqualTo(
+                doc.defects.map { it.memberType + "/" + it.defectType }.toSet())
+        }
     }
 
     @ParameterizedTest(name = "{0}")

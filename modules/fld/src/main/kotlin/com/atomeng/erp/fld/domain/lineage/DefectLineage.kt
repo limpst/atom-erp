@@ -125,6 +125,13 @@ class DefectLineage private constructor() {
     @JvmRecord
     data class RoundRef(val roundId: UUID, val on: LocalDate, val createdAt: Instant)
 
+    /**
+     * 오래된 미해결 결함 1건([staleOpen]) — 직전 회차보다 오래된 회차의 결함, 마지막 carry([lastCarry], INACCESSIBLE) ·
+     * 이번 회차 carry([currentCarry], 없으면 null = 다시 지정 대기)
+     */
+    @JvmRecord
+    data class StaleOpen(val defectId: UUID, val lastCarry: Carry, val currentCarry: Carry?)
+
     companion object {
         /**
          * 승계 상태 5종 — 05 FSD BR-FLD-005 원문 "{PROGRESSED, UNCHANGED, REPAIRED, DISAPPEARED, INACCESSIBLE}"(확인 2026-12-03).
@@ -377,6 +384,40 @@ class DefectLineage private constructor() {
                 .distinct()
                 .sortedBy { it.toString() }
                 .toList()
+
+        /** 회차 순서 — 기준일 · 생성 시각 · id (직전 회차 고르기와 같은 순서) */
+        private val ROUND_ORDER: Comparator<RoundRef> =
+            compareBy<RoundRef> { it.on }.thenBy { it.createdAt }.thenBy { it.roundId.toString() }
+
+        /**
+         * 오래된 미해결 결함(사용자 결정 2026-12-04, docs/DEFECT_LINEAGE_RULES.md) — 직전 회차보다 오래된 회차([me] 기준일보다 이른 회차 중
+         * [previousRoundId] 가 아닌 것)의 결함 가운데, [me] 전 회차들의 carry 중 가장 늦은 것이 INACCESSIBLE(접근 불가)이고 그 뒤
+         * 다음 결함으로 이어지지도([linkedPrev]) 보수 · 미발견 carry 로 해소되지도 않은 것. 이번 회차 carry([me] 회차)는 해소 판단에
+         * 쓰지 않고 결과의 [StaleOpen.currentCarry] 로 돌려준다(null 이면 이번 회차에서 다시 지정 대기 — 잠금이 센다).
+         * [points] = 같은 시설물 결함(삭제 제외). 이번 회차 기준일 이후에 관측된 결함은 뺀다(carry 규칙과 같다). 결과는 id 문자열 순.
+         */
+        @JvmStatic
+        fun staleOpen(me: RoundRef, previousRoundId: UUID?, rounds: Collection<RoundRef>, points: Collection<Point>,
+                      linkedPrev: Set<UUID>, carries: Collection<Carry>): List<StaleOpen> {
+            if (previousRoundId == null) {
+                return listOf()
+            }
+            val before = rounds.filter { it.roundId != me.roundId && it.on.isBefore(me.on) }.associateBy { it.roundId }
+            val older = before.keys - previousRoundId
+            val byDefect = carries.groupBy { it.prevDefectId }
+            return points.asSequence()
+                .filter { older.contains(it.roundId) && it.observedOn.isBefore(me.on) && !linkedPrev.contains(it.defectId) }
+                .mapNotNull { p ->
+                    val mine = byDefect[p.defectId] ?: return@mapNotNull null
+                    val last = mine.filter { before.containsKey(it.roundId) }
+                        .maxWithOrNull(compareBy<Carry, RoundRef>(ROUND_ORDER) { before.getValue(it.roundId) }.thenBy { it.setSeq })
+                    if (last == null || "INACCESSIBLE" != last.status) null
+                    else StaleOpen(p.defectId, last, mine.firstOrNull { it.roundId == me.roundId })
+                }
+                .distinctBy { it.defectId }
+                .sortedBy { it.defectId.toString() }
+                .toList()
+        }
 
         /**
          * 새로 쓰는 승계 상태 검사. 연결(link)이면 [LINK_SUCCESSIONS], carry 면 [CARRY_STATUSES] 만 받는다.

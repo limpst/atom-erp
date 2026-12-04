@@ -3129,7 +3129,7 @@
   "@fldMatchTitle": {
     "description": "회차 매칭 화면 제목"
   },
-  "fldMatchIntro": "이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 소멸 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).",
+  "fldMatchIntro": "이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 미발견 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).",
   "@fldMatchIntro": {
     "description": "회차 매칭 안내 띠"
   },
@@ -3237,7 +3237,7 @@
   "@fldMatchBtnRepaired": {
     "description": "상태 버튼 REPAIRED"
   },
-  "fldMatchBtnDisappeared": "소멸",
+  "fldMatchBtnDisappeared": "미발견",
   "@fldMatchBtnDisappeared": {
     "description": "상태 버튼 DISAPPEARED"
   },
@@ -3503,7 +3503,7 @@
   "@fldAdmCarryBlockedTitle": {
     "description": "422 승계 미지정 대화상자 제목"
   },
-  "fldAdmCarryBlockedNote": "직전 회차 결함 {count}건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 소멸 · 접근 불가를 지정한 뒤 다시 잠그세요.",
+  "fldAdmCarryBlockedNote": "직전 회차 결함 {count}건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 미발견 · 접근 불가를 지정한 뒤 다시 잠그세요.",
   "@fldAdmCarryBlockedNote": {
     "description": "422 승계 미지정 설명",
     "placeholders": {
@@ -10954,5 +10954,56 @@
   "labelingDecisionRejected": "반려",
   "@labelingDecisionRejected": {
     "description": "판정 완료 결과 — 반려"
+  },
+  "fldMatchKpiStale": "오래된 미해결",
+  "@fldMatchKpiStale": {
+    "description": "KPI(stalePending) — 오래된 미해결 중 이번 회차 지정 대기"
+  },
+  "fldMatchStaleTitle": "오래된 미해결 ({count}) — 직전보다 오래된 회차에서 접근 불가로 남은 결함",
+  "@fldMatchStaleTitle": {
+    "description": "절 제목 — 직전보다 오래된 회차에서 접근 불가로 남은 결함(staleOpen)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldMatchStaleIntro": "직전 회차보다 오래된 회차의 결함 가운데 마지막 승계 상태가 접근 불가이고 그 뒤 연결도 보수 · 미발견 지정도 없는 결함입니다. 이번 회차에서 다시 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005). 같은 균열을 이번 회차에서 찾았으면 그 결함의 진행 추적에서 연결하세요.",
+  "@fldMatchStaleIntro": {
+    "description": "절 설명 — 오래된 미해결 규칙"
+  },
+  "fldMatchStaleEmpty": "오래된 미해결 결함이 없습니다",
+  "@fldMatchStaleEmpty": {
+    "description": "빈 값"
+  },
+  "fldMatchColLastCarryRound": "접근 불가 지정 회차",
+  "@fldMatchColLastCarryRound": {
+    "description": "열 — 마지막으로 접근 불가를 지정한 회차(lastCarryRoundNo)"
+  },
+  "fldMatchColLastCarryReason": "그때 사유",
+  "@fldMatchColLastCarryReason": {
+    "description": "열 — 그 회차의 접근 불가 사유(lastCarryReason)"
+  },
+  "fldAdmIssueStaleOpen": "오래된 미해결",
+  "@fldAdmIssueStaleOpen": {
+    "description": "잠금 사유 종류 LINEAGE_CARRY_PENDING 중 stale=true(오래된 미해결)"
+  },
+  "fldAdmCarryStaleNote": "직전보다 오래된 회차에서 접근 불가로 남은 결함 {count}건도 이번 회차에서 승계 상태를 다시 정해야 합니다.",
+  "@fldAdmCarryStaleNote": {
+    "description": "422 승계 미지정 설명 — 오래된 미해결 항목 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldAdmLockedWithWarnings": "구역 잠금 — 승계 미지정 {count}건은 설정(lock-requires-carry=false)으로 통과했고 감사 로그에 남았습니다",
+  "@fldAdmLockedWithWarnings": {
+    "description": "알림 — 승계 검사를 끈 설정에서 미지정이 있는 채로 잠금(warnings)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

@@ -2239,7 +2239,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fldMatchIntro =>
-      'This is a 1:1 pairing proposal (Hungarian) between this round\'s defects and the previous round\'s defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · disappeared · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).';
+      'This is a 1:1 pairing proposal (Hungarian) between this round\'s defects and the previous round\'s defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · not found · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).';
 
   @override
   String get fldMatchNoPrevious =>
@@ -2311,7 +2311,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fldMatchBtnRepaired => 'Repaired';
 
   @override
-  String get fldMatchBtnDisappeared => 'Disappeared';
+  String get fldMatchBtnDisappeared => 'Not found';
 
   @override
   String get fldMatchBtnInaccessible => 'Inaccessible…';
@@ -2486,7 +2486,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String fldAdmCarryBlockedNote(int count) {
-    return '$count defects from the previous round have no succession state. Link them or set repaired · disappeared · inaccessible in round matching, then lock again.';
+    return '$count defects from the previous round have no succession state. Link them or set repaired · not found · inaccessible in round matching, then lock again.';
   }
 
   @override
@@ -7508,4 +7508,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labelingDecisionRejected => 'rejected';
+
+  @override
+  String get fldMatchKpiStale => 'Older unresolved';
+
+  @override
+  String fldMatchStaleTitle(int count) {
+    return 'Older unresolved ($count) — defects left inaccessible in rounds before the previous one';
+  }
+
+  @override
+  String get fldMatchStaleIntro =>
+      'Defects from rounds older than the previous round whose last succession state is inaccessible, with no later link and no repaired · not found state. Set the state again in this round before the last zone of the round can be locked (BR-FLD-005). If the same crack was found in this round, link it from that defect\'s trend view.';
+
+  @override
+  String get fldMatchStaleEmpty => 'No older unresolved defects';
+
+  @override
+  String get fldMatchColLastCarryRound => 'Round set inaccessible';
+
+  @override
+  String get fldMatchColLastCarryReason => 'Reason then';
+
+  @override
+  String get fldAdmIssueStaleOpen => 'Older unresolved';
+
+  @override
+  String fldAdmCarryStaleNote(int count) {
+    return '$count defects left inaccessible in rounds before the previous one also need their succession state set again in this round.';
+  }
+
+  @override
+  String fldAdmLockedWithWarnings(int count) {
+    return 'Zone locked — $count defects without a succession state passed because of the setting (lock-requires-carry=false) and were written to the audit log';
+  }
 }

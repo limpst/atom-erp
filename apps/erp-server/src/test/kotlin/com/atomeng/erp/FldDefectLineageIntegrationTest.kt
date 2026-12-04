@@ -378,6 +378,65 @@ class FldDefectLineageIntegrationTest : IntegrationTestBase() {
             .isEqualTo("COMPLETED")
     }
 
+    @Test
+    @DisplayName("오래된 미해결(사용자 결정 2026-12-04): 2회차 전 접근 불가로 남은 결함은 이번 회차 잠금 422-005(stale) → 매칭 '오래된 미해결' 절 → 다시 지정 뒤 잠금 · 해소된 결함은 묻지 않음")
+    fun lockAsksStaleInaccessible() {
+        val f = fixture()
+        val t = today()
+        val r1 = round(f, 1, t.minusDays(730))
+        val k = defect(f, r1, "CRK", f.col1, 0.40, "0.20", "1.10", t.minusDays(730))
+        val s = defect(f, r1, "CRK", f.col2, 0.80, "0.10", "0.50", t.minusDays(730))    // 2회차에 접근 불가 → 3회차에 다시 묻는다
+        val g = defect(f, r1, "CRK", f.col2, 0.10, "0.10", "0.40", t.minusDays(730))    // 2회차에 미발견(해소) → 묻지 않는다
+        call(post("/api/v1/fld/zones/${r1.second}/lock"), f.pm, "PM", 200)
+
+        // 2회차: k → d2 연결 · s 접근 불가 · g 미발견 → 잠금 통과(직전 회차 결함 모두 지정)
+        val r2 = round(f, 2, t.minusDays(365))
+        val d2 = defect(f, r2, "CRK", f.col1, 0.41, "0.25", "1.30", t.minusDays(365))
+        link(f, d2, k, "PROGRESSED", 200)
+        carry(f, r2.first, s, "INACCESSIBLE", "(합성) 가설 비계 미설치", 200)
+        carry(f, r2.first, g, "DISAPPEARED", null, 200)
+        call(post("/api/v1/fld/zones/${r2.second}/lock"), f.pm, "PM", 200)
+
+        // 3회차: 직전 회차(2회차) 결함 d2 는 연결 → 직전 검사는 통과, 1회차 s 는 오래된 미해결로 422-005
+        val r3 = round(f, 3, t)
+        val d3 = defect(f, r3, "CRK", f.col1, 0.41, "0.35", "1.50", t)
+        link(f, d3, d2, "PROGRESSED", 200)
+        val chk = call(get("/api/v1/fld/zones/${r3.second}/lock-check"), f.pm, "PM", 200)
+        assertThat(chk.get("ready").asBoolean()).isFalse()
+        assertThat(chk.get("warnings")).isEmpty()   // 설정 켜짐(기본): 경고가 아니라 사유
+        val blocked = call(post("/api/v1/fld/zones/${r3.second}/lock"), f.pm, "PM", 422)
+        assertThat(blocked.get("code").asText()).isEqualTo("FLD-422-005")
+        assertThat(blocked.get("previousRoundId").asText()).isEqualTo(r2.first.toString())
+        assertThat(blocked.get("carryPending").asInt()).isEqualTo(1)
+        assertThat(blocked.get("staleOpen").asInt()).isEqualTo(1)
+        assertThat(blocked.at("/issues/0/defectId").asText()).isEqualTo(s.toString())
+        assertThat(blocked.at("/issues/0/stale").asBoolean()).isTrue()
+        assertThat(blocked.at("/issues/0/lastCarryRoundId").asText()).isEqualTo(r2.first.toString())
+        assertThat(blocked.at("/issues/0/lastCarryStatus").asText()).isEqualTo("INACCESSIBLE")
+
+        // 매칭 응답: 오래된 미해결 절(s 만, 이번 회차 상태 null) · 잠금 기준 미지정에 포함
+        val m0 = call(get("/api/v1/fld/rounds/${r3.first}/lineage/matches?prevRoundId=${r2.first}"), f.eng, "ENG", 200)
+        assertThat(m0.get("staleOpen").map { it.get("defectId").asText() }).containsExactly(s.toString())
+        assertThat(m0.at("/staleOpen/0/carryStatus").isNull).isTrue()
+        assertThat(m0.at("/staleOpen/0/lastCarryRoundNo").asInt()).isEqualTo(2)
+        assertThat(m0.at("/staleOpen/0/lastCarryReason").asText()).isEqualTo("(합성) 가설 비계 미설치")
+        assertThat(m0.get("stalePending").asInt()).isEqualTo(1)
+        assertThat(m0.get("lockPending").asInt()).isEqualTo(1)
+        assertThat(m0.get("lockPendingDefectIds").map { it.asText() }).containsExactly(s.toString())
+
+        // 이번 회차에서 다시 접근 불가로 지정 → 절에 상태와 함께 남고 대기 0 → 잠금 · 회차 완료
+        carry(f, r3.first, s, "INACCESSIBLE", "(합성) 비계 여전히 미설치", 200)
+        val m1 = call(get("/api/v1/fld/rounds/${r3.first}/lineage/matches?prevRoundId=${r2.first}"), f.eng, "ENG", 200)
+        assertThat(m1.at("/staleOpen/0/carryStatus").asText()).isEqualTo("INACCESSIBLE")
+        assertThat(m1.get("stalePending").asInt()).isEqualTo(0)
+        assertThat(m1.get("lockPending").asInt()).isEqualTo(0)
+        val locked = call(post("/api/v1/fld/zones/${r3.second}/lock"), f.pm, "PM", 200)
+        assertThat(locked.get("status").asText()).isEqualTo("LOCKED")
+        assertThat(locked.get("warnings")).isEmpty()
+        assertThat(jdbc.queryForObject("SELECT status FROM fld.survey_round WHERE id = ?", String::class.java, r3.first))
+            .isEqualTo("COMPLETED")
+    }
+
     private companion object {
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
         val SEQ = AtomicInteger()

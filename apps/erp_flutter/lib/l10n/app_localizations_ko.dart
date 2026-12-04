@@ -2222,7 +2222,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fldMatchIntro =>
-      '이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 소멸 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).';
+      '이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 미발견 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).';
 
   @override
   String get fldMatchNoPrevious =>
@@ -2294,7 +2294,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fldMatchBtnRepaired => '보수';
 
   @override
-  String get fldMatchBtnDisappeared => '소멸';
+  String get fldMatchBtnDisappeared => '미발견';
 
   @override
   String get fldMatchBtnInaccessible => '접근 불가…';
@@ -2466,7 +2466,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String fldAdmCarryBlockedNote(int count) {
-    return '직전 회차 결함 $count건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 소멸 · 접근 불가를 지정한 뒤 다시 잠그세요.';
+    return '직전 회차 결함 $count건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 미발견 · 접근 불가를 지정한 뒤 다시 잠그세요.';
   }
 
   @override
@@ -7430,4 +7430,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get labelingDecisionRejected => '반려';
+
+  @override
+  String get fldMatchKpiStale => '오래된 미해결';
+
+  @override
+  String fldMatchStaleTitle(int count) {
+    return '오래된 미해결 ($count) — 직전보다 오래된 회차에서 접근 불가로 남은 결함';
+  }
+
+  @override
+  String get fldMatchStaleIntro =>
+      '직전 회차보다 오래된 회차의 결함 가운데 마지막 승계 상태가 접근 불가이고 그 뒤 연결도 보수 · 미발견 지정도 없는 결함입니다. 이번 회차에서 다시 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005). 같은 균열을 이번 회차에서 찾았으면 그 결함의 진행 추적에서 연결하세요.';
+
+  @override
+  String get fldMatchStaleEmpty => '오래된 미해결 결함이 없습니다';
+
+  @override
+  String get fldMatchColLastCarryRound => '접근 불가 지정 회차';
+
+  @override
+  String get fldMatchColLastCarryReason => '그때 사유';
+
+  @override
+  String get fldAdmIssueStaleOpen => '오래된 미해결';
+
+  @override
+  String fldAdmCarryStaleNote(int count) {
+    return '직전보다 오래된 회차에서 접근 불가로 남은 결함 $count건도 이번 회차에서 승계 상태를 다시 정해야 합니다.';
+  }
+
+  @override
+  String fldAdmLockedWithWarnings(int count) {
+    return '구역 잠금 — 승계 미지정 $count건은 설정(lock-requires-carry=false)으로 통과했고 감사 로그에 남았습니다';
+  }
 }

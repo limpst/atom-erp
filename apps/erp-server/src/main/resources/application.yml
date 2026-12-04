@@ -147,6 +147,12 @@ atom:
       max-open-sessions-per-user: 20     # 사용자당 열린 업로드 세션(초과 429 FLD-429-001)
     ai:
       discrepancy-ratio: 2.0             # A8-8 AI ↔ 사람 균열폭 2배 이상 → fld.ai-suggestion.discrepancy(QAR)
+    lineage:
+      # 구역 잠금 승계 검사(TC-FLD-011, 사용자 결정 2026-12-04). 05 FSD BR-FLD-005 는 이전 결함이 승계 상태 5종 중 하나를
+      # "반드시" 가진다고 쓴다 — true 가 그 규칙을 잠금에서 강제한다(미지정이면 422 FLD-422-005).
+      # false 는 운영 예외: 잠금은 통과하고 응답 warnings 에 미지정 목록, core.audit_log(FLD · ZoneLockLineageCarryBypass)에 기록.
+      # prod 프로필에서 false 면 기동 경고 로그(기동 거부 아님). docs/DEFECT_LINEAGE_RULES.md
+      lock-requires-carry: true
   dem:
     log-lock:
       enabled: true

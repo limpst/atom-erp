@@ -205,4 +205,50 @@ class DefectLineageTest {
         assertThat(DefectLineage.pendingCarry(listOf(a, b), on, setOf(a.defectId), setOf(b.defectId))).isEmpty()
         assertThat(DefectLineage.pendingCarry(listOf(), on, setOf(), setOf())).isEmpty()
     }
+
+    @Test
+    @DisplayName("오래된 미해결(사용자 결정 2026-12-04): 직전보다 오래된 회차 결함 중 이번 회차 전 마지막 carry 가 접근 불가 · 연결 없음 → 다시 묻기, 해소 · 연결 · 이후 회차 carry 는 제외")
+    fun staleOpen() {
+        val t = Instant.parse("2026-12-01T00:00:00Z")
+        val r0 = UUID.fromString("00000000-0000-7000-8000-0000000000a0")
+        val r4 = UUID.fromString("00000000-0000-7000-8000-0000000000a4")
+        val rounds = listOf(
+            DefectLineage.RoundRef(r0, LocalDate.parse("2023-11-01"), t),
+            DefectLineage.RoundRef(r1, LocalDate.parse("2024-11-05"), t),
+            DefectLineage.RoundRef(r2, LocalDate.parse("2025-11-10"), t),   // 직전 회차
+            DefectLineage.RoundRef(r3, LocalDate.parse("2026-11-20"), t),   // 이번 회차
+            DefectLineage.RoundRef(r4, LocalDate.parse("2027-11-20"), t),   // 이후 회차
+        )
+        val me = rounds[3]
+        val a = p(1, r1, "2024-11-05", node, 0.1, 0.3, "0.20", "1.0")    // r2 접근 불가 → 대기
+        val b = p(2, r0, "2023-11-01", node, 0.2, 0.3, "0.20", "1.0")    // r1 접근 불가 → r2 미발견(해소)
+        val c = p(3, r0, "2023-11-01", node, 0.3, 0.3, "0.20", "1.0")    // r1 미발견 → r2 접근 불가(마지막) → 대기
+        val d = p(4, r1, "2024-11-05", node, 0.4, 0.3, "0.20", "1.0")    // r2 접근 불가 · 뒤에 연결됨
+        val e = p(5, r1, "2024-11-05", node, 0.5, 0.3, "0.20", "1.0")    // r2 접근 불가 · 이번 회차 보수 지정
+        val f = p(6, r2, "2025-11-10", node, 0.6, 0.3, "0.20", "1.0")    // 직전 회차 결함 → pendingCarry 담당
+        val g = p(7, r1, "2024-11-05", node, 0.7, 0.3, "0.20", "1.0")    // carry 없음
+        val h = p(8, r1, "2024-11-05", node, 0.8, 0.3, "0.20", "1.0")    // r2 접근 불가 · r4(이후) 보수 → 이번엔 대기
+        var seq = 0L
+        fun cy(round: UUID, pt: DefectLineage.Point, st: String) = DefectLineage.Carry(round, pt.defectId, st,
+            if (st == "INACCESSIBLE") "(합성) 비계 미설치" else null, ++seq, node, t)
+        val carries = listOf(
+            cy(r2, a, "INACCESSIBLE"),
+            cy(r1, b, "INACCESSIBLE"), cy(r2, b, "DISAPPEARED"),
+            cy(r2, c, "INACCESSIBLE"), cy(r1, c, "DISAPPEARED"),
+            cy(r2, d, "INACCESSIBLE"),
+            cy(r2, e, "INACCESSIBLE"), cy(r3, e, "REPAIRED"),
+            cy(r2, h, "INACCESSIBLE"), cy(r4, h, "REPAIRED"),
+        )
+        val out = DefectLineage.staleOpen(me, r2, rounds, listOf(h, g, f, e, d, c, b, a), setOf(d.defectId), carries)
+        assertThat(out.map { it.defectId }).containsExactly(a.defectId, c.defectId, e.defectId, h.defectId)
+        assertThat(out.map { it.lastCarry.roundId }).containsOnly(r2)
+        assertThat(out.first { it.defectId == e.defectId }.currentCarry?.status).isEqualTo("REPAIRED")
+        assertThat(out.filter { it.currentCarry == null }.map { it.defectId }).containsExactly(a.defectId, c.defectId, h.defectId)
+        // 직전 회차가 없으면(첫 회차) 묻지 않는다
+        assertThat(DefectLineage.staleOpen(rounds[0], null, rounds, listOf(a, c), setOf(), carries)).isEmpty()
+        // 직전 회차(r2) 시점에서는 r1 결함의 r2 carry 가 "이번 회차" 라 해소 판단에 쓰지 않는다 → r1 이 직전, r0 만 오래된 회차
+        val asOfR2 = DefectLineage.staleOpen(rounds[2], r1, rounds, listOf(a, b, c), setOf(), carries)
+        assertThat(asOfR2.map { it.defectId }).containsExactly(b.defectId)
+        assertThat(asOfR2[0].currentCarry?.status).isEqualTo("DISAPPEARED")
+    }
 }

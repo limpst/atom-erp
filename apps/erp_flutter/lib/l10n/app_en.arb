@@ -2757,7 +2757,7 @@
   "@fldMatchTitle": {
     "x-review": "NEEDS_REVIEW"
   },
-  "fldMatchIntro": "This is a 1:1 pairing proposal (Hungarian) between this round's defects and the previous round's defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · disappeared · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).",
+  "fldMatchIntro": "This is a 1:1 pairing proposal (Hungarian) between this round's defects and the previous round's defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · not found · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).",
   "@fldMatchIntro": {
     "x-review": "NEEDS_REVIEW"
   },
@@ -2833,7 +2833,7 @@
   "@fldMatchBtnRepaired": {
     "x-review": "NEEDS_REVIEW"
   },
-  "fldMatchBtnDisappeared": "Disappeared",
+  "fldMatchBtnDisappeared": "Not found",
   "@fldMatchBtnDisappeared": {
     "x-review": "NEEDS_REVIEW"
   },
@@ -3029,7 +3029,7 @@
   "@fldAdmCarryBlockedTitle": {
     "x-review": "NEEDS_REVIEW"
   },
-  "fldAdmCarryBlockedNote": "{count} defects from the previous round have no succession state. Link them or set repaired · disappeared · inaccessible in round matching, then lock again.",
+  "fldAdmCarryBlockedNote": "{count} defects from the previous round have no succession state. Link them or set repaired · not found · inaccessible in round matching, then lock again.",
   "@fldAdmCarryBlockedNote": {
     "x-review": "NEEDS_REVIEW"
   },
@@ -8943,6 +8943,42 @@
   },
   "labelingDecisionRejected": "rejected",
   "@labelingDecisionRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiStale": "Older unresolved",
+  "@fldMatchKpiStale": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchStaleTitle": "Older unresolved ({count}) — defects left inaccessible in rounds before the previous one",
+  "@fldMatchStaleTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchStaleIntro": "Defects from rounds older than the previous round whose last succession state is inaccessible, with no later link and no repaired · not found state. Set the state again in this round before the last zone of the round can be locked (BR-FLD-005). If the same crack was found in this round, link it from that defect's trend view.",
+  "@fldMatchStaleIntro": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchStaleEmpty": "No older unresolved defects",
+  "@fldMatchStaleEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColLastCarryRound": "Round set inaccessible",
+  "@fldMatchColLastCarryRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColLastCarryReason": "Reason then",
+  "@fldMatchColLastCarryReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmIssueStaleOpen": "Older unresolved",
+  "@fldAdmIssueStaleOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmCarryStaleNote": "{count} defects left inaccessible in rounds before the previous one also need their succession state set again in this round.",
+  "@fldAdmCarryStaleNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockedWithWarnings": "Zone locked — {count} defects without a succession state passed because of the setting (lock-requires-carry=false) and were written to the audit log",
+  "@fldAdmLockedWithWarnings": {
     "x-review": "NEEDS_REVIEW"
   }
 }

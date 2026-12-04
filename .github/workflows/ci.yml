@@ -1,5 +1,6 @@
 # atom-erp CI (묶음 D, 2026-12-03) — push · PR 마다 4개 job 을 병렬로 돌린다. 비밀값은 쓰지 않는다.
 #  1) gradle  : Kotlin 서버 · 모듈 · 공통 라이브러리 전체 시험(JDK 21). 내장 PostgreSQL 16(zonky)은 Maven 에서 받은 바이너리로 runner 사용자(non-root)가 띄운다.
+#               4코어 · 16GB runner(공개 저장소 표준)면 모듈 병렬(--parallel) — 묶음 U, docs/CI_BUILD_DEPLOY.md
 #  2) flutter : apps/erp_flutter — flutter analyze(경고 0) + flutter test. Flutter 3.50.1 고정.
 #  3) erp-web : apps/erp-web vitest(React 화면 — Flutter 로 옮기는 동안 유지, docs/ERP_WEB_TO_FLUTTER.md).
 #  4) docker  : deploy/render/Dockerfile 빌드(push 없음) → 컨테이너를 띄워 /healthz · basic auth · 화면 · API 를 확인.
@@ -34,21 +35,43 @@ jobs:
         run: |
           ldconfig -p | grep -q 'libxml2\.so\.2'
           ldconfig -p | grep -q 'libz\.so\.1'
+      # 묶음 U(2026-12-03): runner 가 4코어 · 16GB 이상일 때만 병렬을 켠다(작은 runner 는 예전과 같은 순차 · Gradle 3g).
+      #  - --parallel: 모듈 컴파일 · 모듈 시험 task 를 동시에(max-workers = 코어 수). Kotlin in-process 컴파일이 겹치므로 Gradle 힙 4g.
+      #  erp-server 시험 분할(maxParallelForks · matrix)은 하지 않는다: 시험 시간 합 81 s(1,275개 전체 중 가장 김)라 줄일 몫이 작고,
+      #  matrix 는 job 마다 전체 컴파일을 다시 한다(측정 근거 docs/CI_BUILD_DEPLOY.md 묶음 U).
+      #  설정 캐시(configuration cache)는 켜지 않는다: CI 사이에 저장하려면 setup-gradle 암호화 키(비밀값)가 필요하고, 한 번 실행 안에서는 이득이 없다.
       - name: 전체 시험
-        run: >-
-          ./gradlew test --continue --console=plain
-          -Dorg.gradle.jvmargs=-Xmx3g
-          -Pkotlin.compiler.execution.strategy=in-process
-      - name: 시험 수 요약
+        run: |
+          cores=$(nproc)
+          mem_gb=$(awk '/MemTotal/ {printf "%d", $2/1024/1024}' /proc/meminfo)
+          if [ "$cores" -ge 4 ] && [ "$mem_gb" -ge 14 ]; then
+            extra="--parallel"; gradle_heap="-Xmx4g"
+          else
+            extra=""; gradle_heap="-Xmx3g"
+          fi
+          echo "runner ${cores} cores · ${mem_gb} GB → 옵션 [${extra:-순차}] · Gradle ${gradle_heap}"
+          ./gradlew test --continue --console=plain \
+            -Dorg.gradle.jvmargs="${gradle_heap}" \
+            -Pkotlin.compiler.execution.strategy=in-process $extra
+      - name: 시험 수 · 모듈별 시간 · 시험 JVM 힙 peak 요약
         if: always()
         run: |
           python3 - <<'EOF'
-          import glob, xml.etree.ElementTree as ET
+          import glob, collections, xml.etree.ElementTree as ET
           t = f = e = s = 0
+          secs = collections.Counter()
           for p in glob.glob('**/build/test-results/test/*.xml', recursive=True):
               r = ET.parse(p).getroot()
               t += int(r.get('tests', 0)); f += int(r.get('failures', 0)); e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
+              secs[p.split('/build/')[0]] += float(r.get('time', 0))
           print(f"tests={t} failures={f} errors={e} skipped={s}")
+          for m, sec in secs.most_common():
+              print(f"  {m:32s} 시험 시간 합 {sec:8.1f} s")
+          # HeapPeakListener(common-testing) — 시험 JVM 마다 1개
+          for p in sorted(glob.glob('**/build/test-heap/heap-peak-*.properties', recursive=True)):
+              kv = dict(l.split('=', 1) for l in open(p, encoding='utf-8').read().splitlines() if '=' in l and not l.startswith('#'))
+              print(f"  heap {p.split('/build/')[0]:27s} max {kv.get('maxHeapMb')} MB · peakAfterGc {kv.get('peakAfterGcMb')} MB"
+                    f" · peakSampled {kv.get('peakSampledMb')} MB · tests {kv.get('tests')}")
           EOF
       - name: 시험 보고서 올리기(실패 때)
         if: failure()
@@ -58,6 +81,7 @@ jobs:
           path: |
             **/build/reports/tests/test/
             **/build/test-results/test/*.xml
+            **/build/test-heap/
           retention-days: 7
 
   flutter:

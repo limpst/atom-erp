@@ -1,10 +1,8 @@
 package com.atomeng.erp
 
+import com.atomeng.erp.architecture.ProductionClasses
 import com.atomeng.erp.cst.adapter.out.persistence.BillingJdbc
 import com.atomeng.erp.cst.adapter.out.persistence.CstJdbc
-import com.tngtech.archunit.core.importer.ImportOption
-import com.tngtech.archunit.junit.AnalyzeClasses
-import com.tngtech.archunit.junit.ArchTest
 import com.tngtech.archunit.lang.ArchRule
 import com.tngtech.archunit.lang.CompositeArchRule
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.classes
@@ -12,6 +10,7 @@ import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.methods
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses
 import com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noFields
 import java.util.UUID
+import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.web.bind.annotation.RestController
 
@@ -23,13 +22,33 @@ import org.springframework.web.bind.annotation.RestController
  * 단일 쓰기 규칙(callMethod)은 JVM 이름 · 인자 형이 정확히 맞아야 잡힌다. Kotlin 에서 `internal` 이면 이름이
  * `insertLedger$cst` 로 바뀌고 기본값 인자를 붙이면 descriptor 가 바뀌어 규칙이 아무것도 잡지 못한 채 통과한다.
  * 그래서 같은 규칙에 "그 signature 의 public 메서드가 실제로 있다" 검사를 묶었다(없으면 failOnEmptyShould 로 실패).
+ *
+ * 묶음 U(2026-12-03): 예전에는 `@AnalyzeClasses(packages = [erp, common], DoNotIncludeTests)` + `@ArchTest` 필드로 ArchUnit
+ * JUnit 엔진이 클래스 그래프를 따로 읽었다. 지금은 같은 범위 · 같은 규칙을 JUnit `@Test` 로 돌리고, 그래프는 시험 JVM 공유
+ * [ProductionClasses](ModularityTests · ApiNullabilityContractTest 와 한 번 읽기)를 쓴다. 규칙 이름 = 시험 이름 그대로.
  */
-@AnalyzeClasses(packages = ["com.atomeng.erp", "com.atomeng.common"], importOptions = [ImportOption.DoNotIncludeTests::class])
 class ArchitectureRulesTest {
+
+    @Test
+    fun domainIsPure() = domainIsPure.check(ProductionClasses.get())
+
+    @Test
+    fun controllersOnlyInAdapterIn() = controllersOnlyInAdapterIn.check(ProductionClasses.get())
+
+    @Test
+    fun noFieldInjection() = noFieldInjection.check(ProductionClasses.get())
+
+    @Test
+    fun commonDoesNotDependOnErpModules() = commonDoesNotDependOnErpModules.check(ProductionClasses.get())
+
+    @Test
+    fun cstLedgerSingleWriter() = cstLedgerSingleWriter.check(ProductionClasses.get())
+
+    @Test
+    fun cstBillingSingleWriter() = cstBillingSingleWriter.check(ProductionClasses.get())
 
     companion object {
         @JvmField
-        @ArchTest
         val domainIsPure: ArchRule = noClasses()
             .that().resideInAPackage("com.atomeng.erp..domain..")
             .should().dependOnClassesThat().resideInAnyPackage(
@@ -38,27 +57,23 @@ class ArchitectureRulesTest {
             .because("도메인 계층은 프레임워크 독립 (설계 17.1). jakarta.persistence 는 실용 타협으로 허용(ADR-003)")
 
         @JvmField
-        @ArchTest
         val controllersOnlyInAdapterIn: ArchRule = classes()
             .that().areAnnotatedWith(RestController::class.java)
             .and().resideInAPackage("com.atomeng.erp..")
             .should().resideInAPackage("..adapter.in.web..")
 
         @JvmField
-        @ArchTest
         val noFieldInjection: ArchRule = noFields()
             .should().beAnnotatedWith(Autowired::class.java)
             .because("생성자 주입만 허용")
 
         @JvmField
-        @ArchTest
         val commonDoesNotDependOnErpModules: ArchRule = noClasses()
             .that().resideInAPackage("com.atomeng.common..")
             .should().dependOnClassesThat().resideInAPackage("com.atomeng.erp..")
             .because("R1: 공통 → 특화 import 금지 (ATOM-LIB-001 §9)")
 
         @JvmField
-        @ArchTest
         val cstLedgerSingleWriter: ArchRule = CompositeArchRule.of(
             noClasses()
                 .that().resideInAPackage("com.atomeng.erp.cst..")
@@ -74,7 +89,6 @@ class ArchitectureRulesTest {
         )
 
         @JvmField
-        @ArchTest
         val cstBillingSingleWriter: ArchRule = CompositeArchRule.of(
             noClasses()
                 .that().resideInAPackage("com.atomeng.erp.cst..")

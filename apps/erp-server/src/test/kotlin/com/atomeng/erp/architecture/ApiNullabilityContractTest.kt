@@ -1,8 +1,6 @@
 package com.atomeng.erp.architecture
 
 import com.tngtech.archunit.core.domain.JavaClasses
-import com.tngtech.archunit.core.importer.ClassFileImporter
-import com.tngtech.archunit.core.importer.ImportOption
 import java.nio.charset.StandardCharsets
 import java.nio.file.Files
 import java.nio.file.Path
@@ -97,11 +95,11 @@ class ApiNullabilityContractTest {
         private fun repoRoot(): Path = Path.of(System.getProperty("atom.repo.root") ?: "../..").toAbsolutePath().normalize()
 
         /**
-         * 운영 코드(시험 제외) — 업무 모듈 + common 라이브러리. static 에 두지 않는다: 같은 JVM 의 다른 ArchUnit 시험이
-         * 클래스 그래프를 따로 읽으므로, 붙잡고 있으면 시험 JVM 힙이 모자란다(OOM 확인 2026-12-03).
+         * 운영 코드(시험 제외) — 업무 모듈 + common 라이브러리. 예전에는 static 에 두지 않고 호출마다 새로 읽었다(다른 ArchUnit
+         * 시험도 따로 읽어 시험 JVM 힙이 모자랐다, OOM 확인 2026-12-03). 묶음 U: 시험 JVM 공유 그래프 [ProductionClasses]
+         * (한 번 읽기 · SoftReference)를 쓴다.
          */
-        private fun importProduction(): JavaClasses =
-            ClassFileImporter().withImportOption(ImportOption.DoNotIncludeTests()).importPackages("com.atomeng.erp", "com.atomeng.common")
+        private fun importProduction(): JavaClasses = ProductionClasses.get()
 
         /**
          * common 공개 port · SPI: `com.atomeng.common.*`(testing 제외)의 최상위 public interface · record 가운데

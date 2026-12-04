@@ -89,7 +89,7 @@ internal class RegisterAclWireMockTest {
         val p = pnu()
         wm.stubFor(get(urlPathEqualTo("/hub/getBrRecapTitleInfo"))
             .willReturn(okJson(hub("\"\"", 0)).withFixedDelay(800)))
-        val r = client(3, 1000, "k").lookup(p)
+        val r = client(3, 1000, "k", TIMEOUT_PROBE_READ_TIMEOUT).lookup(p)
         assertThat(r.available).isFalse()
         assertThat(r.failureReason).isEqualTo("TIMEOUT")
         wm.verify(3, getRequestedFor(urlPathEqualTo("/hub/getBrRecapTitleInfo")))
@@ -150,7 +150,7 @@ internal class RegisterAclWireMockTest {
         wm.stubFor(get(urlPathEqualTo("/juso/addrLinkApi.do")).withQueryParam("keyword", equalTo("없는주소"))
             .willReturn(okJson("{\"results\":{\"common\":{\"errorCode\":\"0\",\"totalCount\":\"0\"},\"juso\":[]}}")))
         val juso = JusoClient(FacExternalConfig.restClient(wm.baseUrl() + "/juso", Duration.ofSeconds(1),
-            Duration.ofSeconds(1)), FacExternalProperties.Juso(wm.baseUrl() + "/juso", "k", null, null))
+            STABLE_READ_TIMEOUT), FacExternalProperties.Juso(wm.baseUrl() + "/juso", "k", null, null))
         val a = juso.normalize("합성로 7").orElseThrow()
         assertThat(a.pnu!!.value).isEqualTo("1156011000" + "2" + "0012" + "0003")
         assertThat(a.pnu.platGbCd()).isEqualTo("1")
@@ -176,10 +176,25 @@ internal class RegisterAclWireMockTest {
             wm.stop()
         }
 
+        /**
+         * 부하에 흔들리지 않는 읽기 timeout(묶음 U, 2026-12-03). 예전에는 모든 시험이 250ms 였다.
+         *
+         * 원인: Spring 6.2 JdkClientHttpRequestFactory 의 readTimeout 은 "요청 전송부터 본문을 다 읽을 때까지" 하나의 타이머다
+         * (JdkClientHttpRequest.TimeoutHandler). 기계 부하(load 100+)로 응답이 250ms 를 넘기면 ① 헤더 전이면 HttpTimeoutException
+         * → ResourceAccessException → 재시도 3회 뒤 TIMEOUT(unavailable), ② 헤더 뒤 본문을 읽는 중이면 타이머가 본문 stream 을
+         * 닫아 `IOException: closed` → RestClientException(본문 변환 실패) — Retry 는 ResourceAccessException · 5xx 만 다시 하므로
+         * 그대로 시험 밖으로 나왔다. 재현: 32 스레드 × 400회 + CPU 부하에서 250ms = closed 8 · TIMEOUT 32, 10s = 400 모두 성공.
+         * 그래서 timeout 을 보는 시험([TIMEOUT_PROBE_READ_TIMEOUT])만 짧게 두고, 나머지는 길게 둔다. 운영 설정 · 클라이언트는 그대로.
+         */
+        val STABLE_READ_TIMEOUT: Duration = Duration.ofSeconds(10)
+
+        /** 타임아웃 시험 전용: WireMock 지연 800ms 보다 확실히 짧다(부하가 높으면 더 일찍 끊길 뿐 결과는 같다) */
+        val TIMEOUT_PROBE_READ_TIMEOUT: Duration = Duration.ofMillis(250)
+
         @JvmStatic
-        fun client(maxAttempts: Int, quota: Int, key: String): BuildingRegisterClient {
+        fun client(maxAttempts: Int, quota: Int, key: String, readTimeout: Duration = STABLE_READ_TIMEOUT): BuildingRegisterClient {
             val props = FacExternalProperties.BuildingRegister(wm.baseUrl() + "/hub", key, Duration.ofSeconds(1),
-                Duration.ofMillis(250), maxAttempts, Duration.ofMillis(10), quota, Duration.ofHours(24))
+                readTimeout, maxAttempts, Duration.ofMillis(10), quota, Duration.ofHours(24))
             return BuildingRegisterClient(FacExternalConfig.restClient(props.baseUrl(), props.connectTimeout(),
                 props.readTimeout()), props, Clock.systemUTC())
         }

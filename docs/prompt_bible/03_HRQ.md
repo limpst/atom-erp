@@ -30,6 +30,7 @@
 | 시험 | TC-HRQ-005 · 006 · 007 · 011 · 012 · 013, ComplianceEngine golden 8건 | TC-HRQ-001 · 002 · 003 · 004 · 008 · 009 · 010 |
 | 웹 | 인력 · 자격, 등록요건 예측, 월 마감, 타임시트 화면 | 리소스 플래너 · what-if 화면 |
 | 표준사업장 지표 (2026-12-03) | `V0069` `hrq.disability_profile`(민감정보) · `hrq.wage_month` · `hrq.standard_workplace_rule`(시행일 · verified=false ⚠️) · API `GET /api/v1/hrq/standard-workplace/metrics` · `GET /api/v1/hrq/standard-workplace/rules` · `GET /api/v1/hrq/standard-workplace/roster`(이름 가림, 조회마다 VIEW_PII 감사) · 권한 `hrq:standard-workplace:read`(EXEC · ADMIN · AUDITOR) · `hrq:disability:read`(ADMIN · AUDITOR), 모두 ALL · 코드 `StandardWorkplaceController` | 법령 원문 확인(장애인고용법 · 시행령 · 최저임금 고시) · 더존 임금 연동 |
+| 장애 인정 만료 임박 집계 (2026-12-04 묶음 AA) | `V0087` 권한 `hrq:disability:expiry-summary`(ADMIN, ALL) · API `GET /api/v1/hrq/disability-profiles/expiring-summary?days=` → `{asOf, days, until, count}` 건수만(직원 id · 사번 · 이름 · 장애 정도 없음, 장애 정도 암호문을 풀지 않음) · 감사 없음(집계, 표준사업장 `/metrics` 와 같은 규칙) · 기본 창 `atom.hrq.disability.expiring-days`(30), 요청 1~366일 · Flutter 내 할 일 배지 출처를 이 API 로 바꿈(배지마다 VIEW_PII 감사가 쌓이던 문제 해소) · 코드 `DisabilityExpiryController` · `DisabilityExpiryService` | 누가 만료되는지는 명단 화면(`GET /disability-profiles`, VIEW_PII 감사) |
 
 ## 3. 용어 정리
 

@@ -7464,4 +7464,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String fldAdmLockedWithWarnings(int count) {
     return '구역 잠금 — 승계 미지정 $count건은 설정(lock-requires-carry=false)으로 통과했고 감사 로그에 남았습니다';
   }
+
+  @override
+  String inboxHrqDisabilityExpiringTitle(int count, int days) {
+    return '$count명 · $days일 안 인정 끝';
+  }
 }

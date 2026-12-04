@@ -62,14 +62,12 @@ class InboxSource {
   String get label => _l10n?.call(AppLocale.strings) ?? _label!;
 }
 
-/// 장애 정보 인정 기간 "만료 임박" 기준(일) — 인정 끝(validTo)이 오늘부터 이 날 수 안이면 내 할 일에 올린다
+/// 장애 정보 인정 기간 "만료 임박" 기준(일) 참고값 — 실제 기준은 서버 설정 `atom.hrq.disability.expiring-days`(기본 30).
+/// 집계 응답에 days 가 없을 때만 표시에 쓴다(묶음 AA)
 const disabilityExpiryWarnDays = 30;
 
-/// 내 할 일 "오늘"(시험에서 바꾼다)
+/// 내 할 일 "오늘"(시험에서 바꾼다). 장애 만료 출처는 묶음 AA 부터 서버 날짜(asOf)를 쓴다
 DateTime Function() inboxNow = DateTime.now;
-
-String _ymd(DateTime d) =>
-    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
 String _short(Object? id) {
   final s = '${id ?? ''}';
@@ -258,20 +256,20 @@ final List<InboxSource> inboxSources = [
             link: '/qar/rounds/${r['roundId']}/ai-review', at: r['since'] as String?,
           )
       ]),
-  // HRQ 장애 정보 인정 기간 만료 임박 — GET /hrq/disability-profiles(hrq:disability:read = ADMIN · AUDITOR, 이름 가림)
-  // 인정 끝이 오늘 ~ 오늘 + [disabilityExpiryWarnDays] 일. 서버가 조회마다 VIEW_PII 감사를 남긴다(목록 · 이름 가림).
+  // HRQ 장애 정보 인정 기간 만료 임박 — GET /hrq/disability-profiles/expiring-summary(hrq:disability:expiry-summary = ADMIN ALL, 묶음 AA)
+  // 건수만 받는다(개인 식별 · 장애 정도 없음 → 서버가 VIEW_PII 감사를 남기지 않는다). 기준 일수는 서버 설정(atom.hrq.disability.expiring-days).
+  // 0건이면 할 일 없음, 있으면 한 줄(누가인지는 /hrq/disability 명단 화면 — 그 화면 조회는 VIEW_PII 감사).
   InboxSource.l10n('hrq-disability-expiry', (t) => t.inboxSrcHrqDisabilityExpiry, 'HRQ', ['ADMIN'], (api, me, roles) async {
-    final now = inboxNow();
-    final today = _ymd(now);
-    final until = _ymd(DateTime(now.year, now.month, now.day + disabilityExpiryWarnDays));
+    final r = await api.client.obj('/hrq/disability-profiles/expiring-summary');
+    final count = (r['count'] as num?)?.toInt() ?? 0;
+    if (count <= 0) return const <InboxItem>[];
+    final days = (r['days'] as num?)?.toInt() ?? disabilityExpiryWarnDays;
     return [
-      for (final r in await api.client.list('/hrq/disability-profiles'))
-        if (r['validTo'] is String && (r['validTo'] as String).compareTo(today) >= 0 && (r['validTo'] as String).compareTo(until) <= 0)
-          InboxItem(
-            key: 'hrq-dis:${r['employeeId']}', module: 'HRQ', kind: AppLocale.strings.inboxSrcHrqDisabilityExpiry,
-            title: '${r['empNo']} ${r['maskedName'] ?? ''}'.trim(),
-            detail: '~ ${formatDate(r['validTo'])}', link: '/hrq/disability', at: r['updatedAt'] as String?,
-          )
+      InboxItem(
+        key: 'hrq-dis-expiring:${r['asOf'] ?? ''}', module: 'HRQ', kind: AppLocale.strings.inboxSrcHrqDisabilityExpiry,
+        title: AppLocale.strings.inboxHrqDisabilityExpiringTitle(count, days),
+        detail: '${formatDate(r['asOf'])} ~ ${formatDate(r['until'])}', link: '/hrq/disability',
+      )
     ];
   }),
 ];

@@ -16,7 +16,8 @@ import org.junit.jupiter.api.Test
 class FxAccountMappingMigrationTest {
 
     private fun mapping(id: UUID, gl: String, from: String, by: UUID = REG): String =
-        ("INSERT INTO cst.fx_account_mapping(id, company_code, effective_from, gain_loss, account_code, account_name, registered_by) " +
+        // V0088 에서 칸 이름 gain_loss → account_role
+        ("INSERT INTO cst.fx_account_mapping(id, company_code, effective_from, account_role, account_code, account_name, registered_by) " +
             "VALUES ('%s', 'ATOM', DATE '%s', '%s', 'T9001', '합성 계정', '%s')").format(id, from, gl, by)
 
     @Test
@@ -62,6 +63,39 @@ class FxAccountMappingMigrationTest {
                     "core.role_permission WHERE permission LIKE 'cst:fx-account:%'")).isEqualTo(
                     "ADMIN:cst:fx-account:read,ADMIN:cst:fx-account:write,AUDITOR:cst:fx-account:read," +
                         "EXEC:cst:fx-account:approve,EXEC:cst:fx-account:read,FIN:cst:fx-account:read,FIN:cst:fx-account:write")
+            }
+        }
+    }
+
+    @Test
+    @DisplayName("V0088: 상대 계정(COUNTER_ASSET)도 같은 표 · 같은 규칙 — 키 중복 · 4-eyes · 결정 뒤 불변(역할 칸 포함), 그 밖의 역할 값 거부, 옛 칸 이름 없음")
+    fun counterAccountRole() {
+        // 다른 시험(V0081 빈 표 검사)과 행이 섞이지 않게 따로 만든 DB
+        val own = EmbeddedPg.newDatabaseUrl("cst_fx_counter")
+        assertThat(Flyway.configure().dataSource(own, EmbeddedPg.user(), EmbeddedPg.password())
+            .schemas("core", "fac", "cst").createSchemas(true)
+            .locations("classpath:db/migration/core", "classpath:db/migration/fac", "classpath:db/migration/cst")
+            .load().migrate().success).isTrue()
+        DriverManager.getConnection(own, EmbeddedPg.user(), EmbeddedPg.password()).use { c ->
+            c.createStatement().use { st ->
+                val id = UUID.randomUUID()
+                st.execute(mapping(id, "COUNTER_ASSET", "2033-01-01"))
+                assertThatThrownBy { st.execute(mapping(UUID.randomUUID(), "COUNTER_ASSET", "2033-01-01")) }
+                    .hasMessageContaining("ux_fx_account_mapping")
+                assertThatThrownBy { st.execute(mapping(UUID.randomUUID(), "COUNTER_LIABILITY", "2033-01-01")) }
+                    .hasMessageContaining("ck_fx_account_role")
+                assertThatThrownBy { st.executeUpdate("UPDATE cst.fx_account_mapping SET account_role = 'GAIN' WHERE id = '$id'") }
+                    .hasMessageContaining("CST-409-081")
+                assertThatThrownBy { st.executeUpdate(("UPDATE cst.fx_account_mapping SET status = 'APPROVED', verified = true, " +
+                    "approver_id = '%s', decided_at = now() WHERE id = '%s'").format(REG, id)) }
+                    .hasMessageContaining("ck_fx_account_four_eyes")
+                st.executeUpdate(("UPDATE cst.fx_account_mapping SET status = 'APPROVED', verified = true, approver_id = '%s', " +
+                    "decided_at = now() WHERE id = '%s'").format(EXEC, id))
+                assertThat(scalar(st, "SELECT verified FROM cst.fx_account_mapping WHERE id = '$id'")).isEqualTo(true)
+                assertThatThrownBy { st.executeUpdate("DELETE FROM cst.fx_account_mapping WHERE id = '$id'") }
+                    .hasMessageContaining("CST-409-081")
+                assertThat(scalar(st, "SELECT count(*) FROM information_schema.columns WHERE table_schema = 'cst' " +
+                    "AND table_name = 'fx_account_mapping' AND column_name = 'gain_loss'")).isEqualTo(0L)
             }
         }
     }

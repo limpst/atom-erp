@@ -13642,6 +13642,12 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'구역 잠금 — 승계 미지정 {count}건은 설정(lock-requires-carry=false)으로 통과했고 감사 로그에 남았습니다'**
   String fldAdmLockedWithWarnings(int count);
+
+  /// 내 할 일 — HRQ 장애 인정 만료 임박 건수(집계 API, 개인 식별 없음). count = 사람 수, days = 기준 일수(서버 설정)
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}명 · {days}일 안 인정 끝'**
+  String inboxHrqDisabilityExpiringTitle(int count, int days);
 }
 
 class _AppLocalizationsDelegate

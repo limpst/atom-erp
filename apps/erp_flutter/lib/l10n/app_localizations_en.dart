@@ -7542,4 +7542,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String fldAdmLockedWithWarnings(int count) {
     return 'Zone locked — $count defects without a succession state passed because of the setting (lock-requires-carry=false) and were written to the audit log';
   }
+
+  @override
+  String inboxHrqDisabilityExpiringTitle(int count, int days) {
+    return '$count people · recognition ends within $days days';
+  }
 }

@@ -8980,5 +8980,9 @@
   "fldAdmLockedWithWarnings": "Zone locked — {count} defects without a succession state passed because of the setting (lock-requires-carry=false) and were written to the audit log",
   "@fldAdmLockedWithWarnings": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "inboxHrqDisabilityExpiringTitle": "{count} people · recognition ends within {days} days",
+  "@inboxHrqDisabilityExpiringTitle": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

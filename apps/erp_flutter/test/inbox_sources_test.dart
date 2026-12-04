@@ -126,22 +126,32 @@ void main() {
     expect(items.single.at, '2026-12-03T00:00:00Z');
   });
 
-  test('HRQ 장애 인정 만료 임박: 오늘 ~ 30일 안만(지난 것 · 기한 없음 · 31일 뒤 제외)', () async {
-    inboxNow = () => DateTime(2026, 12, 4, 9);
+  test('HRQ 장애 인정 만료 임박(묶음 AA): 집계 API 건수만 — 명단 API(VIEW_PII)는 부르지 않음 · 0건이면 할 일 없음', () async {
     final s = FakeServer();
-    s.json('GET', '/api/v1/hrq/disability-profiles', [
-      {'employeeId': 'e1', 'empNo': 'E-1', 'maskedName': '김*수', 'validTo': '2026-12-04'},
-      {'employeeId': 'e2', 'empNo': 'E-2', 'maskedName': '이*희', 'validTo': '2027-01-03'},
-      {'employeeId': 'e3', 'empNo': 'E-3', 'validTo': '2027-01-04'},
-      {'employeeId': 'e4', 'empNo': 'E-4', 'validTo': '2026-12-03'},
-      {'employeeId': 'e5', 'empNo': 'E-5', 'validTo': null},
-    ]);
+    s.json('GET', '/api/v1/hrq/disability-profiles/expiring-summary', {'asOf': '2026-12-04', 'days': 30, 'until': '2027-01-03', 'count': 2});
     final items = await src('hrq-disability-expiry').fetch(ErpApi(s.api()), 'me', ['ADMIN']);
-    expect(items.map((i) => i.key), ['hrq-dis:e1', 'hrq-dis:e2']);
-    expect(items.first.title, 'E-1 김*수');
-    expect(items.first.detail, '~ 2026-12-04');
-    expect(items.first.link, '/hrq/disability');
+    expect(items.single.key, 'hrq-dis-expiring:2026-12-04');
+    expect(items.single.title, '2명 · 30일 안 인정 끝');
+    expect(items.single.detail, '2026-12-04 ~ 2027-01-03');
+    expect(items.single.link, '/hrq/disability');
+    expect(items.single.kind, '장애 인정 기간 만료 임박');
+    expect(s.calls('GET', '/api/v1/hrq/disability-profiles'), isEmpty);
+    expect(s.calls('GET', '/api/v1/hrq/disability-profiles/expiring-summary').single.url.queryParameters, isEmpty,
+        reason: '기준 일수는 서버 설정');
+
+    final zero = FakeServer();
+    zero.json('GET', '/api/v1/hrq/disability-profiles/expiring-summary', {'asOf': '2026-12-04', 'days': 30, 'until': '2027-01-03', 'count': 0});
+    expect(await src('hrq-disability-expiry').fetch(ErpApi(zero.api()), 'me', ['ADMIN']), isEmpty);
+
+    AppLocale.set(const Locale('en'), rebuild: false);
+    expect(AppLocale.strings.inboxHrqDisabilityExpiringTitle(3, 14), '3 people · recognition ends within 14 days');
     expect(disabilityExpiryWarnDays, 30);
+  });
+
+  test('HRQ 장애 만료 집계 403(권한 없음)은 빈 목록', () async {
+    final s = FakeServer();
+    s.on('GET', '/api/v1/hrq/disability-profiles/expiring-summary', (_) => problem(403, 'CORE-403-001', 'forbidden'));
+    expect(await safeInboxFetch(src('hrq-disability-expiry'), ErpApi(s.api()), 'me', ['ADMIN']), isEmpty);
   });
 
   test('새 출처도 403 · 404 는 빈 목록(safeInboxFetch)', () async {

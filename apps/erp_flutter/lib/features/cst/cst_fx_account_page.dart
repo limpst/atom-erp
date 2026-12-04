@@ -6,7 +6,8 @@ import '../../widgets/loader.dart';
 import 'cst_fx_account_api.dart';
 
 /// /cst/fx-account-mappings — 외화환산손익 → 더존 계정과목 매핑(묶음 V, V0081).
-/// 회계 담당(FIN · ADMIN)이 회사 · 시행일 · 이익/손실 · 계정 코드 · 계정명을 넣고, EXEC 가 승인(등록자 ≠ 승인자)하면 verified.
+/// 회계 담당(FIN · ADMIN)이 회사 · 시행일 · 계정 역할 · 계정 코드 · 계정명을 넣고, EXEC 가 승인(등록자 ≠ 승인자)하면 verified.
+/// 계정 역할 = 외화환산이익 · 외화환산손실 · 상대 계정(외화 계약자산 · 채권, 묶음 AA V0088 — 같은 4-eyes 규칙).
 /// 더존 전표(지금은 스텁)는 평가일에 유효한 승인 행만 쓴다. 잘못 넣은 행은 고치지 않고 반려 뒤 다시 넣는다.
 class CstFxAccountPage extends StatefulWidget {
   const CstFxAccountPage({super.key});
@@ -23,7 +24,7 @@ class _CstFxAccountPageState extends State<CstFxAccountPage> {
 
   Future<void> _register() async {
     final f = await formDialog(context, '환산손익 계정 매핑 등록 (재무/경영지원)', [
-      const FSpec('gainLoss', '이익/손실', kind: FKind.select, options: fxGainLossLabel, initial: 'GAIN'),
+      const FSpec('accountRole', '계정 역할', kind: FKind.select, options: fxAccountRoleLabel, initial: 'GAIN'),
       FSpec('effectiveFrom', '시행일', kind: FKind.date, initial: todayIso(), required: true),
       const FSpec('accountCode', '더존 계정과목 코드', required: true, hint: '영문 · 숫자 · - 20자 이내'),
       const FSpec('accountName', '계정명', required: true),
@@ -37,11 +38,11 @@ class _CstFxAccountPageState extends State<CstFxAccountPage> {
         if ('${e.value ?? ''}'.trim().isNotEmpty) e.key: '${e.value}'.trim(),
     };
     await act(context, () => _api.register(body),
-        ok: (r) => '${fxGainLossLabel[r['gainLoss']] ?? r['gainLoss']} ${r['accountCode']} 등록 — 승인 대기', then: _bump);
+        ok: (r) => '${fxAccountRoleText(r)} ${r['accountCode']} 등록 — 승인 대기', then: _bump);
   }
 
   Future<void> _approve(Json r) async {
-    if (!await confirm(context, '${fxGainLossLabel[r['gainLoss']]} → ${r['accountCode']} ${r['accountName']} (시행 ${r['effectiveFrom']}) 를 승인합니다.', ok: '승인')) return;
+    if (!await confirm(context, '${fxAccountRoleText(r)} → ${r['accountCode']} ${r['accountName']} (시행 ${r['effectiveFrom']}) 를 승인합니다.', ok: '승인')) return;
     if (!mounted) return;
     await act(context, () => _api.approve('${r['id']}'), ok: (x) => '승인 — verified', then: _bump);
   }
@@ -60,15 +61,15 @@ class _CstFxAccountPageState extends State<CstFxAccountPage> {
       if (canWrite) FilledButton(key: const ValueKey('fx-account-register'), onPressed: _register, child: const Text('매핑 등록')),
     ], children: [
       const Banner2('외화환산이익 · 외화환산손실(미실현)을 더존 계정과목 코드에 연결합니다. 값은 회계 담당이 넣고 EXEC 가 승인합니다. '
-          '승인 전 행과 반려한 행은 전표에 쓰지 않습니다. 상대 계정(외화 계약자산 · 채권)은 아직 매핑하지 않습니다 — ⚠️ 확인 필요.'),
+          '승인 전 행과 반려한 행은 전표에 쓰지 않습니다. 상대 계정(외화 계약자산 · 채권)도 같은 방법으로 넣습니다 — 세 칸 중 하나라도 없으면 전표는 FAILED 기록만 남습니다(평가 · 마감은 그대로).'),
       Loader<Json>(
         deps: [_v],
         load: () => _api.effective(todayIso()),
         builder: (context, e, _) => Section(
           title: '오늘 적용 매핑 (회사 ${e['companyCode'] ?? '—'})',
           child: KvList({
-            for (final k in const ['gain', 'loss'])
-              fxGainLossLabel[k.toUpperCase()]!: e[k] is Map ? '${e[k]['accountCode']} ${e[k]['accountName']} (시행 ${e[k]['effectiveFrom']})' : '없음 — 전표를 만들 수 없습니다',
+            for (final k in const {'gain': 'GAIN', 'loss': 'LOSS', 'counterAsset': 'COUNTER_ASSET'}.entries)
+              fxAccountRoleLabel[k.value]!: e[k.key] is Map ? '${e[k.key]['accountCode']} ${e[k.key]['accountName']} (시행 ${e[k.key]['effectiveFrom']})' : '없음 — 전표를 만들 수 없습니다',
           }),
         ),
       ),
@@ -100,7 +101,7 @@ class _CstFxAccountPageState extends State<CstFxAccountPage> {
             columns: [
               jc('회사', 'companyCode'),
               jc('시행일', 'effectiveFrom'),
-              Col('이익/손실', (r) => r['gainLoss'], text: (r) => fxGainLossLabel[r['gainLoss']] ?? '${r['gainLoss']}'),
+              Col('계정 역할', (r) => fxAccountRoleOf(r), text: fxAccountRoleText),
               jc('계정 코드', 'accountCode'),
               jc('계정명', 'accountName'),
               Col('상태', (r) => r['status'], cell: (r) => StatusBadge(fxMappingStatusLabel[r['status']] ?? '${r['status']}',

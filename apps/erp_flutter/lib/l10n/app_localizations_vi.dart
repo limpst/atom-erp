@@ -7556,4 +7556,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String fldAdmLockedWithWarnings(int count) {
     return 'Đã khóa khu vực — $count khuyết tật chưa có trạng thái kế thừa được cho qua theo cấu hình (lock-requires-carry=false) và đã ghi vào nhật ký kiểm toán';
   }
+
+  @override
+  String inboxHrqDisabilityExpiringTitle(int count, int days) {
+    return '$count người · hết hạn công nhận trong $days ngày';
+  }
 }

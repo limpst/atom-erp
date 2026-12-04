@@ -29,7 +29,8 @@ import org.springframework.transaction.annotation.Transactional
  * - 실행: 수동(FIN · ADMIN, cst:fx-reval:run) · 월 마감([PeriodService.close] 가 그 달 말일로 부름).
  * - 월 마감 환율 관문(묶음 V 2026-12-04, 사용자 결정): 평가 대상 프로젝트의 통화에 평가일(그 달 말일) 유효 환율이 없으면
  *   [PeriodService.close] 가 409 CST-409-041 로 막는다([missingRatesForPeriodClose]). "유효" = 평가일 이전(같은 날 포함) 마지막 환율이
- *   평가일에서 `atom.cst.fx.close-rate-max-age-days`(기본 7일 = 화면의 "오래된 환율" 경고 기준) 안. 월 마감 평가 대상은
+ *   평가일에서 `atom.cst.fx.close-rate-max-age-days`(기본 7일 = 화면의 "오래된 환율" 경고 기준) 안.
+ *   7일은 사용자 결정 2026-12-04(말일 전 7일 안에 확정한 환율만 유효, application.yml 에 같은 값과 주석). 월 마감 평가 대상은
  *   계약 환율 일자 ≤ 평가일인 계약만(그 달 말일 뒤에 고정한 계약은 그 달 평가 대상이 아니다).
  * - 더존 전표(V0082): 원장이 움직인 평가는 같은 트랜잭션에서 [FxRevaluationVoucherService] 로 전표를 만든다(매핑 없으면 FAILED 기록만).
  * 실현 손익 · 미수 잔액 기준 평가는 설계에 없어 두지 않는다(⚠️ 확인 필요).

@@ -70,6 +70,21 @@ subprojects {
             "testImplementation"(platform(libs.spring.boot.bom))
             "testImplementation"("org.springframework.boot:spring-boot-starter-test")
             "testRuntimeOnly"("org.junit.platform:junit-platform-launcher")
+            // 보안 패치 고정(묶음 AF 2026-12-04, docs/SECURITY_REVIEW_20261204.md §7). 판은 gradle/libs.versions.toml.
+            // Spring Boot BOM 을 platform() 으로 들이므로 BOM 속성(tomcat.version · jackson-bom.version · postgresql.version)은
+            // 먹지 않는다(그건 io.spring.dependency-management 플러그인 방식). 대신 같은 효과를 내는 Gradle 방식:
+            // 더 높은 판의 platform · constraint 를 더하면 Gradle 이 높은 판을 고른다(낮추지는 못함 → BOM 이 따라오면 자연히 무의미).
+            "implementation"(platform(libs.jackson.bom))
+            constraints {
+                listOf("tomcat-embed-core", "tomcat-embed-el", "tomcat-embed-websocket").forEach { artifact ->
+                    add("implementation", "org.apache.tomcat.embed:$artifact:${libs.versions.tomcat.get()}") {
+                        because("Spring Boot 3.5.16 BOM 의 Tomcat 10.1.55 취약점(GHSA-f525-44xv-f2qj 등) — 고친 판 10.1.59 이상")
+                    }
+                }
+                add("implementation", "org.postgresql:postgresql:${libs.versions.postgresql.get()}") {
+                    because("Spring Boot 3.5.16 BOM 의 PostgreSQL JDBC 42.7.11 취약점(GHSA-j92g-9f8w-j867) — 고친 판 42.7.12 이상")
+                }
+            }
         }
     }
 }

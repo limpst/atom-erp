@@ -20,6 +20,7 @@
 | CI 의존성 검사 | 추가. `dependency-submission`(Gradle 그래프 제출) · `dependency-review`(PR, high 이상 실패) · erp-web `npm audit` 경고 | 저장소 설정에서 Dependabot 경보 켜기(사람) |
 | 권한 우회 전수 시험 | 추가. `EndpointAuthorizationSweepTest` 통과. 우회 결함 0건 → 고친 컨트롤러 없음 | 합성 입력으로 확인 못 한 63개(§5-2 표 C 의 "입력 거절") |
 | 비밀값 스캔 | 추가. `tools/secret_scan.py` + CI job. 위반 0건(허용 값 4개 · 10곳) | 없음 |
+| 보안 업그레이드(묶음 AF) | 끝. 취약점 26 → 5건, HIGH 0 · Dependabot 설정 · Spring 6.2 CRITICAL 2건 위험 수용(§7) | Dependabot 경보 켜기(관리자) · 2027-01-04 재검토 |
 
 ## 3. 용어 정리
 | 용어 | 쉬운 뜻 | 어떻게 읽나 |
@@ -139,11 +140,100 @@
 - 한계: dependency-review 는 PR 이 새로 들이는 의존성만 본다. 이미 있는 24건은 막지 않는다. 그래서 Dependabot 경보(저장소 설정)와 이 문서 표로 따로 본다.
 
 ## 6. 사람 결정이 필요한 것
+- 2026-12-04 갱신: 1 · 2 · 3 은 사용자가 승인해 §7 에서 처리했다. 4 는 관리자 몫으로 남는다. 5 는 Jackson 2.21.9 로 닫혔다(§7-2).
+
 1. Spring Boot 3.5.16 → 최신 3.5.x 패치 판(Tomcat 10.1.59 이상 · Jackson 2.21.7 이상 · PostgreSQL JDBC 42.7.12 이상이 들어오는지 확인 뒤). `gradle/libs.versions.toml` 변경 · 전체 시험 필요.
 2. Spring Framework 6.2 줄의 CRITICAL 2건(XsltView · SSE)은 공개 수정판이 7.0.9 뿐이다. 우리 경로에 없으므로 "위험 수용" 으로 기록할지 결정.
 3. erp-web `react-router-dom` 7.18.4 → 7.18.7(npm audit 권장 판). Flutter 로 옮기는 중인 화면이라 올릴지 결정.
 4. 저장소 Settings → Code security 에서 Dependabot alerts 켜기(관리자 권한).
 5. "확인 필요" 로 남긴 Jackson 항목(Duration · InetAddress · Path 형 DTO, 대소문자 무시 설정) 코드 확인을 다음 묶음에 넣을지.
 
+## 7. 묶음 AF — 보안 업그레이드 결과 (2026-12-04, 사용자 승인)
+§6 의 사람 결정 1 · 2 · 3 을 사용자가 2026-12-04 승인했다. 이 절은 그 결과다. 4(Dependabot 경보 켜기)는 관리자 몫이라 안내만 한다.
+
+### 7-0. 결론
+1. **알려진 취약점이 26건에서 5건으로 줄었다.** 서버 24 → 5, erp-web 2 → 0, Flutter 0 → 0 이다.
+2. **HIGH 는 0건이 됐다.** CRITICAL 은 7 → 2, MODERATE 는 10 → 3 이다.
+3. **남은 CRITICAL 2건은 Spring Framework 6.2 의 XsltView · SSE 다.** 6.2 줄 수정판이 없다. 우리 코드에 그 경로가 없어 "위험 수용" 으로 기록했다(§7-4).
+4. Spring Boot 는 그대로 3.5.16 이다. 3.5 줄의 최신 패치가 이미 3.5.16 이기 때문이다. 대신 Jackson · Tomcat · PostgreSQL JDBC 세 라이브러리만 같은 줄 최신 패치로 올렸다.
+5. 전체 시험: `kgradle.sh test --continue` 1회 통과. 19개 모듈 시험 1,323개 · 실패 0 · 건너뜀 5(환경 조건부 — `AipWorkerLiveContractTest` 4 · `PostgisExtMigrationTest` 1, 이 묶음과 무관). erp-web vitest 18 파일 113개 통과.
+
+### 7-1. 판 변경
+- 최신 판 확인: Maven Central `maven-metadata.xml`(2026-12-04 21:17 KST 질의). `spring-boot-dependencies` 의 3.5 줄은 3.5.0 ~ 3.5.16 이다. 그 위는 4.x 뿐이다(3.6 없음).
+- 그래서 Spring Boot BOM 이 관리하는 판(Tomcat 10.1.55 · Jackson 2.21.4 · PostgreSQL JDBC 42.7.11)은 BOM 으로는 못 올린다.
+- 이 저장소는 Spring Boot BOM 을 Gradle `platform()` 으로 들인다. 그래서 BOM 속성(`tomcat.version` · `jackson-bom.version` · `postgresql.version`)은 먹지 않는다. 그 방식은 `io.spring.dependency-management` 플러그인 전용이다.
+- 같은 효과를 Gradle 방식으로 냈다. 루트 `build.gradle.kts` 에 Jackson BOM `platform()` 하나와 Tomcat · PostgreSQL `constraints` 를 더했다. Gradle 은 여러 제약 중 높은 판을 고른다. 판 숫자는 `gradle/libs.versions.toml` 에 이유 주석과 함께 둔다.
+- Spring Boot 가 같은 판 이상을 관리하게 되면(다음 3.5.x) 이 세 줄과 constraints 를 지운다(주석에 적음).
+
+| 라이브러리 | 전 | 후 | 문서의 "고친 판" | 방법 |
+|---|---|---|---|---|
+| Spring Boot (`spring-boot-dependencies`) | 3.5.16 | 3.5.16 | — | 이미 3.5 줄 최신 패치 |
+| Spring Modulith (`spring-modulith-bom`) | 1.4.13 | 1.4.14 | — | 1.4 줄(Boot 3.5 호환) 최신 패치 |
+| Jackson (`com.fasterxml.jackson:jackson-bom`) | 2.21.4 | 2.21.9 | 2.21.7 | `platform(libs.jackson.bom)` |
+| Tomcat (`tomcat-embed-core` · `-el` · `-websocket`) | 10.1.55 | 10.1.62 | 10.1.59 | `constraints` |
+| PostgreSQL JDBC (`org.postgresql:postgresql`) | 42.7.11 | 42.7.15 | 42.7.12 | `constraints` |
+| erp-web `react-router-dom` · `react-router` | 7.18.4 | 7.18.7 | 7.18.5 | `npm install react-router-dom@7.18.7 --save-exact` |
+
+- 확인: `kgradle.sh :apps:erp-server:dependencies --configuration runtimeClasspath` 에서 Jackson 모듈 전부 2.21.9(`jackson-annotations` 는 2.21 — 2.20 부터 패치 번호 없음), Tomcat 3개 10.1.62, PostgreSQL 42.7.15 다. 옛 판이 남은 줄은 0 이다.
+- 새로 들어온 운영 의존 1개: `org.checkerframework:checker-qual` 3.55.1(PostgreSQL JDBC 42.7.15 의 의존, 주석 annotation 만 있는 jar). 그래서 Maven 패키지 수가 111 → 112 다.
+- erp-web lock: npm 10.9.9 가 lock 을 다시 쓰면서 개발용 native 바이너리 10개(`@rolldown/binding-linux-*` 6 · `lightningcss-linux-*` 4)의 `libc` 칸을 지웠다. npm 10 의 lock 형식이 그 칸을 쓰지 않아서다(판 · 의존 변경 아님). 이 칸은 원래대로 두었다. lock 변경은 `react-router` · `react-router-dom` · 그 하위 `set-cookie-parser`(2.7.2 → 2.7.3) · 루트 선언뿐이다. `npm ci` 통과 · `npm audit --omit=dev` 0건.
+
+### 7-2. 취약점 수 전 · 후
+- 명령: `python3 tools/dep_vuln_inventory.py --gradle rt.txt --pub apps/erp_flutter/pubspec.lock --npm apps/erp-web/package-lock.json`(OSV 질의, 2026-12-04 전 21:18 · 후 21:21 KST). 전 = 기준 commit 3c34b8a, 후 = 이 묶음.
+- 전의 26건은 §5-1 표의 24건 + npm 2건이다(§4 의 "24건" 은 서버만 센 값).
+
+| 생태계 | 질의 패키지 수(전 → 후) | CRITICAL | HIGH | MODERATE | 합계 |
+|---|---|---|---|---|---|
+| Maven(서버 운영 classpath) | 111 → 112 | 7 → 2 | 7 → 0 | 10 → 3 | 24 → 5 |
+| npm(erp-web 운영 의존) | 22 → 22 | 0 → 0 | 2 → 0 | 0 → 0 | 2 → 0 |
+| Pub(Flutter) | 92 → 92 | 0 → 0 | 0 → 0 | 0 → 0 | 0 → 0 |
+| **합계** | | **7 → 2** | **9 → 0** | **10 → 3** | **26 → 5** |
+
+- 남은 5건:
+
+| 패키지 · 판 | 취약점 | 심각도 | 고친 판 | 처리 |
+|---|---|---|---|---|
+| `org.springframework:spring-webmvc` 6.2.19 | GHSA-pc63-qcmh-9cmg (CVE-2026-47884) XsltView | CRITICAL | 7.0.9 | 위험 수용(§7-4) |
+| 같은 패키지 | GHSA-j9f9-w8pj-32f8 (CVE-2026-47890) SSE fragment | CRITICAL | 7.0.9 | 위험 수용(§7-4) |
+| `org.springframework:spring-web` 6.2.19 | GHSA-549f-4rpc-3rw9 (CVE-2026-59281) EscapedErrors XSS | MODERATE | 7.0.9 | 쓰지 않음(서버 템플릿 화면 없음). 6.2 패치 공개 때 같이 본다 |
+| `org.apache.commons:commons-lang3` 3.17.0 | GHSA-j288-q9x7-2f5v (CVE-2025-48924) | MODERATE | 3.18.0 | 이 묶음 범위 밖(세 라이브러리만 올림). 간접 의존, 다음 묶음 후보 |
+| `org.apache.logging.log4j:log4j-api` 2.24.3 | GHSA-qv9r-c865-cp47 (CVE-2026-49844) | MODERATE | 2.25.5 | 이 묶음 범위 밖. 로그는 logback, 다음 묶음 후보 |
+
+- §5-1 의 Jackson "확인 필요" 4건(Duration · InetAddress · Path 형 DTO, 대소문자 무시 설정)은 2.21.9 로 모두 고친 판 이상이 되어 코드 확인 없이 닫혔다.
+
+### 7-3. Dependabot 설정 (`.github/dependabot.yml`)
+| 생태계 | 디렉터리 | 주기 | 열린 PR 상한 | 묶음(group) |
+|---|---|---|---|---|
+| gradle | `/`(`gradle/libs.versions.toml` 포함) | 매주 월 09:00 KST | 5 | 보안 1개 · minor+patch 1개 |
+| npm | `/apps/erp-web` | 매주 월 09:00 KST | 3 | 보안 1개 · minor+patch 1개 |
+| pub | `/apps/erp_flutter` | 매주 월 09:00 KST | 3 | 보안 1개 · minor+patch 1개 |
+| github-actions | `/` | 매주 월 09:00 KST | 3 | 보안 1개 · 전부 1개 |
+
+- Spring Boot · Spring Modulith 는 minor · major 판 올리기 PR 을 만들지 않는다(`ignore`). 3.6 · 4.x 이전은 사람 결정이다. 3.5 줄 패치 PR 은 계속 온다.
+- **관리자가 할 일(이 파일만으로는 켜지지 않음)**: 저장소 Settings → Code security → "Dependency graph" · "Dependabot alerts" · "Dependabot security updates" 켜기. 켜기 전에는 보안 업데이트 묶음(`applies-to: security-updates`)이 돌지 않는다.
+
+### 7-4. 위험 수용 (사용자 결정 2026-12-04) — Spring Framework 6.2 CRITICAL 2건
+| 항목 | 내용 |
+|---|---|
+| 대상 | GHSA-pc63-qcmh-9cmg (CVE-2026-47884) XsltView 경로 제한 · GHSA-j9f9-w8pj-32f8 (CVE-2026-47890) SSE fragment 렌더링. 둘 다 `spring-webmvc` 6.2.19 |
+| 왜 고치지 않나 | 공개 수정판이 7.0.9(Spring Boot 4.x 줄)뿐이다. 6.2 줄 최신은 6.2.19 다(Maven Central 2026-12-04 확인). Boot 4.x 로 올리는 것은 이 묶음 범위 밖이다 |
+| 근거 — 우리 경로에 없음 | 저장소 grep(`apps` · `modules` · `common` · `services` · `deploy`, 빌드 산출물 제외) 결과 0건: `XsltView` · `AbstractXsltView` · `SseEmitter` · `ServerSentEvent` · `text/event-stream` · `TEXT_EVENT_STREAM` · `ResponseBodyEmitter` · `FragmentsRendering` · `ModelAndView` · `EscapedErrors` |
+| 근거 — 운영 classpath | 템플릿 엔진 · XSLT 처리기 · WebFlux 가 없다(`thymeleaf` · `freemarker` · `mustache` · `groovy-templates` · `webflux` · `xalan` · `saxon` 0건). API 는 JSON 만 낸다 |
+| 다시 볼 조건 | (1) 위 클래스 · SSE · 서버 템플릿 화면 · XSLT 를 도입할 때(도입 PR 에서 이 절을 다시 연다). (2) Spring Framework 6.2 줄에 수정판이 공개되거나, Spring Boot 3.5.x 새 패치가 그 판을 관리할 때 → 바로 올린다. (3) 권고가 고쳐져 공격 경로가 넓어질 때(예: 일반 MVC 경로도 해당). (4) Spring Boot 4.x 이전 결정 때 |
+| 다음 검토일 | 2027-01-04(1개월 뒤). Dependabot 경보 · `tools/dep_vuln_inventory.py` 다시 실행 |
+| 결정 | 사용자 결정 2026-12-04. 기록은 이 문서 |
+
+### 7-5. 시험
+| 명령 | 결과 |
+|---|---|
+| `~/atom-erp-kt/kgradle.sh test --continue`(21:19 ~ 21:28 KST, load 8.8 → 20.8) | BUILD SUCCESSFUL. 시험 1,323 · 실패 0 · 오류 0 · 건너뜀 5. erp-server 547 · rpt 160 · eqp 115 · sal 74 · cst 71 · 나머지 모듈 356 |
+| 부하성 실패 단독 재실행 | 없음(실패 0 이라 필요 없음) |
+| `apps/erp-web`: `npm ci` · `npx tsc -b` · `npx vitest run` | 통과 · 형 오류 0 · 18 파일 113개 통과 |
+| `npm audit --omit=dev` | 0건(전: high 2) |
+
+- 판 변경 때문에 고친 코드 · 되돌린 라이브러리: 없음.
+- 시험 수는 전 · 후 같다(1,323). 이 묶음은 시험을 더하거나 빼지 않았다.
+
 ## 한 줄 요약
 권한 우회는 443개 엔드포인트에서 0건이고 비밀값도 0건이다. 서버 의존성에 알려진 취약점 24건(Jackson · Tomcat 중심)이 있어 Spring Boot 패치 판 올리기를 사람이 결정해야 한다.
+(묶음 AF 뒤) 판 올리기로 알려진 취약점이 26건에서 5건으로 줄고 HIGH 는 0건이다. 남은 CRITICAL 2건(Spring 6.2 XsltView · SSE)은 우리 경로에 없어 위험 수용으로 기록했고, 2027-01-04 에 다시 본다.

@@ -3712,6 +3712,1889 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'AI 검토 결과'**
   String get rptQarAiReviewButton;
+
+  /// 결함 진행 추적: 승계 상태 PROGRESSED
+  ///
+  /// In ko, this message translates to:
+  /// **'진전'**
+  String get trendSuccProgressed;
+
+  /// 승계 상태 UNCHANGED
+  ///
+  /// In ko, this message translates to:
+  /// **'동일'**
+  String get trendSuccUnchanged;
+
+  /// 승계 상태 REPAIRED(연결)
+  ///
+  /// In ko, this message translates to:
+  /// **'보수'**
+  String get trendSuccRepaired;
+
+  /// 승계 상태 DISAPPEARED
+  ///
+  /// In ko, this message translates to:
+  /// **'미발견'**
+  String get trendSuccDisappeared;
+
+  /// 승계 상태 INACCESSIBLE
+  ///
+  /// In ko, this message translates to:
+  /// **'접근 불가'**
+  String get trendSuccInaccessible;
+
+  /// 옛 값 RECURRED 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'보수 후 재발(이전 값 · 설계 5종 밖)'**
+  String get trendSuccRecurred;
+
+  /// carry 상태 REPAIRED
+  ///
+  /// In ko, this message translates to:
+  /// **'보수되어 없음'**
+  String get trendCarryRepaired;
+
+  /// 진행성 판단 PROGRESSING
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중'**
+  String get trendAssessProgressing;
+
+  /// 진행성 판단 STABLE
+  ///
+  /// In ko, this message translates to:
+  /// **'변화 작음'**
+  String get trendAssessStable;
+
+  /// 진행성 판단 REPAIRED
+  ///
+  /// In ko, this message translates to:
+  /// **'보수됨'**
+  String get trendAssessRepaired;
+
+  /// 진행성 판단 INSUFFICIENT
+  ///
+  /// In ko, this message translates to:
+  /// **'관측 부족'**
+  String get trendAssessInsufficient;
+
+  /// 후보 등급 STRONG
+  ///
+  /// In ko, this message translates to:
+  /// **'강'**
+  String get trendLevelStrong;
+
+  /// 후보 등급 CANDIDATE
+  ///
+  /// In ko, this message translates to:
+  /// **'후보'**
+  String get trendLevelCandidate;
+
+  /// 후보 등급 WEAK
+  ///
+  /// In ko, this message translates to:
+  /// **'약'**
+  String get trendLevelWeak;
+
+  /// 속도 단위
+  ///
+  /// In ko, this message translates to:
+  /// **'mm/년'**
+  String get trendUnitMmPerYear;
+
+  /// 보고서 근거 초안: 관측 1회
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 회차와 연결된 관측이 없어 진행성을 판단할 근거가 부족합니다.'**
+  String get trendEvidenceInsufficient;
+
+  /// 보고서 근거 초안: 값 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'미측정'**
+  String get trendNotMeasured;
+
+  /// 보고서 근거 초안 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'{from} ~ {to} ({count}회 관측) 균열폭 {widthFrom} → {widthTo} ({widthRate}), 길이 {lengthFrom} → {lengthTo} ({lengthRate}) — 판단: {assessment}.'**
+  String trendEvidenceSentence(
+    String from,
+    String to,
+    int count,
+    String widthFrom,
+    String widthTo,
+    String widthRate,
+    String lengthFrom,
+    String lengthTo,
+    String lengthRate,
+    String assessment,
+  );
+
+  /// 결함 진행 추적 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 진행 추적'**
+  String get trendTitle;
+
+  /// 결함 진행 추적 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'같은 균열을 점검 회차마다 이어(계보) 균열폭 · 길이 변화와 진행 속도(mm/년)를 봅니다. 연결은 기술자가 확인한 것만 저장됩니다(자동 매칭은 후보 제안). 승계 상태 5종 · 매칭 임계값은 설계(05 FSD) 원문 값, 점수 가중치 · 연 단위 진행 기준은 ⚠️ 확인 전 값입니다.'**
+  String get trendIntro;
+
+  /// 시설물 고르기
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get trendBuilding;
+
+  /// 목록 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이어진 균열 ({count})'**
+  String trendLinkedCracks(int count);
+
+  /// 목록 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'회차를 이어 둔 결함이 없습니다 — 결함 상세에서 이전 회차 후보를 확인해 연결하세요'**
+  String get trendListEmpty;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'최신 결함'**
+  String get trendColLatest;
+
+  /// 표 칸: 부재(member)
+  ///
+  /// In ko, this message translates to:
+  /// **'부재'**
+  String get trendColMember;
+
+  /// 표 칸 · KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'관측 수'**
+  String get trendColPoints;
+
+  /// 표 칸: 처음 관측일
+  ///
+  /// In ko, this message translates to:
+  /// **'처음'**
+  String get trendColFirst;
+
+  /// 표 칸: 마지막 관측일
+  ///
+  /// In ko, this message translates to:
+  /// **'마지막'**
+  String get trendColLast;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'최신 폭(mm)'**
+  String get trendColLatestWidth;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'폭 속도'**
+  String get trendColWidthRate;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'길이 속도'**
+  String get trendColLengthRate;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'판단'**
+  String get trendColAssessment;
+
+  /// 연결 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 회차 결함과 연결'**
+  String get trendLinkTitle;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'승계 상태'**
+  String get trendSuccession;
+
+  /// 연결 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 확인'**
+  String get trendLinkSubmit;
+
+  /// 연결 대화상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'{code} ({observedOn} · {roundNo}회차 · 폭 {width}mm) → 이 결함. 점수 {score}({level}). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.'**
+  String trendLinkNote(
+    String code,
+    String observedOn,
+    String roundNo,
+    String width,
+    String score,
+    String level,
+  );
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 같은 연결'**
+  String get trendLinkReplayed;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 저장'**
+  String get trendLinkSaved;
+
+  /// 연결 끊기 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 회차 연결 끊기 — {code}'**
+  String trendUnlinkTitle(String code);
+
+  /// 사유 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유(5자 이상)'**
+  String get trendReason5;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊기'**
+  String get trendUnlinkSubmit;
+
+  /// 연결 끊기 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'끊어도 옛 연결 기록은 남습니다(해제 이벤트가 더해짐).'**
+  String get trendUnlinkNote;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊음'**
+  String get trendUnlinked;
+
+  /// carry 지우기 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'확인 상태 지우기 — {status}'**
+  String trendCarryClearTitle(String status);
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기'**
+  String get trendClear;
+
+  /// carry 지우기 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'지워도 옛 지정 기록은 남습니다(해제 이벤트가 더해짐).'**
+  String get trendCarryClearNote;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'확인 상태 지움'**
+  String get trendCarryCleared;
+
+  /// 상세 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 진행 — {code}'**
+  String trendDetailTitle(String code);
+
+  /// 상세 → 회차 매칭 화면 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 매칭'**
+  String get trendOpenMatching;
+
+  /// 상세 → 목록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물 목록'**
+  String get trendBackToList;
+
+  /// KPI 관측 수
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}회'**
+  String trendTimes(int count);
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'기간'**
+  String get trendPeriod;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'균열폭 진행'**
+  String get trendWidthProgress;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'길이 진행'**
+  String get trendLengthProgress;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'진행성 판단'**
+  String get trendAssessment;
+
+  /// 근거 초안 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'보고서 근거 초안: {text}'**
+  String trendEvidenceDraft(String text);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차별 진행 그래프'**
+  String get trendChartTitle;
+
+  /// 관측 1회 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'관측이 1회뿐입니다 — 아래 후보에서 이전 회차 결함을 연결하면 그래프가 그려집니다.'**
+  String get trendChartOne;
+
+  /// 그래프 세로 축
+  ///
+  /// In ko, this message translates to:
+  /// **'균열폭 (mm)'**
+  String get trendYWidth;
+
+  /// 그래프 계열
+  ///
+  /// In ko, this message translates to:
+  /// **'균열폭'**
+  String get trendSeriesWidth;
+
+  /// 그래프 세로 축
+  ///
+  /// In ko, this message translates to:
+  /// **'길이 (m)'**
+  String get trendYLength;
+
+  /// 그래프 계열
+  ///
+  /// In ko, this message translates to:
+  /// **'길이'**
+  String get trendSeriesLength;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차별 관측'**
+  String get trendObsTitle;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'관측일'**
+  String get trendColObserved;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'회차'**
+  String get trendColRound;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'결함'**
+  String get trendColDefect;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'폭(mm)'**
+  String get trendColWidthMm;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'길이(m)'**
+  String get trendColLengthM;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'승계'**
+  String get trendColSuccession;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'직전 대비 폭 속도'**
+  String get trendColSincePrevRate;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'보기'**
+  String get trendView;
+
+  /// 표 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 끊기…'**
+  String get trendUnlinkAction;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'다음 회차 확인 상태 (다음 결함 없음)'**
+  String get trendCarryTitle;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 결함'**
+  String get trendColPrevDefect;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get trendColStatus;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get trendColReason;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'지정 시각'**
+  String get trendColSetAt;
+
+  /// 표 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지우기…'**
+  String get trendClearAction;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 이력 (이벤트 — 지우지 않음)'**
+  String get trendEventsTitle;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get trendColKind;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'점수'**
+  String get trendColScore;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시각'**
+  String get trendColAt;
+
+  /// 후보 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 회차 연결 후보 — {code} ({date}) 기준'**
+  String trendCandTitle(String code, String date);
+
+  /// 후보 점수 설명(note 는 서버 문구)
+  ///
+  /// In ko, this message translates to:
+  /// **'점수 = 위치(같은 부재 · 층) 0.5 + 도면 좌표 0.3 + 크기 0.2(⚠️ 설계 4항과 다름). 강 ≥ {strong}, 후보 ≥ {candidate} — {note}'**
+  String trendCandFormula(String strong, String candidate, String note);
+
+  /// 후보 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 회차에 같은 유형 후보가 없습니다'**
+  String get trendCandEmpty;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'등급'**
+  String get trendColLevel;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'추천 승계'**
+  String get trendColSuggested;
+
+  /// 표 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'연결됨'**
+  String get trendLinkedMark;
+
+  /// 표 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 확인…'**
+  String get trendLinkAction;
+
+  /// 회차 매칭 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 매칭 — 이전 회차 결함 승계'**
+  String get fldMatchTitle;
+
+  /// 회차 매칭 안내 띠
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 소멸 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).'**
+  String get fldMatchIntro;
+
+  /// 직전 회차 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'이 회차보다 먼저 점검한 같은 시설물의 회차가 없습니다 — 승계 지정 없이 잠글 수 있습니다.'**
+  String get fldMatchNoPrevious;
+
+  /// 권한 없음 안내(fld:lineage:link)
+  ///
+  /// In ko, this message translates to:
+  /// **'연결 · 상태 지정은 PM · ENG 만 할 수 있습니다. 지금은 보기만 됩니다.'**
+  String get fldMatchReadOnly;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'직전 회차'**
+  String get fldMatchKpiPrevRound;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 짝'**
+  String get fldMatchKpiProposals;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'신규 후보'**
+  String get fldMatchKpiNew;
+
+  /// KPI
+  ///
+  /// In ko, this message translates to:
+  /// **'못 찾은 이전 결함'**
+  String get fldMatchKpiUnfound;
+
+  /// KPI(lockPending)
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금 전 지정 남음'**
+  String get fldMatchKpiLockPending;
+
+  /// 직전 회차 표시
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 · {date}'**
+  String fldMatchRoundLabel(String roundNo, String date);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 짝 ({count})'**
+  String fldMatchProposalsTitle(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'제안 짝이 없습니다'**
+  String get fldMatchProposalsEmpty;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 결함'**
+  String get fldMatchColNext;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이전 결함'**
+  String get fldMatchColPrev;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'폭 이전 → 이번(mm)'**
+  String get fldMatchColWidthChange;
+
+  /// 연결 대화상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'{prev} → {next}. 점수 {score}({level}). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.'**
+  String fldMatchLinkNote(String prev, String next, String score, String level);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'못 찾은 이전 결함 ({count}) — 승계 상태 지정'**
+  String fldMatchUnfoundTitle(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'못 찾은 이전 결함이 없습니다'**
+  String get fldMatchUnfoundEmpty;
+
+  /// 상태 배지(carryStatus 없음)
+  ///
+  /// In ko, this message translates to:
+  /// **'지정 대기'**
+  String get fldMatchPending;
+
+  /// 상태 버튼 REPAIRED
+  ///
+  /// In ko, this message translates to:
+  /// **'보수'**
+  String get fldMatchBtnRepaired;
+
+  /// 상태 버튼 DISAPPEARED
+  ///
+  /// In ko, this message translates to:
+  /// **'소멸'**
+  String get fldMatchBtnDisappeared;
+
+  /// 상태 버튼 INACCESSIBLE(사유 대화상자)
+  ///
+  /// In ko, this message translates to:
+  /// **'접근 불가…'**
+  String get fldMatchBtnInaccessible;
+
+  /// 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'접근 불가 지정'**
+  String get fldMatchBtnInaccessibleSubmit;
+
+  /// 상태 정정 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'정정…'**
+  String get fldMatchBtnEdit;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'보수되어 결함이 없음(REPAIRED)'**
+  String get fldMatchTipRepaired;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 회차에서 찾지 못함(DISAPPEARED)'**
+  String get fldMatchTipDisappeared;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이번 회차에 접근할 수 없었음(INACCESSIBLE, 사유 5자 이상)'**
+  String get fldMatchTipInaccessible;
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'접근 불가 지정 — {code}'**
+  String fldMatchInaccessibleTitle(String code);
+
+  /// 대화상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'왜 접근할 수 없었는지 적습니다(예: 가설 비계 · 마감재 미철거). 사유는 5자 이상입니다.'**
+  String get fldMatchInaccessibleNote;
+
+  /// 오류 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'사유는 5자 이상이어야 합니다'**
+  String get fldMatchReasonShort;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유(접근 불가면 5자 이상)'**
+  String get fldMatchReasonOptional;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{code} — {status} 지정'**
+  String fldMatchCarrySaved(String code, String status);
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 같은 상태'**
+  String get fldMatchCarryReplayed;
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'승계 상태 정정 — {code}'**
+  String fldMatchEditTitle(String code);
+
+  /// 대화상자 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'정정'**
+  String get fldMatchEditSubmit;
+
+  /// 대화상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'정정하면 새 이벤트가 쌓이고 옛 지정 기록은 남습니다.'**
+  String get fldMatchEditNote;
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'승계 상태 지우기 — {code}'**
+  String fldMatchClearTitle(String code);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'신규 후보 — 이전 결함 없음 ({count})'**
+  String fldMatchNewTitle(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'신규 후보가 없습니다'**
+  String get fldMatchNewEmpty;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 연결됨 ({count})'**
+  String fldMatchLinkedTitle(int count);
+
+  /// 뒤로 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'현장조사 (관리)'**
+  String get fldMatchBack;
+
+  /// 현장조사 관리 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'현장조사 (관리)'**
+  String get fldAdmTitle;
+
+  /// 충돌 해결 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'동기화 충돌 해결 — {field}'**
+  String fldAdmResolveTitle(String field);
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'해결 방식'**
+  String get fldAdmResolution;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'병합 값(MERGE 일 때)'**
+  String get fldAdmMerged;
+
+  /// 충돌 값 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 값: {server} · 기기 값: {local} ({strategy})'**
+  String fldAdmResolveNote(String server, String local, String strategy);
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'해결'**
+  String get fldAdmResolve;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'해결 — {resolution}'**
+  String fldAdmResolved(String resolution);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'회차가 없습니다 — 조사 회차 · 구역 설정에서 만드세요'**
+  String get fldAdmNoRounds;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차'**
+  String get fldAdmRounds;
+
+  /// 회차 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 · {surveyType} · {status}'**
+  String fldAdmRoundChip(String roundNo, String surveyType, String status);
+
+  /// 회차 매칭 화면 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 매칭'**
+  String get fldAdmOpenMatching;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 잠금 상태'**
+  String get fldAdmZonesTitle;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'구역'**
+  String get fldAdmColZone;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'담당'**
+  String get fldAdmColAssignee;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'상태'**
+  String get fldAdmColStatus;
+
+  /// 표 칸: 결함 수
+  ///
+  /// In ko, this message translates to:
+  /// **'결함'**
+  String get fldAdmColDefects;
+
+  /// 표 칸: 결함
+  ///
+  /// In ko, this message translates to:
+  /// **'결함'**
+  String get fldAdmColDefect;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금 가능'**
+  String get fldAdmLockReady;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금을 막는 사유 {count}건'**
+  String fldAdmLockIssues(int count);
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금을 막는 사유'**
+  String get fldAdmIssuesTitle;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get fldAdmColKind;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사유'**
+  String get fldAdmColReason;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'닫기'**
+  String get fldAdmClose;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금 점검'**
+  String get fldAdmLockCheck;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금'**
+  String get fldAdmLock;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 잠금'**
+  String get fldAdmLocked;
+
+  /// 잠금 사유 종류 LINEAGE_CARRY_PENDING
+  ///
+  /// In ko, this message translates to:
+  /// **'승계 상태 미지정'**
+  String get fldAdmIssueCarryPending;
+
+  /// 422 승계 미지정 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차를 닫기 전에 승계 상태를 정하세요'**
+  String get fldAdmCarryBlockedTitle;
+
+  /// 422 승계 미지정 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'직전 회차 결함 {count}건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 소멸 · 접근 불가를 지정한 뒤 다시 잠그세요.'**
+  String fldAdmCarryBlockedNote(int count);
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 매칭으로'**
+  String get fldAdmGoMatching;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'동기화 충돌(미해결) {count}건'**
+  String fldAdmConflictsTitle(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'미해결 충돌 없음'**
+  String get fldAdmNoConflicts;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'항목'**
+  String get fldAdmColField;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'방식'**
+  String get fldAdmColStrategy;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'서버(먼저 반영)'**
+  String get fldAdmColServer;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 값'**
+  String get fldAdmColLocal;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 · 작성자'**
+  String get fldAdmColDeviceActor;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 검증 상태'**
+  String get fldAdmPhotosTitle;
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 없음'**
+  String get fldAdmNoPhotos;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 해시'**
+  String get fldAdmColDeviceHash;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 해시'**
+  String get fldAdmColServerHash;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검증'**
+  String get fldAdmVerify;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'검증: {result}'**
+  String fldAdmVerified(String result);
+
+  /// 회차 · 구역 설정 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'조사 회차 · 구역 설정'**
+  String get fldSetTitle;
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'새 조사 회차'**
+  String get fldSetNewRound;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시설물'**
+  String get fldSetBuilding;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'조사 종류'**
+  String get fldSetSurveyType;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'증거 모드(사진 해시 체인 필수)'**
+  String get fldSetEvidence;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'시작일'**
+  String get fldSetStartedOn;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 만들기'**
+  String get fldSetCreateRound;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 {surveyType} 생성'**
+  String fldSetRoundCreated(String roundNo, String surveyType);
+
+  /// 층 선택지
+  ///
+  /// In ko, this message translates to:
+  /// **'(층 지정 안 함)'**
+  String get fldSetNoFloor;
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 구역 추가'**
+  String fldSetAddZoneTitle(String roundNo);
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 이름'**
+  String get fldSetZoneName;
+
+  /// 입력 힌트
+  ///
+  /// In ko, this message translates to:
+  /// **'예: 1F-A'**
+  String get fldSetZoneNameHint;
+
+  /// 입력 칸 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'층'**
+  String get fldSetFloor;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'담당 조사자'**
+  String get fldSetAssignee;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 시트(현장 앱이 이 그림 위에 핀)'**
+  String get fldSetSheet;
+
+  /// 도면 선택지
+  ///
+  /// In ko, this message translates to:
+  /// **'(도면 없음 — 격자)'**
+  String get fldSetNoSheet;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 추가'**
+  String get fldSetAddZone;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 {zone} 추가 — 담당 {assignee}'**
+  String fldSetZoneAdded(String zone, String assignee);
+
+  /// 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 시트 올리기 — {file}'**
+  String fldSetUploadTitle(String file);
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 이름'**
+  String get fldSetSheetName;
+
+  /// 입력 칸 · 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'종류'**
+  String get fldSetKind;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'올리기'**
+  String get fldSetUpload;
+
+  /// 업로드 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'PNG · JPEG 20 MB 이하, 한 변 16384 px 이하. 핀 좌표는 이 그림 기준(0~1)입니다.'**
+  String get fldSetUploadNote;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 {title} v{version} ({width}×{height} px) 등록'**
+  String fldSetSheetUploaded(
+    String title,
+    String version,
+    String width,
+    String height,
+  );
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'프로젝트'**
+  String get fldSetProject;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'조사 회차 ({count})'**
+  String fldSetRoundsTitle(int count);
+
+  /// 회차 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 · {surveyType} · 구역 {count}'**
+  String fldSetRoundChip(String roundNo, String surveyType, int count);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 구역 설정 — {surveyType}'**
+  String fldSetZonesTitle(String roundNo, String surveyType);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'구역 없음'**
+  String get fldSetNoZones;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'도면'**
+  String get fldSetColSheet;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 건물의 도면 시트'**
+  String get fldSetSheetsTitle;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 올리기'**
+  String get fldSetUploadSheet;
+
+  /// 오류 행
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 목록을 읽지 못함: {error}'**
+  String fldSetSheetsLoadFailed(String error);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 없음 — 올리면 구역에 연결할 수 있습니다'**
+  String get fldSetNoSheets;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'판'**
+  String get fldSetColVersion;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'크기 px'**
+  String get fldSetColSize;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'방식'**
+  String get fldSetColMode;
+
+  /// 도면 방식 SINGLE_IMAGE
+  ///
+  /// In ko, this message translates to:
+  /// **'단일 이미지'**
+  String get fldSetModeSingle;
+
+  /// 도면 종류 PLAN
+  ///
+  /// In ko, this message translates to:
+  /// **'평면도'**
+  String get fldSheetKindPlan;
+
+  /// 도면 종류 ELEVATION
+  ///
+  /// In ko, this message translates to:
+  /// **'입면도'**
+  String get fldSheetKindElevation;
+
+  /// 도면 종류 SECTION
+  ///
+  /// In ko, this message translates to:
+  /// **'단면도'**
+  String get fldSheetKindSection;
+
+  /// 도면 종류 STRUCT
+  ///
+  /// In ko, this message translates to:
+  /// **'구조도'**
+  String get fldSheetKindStruct;
+
+  /// 도면 종류 ETC
+  ///
+  /// In ko, this message translates to:
+  /// **'기타'**
+  String get fldSheetKindEtc;
+
+  /// 도면 보기: 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'좌표로 핀 찍기'**
+  String get fldSheetCoordsTitle;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'u (가로, 왼쪽 0 ~ 오른쪽 1)'**
+  String get fldSheetU;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'v (세로, 위 0 ~ 아래 1)'**
+  String get fldSheetV;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'이 위치에 찍기'**
+  String get fldSheetCoordsSubmit;
+
+  /// 대화상자 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 그림 기준 정규화 좌표입니다. 화면 확대와 상관없습니다.'**
+  String get fldSheetCoordsNote;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'확대'**
+  String get fldSheetZoomIn;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'축소'**
+  String get fldSheetZoomOut;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'처음 크기'**
+  String get fldSheetZoomReset;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'왼쪽으로 이동'**
+  String get fldSheetPanLeft;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'위로 이동'**
+  String get fldSheetPanUp;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'아래로 이동'**
+  String get fldSheetPanDown;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'오른쪽으로 이동'**
+  String get fldSheetPanRight;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'좌표로 핀 찍기(키보드)'**
+  String get fldSheetPinCoords;
+
+  /// 도면 보기 상태 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'{percent}%  ·  {mode}  ·  두 손가락 · 휠 · 버튼으로 확대, 끌기 · 화살표 버튼으로 이동'**
+  String fldSheetStatus(int percent, String mode);
+
+  /// 도면 보기 방식
+  ///
+  /// In ko, this message translates to:
+  /// **'격자(도면 그림 없음)'**
+  String get fldSheetGrid;
+
+  /// 도면 보기 방식 · 그림 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'도면 그림'**
+  String get fldSheetImage;
+
+  /// 화면 낭독기 핀 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 핀 {label}, 위치 u {u}, v {v}'**
+  String fldSheetPinSemantics(String label, String u, String v);
+
+  /// 현장 태블릿 화면 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'현장조사 기록 (오프라인)'**
+  String get fldFieldTitle;
+
+  /// 결함 기록 대화상자
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 기록 — 위치 ({u}, {v})'**
+  String fldFieldPinTitle(String u, String v);
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 유형'**
+  String get fldFieldType;
+
+  /// 입력 칸(측정 항목 이름 유지)
+  ///
+  /// In ko, this message translates to:
+  /// **'균열폭 width_mm (mm)'**
+  String get fldFieldWidth;
+
+  /// 입력 힌트
+  ///
+  /// In ko, this message translates to:
+  /// **'예 0.3'**
+  String get fldFieldWidthHint;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'길이 length_m (m)'**
+  String get fldFieldLength;
+
+  /// 입력 힌트
+  ///
+  /// In ko, this message translates to:
+  /// **'예 1.2'**
+  String get fldFieldLengthHint;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'면적 area_m2 (m2)'**
+  String get fldFieldArea;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'측정 방법'**
+  String get fldFieldMethod;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'장비 ID (INSTRUMENT · GAUGE 일 때 필수)'**
+  String get fldFieldEquipment;
+
+  /// 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'메모'**
+  String get fldFieldMemo;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'기기에 저장'**
+  String get fldFieldSaveDevice;
+
+  /// 오프라인 저장 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'통신이 없어도 저장됩니다. 연결되면 서버로 보냅니다.'**
+  String get fldFieldSaveNote;
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'기기에 저장 — 전송 대기 {count}건'**
+  String fldFieldSaved(int count);
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 기기에 저장 — {mime} {size} · 업로드 대기 {count}장'**
+  String fldFieldPhotoSaved(String mime, String size, int count);
+
+  /// 결함 상태 · 범례
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 반영(이 기기)'**
+  String get fldFieldStateMine;
+
+  /// 결함 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 반영(다른 기기 {device})'**
+  String fldFieldStateOther(String device);
+
+  /// 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 대기 {count}'**
+  String fldFieldPendingBadge(int count);
+
+  /// 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 대기 {count}'**
+  String fldFieldPhotoBadge(int count);
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 중…'**
+  String get fldFieldSyncing;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'지금 동기화'**
+  String get fldFieldSyncNow;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'반영된 항목 지우기'**
+  String get fldFieldClearDone;
+
+  /// 기기 상태 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'기기 ID {device} · 마지막 동기화 {at}'**
+  String fldFieldDeviceLine(String device, String at);
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'1. 회차를 기기에 저장 (온라인일 때 · 구역 도면 그림 포함)'**
+  String get fldFieldStep1;
+
+  /// 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 {surveyType} 저장'**
+  String fldFieldSaveRound(String roundNo, String surveyType);
+
+  /// 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 기기에 저장 · 도면 그림 {count}장'**
+  String fldFieldRoundSaved(String roundNo, int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 없음'**
+  String get fldFieldNoRounds;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'2. 기기에 저장된 회차 · 구역 (오프라인에서도 선택 가능)'**
+  String get fldFieldStep2;
+
+  /// 칩
+  ///
+  /// In ko, this message translates to:
+  /// **'{roundNo}회차 · {surveyType}'**
+  String fldFieldRoundChip(String roundNo, String surveyType);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'저장된 회차가 없습니다'**
+  String get fldFieldNoSavedRounds;
+
+  /// pull 상태 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'받기(pull): 서버 seq {seq}까지 · {at} · 열린 충돌 {conflicts}'**
+  String fldFieldPullLine(String seq, String at, int conflicts);
+
+  /// pull 상태
+  ///
+  /// In ko, this message translates to:
+  /// **'아직 안 받음'**
+  String get fldFieldNotPulled;
+
+  /// pull 가시성 지연 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'방금 들어온 변경은 잠시 뒤 다시 받기'**
+  String get fldFieldPullLater;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'3. 도면 위를 눌러 결함 핀 기록 (도면 기준 정규화 좌표 u, v)'**
+  String get fldFieldStep3;
+
+  /// 도면 그림 없음 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'이 구역의 도면 그림이 기기에 없습니다 — 온라인일 때 1번에서 회차를 다시 저장하세요(지금은 격자).'**
+  String get fldFieldNoSheetImage;
+
+  /// 범례
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 대기'**
+  String get fldFieldLegendPending;
+
+  /// 범례
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 기기'**
+  String get fldFieldLegendOther;
+
+  /// 범례
+  ///
+  /// In ko, this message translates to:
+  /// **'충돌'**
+  String get fldFieldLegendConflict;
+
+  /// 범례
+  ///
+  /// In ko, this message translates to:
+  /// **'거부'**
+  String get fldFieldLegendRejected;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'4. 이 구역 결함 ({count}) — 사진 찍기 · 고르기'**
+  String fldFieldStep4(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'결함 없음 — 도면을 눌러 기록하세요'**
+  String get fldFieldNoDefects;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'위치 u,v'**
+  String get fldFieldColUv;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'측정'**
+  String get fldFieldColMeasures;
+
+  /// 표 칸: 사진 수
+  ///
+  /// In ko, this message translates to:
+  /// **'사진'**
+  String get fldFieldColPhotos;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'카메라로 찍기'**
+  String get fldFieldCamera;
+
+  /// 버튼 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'갤러리 · 파일에서 고르기'**
+  String get fldFieldGallery;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 업로드 ({count}) — 끊기면 다음 동기화가 서버 offset 부터 이어 올림'**
+  String fldFieldPhotosTitle(int count);
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'검증 끝난 사진 지우기'**
+  String get fldFieldClearVerified;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'사진'**
+  String get fldFieldColPhoto;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'형식 · 크기'**
+  String get fldFieldColFormat;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'진행'**
+  String get fldFieldColProgress;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'메시지'**
+  String get fldFieldColMessage;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'다시 올리기'**
+  String get fldFieldRetry;
+
+  /// 절 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 큐 ({count})'**
+  String fldFieldQueueTitle(int count);
+
+  /// 빈 값
+  ///
+  /// In ko, this message translates to:
+  /// **'기록 없음'**
+  String get fldFieldNoEntries;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'이벤트'**
+  String get fldFieldColEvent;
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'내용'**
+  String get fldFieldColContent;
+
+  /// 큐 내용: PhotoAttached
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 {photo} {size}'**
+  String fldFieldPhotoContent(String photo, String size);
+
+  /// 표 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 메시지'**
+  String get fldFieldColServerMessage;
+
+  /// 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'버리기'**
+  String get fldFieldDrop;
+
+  /// 오프라인 큐 동기화 결과: 사진
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 검증 {verified} · 대기 {waiting}'**
+  String fldQPhotoPart(int verified, int waiting);
+
+  /// 동기화 결과: 사진 거부
+  ///
+  /// In ko, this message translates to:
+  /// **'거부 {count}'**
+  String fldQPhotoRejected(int count);
+
+  /// 동기화 결과: pull 이벤트 수
+  ///
+  /// In ko, this message translates to:
+  /// **'받음 {count}'**
+  String fldQPulled(int count);
+
+  /// 동기화 결과: 오프라인
+  ///
+  /// In ko, this message translates to:
+  /// **'오프라인 — 전송 대기 유지'**
+  String get fldQOffline;
+
+  /// 동기화 결과: 오류(서버 문구 그대로)
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 실패: {error}'**
+  String fldQSendFailed(String error);
+
+  /// 동기화 결과 요약
+  ///
+  /// In ko, this message translates to:
+  /// **'전송 {sent}건 · 반영 {accepted} · 충돌 {conflicts} · 거부 {rejected}'**
+  String fldQSummary(int sent, int accepted, int conflicts, int rejected);
+
+  /// 사진 추가 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 형식이 아닙니다(JPEG · PNG · WebP · HEIC 만)'**
+  String get fldQNotPhoto;
+
+  /// 사진 추가 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 크기 {size} 바이트 — {max} 바이트 이하만'**
+  String fldQPhotoTooBig(String size, String max);
+
+  /// 사진 추가 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'같은 사진이 이미 대기열에 있습니다({photoId})'**
+  String fldQPhotoDup(String photoId);
+
+  /// 사진 상태 메시지(서버 문구 그대로)
+  ///
+  /// In ko, this message translates to:
+  /// **'사진 연결 op 거부: {message}'**
+  String fldQPhotoOpRejected(String message);
+
+  /// 동기화 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'이미 전송 중'**
+  String get fldQAlreadySyncing;
+
+  /// 사진 상태 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'서버 재업로드 요청({reason})'**
+  String fldQReuploadRequested(String reason);
+
+  /// 동기화 결과: pull 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'받기 실패: {error}'**
+  String fldQPullFailed(String error);
+
+  /// 사진 상태 메시지
+  ///
+  /// In ko, this message translates to:
+  /// **'기기에 원본이 없습니다(앱 저장소가 지워짐) — 다시 찍으세요'**
+  String get fldQOriginalMissing;
+
+  /// 사진 상태 메시지(이어 올리기 위치)
+  ///
+  /// In ko, this message translates to:
+  /// **'오프라인 — {offset}/{size} 바이트에서 대기'**
+  String fldQPhotoOffline(String offset, String size);
+
+  /// web 사진 저장소 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'IndexedDB 열기 실패: {error}'**
+  String fldQIdbOpenFailed(String error);
+
+  /// web 사진 저장소 오류
+  ///
+  /// In ko, this message translates to:
+  /// **'IndexedDB {mode} 실패: {error}'**
+  String fldQIdbFailed(String mode, String error);
 }
 
 class _AppLocalizationsDelegate

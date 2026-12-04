@@ -2667,5 +2667,1742 @@
   "rptQarAiReviewButton": "AI 검토 결과",
   "@rptQarAiReviewButton": {
     "description": "보고서 리비전 QAR 패널 → /qar/rounds/:roundId/ai-review"
+  },
+  "trendSuccProgressed": "진전",
+  "@trendSuccProgressed": {
+    "description": "결함 진행 추적: 승계 상태 PROGRESSED"
+  },
+  "trendSuccUnchanged": "동일",
+  "@trendSuccUnchanged": {
+    "description": "승계 상태 UNCHANGED"
+  },
+  "trendSuccRepaired": "보수",
+  "@trendSuccRepaired": {
+    "description": "승계 상태 REPAIRED(연결)"
+  },
+  "trendSuccDisappeared": "미발견",
+  "@trendSuccDisappeared": {
+    "description": "승계 상태 DISAPPEARED"
+  },
+  "trendSuccInaccessible": "접근 불가",
+  "@trendSuccInaccessible": {
+    "description": "승계 상태 INACCESSIBLE"
+  },
+  "trendSuccRecurred": "보수 후 재발(이전 값 · 설계 5종 밖)",
+  "@trendSuccRecurred": {
+    "description": "옛 값 RECURRED 표시"
+  },
+  "trendCarryRepaired": "보수되어 없음",
+  "@trendCarryRepaired": {
+    "description": "carry 상태 REPAIRED"
+  },
+  "trendAssessProgressing": "진행 중",
+  "@trendAssessProgressing": {
+    "description": "진행성 판단 PROGRESSING"
+  },
+  "trendAssessStable": "변화 작음",
+  "@trendAssessStable": {
+    "description": "진행성 판단 STABLE"
+  },
+  "trendAssessRepaired": "보수됨",
+  "@trendAssessRepaired": {
+    "description": "진행성 판단 REPAIRED"
+  },
+  "trendAssessInsufficient": "관측 부족",
+  "@trendAssessInsufficient": {
+    "description": "진행성 판단 INSUFFICIENT"
+  },
+  "trendLevelStrong": "강",
+  "@trendLevelStrong": {
+    "description": "후보 등급 STRONG"
+  },
+  "trendLevelCandidate": "후보",
+  "@trendLevelCandidate": {
+    "description": "후보 등급 CANDIDATE"
+  },
+  "trendLevelWeak": "약",
+  "@trendLevelWeak": {
+    "description": "후보 등급 WEAK"
+  },
+  "trendUnitMmPerYear": "mm/년",
+  "@trendUnitMmPerYear": {
+    "description": "속도 단위"
+  },
+  "trendEvidenceInsufficient": "이전 회차와 연결된 관측이 없어 진행성을 판단할 근거가 부족합니다.",
+  "@trendEvidenceInsufficient": {
+    "description": "보고서 근거 초안: 관측 1회"
+  },
+  "trendNotMeasured": "미측정",
+  "@trendNotMeasured": {
+    "description": "보고서 근거 초안: 값 없음"
+  },
+  "trendEvidenceSentence": "{from} ~ {to} ({count}회 관측) 균열폭 {widthFrom} → {widthTo} ({widthRate}), 길이 {lengthFrom} → {lengthTo} ({lengthRate}) — 판단: {assessment}.",
+  "@trendEvidenceSentence": {
+    "description": "보고서 근거 초안 한 줄",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "widthFrom": {
+        "type": "String"
+      },
+      "widthTo": {
+        "type": "String"
+      },
+      "widthRate": {
+        "type": "String"
+      },
+      "lengthFrom": {
+        "type": "String"
+      },
+      "lengthTo": {
+        "type": "String"
+      },
+      "lengthRate": {
+        "type": "String"
+      },
+      "assessment": {
+        "type": "String"
+      }
+    }
+  },
+  "trendTitle": "결함 진행 추적",
+  "@trendTitle": {
+    "description": "결함 진행 추적 화면 제목"
+  },
+  "trendIntro": "같은 균열을 점검 회차마다 이어(계보) 균열폭 · 길이 변화와 진행 속도(mm/년)를 봅니다. 연결은 기술자가 확인한 것만 저장됩니다(자동 매칭은 후보 제안). 승계 상태 5종 · 매칭 임계값은 설계(05 FSD) 원문 값, 점수 가중치 · 연 단위 진행 기준은 ⚠️ 확인 전 값입니다.",
+  "@trendIntro": {
+    "description": "결함 진행 추적 안내 띠"
+  },
+  "trendBuilding": "시설물",
+  "@trendBuilding": {
+    "description": "시설물 고르기"
+  },
+  "trendLinkedCracks": "이어진 균열 ({count})",
+  "@trendLinkedCracks": {
+    "description": "목록 절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendListEmpty": "회차를 이어 둔 결함이 없습니다 — 결함 상세에서 이전 회차 후보를 확인해 연결하세요",
+  "@trendListEmpty": {
+    "description": "목록 빈 값"
+  },
+  "trendColLatest": "최신 결함",
+  "@trendColLatest": {
+    "description": "표 칸"
+  },
+  "trendColMember": "부재",
+  "@trendColMember": {
+    "description": "표 칸: 부재(member)"
+  },
+  "trendColPoints": "관측 수",
+  "@trendColPoints": {
+    "description": "표 칸 · KPI"
+  },
+  "trendColFirst": "처음",
+  "@trendColFirst": {
+    "description": "표 칸: 처음 관측일"
+  },
+  "trendColLast": "마지막",
+  "@trendColLast": {
+    "description": "표 칸: 마지막 관측일"
+  },
+  "trendColLatestWidth": "최신 폭(mm)",
+  "@trendColLatestWidth": {
+    "description": "표 칸"
+  },
+  "trendColWidthRate": "폭 속도",
+  "@trendColWidthRate": {
+    "description": "표 칸"
+  },
+  "trendColLengthRate": "길이 속도",
+  "@trendColLengthRate": {
+    "description": "표 칸"
+  },
+  "trendColAssessment": "판단",
+  "@trendColAssessment": {
+    "description": "표 칸"
+  },
+  "trendLinkTitle": "이전 회차 결함과 연결",
+  "@trendLinkTitle": {
+    "description": "연결 대화상자 제목"
+  },
+  "trendSuccession": "승계 상태",
+  "@trendSuccession": {
+    "description": "입력 칸"
+  },
+  "trendLinkSubmit": "연결 확인",
+  "@trendLinkSubmit": {
+    "description": "연결 대화상자 버튼"
+  },
+  "trendLinkNote": "{code} ({observedOn} · {roundNo}회차 · 폭 {width}mm) → 이 결함. 점수 {score}({level}). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.",
+  "@trendLinkNote": {
+    "description": "연결 대화상자 설명",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "observedOn": {
+        "type": "String"
+      },
+      "roundNo": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "trendLinkReplayed": "이미 같은 연결",
+  "@trendLinkReplayed": {
+    "description": "알림"
+  },
+  "trendLinkSaved": "연결 저장",
+  "@trendLinkSaved": {
+    "description": "알림"
+  },
+  "trendUnlinkTitle": "이전 회차 연결 끊기 — {code}",
+  "@trendUnlinkTitle": {
+    "description": "연결 끊기 대화상자",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trendReason5": "사유(5자 이상)",
+  "@trendReason5": {
+    "description": "사유 입력 칸"
+  },
+  "trendUnlinkSubmit": "연결 끊기",
+  "@trendUnlinkSubmit": {
+    "description": "버튼"
+  },
+  "trendUnlinkNote": "끊어도 옛 연결 기록은 남습니다(해제 이벤트가 더해짐).",
+  "@trendUnlinkNote": {
+    "description": "연결 끊기 설명"
+  },
+  "trendUnlinked": "연결 끊음",
+  "@trendUnlinked": {
+    "description": "알림"
+  },
+  "trendCarryClearTitle": "확인 상태 지우기 — {status}",
+  "@trendCarryClearTitle": {
+    "description": "carry 지우기 대화상자",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "trendClear": "지우기",
+  "@trendClear": {
+    "description": "버튼"
+  },
+  "trendCarryClearNote": "지워도 옛 지정 기록은 남습니다(해제 이벤트가 더해짐).",
+  "@trendCarryClearNote": {
+    "description": "carry 지우기 설명"
+  },
+  "trendCarryCleared": "확인 상태 지움",
+  "@trendCarryCleared": {
+    "description": "알림"
+  },
+  "trendDetailTitle": "결함 진행 — {code}",
+  "@trendDetailTitle": {
+    "description": "상세 화면 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "trendOpenMatching": "회차 매칭",
+  "@trendOpenMatching": {
+    "description": "상세 → 회차 매칭 화면 버튼"
+  },
+  "trendBackToList": "시설물 목록",
+  "@trendBackToList": {
+    "description": "상세 → 목록 버튼"
+  },
+  "trendTimes": "{count}회",
+  "@trendTimes": {
+    "description": "KPI 관측 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "trendPeriod": "기간",
+  "@trendPeriod": {
+    "description": "KPI"
+  },
+  "trendWidthProgress": "균열폭 진행",
+  "@trendWidthProgress": {
+    "description": "KPI"
+  },
+  "trendLengthProgress": "길이 진행",
+  "@trendLengthProgress": {
+    "description": "KPI"
+  },
+  "trendAssessment": "진행성 판단",
+  "@trendAssessment": {
+    "description": "KPI"
+  },
+  "trendEvidenceDraft": "보고서 근거 초안: {text}",
+  "@trendEvidenceDraft": {
+    "description": "근거 초안 띠",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "trendChartTitle": "회차별 진행 그래프",
+  "@trendChartTitle": {
+    "description": "절 제목"
+  },
+  "trendChartOne": "관측이 1회뿐입니다 — 아래 후보에서 이전 회차 결함을 연결하면 그래프가 그려집니다.",
+  "@trendChartOne": {
+    "description": "관측 1회 안내"
+  },
+  "trendYWidth": "균열폭 (mm)",
+  "@trendYWidth": {
+    "description": "그래프 세로 축"
+  },
+  "trendSeriesWidth": "균열폭",
+  "@trendSeriesWidth": {
+    "description": "그래프 계열"
+  },
+  "trendYLength": "길이 (m)",
+  "@trendYLength": {
+    "description": "그래프 세로 축"
+  },
+  "trendSeriesLength": "길이",
+  "@trendSeriesLength": {
+    "description": "그래프 계열"
+  },
+  "trendObsTitle": "회차별 관측",
+  "@trendObsTitle": {
+    "description": "절 제목"
+  },
+  "trendColObserved": "관측일",
+  "@trendColObserved": {
+    "description": "표 칸"
+  },
+  "trendColRound": "회차",
+  "@trendColRound": {
+    "description": "표 칸"
+  },
+  "trendColDefect": "결함",
+  "@trendColDefect": {
+    "description": "표 칸"
+  },
+  "trendColWidthMm": "폭(mm)",
+  "@trendColWidthMm": {
+    "description": "표 칸"
+  },
+  "trendColLengthM": "길이(m)",
+  "@trendColLengthM": {
+    "description": "표 칸"
+  },
+  "trendColSuccession": "승계",
+  "@trendColSuccession": {
+    "description": "표 칸"
+  },
+  "trendColSincePrevRate": "직전 대비 폭 속도",
+  "@trendColSincePrevRate": {
+    "description": "표 칸"
+  },
+  "trendView": "보기",
+  "@trendView": {
+    "description": "버튼"
+  },
+  "trendUnlinkAction": "연결 끊기…",
+  "@trendUnlinkAction": {
+    "description": "표 버튼"
+  },
+  "trendCarryTitle": "다음 회차 확인 상태 (다음 결함 없음)",
+  "@trendCarryTitle": {
+    "description": "절 제목"
+  },
+  "trendColPrevDefect": "이전 결함",
+  "@trendColPrevDefect": {
+    "description": "표 칸"
+  },
+  "trendColStatus": "상태",
+  "@trendColStatus": {
+    "description": "표 칸"
+  },
+  "trendColReason": "사유",
+  "@trendColReason": {
+    "description": "표 칸"
+  },
+  "trendColSetAt": "지정 시각",
+  "@trendColSetAt": {
+    "description": "표 칸"
+  },
+  "trendClearAction": "지우기…",
+  "@trendClearAction": {
+    "description": "표 버튼"
+  },
+  "trendEventsTitle": "연결 이력 (이벤트 — 지우지 않음)",
+  "@trendEventsTitle": {
+    "description": "절 제목"
+  },
+  "trendColKind": "종류",
+  "@trendColKind": {
+    "description": "표 칸"
+  },
+  "trendColScore": "점수",
+  "@trendColScore": {
+    "description": "표 칸"
+  },
+  "trendColAt": "시각",
+  "@trendColAt": {
+    "description": "표 칸"
+  },
+  "trendCandTitle": "이전 회차 연결 후보 — {code} ({date}) 기준",
+  "@trendCandTitle": {
+    "description": "후보 절 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trendCandFormula": "점수 = 위치(같은 부재 · 층) 0.5 + 도면 좌표 0.3 + 크기 0.2(⚠️ 설계 4항과 다름). 강 ≥ {strong}, 후보 ≥ {candidate} — {note}",
+  "@trendCandFormula": {
+    "description": "후보 점수 설명(note 는 서버 문구)",
+    "placeholders": {
+      "strong": {
+        "type": "String"
+      },
+      "candidate": {
+        "type": "String"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "trendCandEmpty": "이전 회차에 같은 유형 후보가 없습니다",
+  "@trendCandEmpty": {
+    "description": "후보 빈 값"
+  },
+  "trendColLevel": "등급",
+  "@trendColLevel": {
+    "description": "표 칸"
+  },
+  "trendColSuggested": "추천 승계",
+  "@trendColSuggested": {
+    "description": "표 칸"
+  },
+  "trendLinkedMark": "연결됨",
+  "@trendLinkedMark": {
+    "description": "표 표시"
+  },
+  "trendLinkAction": "연결 확인…",
+  "@trendLinkAction": {
+    "description": "표 버튼"
+  },
+  "fldMatchTitle": "회차 매칭 — 이전 회차 결함 승계",
+  "@fldMatchTitle": {
+    "description": "회차 매칭 화면 제목"
+  },
+  "fldMatchIntro": "이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 소멸 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).",
+  "@fldMatchIntro": {
+    "description": "회차 매칭 안내 띠"
+  },
+  "fldMatchNoPrevious": "이 회차보다 먼저 점검한 같은 시설물의 회차가 없습니다 — 승계 지정 없이 잠글 수 있습니다.",
+  "@fldMatchNoPrevious": {
+    "description": "직전 회차 없음"
+  },
+  "fldMatchReadOnly": "연결 · 상태 지정은 PM · ENG 만 할 수 있습니다. 지금은 보기만 됩니다.",
+  "@fldMatchReadOnly": {
+    "description": "권한 없음 안내(fld:lineage:link)"
+  },
+  "fldMatchKpiPrevRound": "직전 회차",
+  "@fldMatchKpiPrevRound": {
+    "description": "KPI"
+  },
+  "fldMatchKpiProposals": "제안 짝",
+  "@fldMatchKpiProposals": {
+    "description": "KPI"
+  },
+  "fldMatchKpiNew": "신규 후보",
+  "@fldMatchKpiNew": {
+    "description": "KPI"
+  },
+  "fldMatchKpiUnfound": "못 찾은 이전 결함",
+  "@fldMatchKpiUnfound": {
+    "description": "KPI"
+  },
+  "fldMatchKpiLockPending": "잠금 전 지정 남음",
+  "@fldMatchKpiLockPending": {
+    "description": "KPI(lockPending)"
+  },
+  "fldMatchRoundLabel": "{roundNo}회차 · {date}",
+  "@fldMatchRoundLabel": {
+    "description": "직전 회차 표시",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchProposalsTitle": "제안 짝 ({count})",
+  "@fldMatchProposalsTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldMatchProposalsEmpty": "제안 짝이 없습니다",
+  "@fldMatchProposalsEmpty": {
+    "description": "빈 값"
+  },
+  "fldMatchColNext": "이번 결함",
+  "@fldMatchColNext": {
+    "description": "표 칸"
+  },
+  "fldMatchColPrev": "이전 결함",
+  "@fldMatchColPrev": {
+    "description": "표 칸"
+  },
+  "fldMatchColWidthChange": "폭 이전 → 이번(mm)",
+  "@fldMatchColWidthChange": {
+    "description": "표 칸"
+  },
+  "fldMatchLinkNote": "{prev} → {next}. 점수 {score}({level}). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.",
+  "@fldMatchLinkNote": {
+    "description": "연결 대화상자 설명",
+    "placeholders": {
+      "prev": {
+        "type": "String"
+      },
+      "next": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      },
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchUnfoundTitle": "못 찾은 이전 결함 ({count}) — 승계 상태 지정",
+  "@fldMatchUnfoundTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldMatchUnfoundEmpty": "못 찾은 이전 결함이 없습니다",
+  "@fldMatchUnfoundEmpty": {
+    "description": "빈 값"
+  },
+  "fldMatchPending": "지정 대기",
+  "@fldMatchPending": {
+    "description": "상태 배지(carryStatus 없음)"
+  },
+  "fldMatchBtnRepaired": "보수",
+  "@fldMatchBtnRepaired": {
+    "description": "상태 버튼 REPAIRED"
+  },
+  "fldMatchBtnDisappeared": "소멸",
+  "@fldMatchBtnDisappeared": {
+    "description": "상태 버튼 DISAPPEARED"
+  },
+  "fldMatchBtnInaccessible": "접근 불가…",
+  "@fldMatchBtnInaccessible": {
+    "description": "상태 버튼 INACCESSIBLE(사유 대화상자)"
+  },
+  "fldMatchBtnInaccessibleSubmit": "접근 불가 지정",
+  "@fldMatchBtnInaccessibleSubmit": {
+    "description": "대화상자 버튼"
+  },
+  "fldMatchBtnEdit": "정정…",
+  "@fldMatchBtnEdit": {
+    "description": "상태 정정 버튼"
+  },
+  "fldMatchTipRepaired": "보수되어 결함이 없음(REPAIRED)",
+  "@fldMatchTipRepaired": {
+    "description": "버튼 설명"
+  },
+  "fldMatchTipDisappeared": "이번 회차에서 찾지 못함(DISAPPEARED)",
+  "@fldMatchTipDisappeared": {
+    "description": "버튼 설명"
+  },
+  "fldMatchTipInaccessible": "이번 회차에 접근할 수 없었음(INACCESSIBLE, 사유 5자 이상)",
+  "@fldMatchTipInaccessible": {
+    "description": "버튼 설명"
+  },
+  "fldMatchInaccessibleTitle": "접근 불가 지정 — {code}",
+  "@fldMatchInaccessibleTitle": {
+    "description": "대화상자 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchInaccessibleNote": "왜 접근할 수 없었는지 적습니다(예: 가설 비계 · 마감재 미철거). 사유는 5자 이상입니다.",
+  "@fldMatchInaccessibleNote": {
+    "description": "대화상자 설명"
+  },
+  "fldMatchReasonShort": "사유는 5자 이상이어야 합니다",
+  "@fldMatchReasonShort": {
+    "description": "오류 알림"
+  },
+  "fldMatchReasonOptional": "사유(접근 불가면 5자 이상)",
+  "@fldMatchReasonOptional": {
+    "description": "입력 칸"
+  },
+  "fldMatchCarrySaved": "{code} — {status} 지정",
+  "@fldMatchCarrySaved": {
+    "description": "알림",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchCarryReplayed": "이미 같은 상태",
+  "@fldMatchCarryReplayed": {
+    "description": "알림"
+  },
+  "fldMatchEditTitle": "승계 상태 정정 — {code}",
+  "@fldMatchEditTitle": {
+    "description": "대화상자 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchEditSubmit": "정정",
+  "@fldMatchEditSubmit": {
+    "description": "대화상자 버튼"
+  },
+  "fldMatchEditNote": "정정하면 새 이벤트가 쌓이고 옛 지정 기록은 남습니다.",
+  "@fldMatchEditNote": {
+    "description": "대화상자 설명"
+  },
+  "fldMatchClearTitle": "승계 상태 지우기 — {code}",
+  "@fldMatchClearTitle": {
+    "description": "대화상자 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "fldMatchNewTitle": "신규 후보 — 이전 결함 없음 ({count})",
+  "@fldMatchNewTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldMatchNewEmpty": "신규 후보가 없습니다",
+  "@fldMatchNewEmpty": {
+    "description": "빈 값"
+  },
+  "fldMatchLinkedTitle": "이미 연결됨 ({count})",
+  "@fldMatchLinkedTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldMatchBack": "현장조사 (관리)",
+  "@fldMatchBack": {
+    "description": "뒤로 버튼"
+  },
+  "fldAdmTitle": "현장조사 (관리)",
+  "@fldAdmTitle": {
+    "description": "현장조사 관리 화면 제목"
+  },
+  "fldAdmResolveTitle": "동기화 충돌 해결 — {field}",
+  "@fldAdmResolveTitle": {
+    "description": "충돌 해결 대화상자",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "fldAdmResolution": "해결 방식",
+  "@fldAdmResolution": {
+    "description": "입력 칸"
+  },
+  "fldAdmMerged": "병합 값(MERGE 일 때)",
+  "@fldAdmMerged": {
+    "description": "입력 칸"
+  },
+  "fldAdmResolveNote": "서버 값: {server} · 기기 값: {local} ({strategy})",
+  "@fldAdmResolveNote": {
+    "description": "충돌 값 설명",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      },
+      "local": {
+        "type": "String"
+      },
+      "strategy": {
+        "type": "String"
+      }
+    }
+  },
+  "fldAdmResolve": "해결",
+  "@fldAdmResolve": {
+    "description": "버튼"
+  },
+  "fldAdmResolved": "해결 — {resolution}",
+  "@fldAdmResolved": {
+    "description": "알림",
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "fldAdmNoRounds": "회차가 없습니다 — 조사 회차 · 구역 설정에서 만드세요",
+  "@fldAdmNoRounds": {
+    "description": "빈 값"
+  },
+  "fldAdmRounds": "회차",
+  "@fldAdmRounds": {
+    "description": "절 제목"
+  },
+  "fldAdmRoundChip": "{roundNo}회차 · {surveyType} · {status}",
+  "@fldAdmRoundChip": {
+    "description": "회차 칩",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "fldAdmOpenMatching": "회차 매칭",
+  "@fldAdmOpenMatching": {
+    "description": "회차 매칭 화면 버튼"
+  },
+  "fldAdmZonesTitle": "구역 잠금 상태",
+  "@fldAdmZonesTitle": {
+    "description": "절 제목"
+  },
+  "fldAdmColZone": "구역",
+  "@fldAdmColZone": {
+    "description": "표 칸"
+  },
+  "fldAdmColAssignee": "담당",
+  "@fldAdmColAssignee": {
+    "description": "표 칸"
+  },
+  "fldAdmColStatus": "상태",
+  "@fldAdmColStatus": {
+    "description": "표 칸"
+  },
+  "fldAdmColDefects": "결함",
+  "@fldAdmColDefects": {
+    "description": "표 칸: 결함 수"
+  },
+  "fldAdmColDefect": "결함",
+  "@fldAdmColDefect": {
+    "description": "표 칸: 결함"
+  },
+  "fldAdmLockReady": "잠금 가능",
+  "@fldAdmLockReady": {
+    "description": "알림"
+  },
+  "fldAdmLockIssues": "잠금을 막는 사유 {count}건",
+  "@fldAdmLockIssues": {
+    "description": "알림",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldAdmIssuesTitle": "잠금을 막는 사유",
+  "@fldAdmIssuesTitle": {
+    "description": "대화상자 제목"
+  },
+  "fldAdmColKind": "종류",
+  "@fldAdmColKind": {
+    "description": "표 칸"
+  },
+  "fldAdmColReason": "사유",
+  "@fldAdmColReason": {
+    "description": "표 칸"
+  },
+  "fldAdmClose": "닫기",
+  "@fldAdmClose": {
+    "description": "버튼"
+  },
+  "fldAdmLockCheck": "잠금 점검",
+  "@fldAdmLockCheck": {
+    "description": "버튼"
+  },
+  "fldAdmLock": "잠금",
+  "@fldAdmLock": {
+    "description": "버튼"
+  },
+  "fldAdmLocked": "구역 잠금",
+  "@fldAdmLocked": {
+    "description": "알림"
+  },
+  "fldAdmIssueCarryPending": "승계 상태 미지정",
+  "@fldAdmIssueCarryPending": {
+    "description": "잠금 사유 종류 LINEAGE_CARRY_PENDING"
+  },
+  "fldAdmCarryBlockedTitle": "회차를 닫기 전에 승계 상태를 정하세요",
+  "@fldAdmCarryBlockedTitle": {
+    "description": "422 승계 미지정 대화상자 제목"
+  },
+  "fldAdmCarryBlockedNote": "직전 회차 결함 {count}건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 소멸 · 접근 불가를 지정한 뒤 다시 잠그세요.",
+  "@fldAdmCarryBlockedNote": {
+    "description": "422 승계 미지정 설명",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldAdmGoMatching": "회차 매칭으로",
+  "@fldAdmGoMatching": {
+    "description": "버튼"
+  },
+  "fldAdmConflictsTitle": "동기화 충돌(미해결) {count}건",
+  "@fldAdmConflictsTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldAdmNoConflicts": "미해결 충돌 없음",
+  "@fldAdmNoConflicts": {
+    "description": "빈 값"
+  },
+  "fldAdmColField": "항목",
+  "@fldAdmColField": {
+    "description": "표 칸"
+  },
+  "fldAdmColStrategy": "방식",
+  "@fldAdmColStrategy": {
+    "description": "표 칸"
+  },
+  "fldAdmColServer": "서버(먼저 반영)",
+  "@fldAdmColServer": {
+    "description": "표 칸"
+  },
+  "fldAdmColLocal": "기기 값",
+  "@fldAdmColLocal": {
+    "description": "표 칸"
+  },
+  "fldAdmColDeviceActor": "기기 · 작성자",
+  "@fldAdmColDeviceActor": {
+    "description": "표 칸"
+  },
+  "fldAdmPhotosTitle": "사진 검증 상태",
+  "@fldAdmPhotosTitle": {
+    "description": "절 제목"
+  },
+  "fldAdmNoPhotos": "사진 없음",
+  "@fldAdmNoPhotos": {
+    "description": "빈 값"
+  },
+  "fldAdmColDeviceHash": "기기 해시",
+  "@fldAdmColDeviceHash": {
+    "description": "표 칸"
+  },
+  "fldAdmColServerHash": "서버 해시",
+  "@fldAdmColServerHash": {
+    "description": "표 칸"
+  },
+  "fldAdmVerify": "검증",
+  "@fldAdmVerify": {
+    "description": "버튼"
+  },
+  "fldAdmVerified": "검증: {result}",
+  "@fldAdmVerified": {
+    "description": "알림",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetTitle": "조사 회차 · 구역 설정",
+  "@fldSetTitle": {
+    "description": "회차 · 구역 설정 화면 제목"
+  },
+  "fldSetNewRound": "새 조사 회차",
+  "@fldSetNewRound": {
+    "description": "대화상자 제목"
+  },
+  "fldSetBuilding": "시설물",
+  "@fldSetBuilding": {
+    "description": "입력 칸"
+  },
+  "fldSetSurveyType": "조사 종류",
+  "@fldSetSurveyType": {
+    "description": "입력 칸"
+  },
+  "fldSetEvidence": "증거 모드(사진 해시 체인 필수)",
+  "@fldSetEvidence": {
+    "description": "입력 칸"
+  },
+  "fldSetStartedOn": "시작일",
+  "@fldSetStartedOn": {
+    "description": "입력 칸"
+  },
+  "fldSetCreateRound": "회차 만들기",
+  "@fldSetCreateRound": {
+    "description": "버튼"
+  },
+  "fldSetRoundCreated": "{roundNo}회차 {surveyType} 생성",
+  "@fldSetRoundCreated": {
+    "description": "알림",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetNoFloor": "(층 지정 안 함)",
+  "@fldSetNoFloor": {
+    "description": "층 선택지"
+  },
+  "fldSetAddZoneTitle": "{roundNo}회차 구역 추가",
+  "@fldSetAddZoneTitle": {
+    "description": "대화상자 제목",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetZoneName": "구역 이름",
+  "@fldSetZoneName": {
+    "description": "입력 칸"
+  },
+  "fldSetZoneNameHint": "예: 1F-A",
+  "@fldSetZoneNameHint": {
+    "description": "입력 힌트"
+  },
+  "fldSetFloor": "층",
+  "@fldSetFloor": {
+    "description": "입력 칸 · 표 칸"
+  },
+  "fldSetAssignee": "담당 조사자",
+  "@fldSetAssignee": {
+    "description": "입력 칸"
+  },
+  "fldSetSheet": "도면 시트(현장 앱이 이 그림 위에 핀)",
+  "@fldSetSheet": {
+    "description": "입력 칸"
+  },
+  "fldSetNoSheet": "(도면 없음 — 격자)",
+  "@fldSetNoSheet": {
+    "description": "도면 선택지"
+  },
+  "fldSetAddZone": "구역 추가",
+  "@fldSetAddZone": {
+    "description": "버튼"
+  },
+  "fldSetZoneAdded": "구역 {zone} 추가 — 담당 {assignee}",
+  "@fldSetZoneAdded": {
+    "description": "알림",
+    "placeholders": {
+      "zone": {
+        "type": "String"
+      },
+      "assignee": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetUploadTitle": "도면 시트 올리기 — {file}",
+  "@fldSetUploadTitle": {
+    "description": "대화상자 제목",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetSheetName": "도면 이름",
+  "@fldSetSheetName": {
+    "description": "입력 칸"
+  },
+  "fldSetKind": "종류",
+  "@fldSetKind": {
+    "description": "입력 칸 · 표 칸"
+  },
+  "fldSetUpload": "올리기",
+  "@fldSetUpload": {
+    "description": "버튼"
+  },
+  "fldSetUploadNote": "PNG · JPEG 20 MB 이하, 한 변 16384 px 이하. 핀 좌표는 이 그림 기준(0~1)입니다.",
+  "@fldSetUploadNote": {
+    "description": "업로드 설명"
+  },
+  "fldSetSheetUploaded": "도면 {title} v{version} ({width}×{height} px) 등록",
+  "@fldSetSheetUploaded": {
+    "description": "알림",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      },
+      "height": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetProject": "프로젝트",
+  "@fldSetProject": {
+    "description": "절 제목"
+  },
+  "fldSetRoundsTitle": "조사 회차 ({count})",
+  "@fldSetRoundsTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldSetRoundChip": "{roundNo}회차 · {surveyType} · 구역 {count}",
+  "@fldSetRoundChip": {
+    "description": "회차 칩",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldSetZonesTitle": "{roundNo}회차 구역 설정 — {surveyType}",
+  "@fldSetZonesTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetNoZones": "구역 없음",
+  "@fldSetNoZones": {
+    "description": "빈 값"
+  },
+  "fldSetColSheet": "도면",
+  "@fldSetColSheet": {
+    "description": "표 칸"
+  },
+  "fldSetSheetsTitle": "회차 건물의 도면 시트",
+  "@fldSetSheetsTitle": {
+    "description": "절 제목"
+  },
+  "fldSetUploadSheet": "도면 올리기",
+  "@fldSetUploadSheet": {
+    "description": "버튼"
+  },
+  "fldSetSheetsLoadFailed": "도면 목록을 읽지 못함: {error}",
+  "@fldSetSheetsLoadFailed": {
+    "description": "오류 행",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSetNoSheets": "도면 없음 — 올리면 구역에 연결할 수 있습니다",
+  "@fldSetNoSheets": {
+    "description": "빈 값"
+  },
+  "fldSetColVersion": "판",
+  "@fldSetColVersion": {
+    "description": "표 칸"
+  },
+  "fldSetColSize": "크기 px",
+  "@fldSetColSize": {
+    "description": "표 칸"
+  },
+  "fldSetColMode": "방식",
+  "@fldSetColMode": {
+    "description": "표 칸"
+  },
+  "fldSetModeSingle": "단일 이미지",
+  "@fldSetModeSingle": {
+    "description": "도면 방식 SINGLE_IMAGE"
+  },
+  "fldSheetKindPlan": "평면도",
+  "@fldSheetKindPlan": {
+    "description": "도면 종류 PLAN"
+  },
+  "fldSheetKindElevation": "입면도",
+  "@fldSheetKindElevation": {
+    "description": "도면 종류 ELEVATION"
+  },
+  "fldSheetKindSection": "단면도",
+  "@fldSheetKindSection": {
+    "description": "도면 종류 SECTION"
+  },
+  "fldSheetKindStruct": "구조도",
+  "@fldSheetKindStruct": {
+    "description": "도면 종류 STRUCT"
+  },
+  "fldSheetKindEtc": "기타",
+  "@fldSheetKindEtc": {
+    "description": "도면 종류 ETC"
+  },
+  "fldSheetCoordsTitle": "좌표로 핀 찍기",
+  "@fldSheetCoordsTitle": {
+    "description": "도면 보기: 대화상자 제목"
+  },
+  "fldSheetU": "u (가로, 왼쪽 0 ~ 오른쪽 1)",
+  "@fldSheetU": {
+    "description": "입력 칸"
+  },
+  "fldSheetV": "v (세로, 위 0 ~ 아래 1)",
+  "@fldSheetV": {
+    "description": "입력 칸"
+  },
+  "fldSheetCoordsSubmit": "이 위치에 찍기",
+  "@fldSheetCoordsSubmit": {
+    "description": "버튼"
+  },
+  "fldSheetCoordsNote": "도면 그림 기준 정규화 좌표입니다. 화면 확대와 상관없습니다.",
+  "@fldSheetCoordsNote": {
+    "description": "대화상자 설명"
+  },
+  "fldSheetZoomIn": "확대",
+  "@fldSheetZoomIn": {
+    "description": "버튼 설명"
+  },
+  "fldSheetZoomOut": "축소",
+  "@fldSheetZoomOut": {
+    "description": "버튼 설명"
+  },
+  "fldSheetZoomReset": "처음 크기",
+  "@fldSheetZoomReset": {
+    "description": "버튼 설명"
+  },
+  "fldSheetPanLeft": "왼쪽으로 이동",
+  "@fldSheetPanLeft": {
+    "description": "버튼 설명"
+  },
+  "fldSheetPanUp": "위로 이동",
+  "@fldSheetPanUp": {
+    "description": "버튼 설명"
+  },
+  "fldSheetPanDown": "아래로 이동",
+  "@fldSheetPanDown": {
+    "description": "버튼 설명"
+  },
+  "fldSheetPanRight": "오른쪽으로 이동",
+  "@fldSheetPanRight": {
+    "description": "버튼 설명"
+  },
+  "fldSheetPinCoords": "좌표로 핀 찍기(키보드)",
+  "@fldSheetPinCoords": {
+    "description": "버튼 설명"
+  },
+  "fldSheetStatus": "{percent}%  ·  {mode}  ·  두 손가락 · 휠 · 버튼으로 확대, 끌기 · 화살표 버튼으로 이동",
+  "@fldSheetStatus": {
+    "description": "도면 보기 상태 줄",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "fldSheetGrid": "격자(도면 그림 없음)",
+  "@fldSheetGrid": {
+    "description": "도면 보기 방식"
+  },
+  "fldSheetImage": "도면 그림",
+  "@fldSheetImage": {
+    "description": "도면 보기 방식 · 그림 설명"
+  },
+  "fldSheetPinSemantics": "결함 핀 {label}, 위치 u {u}, v {v}",
+  "@fldSheetPinSemantics": {
+    "description": "화면 낭독기 핀 설명",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "u": {
+        "type": "String"
+      },
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldTitle": "현장조사 기록 (오프라인)",
+  "@fldFieldTitle": {
+    "description": "현장 태블릿 화면 제목"
+  },
+  "fldFieldPinTitle": "결함 기록 — 위치 ({u}, {v})",
+  "@fldFieldPinTitle": {
+    "description": "결함 기록 대화상자",
+    "placeholders": {
+      "u": {
+        "type": "String"
+      },
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldType": "결함 유형",
+  "@fldFieldType": {
+    "description": "입력 칸"
+  },
+  "fldFieldWidth": "균열폭 width_mm (mm)",
+  "@fldFieldWidth": {
+    "description": "입력 칸(측정 항목 이름 유지)"
+  },
+  "fldFieldWidthHint": "예 0.3",
+  "@fldFieldWidthHint": {
+    "description": "입력 힌트"
+  },
+  "fldFieldLength": "길이 length_m (m)",
+  "@fldFieldLength": {
+    "description": "입력 칸"
+  },
+  "fldFieldLengthHint": "예 1.2",
+  "@fldFieldLengthHint": {
+    "description": "입력 힌트"
+  },
+  "fldFieldArea": "면적 area_m2 (m2)",
+  "@fldFieldArea": {
+    "description": "입력 칸"
+  },
+  "fldFieldMethod": "측정 방법",
+  "@fldFieldMethod": {
+    "description": "입력 칸"
+  },
+  "fldFieldEquipment": "장비 ID (INSTRUMENT · GAUGE 일 때 필수)",
+  "@fldFieldEquipment": {
+    "description": "입력 칸"
+  },
+  "fldFieldMemo": "메모",
+  "@fldFieldMemo": {
+    "description": "입력 칸"
+  },
+  "fldFieldSaveDevice": "기기에 저장",
+  "@fldFieldSaveDevice": {
+    "description": "버튼"
+  },
+  "fldFieldSaveNote": "통신이 없어도 저장됩니다. 연결되면 서버로 보냅니다.",
+  "@fldFieldSaveNote": {
+    "description": "오프라인 저장 설명"
+  },
+  "fldFieldSaved": "기기에 저장 — 전송 대기 {count}건",
+  "@fldFieldSaved": {
+    "description": "알림",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldPhotoSaved": "사진 기기에 저장 — {mime} {size} · 업로드 대기 {count}장",
+  "@fldFieldPhotoSaved": {
+    "description": "알림",
+    "placeholders": {
+      "mime": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldStateMine": "서버 반영(이 기기)",
+  "@fldFieldStateMine": {
+    "description": "결함 상태 · 범례"
+  },
+  "fldFieldStateOther": "서버 반영(다른 기기 {device})",
+  "@fldFieldStateOther": {
+    "description": "결함 상태",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldPendingBadge": "전송 대기 {count}",
+  "@fldFieldPendingBadge": {
+    "description": "배지",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldPhotoBadge": "사진 대기 {count}",
+  "@fldFieldPhotoBadge": {
+    "description": "배지",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldSyncing": "전송 중…",
+  "@fldFieldSyncing": {
+    "description": "버튼"
+  },
+  "fldFieldSyncNow": "지금 동기화",
+  "@fldFieldSyncNow": {
+    "description": "버튼"
+  },
+  "fldFieldClearDone": "반영된 항목 지우기",
+  "@fldFieldClearDone": {
+    "description": "버튼"
+  },
+  "fldFieldDeviceLine": "기기 ID {device} · 마지막 동기화 {at}",
+  "@fldFieldDeviceLine": {
+    "description": "기기 상태 줄",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldStep1": "1. 회차를 기기에 저장 (온라인일 때 · 구역 도면 그림 포함)",
+  "@fldFieldStep1": {
+    "description": "절 제목"
+  },
+  "fldFieldSaveRound": "{roundNo}회차 {surveyType} 저장",
+  "@fldFieldSaveRound": {
+    "description": "칩",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldRoundSaved": "{roundNo}회차 기기에 저장 · 도면 그림 {count}장",
+  "@fldFieldRoundSaved": {
+    "description": "알림",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldNoRounds": "회차 없음",
+  "@fldFieldNoRounds": {
+    "description": "빈 값"
+  },
+  "fldFieldStep2": "2. 기기에 저장된 회차 · 구역 (오프라인에서도 선택 가능)",
+  "@fldFieldStep2": {
+    "description": "절 제목"
+  },
+  "fldFieldRoundChip": "{roundNo}회차 · {surveyType}",
+  "@fldFieldRoundChip": {
+    "description": "칩",
+    "placeholders": {
+      "roundNo": {
+        "type": "String"
+      },
+      "surveyType": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldNoSavedRounds": "저장된 회차가 없습니다",
+  "@fldFieldNoSavedRounds": {
+    "description": "빈 값"
+  },
+  "fldFieldPullLine": "받기(pull): 서버 seq {seq}까지 · {at} · 열린 충돌 {conflicts}",
+  "@fldFieldPullLine": {
+    "description": "pull 상태 줄",
+    "placeholders": {
+      "seq": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      },
+      "conflicts": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldNotPulled": "아직 안 받음",
+  "@fldFieldNotPulled": {
+    "description": "pull 상태"
+  },
+  "fldFieldPullLater": "방금 들어온 변경은 잠시 뒤 다시 받기",
+  "@fldFieldPullLater": {
+    "description": "pull 가시성 지연 안내"
+  },
+  "fldFieldStep3": "3. 도면 위를 눌러 결함 핀 기록 (도면 기준 정규화 좌표 u, v)",
+  "@fldFieldStep3": {
+    "description": "절 제목"
+  },
+  "fldFieldNoSheetImage": "이 구역의 도면 그림이 기기에 없습니다 — 온라인일 때 1번에서 회차를 다시 저장하세요(지금은 격자).",
+  "@fldFieldNoSheetImage": {
+    "description": "도면 그림 없음 안내"
+  },
+  "fldFieldLegendPending": "전송 대기",
+  "@fldFieldLegendPending": {
+    "description": "범례"
+  },
+  "fldFieldLegendOther": "다른 기기",
+  "@fldFieldLegendOther": {
+    "description": "범례"
+  },
+  "fldFieldLegendConflict": "충돌",
+  "@fldFieldLegendConflict": {
+    "description": "범례"
+  },
+  "fldFieldLegendRejected": "거부",
+  "@fldFieldLegendRejected": {
+    "description": "범례"
+  },
+  "fldFieldStep4": "4. 이 구역 결함 ({count}) — 사진 찍기 · 고르기",
+  "@fldFieldStep4": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldNoDefects": "결함 없음 — 도면을 눌러 기록하세요",
+  "@fldFieldNoDefects": {
+    "description": "빈 값"
+  },
+  "fldFieldColUv": "위치 u,v",
+  "@fldFieldColUv": {
+    "description": "표 칸"
+  },
+  "fldFieldColMeasures": "측정",
+  "@fldFieldColMeasures": {
+    "description": "표 칸"
+  },
+  "fldFieldColPhotos": "사진",
+  "@fldFieldColPhotos": {
+    "description": "표 칸: 사진 수"
+  },
+  "fldFieldCamera": "카메라로 찍기",
+  "@fldFieldCamera": {
+    "description": "버튼 설명"
+  },
+  "fldFieldGallery": "갤러리 · 파일에서 고르기",
+  "@fldFieldGallery": {
+    "description": "버튼 설명"
+  },
+  "fldFieldPhotosTitle": "사진 업로드 ({count}) — 끊기면 다음 동기화가 서버 offset 부터 이어 올림",
+  "@fldFieldPhotosTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldClearVerified": "검증 끝난 사진 지우기",
+  "@fldFieldClearVerified": {
+    "description": "버튼"
+  },
+  "fldFieldColPhoto": "사진",
+  "@fldFieldColPhoto": {
+    "description": "표 칸"
+  },
+  "fldFieldColFormat": "형식 · 크기",
+  "@fldFieldColFormat": {
+    "description": "표 칸"
+  },
+  "fldFieldColProgress": "진행",
+  "@fldFieldColProgress": {
+    "description": "표 칸"
+  },
+  "fldFieldColMessage": "메시지",
+  "@fldFieldColMessage": {
+    "description": "표 칸"
+  },
+  "fldFieldRetry": "다시 올리기",
+  "@fldFieldRetry": {
+    "description": "버튼"
+  },
+  "fldFieldQueueTitle": "전송 큐 ({count})",
+  "@fldFieldQueueTitle": {
+    "description": "절 제목",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldFieldNoEntries": "기록 없음",
+  "@fldFieldNoEntries": {
+    "description": "빈 값"
+  },
+  "fldFieldColEvent": "이벤트",
+  "@fldFieldColEvent": {
+    "description": "표 칸"
+  },
+  "fldFieldColContent": "내용",
+  "@fldFieldColContent": {
+    "description": "표 칸"
+  },
+  "fldFieldPhotoContent": "사진 {photo} {size}",
+  "@fldFieldPhotoContent": {
+    "description": "큐 내용: PhotoAttached",
+    "placeholders": {
+      "photo": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fldFieldColServerMessage": "서버 메시지",
+  "@fldFieldColServerMessage": {
+    "description": "표 칸"
+  },
+  "fldFieldDrop": "버리기",
+  "@fldFieldDrop": {
+    "description": "버튼"
+  },
+  "fldQPhotoPart": "사진 검증 {verified} · 대기 {waiting}",
+  "@fldQPhotoPart": {
+    "description": "오프라인 큐 동기화 결과: 사진",
+    "placeholders": {
+      "verified": {
+        "type": "int"
+      },
+      "waiting": {
+        "type": "int"
+      }
+    }
+  },
+  "fldQPhotoRejected": "거부 {count}",
+  "@fldQPhotoRejected": {
+    "description": "동기화 결과: 사진 거부",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldQPulled": "받음 {count}",
+  "@fldQPulled": {
+    "description": "동기화 결과: pull 이벤트 수",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fldQOffline": "오프라인 — 전송 대기 유지",
+  "@fldQOffline": {
+    "description": "동기화 결과: 오프라인"
+  },
+  "fldQSendFailed": "전송 실패: {error}",
+  "@fldQSendFailed": {
+    "description": "동기화 결과: 오류(서버 문구 그대로)",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQSummary": "전송 {sent}건 · 반영 {accepted} · 충돌 {conflicts} · 거부 {rejected}",
+  "@fldQSummary": {
+    "description": "동기화 결과 요약",
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "accepted": {
+        "type": "int"
+      },
+      "conflicts": {
+        "type": "int"
+      },
+      "rejected": {
+        "type": "int"
+      }
+    }
+  },
+  "fldQNotPhoto": "사진 형식이 아닙니다(JPEG · PNG · WebP · HEIC 만)",
+  "@fldQNotPhoto": {
+    "description": "사진 추가 오류"
+  },
+  "fldQPhotoTooBig": "사진 크기 {size} 바이트 — {max} 바이트 이하만",
+  "@fldQPhotoTooBig": {
+    "description": "사진 추가 오류",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQPhotoDup": "같은 사진이 이미 대기열에 있습니다({photoId})",
+  "@fldQPhotoDup": {
+    "description": "사진 추가 오류",
+    "placeholders": {
+      "photoId": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQPhotoOpRejected": "사진 연결 op 거부: {message}",
+  "@fldQPhotoOpRejected": {
+    "description": "사진 상태 메시지(서버 문구 그대로)",
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQAlreadySyncing": "이미 전송 중",
+  "@fldQAlreadySyncing": {
+    "description": "동기화 오류"
+  },
+  "fldQReuploadRequested": "서버 재업로드 요청({reason})",
+  "@fldQReuploadRequested": {
+    "description": "사진 상태 메시지",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQPullFailed": "받기 실패: {error}",
+  "@fldQPullFailed": {
+    "description": "동기화 결과: pull 오류",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQOriginalMissing": "기기에 원본이 없습니다(앱 저장소가 지워짐) — 다시 찍으세요",
+  "@fldQOriginalMissing": {
+    "description": "사진 상태 메시지"
+  },
+  "fldQPhotoOffline": "오프라인 — {offset}/{size} 바이트에서 대기",
+  "@fldQPhotoOffline": {
+    "description": "사진 상태 메시지(이어 올리기 위치)",
+    "placeholders": {
+      "offset": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQIdbOpenFailed": "IndexedDB 열기 실패: {error}",
+  "@fldQIdbOpenFailed": {
+    "description": "web 사진 저장소 오류",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "fldQIdbFailed": "IndexedDB {mode} 실패: {error}",
+  "@fldQIdbFailed": {
+    "description": "web 사진 저장소 오류",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

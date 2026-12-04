@@ -172,4 +172,37 @@ class DefectLineageTest {
         // 같은 날 관측이면 속도 없음
         assertThat(DefectLineage.rates(a, a).widthMmPerYear).isNull()
     }
+
+    @Test
+    @DisplayName("직전 회차: 기준일이 더 이른 회차 중 가장 늦은 것(같은 날이면 늦게 만든 것), 같은 날 · 나중 회차는 이전이 아님")
+    fun previousRound() {
+        val t = Instant.parse("2026-12-01T00:00:00Z")
+        val me = DefectLineage.RoundRef(r3, LocalDate.parse("2026-11-20"), t)
+        val y2 = DefectLineage.RoundRef(r1, LocalDate.parse("2024-11-05"), t)
+        val y1 = DefectLineage.RoundRef(r2, LocalDate.parse("2025-11-10"), t)
+        val sameDay = DefectLineage.RoundRef(UUID.randomUUID(), LocalDate.parse("2026-11-20"), t.minusSeconds(60))
+        val later = DefectLineage.RoundRef(UUID.randomUUID(), LocalDate.parse("2027-11-20"), t)
+        assertThat(DefectLineage.previousRound(me, listOf(later, y2, me, y1, sameDay))).isEqualTo(r2)
+        assertThat(DefectLineage.previousRound(me, listOf(me, sameDay, later))).isNull()
+        assertThat(DefectLineage.previousRound(y2, listOf(me, y1, y2))).isNull()
+        // 같은 기준일 두 회차 → 늦게 만든 회차
+        val y1b = DefectLineage.RoundRef(UUID.randomUUID(), LocalDate.parse("2025-11-10"), t.plusSeconds(5))
+        assertThat(DefectLineage.previousRound(me, listOf(y1, y1b))).isEqualTo(y1b.roundId)
+    }
+
+    @Test
+    @DisplayName("승계 미지정(TC-FLD-011): 직전 회차 결함 − 연결된 것 − carry 지정된 것, 회차 기준일 이후 관측은 제외 · id 순")
+    fun pendingCarry() {
+        val a = p(1, r2, "2025-11-10", node, 0.4, 0.3, "0.20", "1.0")
+        val b = p(2, r2, "2025-11-10", node, 0.5, 0.3, "0.20", "1.0")
+        val c = p(3, r2, "2025-11-10", other, 0.6, 0.3, "0.20", "1.0")
+        val late = p(4, r2, "2026-11-25", other, 0.7, 0.3, "0.20", "1.0")
+        val on = LocalDate.parse("2026-11-20")
+        assertThat(DefectLineage.pendingCarry(listOf(c, b, a, late), on, setOf(), setOf()))
+            .containsExactly(a.defectId, b.defectId, c.defectId)
+        assertThat(DefectLineage.pendingCarry(listOf(c, b, a), on, setOf(a.defectId), setOf(c.defectId)))
+            .containsExactly(b.defectId)
+        assertThat(DefectLineage.pendingCarry(listOf(a, b), on, setOf(a.defectId), setOf(b.defectId))).isEmpty()
+        assertThat(DefectLineage.pendingCarry(listOf(), on, setOf(), setOf())).isEmpty()
+    }
 }

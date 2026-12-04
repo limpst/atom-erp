@@ -299,6 +299,85 @@ class FldDefectLineageIntegrationTest : IntegrationTestBase() {
             """{"prevDefectId":"$x1","reason":"(합성) 다시 지우기"}"""), f.eng, "ENG", 404)
     }
 
+    /** ENG 기기에서 op 몇 개를 그대로 push(결과 상태 목록) */
+    private fun pushOps(f: Fx, round: UUID, vararg ops: String): List<String> {
+        val body = """{"deviceId":"${UUID.randomUUID()}","roundId":"$round","clientLastPulledSeq":0,"ops":[${ops.joinToString(",")}]}"""
+        return call(json(post("/api/v1/fld/sync/push"), body), f.eng, "ENG", 200).findValuesAsText("status")
+    }
+
+    private fun op(defect: UUID, type: String, payload: String): String {
+        val hlc = "%016d:%04d:lck".format(clock.instant().toEpochMilli(), SEQ.incrementAndGet() % 9000)
+        return """{"opId":"${UUID.randomUUID()}","defectId":"$defect","eventType":"$type","hlc":"$hlc","payload":$payload}"""
+    }
+
+    @Test
+    @DisplayName("구역 잠금 TC-FLD-011 \"미지정 승계 0\": 회차 마지막 구역만 검사 → 섞이면 422-002 · 승계만 남으면 422-005(목록 · 직전 회차) → 연결 · carry 지정 뒤 잠금 · 회차 완료")
+    fun lockRequiresCarry() {
+        val f = fixture()
+        val t = today()
+        val r1 = round(f, 1, t.minusDays(365))
+        val a = defect(f, r1, "CRK", f.col1, 0.40, "0.20", "1.10", t.minusDays(365))
+        val b = defect(f, r1, "CRK", f.col2, 0.80, "0.10", "0.50", t.minusDays(365))
+        val c = defect(f, r1, "CRK", f.col2, 0.10, "0.10", "0.40", t.minusDays(365))
+        // 첫 회차는 직전 회차가 없어 승계 검사 없음
+        call(get("/api/v1/fld/zones/${r1.second}/lock-check"), f.pm, "PM", 200).let {
+            assertThat(it.get("ready").asBoolean()).isTrue()
+        }
+        call(post("/api/v1/fld/zones/${r1.second}/lock"), f.pm, "PM", 200)
+
+        val r2 = round(f, 2, t)
+        val z2 = UUID.fromString(call(json(post("/api/v1/fld/rounds/${r2.first}/zones"), """{"zoneName":"2F","assigneeId":"${f.eng}"}"""),
+            f.pm, "PM", 201).get("id").asText())
+        val n = defect(f, r2, "CRK", f.col1, 0.41, "0.30", "1.30", t)
+        val draft = UUID.randomUUID()
+        assertThat(pushOps(f, r2.first, op(draft, "DefectCreated", """{"zoneId":"$z2","typeCode":"SPA","locationNodeId":"${f.col2}",
+            "geomNorm":{"type":"LineString","coords":[[0.5,0.5],[0.52,0.5]]}}"""))).containsOnly("ACCEPTED")
+
+        // 다른 구역(z2)이 아직 열려 있으면 첫 구역은 승계와 상관없이 잠근다
+        assertThat(call(get("/api/v1/fld/zones/${r2.second}/lock-check"), f.pm, "PM", 200).get("ready").asBoolean()).isTrue()
+        call(post("/api/v1/fld/zones/${r2.second}/lock"), f.pm, "PM", 200)
+
+        // 마지막 구역: 필수값 누락 + 승계 미지정 3건 → 기존 코드로 한 번에, 승계 항목 · 직전 회차를 함께
+        val mixed = call(post("/api/v1/fld/zones/$z2/lock"), f.pm, "PM", 422)
+        assertThat(mixed.get("code").asText()).isEqualTo("FLD-422-002")
+        assertThat(mixed.get("issues").map { it.get("kind").asText() })
+            .containsExactlyInAnyOrder("REQUIRED_MISSING", "LINEAGE_CARRY_PENDING", "LINEAGE_CARRY_PENDING", "LINEAGE_CARRY_PENDING")
+        assertThat(mixed.get("carryPending").asInt()).isEqualTo(3)
+        assertThat(mixed.get("previousRoundId").asText()).isEqualTo(r1.first.toString())
+
+        assertThat(pushOps(f, r2.first, op(draft, "DefectRemoved", """{"reason":"중복 기록 정리"}"""))).containsOnly("ACCEPTED")
+        val only = call(post("/api/v1/fld/zones/$z2/lock"), f.pm, "PM", 422)
+        assertThat(only.get("code").asText()).isEqualTo("FLD-422-005")
+        assertThat(only.get("reason").asText()).isEqualTo("FLD_LINEAGE_CARRY_PENDING")
+        assertThat(only.get("roundId").asText()).isEqualTo(r2.first.toString())
+        assertThat(only.get("issues").map { it.get("defectId").asText() })
+            .containsExactlyInAnyOrder(a.toString(), b.toString(), c.toString())
+        assertThat(only.at("/issues/0/previousRoundId").asText()).isEqualTo(r1.first.toString())
+        assertThat(only.at("/issues/0/defectCode").asText()).startsWith("CRK-")
+
+        // 매칭 응답: 직전 회차 · 잠금 기준 미지정 수(제안 짝도 확정 전이라 센다)
+        val m0 = call(get("/api/v1/fld/rounds/${r2.first}/lineage/matches"), f.eng, "ENG", 200)
+        assertThat(m0.get("previousRoundId").asText()).isEqualTo(r1.first.toString())
+        val m1 = call(get("/api/v1/fld/rounds/${r2.first}/lineage/matches?prevRoundId=${r1.first}"), f.eng, "ENG", 200)
+        assertThat(m1.get("lockPending").asInt()).isEqualTo(3)
+        assertThat(m1.get("proposals").map { it.at("/prev/defectId").asText() }).contains(a.toString())
+
+        // 연결 1 · carry 1 → 1건 남음(lock-check 로 미리 본다)
+        link(f, n, a, "PROGRESSED", 200)
+        carry(f, r2.first, b, "DISAPPEARED", null, 200)
+        val chk = call(get("/api/v1/fld/zones/$z2/lock-check"), f.pm, "PM", 200)
+        assertThat(chk.get("ready").asBoolean()).isFalse()
+        assertThat(chk.get("issues").map { it.get("defectId").asText() }).containsExactly(c.toString())
+        assertThat(call(get("/api/v1/fld/rounds/${r2.first}/lineage/matches?prevRoundId=${r1.first}"), f.eng, "ENG", 200)
+            .get("lockPending").asInt()).isEqualTo(1)
+        call(post("/api/v1/fld/zones/$z2/lock"), f.pm, "PM", 422)
+
+        carry(f, r2.first, c, "INACCESSIBLE", "가설 비계로 접근 불가", 200)
+        assertThat(call(post("/api/v1/fld/zones/$z2/lock"), f.pm, "PM", 200).get("status").asText()).isEqualTo("LOCKED")
+        assertThat(jdbc.queryForObject("SELECT status FROM fld.survey_round WHERE id = ?", String::class.java, r2.first))
+            .isEqualTo("COMPLETED")
+    }
+
     private companion object {
         val SEOUL: ZoneId = ZoneId.of("Asia/Seoul")
         val SEQ = AtomicInteger()

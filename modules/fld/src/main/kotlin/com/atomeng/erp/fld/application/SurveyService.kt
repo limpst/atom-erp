@@ -11,6 +11,7 @@ import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc.Round
 import com.atomeng.erp.fld.adapter.out.persistence.FldJdbc.Zone
 import com.atomeng.erp.fld.api.FldEvents
+import com.atomeng.erp.fld.application.lineage.DefectLineageService
 import com.atomeng.erp.fld.domain.DefectState
 import com.atomeng.erp.fld.domain.Hlc
 import com.atomeng.erp.fld.domain.StoredEvent
@@ -42,6 +43,7 @@ class SurveyService(
     private val outbox: OutboxPublisher,
     private val actor: CurrentActor,
     private val clock: Clock,
+    private val lineage: DefectLineageService,
 ) {
 
     @JvmRecord
@@ -232,7 +234,10 @@ class SurveyService(
         return lockIssues(zoneId)
     }
 
-    /** 잠금 검증 사유(모두 모아 한 번에): 필수값 누락(DRAFT) · 미해결 충돌 · 미결 AI 제안 · 사진 미검증(REJECTED) */
+    /**
+     * 잠금 검증 사유(모두 모아 한 번에): 필수값 누락(DRAFT) · 미해결 충돌 · 미결 AI 제안 · 사진 미검증(REJECTED) ·
+     * 승계 미지정 이전 결함(LINEAGE_CARRY_PENDING, 회차 마지막 구역일 때만 — [carryIssues])
+     */
     fun lockIssues(zoneId: UUID?): List<Map<String, Any?>> {
         val issues = mutableListOf<Map<String, Any?>>()
         fld.jdbc().queryForList(
@@ -275,7 +280,39 @@ class SurveyService(
             i["photoId"] = p["id"]
             issues.add(i)
         }
+        if (zoneId != null) {
+            issues.addAll(carryIssues(fld.zone(zoneId)))
+        }
         return issues
+    }
+
+    /**
+     * TC-FLD-011 "미지정 승계 0"(05 FSD B7.4 5) · BR-FLD-005): 직전 회차 결함마다 이번 회차에서 승계 상태(연결 또는 carry)가 있어야
+     * 회차를 닫는다. carry 는 회차 단위이고 이전 결함은 이번 회차 구역에 속하지 않으므로(지난 회차 구역에 있다) 구역마다 막지 않고
+     * **회차를 완료시키는 잠금(이 구역 말고 잠기지 않은 구역이 없을 때)** 에서만 본다 — 앞 구역들은 조사가 끝나는 대로 잠글 수 있고,
+     * "미발견(DISAPPEARED)" 판단은 회차 전체 결함이 다 기록된 뒤에야 할 수 있기 때문이다. 동시 잠금은 lock() 의 회차 advisory
+     * lock 으로 직렬화되어 마지막 잠금이 반드시 이 검사를 거친다. 끄는 설정은 두지 않는다(설계 "반드시", docs/DEFECT_LINEAGE_RULES.md).
+     */
+    private fun carryIssues(z: Zone): List<Map<String, Any?>> {
+        val roundId = z.roundId ?: return listOf()
+        val others: Int = fld.jdbc().queryForObject(
+            "SELECT count(*) FROM fld.zone_assignment WHERE round_id = ? AND id <> ? AND status <> 'LOCKED'",
+            Int::class.javaObjectType, roundId, z.id)!!
+        if (others > 0) {
+            return listOf()
+        }
+        val p = lineage.pendingCarry(roundId)
+        return p.defects.map { d ->
+            val i = issue("LINEAGE_CARRY_PENDING", d["defectId"], d["code"] as String?,
+                "직전 회차 결함의 승계 상태 미지정(BR-FLD-005) — 회차 매칭에서 연결하거나 보수 · 미발견 · 접근 불가를 지정")
+            i["roundId"] = roundId
+            i["previousRoundId"] = p.previousRoundId
+            i["typeCode"] = d["typeCode"]
+            i["observedOn"] = d["observedOn"]
+            i["memberCode"] = d["memberCode"]
+            i["widthMm"] = d["widthMm"]
+            i
+        }
     }
 
     @Transactional
@@ -290,8 +327,22 @@ class SurveyService(
             "fld.round:" + r.id)
         val issues = lockIssues(zoneId)
         if (!issues.isEmpty()) {
-            throw DomainException(FldErrors.ZONE_NOT_READY, "구역 잠금 조건 미충족 " + issues.size + "건")
-                .with("reason", "FLD_ZONE_NOT_READY").with("issues", issues)
+            val pending = issues.filter { it["kind"] == "LINEAGE_CARRY_PENDING" }
+            // 승계 미지정만 남았으면 전용 코드(화면이 회차 매칭으로 보낸다), 다른 사유와 섞이면 기존 코드로 한 번에
+            val e = if (pending.size == issues.size) {
+                DomainException(FldErrors.LINEAGE_CARRY_PENDING,
+                    "직전 회차 결함 " + pending.size + "건의 승계 상태가 정해지지 않아 회차를 닫을 수 없습니다(BR-FLD-005)")
+                    .with("reason", "FLD_LINEAGE_CARRY_PENDING")
+            } else {
+                DomainException(FldErrors.ZONE_NOT_READY, "구역 잠금 조건 미충족 " + issues.size + "건")
+                    .with("reason", "FLD_ZONE_NOT_READY")
+            }
+            e.with("issues", issues)
+            if (pending.isNotEmpty()) {
+                e.with("roundId", r.id).with("previousRoundId", pending.first()["previousRoundId"])
+                    .with("carryPending", pending.size)
+            }
+            throw e
         }
         val now = clock.instant()
         val me: UUID = actor.actorIdOrSystem()

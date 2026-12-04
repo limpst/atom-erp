@@ -1908,4 +1908,1106 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rptQarAiReviewButton => 'AI 검토 결과';
+
+  @override
+  String get trendSuccProgressed => '진전';
+
+  @override
+  String get trendSuccUnchanged => '동일';
+
+  @override
+  String get trendSuccRepaired => '보수';
+
+  @override
+  String get trendSuccDisappeared => '미발견';
+
+  @override
+  String get trendSuccInaccessible => '접근 불가';
+
+  @override
+  String get trendSuccRecurred => '보수 후 재발(이전 값 · 설계 5종 밖)';
+
+  @override
+  String get trendCarryRepaired => '보수되어 없음';
+
+  @override
+  String get trendAssessProgressing => '진행 중';
+
+  @override
+  String get trendAssessStable => '변화 작음';
+
+  @override
+  String get trendAssessRepaired => '보수됨';
+
+  @override
+  String get trendAssessInsufficient => '관측 부족';
+
+  @override
+  String get trendLevelStrong => '강';
+
+  @override
+  String get trendLevelCandidate => '후보';
+
+  @override
+  String get trendLevelWeak => '약';
+
+  @override
+  String get trendUnitMmPerYear => 'mm/년';
+
+  @override
+  String get trendEvidenceInsufficient =>
+      '이전 회차와 연결된 관측이 없어 진행성을 판단할 근거가 부족합니다.';
+
+  @override
+  String get trendNotMeasured => '미측정';
+
+  @override
+  String trendEvidenceSentence(
+    String from,
+    String to,
+    int count,
+    String widthFrom,
+    String widthTo,
+    String widthRate,
+    String lengthFrom,
+    String lengthTo,
+    String lengthRate,
+    String assessment,
+  ) {
+    return '$from ~ $to ($count회 관측) 균열폭 $widthFrom → $widthTo ($widthRate), 길이 $lengthFrom → $lengthTo ($lengthRate) — 판단: $assessment.';
+  }
+
+  @override
+  String get trendTitle => '결함 진행 추적';
+
+  @override
+  String get trendIntro =>
+      '같은 균열을 점검 회차마다 이어(계보) 균열폭 · 길이 변화와 진행 속도(mm/년)를 봅니다. 연결은 기술자가 확인한 것만 저장됩니다(자동 매칭은 후보 제안). 승계 상태 5종 · 매칭 임계값은 설계(05 FSD) 원문 값, 점수 가중치 · 연 단위 진행 기준은 ⚠️ 확인 전 값입니다.';
+
+  @override
+  String get trendBuilding => '시설물';
+
+  @override
+  String trendLinkedCracks(int count) {
+    return '이어진 균열 ($count)';
+  }
+
+  @override
+  String get trendListEmpty =>
+      '회차를 이어 둔 결함이 없습니다 — 결함 상세에서 이전 회차 후보를 확인해 연결하세요';
+
+  @override
+  String get trendColLatest => '최신 결함';
+
+  @override
+  String get trendColMember => '부재';
+
+  @override
+  String get trendColPoints => '관측 수';
+
+  @override
+  String get trendColFirst => '처음';
+
+  @override
+  String get trendColLast => '마지막';
+
+  @override
+  String get trendColLatestWidth => '최신 폭(mm)';
+
+  @override
+  String get trendColWidthRate => '폭 속도';
+
+  @override
+  String get trendColLengthRate => '길이 속도';
+
+  @override
+  String get trendColAssessment => '판단';
+
+  @override
+  String get trendLinkTitle => '이전 회차 결함과 연결';
+
+  @override
+  String get trendSuccession => '승계 상태';
+
+  @override
+  String get trendLinkSubmit => '연결 확인';
+
+  @override
+  String trendLinkNote(
+    String code,
+    String observedOn,
+    String roundNo,
+    String width,
+    String score,
+    String level,
+  ) {
+    return '$code ($observedOn · $roundNo회차 · 폭 ${width}mm) → 이 결함. 점수 $score($level). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.';
+  }
+
+  @override
+  String get trendLinkReplayed => '이미 같은 연결';
+
+  @override
+  String get trendLinkSaved => '연결 저장';
+
+  @override
+  String trendUnlinkTitle(String code) {
+    return '이전 회차 연결 끊기 — $code';
+  }
+
+  @override
+  String get trendReason5 => '사유(5자 이상)';
+
+  @override
+  String get trendUnlinkSubmit => '연결 끊기';
+
+  @override
+  String get trendUnlinkNote => '끊어도 옛 연결 기록은 남습니다(해제 이벤트가 더해짐).';
+
+  @override
+  String get trendUnlinked => '연결 끊음';
+
+  @override
+  String trendCarryClearTitle(String status) {
+    return '확인 상태 지우기 — $status';
+  }
+
+  @override
+  String get trendClear => '지우기';
+
+  @override
+  String get trendCarryClearNote => '지워도 옛 지정 기록은 남습니다(해제 이벤트가 더해짐).';
+
+  @override
+  String get trendCarryCleared => '확인 상태 지움';
+
+  @override
+  String trendDetailTitle(String code) {
+    return '결함 진행 — $code';
+  }
+
+  @override
+  String get trendOpenMatching => '회차 매칭';
+
+  @override
+  String get trendBackToList => '시설물 목록';
+
+  @override
+  String trendTimes(int count) {
+    return '$count회';
+  }
+
+  @override
+  String get trendPeriod => '기간';
+
+  @override
+  String get trendWidthProgress => '균열폭 진행';
+
+  @override
+  String get trendLengthProgress => '길이 진행';
+
+  @override
+  String get trendAssessment => '진행성 판단';
+
+  @override
+  String trendEvidenceDraft(String text) {
+    return '보고서 근거 초안: $text';
+  }
+
+  @override
+  String get trendChartTitle => '회차별 진행 그래프';
+
+  @override
+  String get trendChartOne => '관측이 1회뿐입니다 — 아래 후보에서 이전 회차 결함을 연결하면 그래프가 그려집니다.';
+
+  @override
+  String get trendYWidth => '균열폭 (mm)';
+
+  @override
+  String get trendSeriesWidth => '균열폭';
+
+  @override
+  String get trendYLength => '길이 (m)';
+
+  @override
+  String get trendSeriesLength => '길이';
+
+  @override
+  String get trendObsTitle => '회차별 관측';
+
+  @override
+  String get trendColObserved => '관측일';
+
+  @override
+  String get trendColRound => '회차';
+
+  @override
+  String get trendColDefect => '결함';
+
+  @override
+  String get trendColWidthMm => '폭(mm)';
+
+  @override
+  String get trendColLengthM => '길이(m)';
+
+  @override
+  String get trendColSuccession => '승계';
+
+  @override
+  String get trendColSincePrevRate => '직전 대비 폭 속도';
+
+  @override
+  String get trendView => '보기';
+
+  @override
+  String get trendUnlinkAction => '연결 끊기…';
+
+  @override
+  String get trendCarryTitle => '다음 회차 확인 상태 (다음 결함 없음)';
+
+  @override
+  String get trendColPrevDefect => '이전 결함';
+
+  @override
+  String get trendColStatus => '상태';
+
+  @override
+  String get trendColReason => '사유';
+
+  @override
+  String get trendColSetAt => '지정 시각';
+
+  @override
+  String get trendClearAction => '지우기…';
+
+  @override
+  String get trendEventsTitle => '연결 이력 (이벤트 — 지우지 않음)';
+
+  @override
+  String get trendColKind => '종류';
+
+  @override
+  String get trendColScore => '점수';
+
+  @override
+  String get trendColAt => '시각';
+
+  @override
+  String trendCandTitle(String code, String date) {
+    return '이전 회차 연결 후보 — $code ($date) 기준';
+  }
+
+  @override
+  String trendCandFormula(String strong, String candidate, String note) {
+    return '점수 = 위치(같은 부재 · 층) 0.5 + 도면 좌표 0.3 + 크기 0.2(⚠️ 설계 4항과 다름). 강 ≥ $strong, 후보 ≥ $candidate — $note';
+  }
+
+  @override
+  String get trendCandEmpty => '이전 회차에 같은 유형 후보가 없습니다';
+
+  @override
+  String get trendColLevel => '등급';
+
+  @override
+  String get trendColSuggested => '추천 승계';
+
+  @override
+  String get trendLinkedMark => '연결됨';
+
+  @override
+  String get trendLinkAction => '연결 확인…';
+
+  @override
+  String get fldMatchTitle => '회차 매칭 — 이전 회차 결함 승계';
+
+  @override
+  String get fldMatchIntro =>
+      '이번 회차 결함과 직전 회차 결함을 1:1 로 짝지은 제안(Hungarian)입니다. 제안은 저장되지 않습니다 — 짝마다 \"연결 확인\" 으로 승계 상태를 골라 확정하세요. 짝이 없는 이전 결함은 보수 · 소멸 · 접근 불가 중 하나를 지정해야 회차 마지막 구역을 잠글 수 있습니다(BR-FLD-005 · TC-FLD-011).';
+
+  @override
+  String get fldMatchNoPrevious =>
+      '이 회차보다 먼저 점검한 같은 시설물의 회차가 없습니다 — 승계 지정 없이 잠글 수 있습니다.';
+
+  @override
+  String get fldMatchReadOnly =>
+      '연결 · 상태 지정은 PM · ENG 만 할 수 있습니다. 지금은 보기만 됩니다.';
+
+  @override
+  String get fldMatchKpiPrevRound => '직전 회차';
+
+  @override
+  String get fldMatchKpiProposals => '제안 짝';
+
+  @override
+  String get fldMatchKpiNew => '신규 후보';
+
+  @override
+  String get fldMatchKpiUnfound => '못 찾은 이전 결함';
+
+  @override
+  String get fldMatchKpiLockPending => '잠금 전 지정 남음';
+
+  @override
+  String fldMatchRoundLabel(String roundNo, String date) {
+    return '$roundNo회차 · $date';
+  }
+
+  @override
+  String fldMatchProposalsTitle(int count) {
+    return '제안 짝 ($count)';
+  }
+
+  @override
+  String get fldMatchProposalsEmpty => '제안 짝이 없습니다';
+
+  @override
+  String get fldMatchColNext => '이번 결함';
+
+  @override
+  String get fldMatchColPrev => '이전 결함';
+
+  @override
+  String get fldMatchColWidthChange => '폭 이전 → 이번(mm)';
+
+  @override
+  String fldMatchLinkNote(
+    String prev,
+    String next,
+    String score,
+    String level,
+  ) {
+    return '$prev → $next. 점수 $score($level). 연결은 이벤트로 쌓이고 덮어쓰지 않습니다.';
+  }
+
+  @override
+  String fldMatchUnfoundTitle(int count) {
+    return '못 찾은 이전 결함 ($count) — 승계 상태 지정';
+  }
+
+  @override
+  String get fldMatchUnfoundEmpty => '못 찾은 이전 결함이 없습니다';
+
+  @override
+  String get fldMatchPending => '지정 대기';
+
+  @override
+  String get fldMatchBtnRepaired => '보수';
+
+  @override
+  String get fldMatchBtnDisappeared => '소멸';
+
+  @override
+  String get fldMatchBtnInaccessible => '접근 불가…';
+
+  @override
+  String get fldMatchBtnInaccessibleSubmit => '접근 불가 지정';
+
+  @override
+  String get fldMatchBtnEdit => '정정…';
+
+  @override
+  String get fldMatchTipRepaired => '보수되어 결함이 없음(REPAIRED)';
+
+  @override
+  String get fldMatchTipDisappeared => '이번 회차에서 찾지 못함(DISAPPEARED)';
+
+  @override
+  String get fldMatchTipInaccessible =>
+      '이번 회차에 접근할 수 없었음(INACCESSIBLE, 사유 5자 이상)';
+
+  @override
+  String fldMatchInaccessibleTitle(String code) {
+    return '접근 불가 지정 — $code';
+  }
+
+  @override
+  String get fldMatchInaccessibleNote =>
+      '왜 접근할 수 없었는지 적습니다(예: 가설 비계 · 마감재 미철거). 사유는 5자 이상입니다.';
+
+  @override
+  String get fldMatchReasonShort => '사유는 5자 이상이어야 합니다';
+
+  @override
+  String get fldMatchReasonOptional => '사유(접근 불가면 5자 이상)';
+
+  @override
+  String fldMatchCarrySaved(String code, String status) {
+    return '$code — $status 지정';
+  }
+
+  @override
+  String get fldMatchCarryReplayed => '이미 같은 상태';
+
+  @override
+  String fldMatchEditTitle(String code) {
+    return '승계 상태 정정 — $code';
+  }
+
+  @override
+  String get fldMatchEditSubmit => '정정';
+
+  @override
+  String get fldMatchEditNote => '정정하면 새 이벤트가 쌓이고 옛 지정 기록은 남습니다.';
+
+  @override
+  String fldMatchClearTitle(String code) {
+    return '승계 상태 지우기 — $code';
+  }
+
+  @override
+  String fldMatchNewTitle(int count) {
+    return '신규 후보 — 이전 결함 없음 ($count)';
+  }
+
+  @override
+  String get fldMatchNewEmpty => '신규 후보가 없습니다';
+
+  @override
+  String fldMatchLinkedTitle(int count) {
+    return '이미 연결됨 ($count)';
+  }
+
+  @override
+  String get fldMatchBack => '현장조사 (관리)';
+
+  @override
+  String get fldAdmTitle => '현장조사 (관리)';
+
+  @override
+  String fldAdmResolveTitle(String field) {
+    return '동기화 충돌 해결 — $field';
+  }
+
+  @override
+  String get fldAdmResolution => '해결 방식';
+
+  @override
+  String get fldAdmMerged => '병합 값(MERGE 일 때)';
+
+  @override
+  String fldAdmResolveNote(String server, String local, String strategy) {
+    return '서버 값: $server · 기기 값: $local ($strategy)';
+  }
+
+  @override
+  String get fldAdmResolve => '해결';
+
+  @override
+  String fldAdmResolved(String resolution) {
+    return '해결 — $resolution';
+  }
+
+  @override
+  String get fldAdmNoRounds => '회차가 없습니다 — 조사 회차 · 구역 설정에서 만드세요';
+
+  @override
+  String get fldAdmRounds => '회차';
+
+  @override
+  String fldAdmRoundChip(String roundNo, String surveyType, String status) {
+    return '$roundNo회차 · $surveyType · $status';
+  }
+
+  @override
+  String get fldAdmOpenMatching => '회차 매칭';
+
+  @override
+  String get fldAdmZonesTitle => '구역 잠금 상태';
+
+  @override
+  String get fldAdmColZone => '구역';
+
+  @override
+  String get fldAdmColAssignee => '담당';
+
+  @override
+  String get fldAdmColStatus => '상태';
+
+  @override
+  String get fldAdmColDefects => '결함';
+
+  @override
+  String get fldAdmColDefect => '결함';
+
+  @override
+  String get fldAdmLockReady => '잠금 가능';
+
+  @override
+  String fldAdmLockIssues(int count) {
+    return '잠금을 막는 사유 $count건';
+  }
+
+  @override
+  String get fldAdmIssuesTitle => '잠금을 막는 사유';
+
+  @override
+  String get fldAdmColKind => '종류';
+
+  @override
+  String get fldAdmColReason => '사유';
+
+  @override
+  String get fldAdmClose => '닫기';
+
+  @override
+  String get fldAdmLockCheck => '잠금 점검';
+
+  @override
+  String get fldAdmLock => '잠금';
+
+  @override
+  String get fldAdmLocked => '구역 잠금';
+
+  @override
+  String get fldAdmIssueCarryPending => '승계 상태 미지정';
+
+  @override
+  String get fldAdmCarryBlockedTitle => '회차를 닫기 전에 승계 상태를 정하세요';
+
+  @override
+  String fldAdmCarryBlockedNote(int count) {
+    return '직전 회차 결함 $count건의 승계 상태가 없습니다. 회차 매칭에서 연결하거나 보수 · 소멸 · 접근 불가를 지정한 뒤 다시 잠그세요.';
+  }
+
+  @override
+  String get fldAdmGoMatching => '회차 매칭으로';
+
+  @override
+  String fldAdmConflictsTitle(int count) {
+    return '동기화 충돌(미해결) $count건';
+  }
+
+  @override
+  String get fldAdmNoConflicts => '미해결 충돌 없음';
+
+  @override
+  String get fldAdmColField => '항목';
+
+  @override
+  String get fldAdmColStrategy => '방식';
+
+  @override
+  String get fldAdmColServer => '서버(먼저 반영)';
+
+  @override
+  String get fldAdmColLocal => '기기 값';
+
+  @override
+  String get fldAdmColDeviceActor => '기기 · 작성자';
+
+  @override
+  String get fldAdmPhotosTitle => '사진 검증 상태';
+
+  @override
+  String get fldAdmNoPhotos => '사진 없음';
+
+  @override
+  String get fldAdmColDeviceHash => '기기 해시';
+
+  @override
+  String get fldAdmColServerHash => '서버 해시';
+
+  @override
+  String get fldAdmVerify => '검증';
+
+  @override
+  String fldAdmVerified(String result) {
+    return '검증: $result';
+  }
+
+  @override
+  String get fldSetTitle => '조사 회차 · 구역 설정';
+
+  @override
+  String get fldSetNewRound => '새 조사 회차';
+
+  @override
+  String get fldSetBuilding => '시설물';
+
+  @override
+  String get fldSetSurveyType => '조사 종류';
+
+  @override
+  String get fldSetEvidence => '증거 모드(사진 해시 체인 필수)';
+
+  @override
+  String get fldSetStartedOn => '시작일';
+
+  @override
+  String get fldSetCreateRound => '회차 만들기';
+
+  @override
+  String fldSetRoundCreated(String roundNo, String surveyType) {
+    return '$roundNo회차 $surveyType 생성';
+  }
+
+  @override
+  String get fldSetNoFloor => '(층 지정 안 함)';
+
+  @override
+  String fldSetAddZoneTitle(String roundNo) {
+    return '$roundNo회차 구역 추가';
+  }
+
+  @override
+  String get fldSetZoneName => '구역 이름';
+
+  @override
+  String get fldSetZoneNameHint => '예: 1F-A';
+
+  @override
+  String get fldSetFloor => '층';
+
+  @override
+  String get fldSetAssignee => '담당 조사자';
+
+  @override
+  String get fldSetSheet => '도면 시트(현장 앱이 이 그림 위에 핀)';
+
+  @override
+  String get fldSetNoSheet => '(도면 없음 — 격자)';
+
+  @override
+  String get fldSetAddZone => '구역 추가';
+
+  @override
+  String fldSetZoneAdded(String zone, String assignee) {
+    return '구역 $zone 추가 — 담당 $assignee';
+  }
+
+  @override
+  String fldSetUploadTitle(String file) {
+    return '도면 시트 올리기 — $file';
+  }
+
+  @override
+  String get fldSetSheetName => '도면 이름';
+
+  @override
+  String get fldSetKind => '종류';
+
+  @override
+  String get fldSetUpload => '올리기';
+
+  @override
+  String get fldSetUploadNote =>
+      'PNG · JPEG 20 MB 이하, 한 변 16384 px 이하. 핀 좌표는 이 그림 기준(0~1)입니다.';
+
+  @override
+  String fldSetSheetUploaded(
+    String title,
+    String version,
+    String width,
+    String height,
+  ) {
+    return '도면 $title v$version ($width×$height px) 등록';
+  }
+
+  @override
+  String get fldSetProject => '프로젝트';
+
+  @override
+  String fldSetRoundsTitle(int count) {
+    return '조사 회차 ($count)';
+  }
+
+  @override
+  String fldSetRoundChip(String roundNo, String surveyType, int count) {
+    return '$roundNo회차 · $surveyType · 구역 $count';
+  }
+
+  @override
+  String fldSetZonesTitle(String roundNo, String surveyType) {
+    return '$roundNo회차 구역 설정 — $surveyType';
+  }
+
+  @override
+  String get fldSetNoZones => '구역 없음';
+
+  @override
+  String get fldSetColSheet => '도면';
+
+  @override
+  String get fldSetSheetsTitle => '회차 건물의 도면 시트';
+
+  @override
+  String get fldSetUploadSheet => '도면 올리기';
+
+  @override
+  String fldSetSheetsLoadFailed(String error) {
+    return '도면 목록을 읽지 못함: $error';
+  }
+
+  @override
+  String get fldSetNoSheets => '도면 없음 — 올리면 구역에 연결할 수 있습니다';
+
+  @override
+  String get fldSetColVersion => '판';
+
+  @override
+  String get fldSetColSize => '크기 px';
+
+  @override
+  String get fldSetColMode => '방식';
+
+  @override
+  String get fldSetModeSingle => '단일 이미지';
+
+  @override
+  String get fldSheetKindPlan => '평면도';
+
+  @override
+  String get fldSheetKindElevation => '입면도';
+
+  @override
+  String get fldSheetKindSection => '단면도';
+
+  @override
+  String get fldSheetKindStruct => '구조도';
+
+  @override
+  String get fldSheetKindEtc => '기타';
+
+  @override
+  String get fldSheetCoordsTitle => '좌표로 핀 찍기';
+
+  @override
+  String get fldSheetU => 'u (가로, 왼쪽 0 ~ 오른쪽 1)';
+
+  @override
+  String get fldSheetV => 'v (세로, 위 0 ~ 아래 1)';
+
+  @override
+  String get fldSheetCoordsSubmit => '이 위치에 찍기';
+
+  @override
+  String get fldSheetCoordsNote => '도면 그림 기준 정규화 좌표입니다. 화면 확대와 상관없습니다.';
+
+  @override
+  String get fldSheetZoomIn => '확대';
+
+  @override
+  String get fldSheetZoomOut => '축소';
+
+  @override
+  String get fldSheetZoomReset => '처음 크기';
+
+  @override
+  String get fldSheetPanLeft => '왼쪽으로 이동';
+
+  @override
+  String get fldSheetPanUp => '위로 이동';
+
+  @override
+  String get fldSheetPanDown => '아래로 이동';
+
+  @override
+  String get fldSheetPanRight => '오른쪽으로 이동';
+
+  @override
+  String get fldSheetPinCoords => '좌표로 핀 찍기(키보드)';
+
+  @override
+  String fldSheetStatus(int percent, String mode) {
+    return '$percent%  ·  $mode  ·  두 손가락 · 휠 · 버튼으로 확대, 끌기 · 화살표 버튼으로 이동';
+  }
+
+  @override
+  String get fldSheetGrid => '격자(도면 그림 없음)';
+
+  @override
+  String get fldSheetImage => '도면 그림';
+
+  @override
+  String fldSheetPinSemantics(String label, String u, String v) {
+    return '결함 핀 $label, 위치 u $u, v $v';
+  }
+
+  @override
+  String get fldFieldTitle => '현장조사 기록 (오프라인)';
+
+  @override
+  String fldFieldPinTitle(String u, String v) {
+    return '결함 기록 — 위치 ($u, $v)';
+  }
+
+  @override
+  String get fldFieldType => '결함 유형';
+
+  @override
+  String get fldFieldWidth => '균열폭 width_mm (mm)';
+
+  @override
+  String get fldFieldWidthHint => '예 0.3';
+
+  @override
+  String get fldFieldLength => '길이 length_m (m)';
+
+  @override
+  String get fldFieldLengthHint => '예 1.2';
+
+  @override
+  String get fldFieldArea => '면적 area_m2 (m2)';
+
+  @override
+  String get fldFieldMethod => '측정 방법';
+
+  @override
+  String get fldFieldEquipment => '장비 ID (INSTRUMENT · GAUGE 일 때 필수)';
+
+  @override
+  String get fldFieldMemo => '메모';
+
+  @override
+  String get fldFieldSaveDevice => '기기에 저장';
+
+  @override
+  String get fldFieldSaveNote => '통신이 없어도 저장됩니다. 연결되면 서버로 보냅니다.';
+
+  @override
+  String fldFieldSaved(int count) {
+    return '기기에 저장 — 전송 대기 $count건';
+  }
+
+  @override
+  String fldFieldPhotoSaved(String mime, String size, int count) {
+    return '사진 기기에 저장 — $mime $size · 업로드 대기 $count장';
+  }
+
+  @override
+  String get fldFieldStateMine => '서버 반영(이 기기)';
+
+  @override
+  String fldFieldStateOther(String device) {
+    return '서버 반영(다른 기기 $device)';
+  }
+
+  @override
+  String fldFieldPendingBadge(int count) {
+    return '전송 대기 $count';
+  }
+
+  @override
+  String fldFieldPhotoBadge(int count) {
+    return '사진 대기 $count';
+  }
+
+  @override
+  String get fldFieldSyncing => '전송 중…';
+
+  @override
+  String get fldFieldSyncNow => '지금 동기화';
+
+  @override
+  String get fldFieldClearDone => '반영된 항목 지우기';
+
+  @override
+  String fldFieldDeviceLine(String device, String at) {
+    return '기기 ID $device · 마지막 동기화 $at';
+  }
+
+  @override
+  String get fldFieldStep1 => '1. 회차를 기기에 저장 (온라인일 때 · 구역 도면 그림 포함)';
+
+  @override
+  String fldFieldSaveRound(String roundNo, String surveyType) {
+    return '$roundNo회차 $surveyType 저장';
+  }
+
+  @override
+  String fldFieldRoundSaved(String roundNo, int count) {
+    return '$roundNo회차 기기에 저장 · 도면 그림 $count장';
+  }
+
+  @override
+  String get fldFieldNoRounds => '회차 없음';
+
+  @override
+  String get fldFieldStep2 => '2. 기기에 저장된 회차 · 구역 (오프라인에서도 선택 가능)';
+
+  @override
+  String fldFieldRoundChip(String roundNo, String surveyType) {
+    return '$roundNo회차 · $surveyType';
+  }
+
+  @override
+  String get fldFieldNoSavedRounds => '저장된 회차가 없습니다';
+
+  @override
+  String fldFieldPullLine(String seq, String at, int conflicts) {
+    return '받기(pull): 서버 seq $seq까지 · $at · 열린 충돌 $conflicts';
+  }
+
+  @override
+  String get fldFieldNotPulled => '아직 안 받음';
+
+  @override
+  String get fldFieldPullLater => '방금 들어온 변경은 잠시 뒤 다시 받기';
+
+  @override
+  String get fldFieldStep3 => '3. 도면 위를 눌러 결함 핀 기록 (도면 기준 정규화 좌표 u, v)';
+
+  @override
+  String get fldFieldNoSheetImage =>
+      '이 구역의 도면 그림이 기기에 없습니다 — 온라인일 때 1번에서 회차를 다시 저장하세요(지금은 격자).';
+
+  @override
+  String get fldFieldLegendPending => '전송 대기';
+
+  @override
+  String get fldFieldLegendOther => '다른 기기';
+
+  @override
+  String get fldFieldLegendConflict => '충돌';
+
+  @override
+  String get fldFieldLegendRejected => '거부';
+
+  @override
+  String fldFieldStep4(int count) {
+    return '4. 이 구역 결함 ($count) — 사진 찍기 · 고르기';
+  }
+
+  @override
+  String get fldFieldNoDefects => '결함 없음 — 도면을 눌러 기록하세요';
+
+  @override
+  String get fldFieldColUv => '위치 u,v';
+
+  @override
+  String get fldFieldColMeasures => '측정';
+
+  @override
+  String get fldFieldColPhotos => '사진';
+
+  @override
+  String get fldFieldCamera => '카메라로 찍기';
+
+  @override
+  String get fldFieldGallery => '갤러리 · 파일에서 고르기';
+
+  @override
+  String fldFieldPhotosTitle(int count) {
+    return '사진 업로드 ($count) — 끊기면 다음 동기화가 서버 offset 부터 이어 올림';
+  }
+
+  @override
+  String get fldFieldClearVerified => '검증 끝난 사진 지우기';
+
+  @override
+  String get fldFieldColPhoto => '사진';
+
+  @override
+  String get fldFieldColFormat => '형식 · 크기';
+
+  @override
+  String get fldFieldColProgress => '진행';
+
+  @override
+  String get fldFieldColMessage => '메시지';
+
+  @override
+  String get fldFieldRetry => '다시 올리기';
+
+  @override
+  String fldFieldQueueTitle(int count) {
+    return '전송 큐 ($count)';
+  }
+
+  @override
+  String get fldFieldNoEntries => '기록 없음';
+
+  @override
+  String get fldFieldColEvent => '이벤트';
+
+  @override
+  String get fldFieldColContent => '내용';
+
+  @override
+  String fldFieldPhotoContent(String photo, String size) {
+    return '사진 $photo $size';
+  }
+
+  @override
+  String get fldFieldColServerMessage => '서버 메시지';
+
+  @override
+  String get fldFieldDrop => '버리기';
+
+  @override
+  String fldQPhotoPart(int verified, int waiting) {
+    return '사진 검증 $verified · 대기 $waiting';
+  }
+
+  @override
+  String fldQPhotoRejected(int count) {
+    return '거부 $count';
+  }
+
+  @override
+  String fldQPulled(int count) {
+    return '받음 $count';
+  }
+
+  @override
+  String get fldQOffline => '오프라인 — 전송 대기 유지';
+
+  @override
+  String fldQSendFailed(String error) {
+    return '전송 실패: $error';
+  }
+
+  @override
+  String fldQSummary(int sent, int accepted, int conflicts, int rejected) {
+    return '전송 $sent건 · 반영 $accepted · 충돌 $conflicts · 거부 $rejected';
+  }
+
+  @override
+  String get fldQNotPhoto => '사진 형식이 아닙니다(JPEG · PNG · WebP · HEIC 만)';
+
+  @override
+  String fldQPhotoTooBig(String size, String max) {
+    return '사진 크기 $size 바이트 — $max 바이트 이하만';
+  }
+
+  @override
+  String fldQPhotoDup(String photoId) {
+    return '같은 사진이 이미 대기열에 있습니다($photoId)';
+  }
+
+  @override
+  String fldQPhotoOpRejected(String message) {
+    return '사진 연결 op 거부: $message';
+  }
+
+  @override
+  String get fldQAlreadySyncing => '이미 전송 중';
+
+  @override
+  String fldQReuploadRequested(String reason) {
+    return '서버 재업로드 요청($reason)';
+  }
+
+  @override
+  String fldQPullFailed(String error) {
+    return '받기 실패: $error';
+  }
+
+  @override
+  String get fldQOriginalMissing => '기기에 원본이 없습니다(앱 저장소가 지워짐) — 다시 찍으세요';
+
+  @override
+  String fldQPhotoOffline(String offset, String size) {
+    return '오프라인 — $offset/$size 바이트에서 대기';
+  }
+
+  @override
+  String fldQIdbOpenFailed(String error) {
+    return 'IndexedDB 열기 실패: $error';
+  }
+
+  @override
+  String fldQIdbFailed(String mode, String error) {
+    return 'IndexedDB $mode 실패: $error';
+  }
 }

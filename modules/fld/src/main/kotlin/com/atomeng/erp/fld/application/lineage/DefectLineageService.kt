@@ -179,12 +179,37 @@ class DefectLineageService(
         out["carryPending"] = unmatchedPrev.count { !carryHere.containsKey(it) }
         out["successions"] = mapOf("all" to DefectLineage.SUCCESSIONS, "link" to DefectLineage.LINK_SUCCESSIONS,
             "carry" to DefectLineage.CARRY_STATUSES)
+        // 구역 잠금 검증(TC-FLD-011)이 보는 수: 직전 회차 결함 중 확정 연결도 carry 도 없는 것(제안 짝은 아직 지정 전이라 센다)
+        val pending = pendingCarry(roundId)
+        out["previousRoundId"] = pending.previousRoundId
+        out["lockPending"] = pending.defects.size
+        out["lockPendingDefectIds"] = pending.defects.map { it["defectId"] }
         out["alreadyLinked"] = inRound.mapNotNull { r ->
             linkedNext[r.point.defectId]?.let { l ->
                 mapOf("nextDefectId" to l.nextDefectId, "prevDefectId" to l.prevDefectId, "succession" to l.succession)
             }
         }
         return out
+    }
+
+    /** 구역 잠금 검증 결과 — 이번 회차 · 직전 회차(없으면 null) · 승계 미지정 이전 결함(화면용 점 정보) */
+    class PendingCarry(val roundId: UUID, val previousRoundId: UUID?, val defects: List<Map<String, Any?>>)
+
+    /**
+     * 구역 잠금 검증 TC-FLD-011 "미지정 승계 0"(05 FSD B7.4 5) · BR-FLD-005) — 직전 회차([DefectLineage.previousRound])의 결함(삭제 제외)
+     * 가운데 다음 결함으로 이어지지도 않고 이번 회차 carry 도 없는 것. 권한 검사를 하지 않는다: 호출자(SurveyService 잠금 ·
+     * lock-check)가 회차 프로젝트 범위 fld:zone:lock 을 이미 확인한다. 직전 회차가 다른 프로젝트여도 같은 시설물의 지난 점검
+     * 이력으로 본다(회차 매칭과 같은 규칙).
+     */
+    fun pendingCarry(roundId: UUID): PendingCarry {
+        val building = roundInfo(roundId).first
+        val prevRound = previousRoundOf(roundId, building) ?: return PendingCarry(roundId, null, listOf())
+        val rows = rowsWhere("d.round_id = ?", prevRound).filter { "REMOVED" != it.status }
+        val linked = links(building).map { it.prevDefectId }.toSet()
+        val carried = carries(building).values.filter { it.roundId == roundId }.map { it.prevDefectId }.toSet()
+        val ids = DefectLineage.pendingCarry(rows.map { it.point }, roundDate(roundId), linked, carried)
+        val byId = rows.associateBy { it.point.defectId }
+        return PendingCarry(roundId, prevRound, ids.map { pointView(byId.getValue(it)) })
     }
 
     /** 시설물의 계보 목록(사슬마다 최신 결함 · 관측 수 · 속도 · 판단). PROJECT 범위 역할은 최신 결함 프로젝트 투입분만 */
@@ -656,6 +681,20 @@ class DefectLineageService(
         m["actorId"] = e["actor_id"]
         m["at"] = (e["at"] as Timestamp).toInstant()
         m
+    }
+
+    /** 같은 시설물 회차들의 기준일로 고른 직전 회차(없으면 null) */
+    private fun previousRoundOf(roundId: UUID, buildingId: UUID): UUID? {
+        val refs = fld.jdbc().query(
+            "SELECT id, started_on, created_at FROM fld.survey_round WHERE building_id = ?",
+            { rs, _ ->
+                val created = rs.getTimestamp("created_at").toInstant()
+                DefectLineage.RoundRef(rs.getObject("id", UUID::class.java),
+                    rs.getDate("started_on")?.toLocalDate() ?: created.atZone(SEOUL).toLocalDate(), created)
+            }, buildingId,
+        )
+        val me = refs.firstOrNull { it.roundId == roundId } ?: return null
+        return DefectLineage.previousRound(me, refs)
     }
 
     /** 회차 → (시설물 id, 프로젝트 id). 없으면 NOT_FOUND */

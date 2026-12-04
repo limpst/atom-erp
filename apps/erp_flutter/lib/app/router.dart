@@ -17,6 +17,7 @@ import '../features/fcd/fcd_pages.dart';
 import '../features/fld/fld_admin_page.dart';
 import '../features/fld/fld_field_page.dart';
 import '../features/fld/fld_setup_page.dart';
+import '../features/fld/round_match_page.dart';
 import '../features/home/home_page.dart';
 import '../features/hrq/hrq_pages.dart';
 import '../features/hrq/timesheet_page.dart';
@@ -99,6 +100,7 @@ final List<RouteDef> routes = [
   RouteDef('/fld', (a) => const FldAdminPage()),
   RouteDef('/fld/setup', (a) => const FldSetupPage()),
   RouteDef('/fld/field', (a) => const FldFieldPage()),
+  RouteDef('/fld/rounds/:roundId/matching', (a) => RoundMatchPage(roundId: a['roundId'], prevRoundId: a.query['prev'])),
   RouteDef('/cst/periods', (a) => const CstPeriodsPage()),
   RouteDef('/cst/ledger', (a) => const CostLedgerPage()),
   RouteDef('/cst/fx-rates', (a) => const CstFxPage()),

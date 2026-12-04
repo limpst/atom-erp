@@ -35,5 +35,11 @@ class FldErrors private constructor() {
         /** FR-FLD-019 / TC-FLD-011 구역 잠금 검증 실패 (FLD_ZONE_NOT_READY) */
         const val ZONE_NOT_READY = "FLD-422-002"
         const val CHUNK_CHECKSUM = "FLD-422-003"
+
+        /**
+         * TC-FLD-011 · BR-FLD-005 회차 마지막 구역 잠금 때 직전 회차 결함 중 승계 상태 미지정이 남음(FLD_LINEAGE_CARRY_PENDING).
+         * 다른 잠금 사유도 함께 있으면 [ZONE_NOT_READY] 로 묶어 한 번에 돌려준다(issues 에 같은 항목)
+         */
+        const val LINEAGE_CARRY_PENDING = "FLD-422-005"
     }
 }

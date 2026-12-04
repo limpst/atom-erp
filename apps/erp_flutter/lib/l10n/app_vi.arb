@@ -2396,5 +2396,1245 @@
   "rptQarAiReviewButton": "Kết quả AI rà soát",
   "@rptQarAiReviewButton": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccProgressed": "Tiến triển",
+  "@trendSuccProgressed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccUnchanged": "Không đổi",
+  "@trendSuccUnchanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccRepaired": "Đã sửa chữa",
+  "@trendSuccRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccDisappeared": "Không tìm thấy",
+  "@trendSuccDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccInaccessible": "Không tiếp cận được",
+  "@trendSuccInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccRecurred": "Tái phát sau sửa chữa (giá trị cũ · ngoài 5 trạng thái thiết kế)",
+  "@trendSuccRecurred": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryRepaired": "Đã sửa chữa (không còn)",
+  "@trendCarryRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessProgressing": "Đang tiến triển",
+  "@trendAssessProgressing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessStable": "Ít thay đổi",
+  "@trendAssessStable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessRepaired": "Đã sửa chữa",
+  "@trendAssessRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessInsufficient": "Thiếu quan trắc",
+  "@trendAssessInsufficient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelStrong": "Mạnh",
+  "@trendLevelStrong": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelCandidate": "Ứng viên",
+  "@trendLevelCandidate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLevelWeak": "Yếu",
+  "@trendLevelWeak": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnitMmPerYear": "mm/năm",
+  "@trendUnitMmPerYear": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceInsufficient": "Không có quan trắc nào liên kết với đợt trước nên chưa đủ căn cứ để đánh giá tiến triển.",
+  "@trendEvidenceInsufficient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendNotMeasured": "chưa đo",
+  "@trendNotMeasured": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceSentence": "{from} ~ {to} ({count} lần quan trắc) bề rộng vết nứt {widthFrom} → {widthTo} ({widthRate}), chiều dài {lengthFrom} → {lengthTo} ({lengthRate}) — đánh giá: {assessment}.",
+  "@trendEvidenceSentence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendTitle": "Theo dõi tiến triển khuyết tật",
+  "@trendTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendIntro": "Nối cùng một vết nứt qua các đợt kiểm tra (lineage) để xem thay đổi bề rộng · chiều dài và tốc độ tiến triển (mm/năm). Chỉ lưu các liên kết do kỹ sư xác nhận (ghép tự động chỉ đề xuất ứng viên). 5 trạng thái kế thừa · ngưỡng ghép là giá trị gốc của thiết kế (05 FSD); trọng số điểm · tiêu chí tiến triển theo năm là giá trị ⚠️ chưa xác nhận.",
+  "@trendIntro": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendBuilding": "Công trình",
+  "@trendBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkedCracks": "Vết nứt đã nối ({count})",
+  "@trendLinkedCracks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendListEmpty": "Chưa có khuyết tật nào được nối qua các đợt — hãy xem ứng viên đợt trước trong chi tiết khuyết tật và nối lại",
+  "@trendListEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLatest": "Khuyết tật mới nhất",
+  "@trendColLatest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColMember": "Cấu kiện",
+  "@trendColMember": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColPoints": "Số lần quan trắc",
+  "@trendColPoints": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColFirst": "Đầu tiên",
+  "@trendColFirst": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLast": "Cuối cùng",
+  "@trendColLast": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLatestWidth": "Bề rộng mới nhất (mm)",
+  "@trendColLatestWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColWidthRate": "Tốc độ bề rộng",
+  "@trendColWidthRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLengthRate": "Tốc độ chiều dài",
+  "@trendColLengthRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColAssessment": "Đánh giá",
+  "@trendColAssessment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkTitle": "Nối với khuyết tật đợt trước",
+  "@trendLinkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSuccession": "Trạng thái kế thừa",
+  "@trendSuccession": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkSubmit": "Xác nhận nối",
+  "@trendLinkSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkNote": "{code} ({observedOn} · đợt {roundNo} · bề rộng {width}mm) → khuyết tật này. Điểm {score} ({level}). Liên kết được lưu thành sự kiện và không bị ghi đè.",
+  "@trendLinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkReplayed": "Liên kết này đã có",
+  "@trendLinkReplayed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkSaved": "Đã lưu liên kết",
+  "@trendLinkSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkTitle": "Bỏ liên kết đợt trước — {code}",
+  "@trendUnlinkTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendReason5": "Lý do (từ 5 ký tự)",
+  "@trendReason5": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkSubmit": "Bỏ liên kết",
+  "@trendUnlinkSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkNote": "Bản ghi liên kết cũ vẫn được giữ (thêm sự kiện hủy).",
+  "@trendUnlinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinked": "Đã bỏ liên kết",
+  "@trendUnlinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryClearTitle": "Xóa trạng thái kiểm tra — {status}",
+  "@trendCarryClearTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendClear": "Xóa",
+  "@trendClear": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryClearNote": "Bản ghi cũ vẫn được giữ (thêm sự kiện xóa).",
+  "@trendCarryClearNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryCleared": "Đã xóa trạng thái kiểm tra",
+  "@trendCarryCleared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendDetailTitle": "Tiến triển khuyết tật — {code}",
+  "@trendDetailTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendOpenMatching": "Ghép đợt",
+  "@trendOpenMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendBackToList": "Danh sách công trình",
+  "@trendBackToList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendTimes": "{count} lần",
+  "@trendTimes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendPeriod": "Khoảng thời gian",
+  "@trendPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendWidthProgress": "Tiến triển bề rộng vết nứt",
+  "@trendWidthProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLengthProgress": "Tiến triển chiều dài",
+  "@trendLengthProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendAssessment": "Đánh giá tiến triển",
+  "@trendAssessment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEvidenceDraft": "Bản nháp căn cứ báo cáo: {text}",
+  "@trendEvidenceDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendChartTitle": "Biểu đồ tiến triển theo đợt",
+  "@trendChartTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendChartOne": "Chỉ có 1 lần quan trắc — nối khuyết tật đợt trước từ danh sách ứng viên bên dưới để vẽ biểu đồ.",
+  "@trendChartOne": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendYWidth": "Bề rộng vết nứt (mm)",
+  "@trendYWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSeriesWidth": "Bề rộng vết nứt",
+  "@trendSeriesWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendYLength": "Chiều dài (m)",
+  "@trendYLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendSeriesLength": "Chiều dài",
+  "@trendSeriesLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendObsTitle": "Quan trắc theo đợt",
+  "@trendObsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColObserved": "Ngày quan trắc",
+  "@trendColObserved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColRound": "Đợt",
+  "@trendColRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColDefect": "Khuyết tật",
+  "@trendColDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColWidthMm": "Bề rộng (mm)",
+  "@trendColWidthMm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLengthM": "Chiều dài (m)",
+  "@trendColLengthM": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSuccession": "Kế thừa",
+  "@trendColSuccession": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSincePrevRate": "Tốc độ bề rộng so với lần trước",
+  "@trendColSincePrevRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendView": "Xem",
+  "@trendView": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendUnlinkAction": "Bỏ liên kết…",
+  "@trendUnlinkAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCarryTitle": "Trạng thái kiểm tra đợt sau (không có khuyết tật kế tiếp)",
+  "@trendCarryTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColPrevDefect": "Khuyết tật trước",
+  "@trendColPrevDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColStatus": "Trạng thái",
+  "@trendColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColReason": "Lý do",
+  "@trendColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSetAt": "Thời điểm chỉ định",
+  "@trendColSetAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendClearAction": "Xóa…",
+  "@trendClearAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendEventsTitle": "Lịch sử liên kết (sự kiện — không xóa)",
+  "@trendEventsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColKind": "Loại",
+  "@trendColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColScore": "Điểm",
+  "@trendColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColAt": "Thời điểm",
+  "@trendColAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandTitle": "Ứng viên nối đợt trước — theo {code} ({date})",
+  "@trendCandTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandFormula": "Điểm = vị trí (cùng cấu kiện · tầng) 0.5 + tọa độ bản vẽ 0.3 + kích thước 0.2 (⚠️ khác công thức 4 thành phần của thiết kế). Mạnh ≥ {strong}, ứng viên ≥ {candidate} — {note}",
+  "@trendCandFormula": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendCandEmpty": "Không có ứng viên cùng loại ở các đợt trước",
+  "@trendCandEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColLevel": "Mức",
+  "@trendColLevel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendColSuggested": "Kế thừa đề xuất",
+  "@trendColSuggested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkedMark": "Đã nối",
+  "@trendLinkedMark": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "trendLinkAction": "Xác nhận nối…",
+  "@trendLinkAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTitle": "Ghép đợt — kế thừa khuyết tật đợt trước",
+  "@fldMatchTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchIntro": "Đây là đề xuất ghép 1:1 (Hungarian) giữa khuyết tật đợt này và đợt trước. Đề xuất không được lưu — hãy xác nhận từng cặp bằng \"Xác nhận nối\" và chọn trạng thái kế thừa. Mỗi khuyết tật đợt trước không có cặp phải được chỉ định đã sửa chữa · biến mất · không tiếp cận được thì mới khóa được khu vực cuối của đợt (BR-FLD-005 · TC-FLD-011).",
+  "@fldMatchIntro": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNoPrevious": "Không có đợt nào trước đợt này cho công trình — có thể khóa mà không cần chỉ định kế thừa.",
+  "@fldMatchNoPrevious": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReadOnly": "Chỉ PM · ENG mới được nối hoặc chỉ định trạng thái. Hiện chỉ xem.",
+  "@fldMatchReadOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiPrevRound": "Đợt trước",
+  "@fldMatchKpiPrevRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiProposals": "Cặp đề xuất",
+  "@fldMatchKpiProposals": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiNew": "Ứng viên mới",
+  "@fldMatchKpiNew": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiUnfound": "Khuyết tật trước không tìm thấy",
+  "@fldMatchKpiUnfound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchKpiLockPending": "Còn phải chỉ định trước khi khóa",
+  "@fldMatchKpiLockPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchRoundLabel": "Đợt {roundNo} · {date}",
+  "@fldMatchRoundLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchProposalsTitle": "Cặp đề xuất ({count})",
+  "@fldMatchProposalsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchProposalsEmpty": "Không có cặp đề xuất",
+  "@fldMatchProposalsEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColNext": "Khuyết tật đợt này",
+  "@fldMatchColNext": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColPrev": "Khuyết tật trước",
+  "@fldMatchColPrev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchColWidthChange": "Bề rộng trước → nay (mm)",
+  "@fldMatchColWidthChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchLinkNote": "{prev} → {next}. Điểm {score} ({level}). Liên kết được lưu thành sự kiện và không bị ghi đè.",
+  "@fldMatchLinkNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchUnfoundTitle": "Khuyết tật trước không tìm thấy ({count}) — chỉ định trạng thái kế thừa",
+  "@fldMatchUnfoundTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchUnfoundEmpty": "Không có khuyết tật trước chưa ghép",
+  "@fldMatchUnfoundEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchPending": "Chờ chỉ định",
+  "@fldMatchPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnRepaired": "Đã sửa",
+  "@fldMatchBtnRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnDisappeared": "Biến mất",
+  "@fldMatchBtnDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnInaccessible": "Không tiếp cận…",
+  "@fldMatchBtnInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnInaccessibleSubmit": "Chỉ định không tiếp cận",
+  "@fldMatchBtnInaccessibleSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBtnEdit": "Sửa…",
+  "@fldMatchBtnEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipRepaired": "Đã sửa chữa, không còn khuyết tật (REPAIRED)",
+  "@fldMatchTipRepaired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipDisappeared": "Không tìm thấy ở đợt này (DISAPPEARED)",
+  "@fldMatchTipDisappeared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchTipInaccessible": "Không tiếp cận được ở đợt này (INACCESSIBLE, lý do từ 5 ký tự)",
+  "@fldMatchTipInaccessible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchInaccessibleTitle": "Chỉ định không tiếp cận — {code}",
+  "@fldMatchInaccessibleTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchInaccessibleNote": "Ghi lý do không tiếp cận được (ví dụ: giàn giáo tạm · lớp hoàn thiện chưa tháo). Lý do cần từ 5 ký tự.",
+  "@fldMatchInaccessibleNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReasonShort": "Lý do cần từ 5 ký tự",
+  "@fldMatchReasonShort": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchReasonOptional": "Lý do (từ 5 ký tự nếu không tiếp cận)",
+  "@fldMatchReasonOptional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchCarrySaved": "{code} — đã chỉ định {status}",
+  "@fldMatchCarrySaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchCarryReplayed": "Trạng thái này đã có",
+  "@fldMatchCarryReplayed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditTitle": "Sửa trạng thái kế thừa — {code}",
+  "@fldMatchEditTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditSubmit": "Sửa",
+  "@fldMatchEditSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchEditNote": "Sửa sẽ thêm sự kiện mới; bản ghi cũ vẫn được giữ.",
+  "@fldMatchEditNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchClearTitle": "Xóa trạng thái kế thừa — {code}",
+  "@fldMatchClearTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNewTitle": "Ứng viên mới — không có khuyết tật trước ({count})",
+  "@fldMatchNewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchNewEmpty": "Không có ứng viên mới",
+  "@fldMatchNewEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchLinkedTitle": "Đã nối ({count})",
+  "@fldMatchLinkedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldMatchBack": "Khảo sát hiện trường (quản lý)",
+  "@fldMatchBack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmTitle": "Khảo sát hiện trường (quản lý)",
+  "@fldAdmTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolveTitle": "Giải quyết xung đột đồng bộ — {field}",
+  "@fldAdmResolveTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolution": "Cách giải quyết",
+  "@fldAdmResolution": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmMerged": "Giá trị hợp nhất (khi MERGE)",
+  "@fldAdmMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolveNote": "Giá trị máy chủ: {server} · giá trị thiết bị: {local} ({strategy})",
+  "@fldAdmResolveNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolve": "Giải quyết",
+  "@fldAdmResolve": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmResolved": "Đã giải quyết — {resolution}",
+  "@fldAdmResolved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoRounds": "Chưa có đợt — hãy tạo trong thiết lập đợt khảo sát · khu vực",
+  "@fldAdmNoRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmRounds": "Đợt",
+  "@fldAdmRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmRoundChip": "Đợt {roundNo} · {surveyType} · {status}",
+  "@fldAdmRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmOpenMatching": "Ghép đợt",
+  "@fldAdmOpenMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmZonesTitle": "Trạng thái khóa khu vực",
+  "@fldAdmZonesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColZone": "Khu vực",
+  "@fldAdmColZone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColAssignee": "Người phụ trách",
+  "@fldAdmColAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColStatus": "Trạng thái",
+  "@fldAdmColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDefects": "Khuyết tật",
+  "@fldAdmColDefects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDefect": "Khuyết tật",
+  "@fldAdmColDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockReady": "Có thể khóa",
+  "@fldAdmLockReady": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockIssues": "{count} lý do chặn khóa",
+  "@fldAdmLockIssues": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmIssuesTitle": "Lý do chặn khóa",
+  "@fldAdmIssuesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColKind": "Loại",
+  "@fldAdmColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColReason": "Lý do",
+  "@fldAdmColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmClose": "Đóng",
+  "@fldAdmClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLockCheck": "Kiểm tra khóa",
+  "@fldAdmLockCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLock": "Khóa",
+  "@fldAdmLock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmLocked": "Đã khóa khu vực",
+  "@fldAdmLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmIssueCarryPending": "Chưa chỉ định trạng thái kế thừa",
+  "@fldAdmIssueCarryPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmCarryBlockedTitle": "Hãy chỉ định trạng thái kế thừa trước khi đóng đợt",
+  "@fldAdmCarryBlockedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmCarryBlockedNote": "{count} khuyết tật của đợt trước chưa có trạng thái kế thừa. Hãy nối hoặc chỉ định đã sửa · biến mất · không tiếp cận trong ghép đợt rồi khóa lại.",
+  "@fldAdmCarryBlockedNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmGoMatching": "Đến ghép đợt",
+  "@fldAdmGoMatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmConflictsTitle": "Xung đột đồng bộ (chưa giải quyết): {count}",
+  "@fldAdmConflictsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoConflicts": "Không có xung đột chưa giải quyết",
+  "@fldAdmNoConflicts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColField": "Mục",
+  "@fldAdmColField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColStrategy": "Cách",
+  "@fldAdmColStrategy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColServer": "Máy chủ (áp dụng trước)",
+  "@fldAdmColServer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColLocal": "Giá trị thiết bị",
+  "@fldAdmColLocal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDeviceActor": "Thiết bị · người ghi",
+  "@fldAdmColDeviceActor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmPhotosTitle": "Trạng thái xác minh ảnh",
+  "@fldAdmPhotosTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmNoPhotos": "Không có ảnh",
+  "@fldAdmNoPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColDeviceHash": "Hash thiết bị",
+  "@fldAdmColDeviceHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmColServerHash": "Hash máy chủ",
+  "@fldAdmColServerHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmVerify": "Xác minh",
+  "@fldAdmVerify": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldAdmVerified": "Xác minh: {result}",
+  "@fldAdmVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetTitle": "Thiết lập đợt khảo sát · khu vực",
+  "@fldSetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNewRound": "Đợt khảo sát mới",
+  "@fldSetNewRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetBuilding": "Công trình",
+  "@fldSetBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSurveyType": "Loại khảo sát",
+  "@fldSetSurveyType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetEvidence": "Chế độ bằng chứng (bắt buộc chuỗi hash ảnh)",
+  "@fldSetEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetStartedOn": "Ngày bắt đầu",
+  "@fldSetStartedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetCreateRound": "Tạo đợt",
+  "@fldSetCreateRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundCreated": "Đã tạo đợt {roundNo} {surveyType}",
+  "@fldSetRoundCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoFloor": "(không chỉ định tầng)",
+  "@fldSetNoFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAddZoneTitle": "Thêm khu vực cho đợt {roundNo}",
+  "@fldSetAddZoneTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneName": "Tên khu vực",
+  "@fldSetZoneName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneNameHint": "ví dụ: 1F-A",
+  "@fldSetZoneNameHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetFloor": "Tầng",
+  "@fldSetFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAssignee": "Người khảo sát phụ trách",
+  "@fldSetAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheet": "Tờ bản vẽ (ứng dụng hiện trường ghim trên ảnh này)",
+  "@fldSetSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoSheet": "(không có bản vẽ — lưới)",
+  "@fldSetNoSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetAddZone": "Thêm khu vực",
+  "@fldSetAddZone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZoneAdded": "Đã thêm khu vực {zone} — phụ trách {assignee}",
+  "@fldSetZoneAdded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadTitle": "Tải lên tờ bản vẽ — {file}",
+  "@fldSetUploadTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetName": "Tên bản vẽ",
+  "@fldSetSheetName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetKind": "Loại",
+  "@fldSetKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUpload": "Tải lên",
+  "@fldSetUpload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadNote": "PNG · JPEG tối đa 20 MB, mỗi cạnh tối đa 16384 px. Tọa độ ghim tính theo ảnh này (0~1).",
+  "@fldSetUploadNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetUploaded": "Đã đăng ký bản vẽ {title} v{version} ({width}×{height} px)",
+  "@fldSetSheetUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetProject": "Dự án",
+  "@fldSetProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundsTitle": "Đợt khảo sát ({count})",
+  "@fldSetRoundsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetRoundChip": "Đợt {roundNo} · {surveyType} · {count} khu vực",
+  "@fldSetRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetZonesTitle": "Thiết lập khu vực đợt {roundNo} — {surveyType}",
+  "@fldSetZonesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoZones": "Không có khu vực",
+  "@fldSetNoZones": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColSheet": "Bản vẽ",
+  "@fldSetColSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetsTitle": "Tờ bản vẽ của tòa nhà trong đợt",
+  "@fldSetSheetsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetUploadSheet": "Tải bản vẽ lên",
+  "@fldSetUploadSheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetSheetsLoadFailed": "Không đọc được danh sách bản vẽ: {error}",
+  "@fldSetSheetsLoadFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetNoSheets": "Chưa có bản vẽ — tải lên để gắn vào khu vực",
+  "@fldSetNoSheets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColVersion": "Phiên bản",
+  "@fldSetColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColSize": "Kích thước px",
+  "@fldSetColSize": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetColMode": "Cách",
+  "@fldSetColMode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSetModeSingle": "Ảnh đơn",
+  "@fldSetModeSingle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindPlan": "Mặt bằng",
+  "@fldSheetKindPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindElevation": "Mặt đứng",
+  "@fldSheetKindElevation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindSection": "Mặt cắt",
+  "@fldSheetKindSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindStruct": "Bản vẽ kết cấu",
+  "@fldSheetKindStruct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetKindEtc": "Khác",
+  "@fldSheetKindEtc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsTitle": "Ghim theo tọa độ",
+  "@fldSheetCoordsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetU": "u (ngang, trái 0 ~ phải 1)",
+  "@fldSheetU": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetV": "v (dọc, trên 0 ~ dưới 1)",
+  "@fldSheetV": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsSubmit": "Ghim tại đây",
+  "@fldSheetCoordsSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetCoordsNote": "Tọa độ chuẩn hóa theo ảnh bản vẽ. Không phụ thuộc mức phóng to màn hình.",
+  "@fldSheetCoordsNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomIn": "Phóng to",
+  "@fldSheetZoomIn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomOut": "Thu nhỏ",
+  "@fldSheetZoomOut": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetZoomReset": "Kích thước ban đầu",
+  "@fldSheetZoomReset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanLeft": "Di chuyển sang trái",
+  "@fldSheetPanLeft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanUp": "Di chuyển lên",
+  "@fldSheetPanUp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanDown": "Di chuyển xuống",
+  "@fldSheetPanDown": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPanRight": "Di chuyển sang phải",
+  "@fldSheetPanRight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPinCoords": "Ghim theo tọa độ (bàn phím)",
+  "@fldSheetPinCoords": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetStatus": "{percent}%  ·  {mode}  ·  phóng to bằng hai ngón · con lăn · nút, di chuyển bằng kéo · nút mũi tên",
+  "@fldSheetStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetGrid": "Lưới (không có ảnh bản vẽ)",
+  "@fldSheetGrid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetImage": "Ảnh bản vẽ",
+  "@fldSheetImage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldSheetPinSemantics": "Ghim khuyết tật {label}, vị trí u {u}, v {v}",
+  "@fldSheetPinSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldTitle": "Ghi nhận khảo sát hiện trường (ngoại tuyến)",
+  "@fldFieldTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPinTitle": "Ghi khuyết tật — vị trí ({u}, {v})",
+  "@fldFieldPinTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldType": "Loại khuyết tật",
+  "@fldFieldType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldWidth": "Bề rộng vết nứt width_mm (mm)",
+  "@fldFieldWidth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldWidthHint": "ví dụ 0.3",
+  "@fldFieldWidthHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLength": "Chiều dài length_m (m)",
+  "@fldFieldLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLengthHint": "ví dụ 1.2",
+  "@fldFieldLengthHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldArea": "Diện tích area_m2 (m2)",
+  "@fldFieldArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldMethod": "Phương pháp đo",
+  "@fldFieldMethod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldEquipment": "Mã thiết bị (bắt buộc với INSTRUMENT · GAUGE)",
+  "@fldFieldEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldMemo": "Ghi chú",
+  "@fldFieldMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveDevice": "Lưu trên thiết bị",
+  "@fldFieldSaveDevice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveNote": "Vẫn lưu khi không có kết nối. Sẽ gửi lên máy chủ khi có mạng.",
+  "@fldFieldSaveNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaved": "Đã lưu trên thiết bị — {count} mục chờ gửi",
+  "@fldFieldSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoSaved": "Đã lưu ảnh trên thiết bị — {mime} {size} · {count} ảnh chờ tải lên",
+  "@fldFieldPhotoSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStateMine": "Đã lên máy chủ (thiết bị này)",
+  "@fldFieldStateMine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStateOther": "Đã lên máy chủ (thiết bị khác {device})",
+  "@fldFieldStateOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPendingBadge": "Chờ gửi {count}",
+  "@fldFieldPendingBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoBadge": "Ảnh chờ {count}",
+  "@fldFieldPhotoBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSyncing": "Đang gửi…",
+  "@fldFieldSyncing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSyncNow": "Đồng bộ ngay",
+  "@fldFieldSyncNow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldClearDone": "Xóa mục đã áp dụng",
+  "@fldFieldClearDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldDeviceLine": "Mã thiết bị {device} · đồng bộ lần cuối {at}",
+  "@fldFieldDeviceLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep1": "1. Lưu đợt vào thiết bị (khi có mạng · gồm ảnh bản vẽ khu vực)",
+  "@fldFieldStep1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldSaveRound": "Lưu đợt {roundNo} {surveyType}",
+  "@fldFieldSaveRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRoundSaved": "Đã lưu đợt {roundNo} trên thiết bị · {count} ảnh bản vẽ",
+  "@fldFieldRoundSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoRounds": "Không có đợt",
+  "@fldFieldNoRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep2": "2. Đợt · khu vực đã lưu trên thiết bị (chọn được khi ngoại tuyến)",
+  "@fldFieldStep2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRoundChip": "Đợt {roundNo} · {surveyType}",
+  "@fldFieldRoundChip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoSavedRounds": "Chưa có đợt nào được lưu",
+  "@fldFieldNoSavedRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPullLine": "Nhận (pull): đến seq máy chủ {seq} · {at} · xung đột mở {conflicts}",
+  "@fldFieldPullLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNotPulled": "chưa nhận",
+  "@fldFieldNotPulled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPullLater": "nhận lại sau ít phút cho thay đổi vừa đến",
+  "@fldFieldPullLater": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep3": "3. Chạm vào bản vẽ để ghim khuyết tật (tọa độ chuẩn hóa u, v)",
+  "@fldFieldStep3": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoSheetImage": "Ảnh bản vẽ của khu vực này chưa có trên thiết bị — hãy lưu lại đợt ở bước 1 khi có mạng (hiện dùng lưới).",
+  "@fldFieldNoSheetImage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendPending": "Chờ gửi",
+  "@fldFieldLegendPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendOther": "Thiết bị khác",
+  "@fldFieldLegendOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendConflict": "Xung đột",
+  "@fldFieldLegendConflict": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldLegendRejected": "Bị từ chối",
+  "@fldFieldLegendRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldStep4": "4. Khuyết tật trong khu vực ({count}) — chụp · chọn ảnh",
+  "@fldFieldStep4": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoDefects": "Không có khuyết tật — chạm vào bản vẽ để ghi",
+  "@fldFieldNoDefects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColUv": "Vị trí u,v",
+  "@fldFieldColUv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColMeasures": "Số đo",
+  "@fldFieldColMeasures": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColPhotos": "Ảnh",
+  "@fldFieldColPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldCamera": "Chụp bằng máy ảnh",
+  "@fldFieldCamera": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldGallery": "Chọn từ thư viện · tệp",
+  "@fldFieldGallery": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotosTitle": "Tải ảnh lên ({count}) — nếu bị ngắt, lần đồng bộ sau tiếp tục từ offset của máy chủ",
+  "@fldFieldPhotosTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldClearVerified": "Xóa ảnh đã xác minh",
+  "@fldFieldClearVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColPhoto": "Ảnh",
+  "@fldFieldColPhoto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColFormat": "Định dạng · kích thước",
+  "@fldFieldColFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColProgress": "Tiến độ",
+  "@fldFieldColProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColMessage": "Thông báo",
+  "@fldFieldColMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldRetry": "Tải lên lại",
+  "@fldFieldRetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldQueueTitle": "Hàng đợi gửi ({count})",
+  "@fldFieldQueueTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldNoEntries": "Không có bản ghi",
+  "@fldFieldNoEntries": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColEvent": "Sự kiện",
+  "@fldFieldColEvent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColContent": "Nội dung",
+  "@fldFieldColContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldPhotoContent": "Ảnh {photo} {size}",
+  "@fldFieldPhotoContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldColServerMessage": "Thông báo máy chủ",
+  "@fldFieldColServerMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldFieldDrop": "Bỏ",
+  "@fldFieldDrop": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoPart": "ảnh đã xác minh {verified} · chờ {waiting}",
+  "@fldQPhotoPart": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoRejected": "bị từ chối {count}",
+  "@fldQPhotoRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPulled": "đã nhận {count}",
+  "@fldQPulled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQOffline": "Ngoại tuyến — giữ trong hàng đợi gửi",
+  "@fldQOffline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQSendFailed": "Gửi thất bại: {error}",
+  "@fldQSendFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQSummary": "đã gửi {sent} · áp dụng {accepted} · xung đột {conflicts} · bị từ chối {rejected}",
+  "@fldQSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQNotPhoto": "Không phải định dạng ảnh (chỉ JPEG · PNG · WebP · HEIC)",
+  "@fldQNotPhoto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoTooBig": "Kích thước ảnh {size} byte — chỉ chấp nhận tối đa {max} byte",
+  "@fldQPhotoTooBig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoDup": "Ảnh này đã có trong hàng đợi ({photoId})",
+  "@fldQPhotoDup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoOpRejected": "op liên kết ảnh bị từ chối: {message}",
+  "@fldQPhotoOpRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQAlreadySyncing": "Đang gửi",
+  "@fldQAlreadySyncing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQReuploadRequested": "Máy chủ yêu cầu tải lên lại ({reason})",
+  "@fldQReuploadRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPullFailed": "Nhận thất bại: {error}",
+  "@fldQPullFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQOriginalMissing": "Không còn ảnh gốc trên thiết bị (bộ nhớ ứng dụng đã bị xóa) — hãy chụp lại",
+  "@fldQOriginalMissing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQPhotoOffline": "Ngoại tuyến — đang chờ ở {offset}/{size} byte",
+  "@fldQPhotoOffline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQIdbOpenFailed": "Mở IndexedDB thất bại: {error}",
+  "@fldQIdbOpenFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fldQIdbFailed": "IndexedDB {mode} thất bại: {error}",
+  "@fldQIdbFailed": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

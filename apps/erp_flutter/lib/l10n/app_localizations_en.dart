@@ -1919,4 +1919,1124 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get rptQarAiReviewButton => 'AI review results';
+
+  @override
+  String get trendSuccProgressed => 'Progressed';
+
+  @override
+  String get trendSuccUnchanged => 'Unchanged';
+
+  @override
+  String get trendSuccRepaired => 'Repaired';
+
+  @override
+  String get trendSuccDisappeared => 'Not found';
+
+  @override
+  String get trendSuccInaccessible => 'Inaccessible';
+
+  @override
+  String get trendSuccRecurred =>
+      'Recurred after repair (legacy value · outside the 5 design states)';
+
+  @override
+  String get trendCarryRepaired => 'Repaired (no defect left)';
+
+  @override
+  String get trendAssessProgressing => 'Progressing';
+
+  @override
+  String get trendAssessStable => 'Little change';
+
+  @override
+  String get trendAssessRepaired => 'Repaired';
+
+  @override
+  String get trendAssessInsufficient => 'Insufficient observations';
+
+  @override
+  String get trendLevelStrong => 'Strong';
+
+  @override
+  String get trendLevelCandidate => 'Candidate';
+
+  @override
+  String get trendLevelWeak => 'Weak';
+
+  @override
+  String get trendUnitMmPerYear => 'mm/yr';
+
+  @override
+  String get trendEvidenceInsufficient =>
+      'No observation is linked to a previous round, so there is not enough evidence to judge progression.';
+
+  @override
+  String get trendNotMeasured => 'not measured';
+
+  @override
+  String trendEvidenceSentence(
+    String from,
+    String to,
+    int count,
+    String widthFrom,
+    String widthTo,
+    String widthRate,
+    String lengthFrom,
+    String lengthTo,
+    String lengthRate,
+    String assessment,
+  ) {
+    return '$from ~ $to ($count observations) crack width $widthFrom → $widthTo ($widthRate), length $lengthFrom → $lengthTo ($lengthRate) — assessment: $assessment.';
+  }
+
+  @override
+  String get trendTitle => 'Defect progression tracking';
+
+  @override
+  String get trendIntro =>
+      'Links the same crack across inspection rounds (lineage) to show crack width · length change and progression rate (mm/yr). Only links confirmed by an engineer are saved (auto matching only proposes candidates). The 5 succession states · matching thresholds are the design (05 FSD) source values; score weights · yearly progression criteria are ⚠️ unconfirmed values.';
+
+  @override
+  String get trendBuilding => 'Facility';
+
+  @override
+  String trendLinkedCracks(int count) {
+    return 'Linked cracks ($count)';
+  }
+
+  @override
+  String get trendListEmpty =>
+      'No defects are linked across rounds — check previous-round candidates in the defect detail and link them';
+
+  @override
+  String get trendColLatest => 'Latest defect';
+
+  @override
+  String get trendColMember => 'Member';
+
+  @override
+  String get trendColPoints => 'Observations';
+
+  @override
+  String get trendColFirst => 'First';
+
+  @override
+  String get trendColLast => 'Last';
+
+  @override
+  String get trendColLatestWidth => 'Latest width (mm)';
+
+  @override
+  String get trendColWidthRate => 'Width rate';
+
+  @override
+  String get trendColLengthRate => 'Length rate';
+
+  @override
+  String get trendColAssessment => 'Assessment';
+
+  @override
+  String get trendLinkTitle => 'Link to previous-round defect';
+
+  @override
+  String get trendSuccession => 'Succession state';
+
+  @override
+  String get trendLinkSubmit => 'Confirm link';
+
+  @override
+  String trendLinkNote(
+    String code,
+    String observedOn,
+    String roundNo,
+    String width,
+    String score,
+    String level,
+  ) {
+    return '$code ($observedOn · round $roundNo · width ${width}mm) → this defect. Score $score ($level). Links are stored as events and never overwritten.';
+  }
+
+  @override
+  String get trendLinkReplayed => 'Same link already exists';
+
+  @override
+  String get trendLinkSaved => 'Link saved';
+
+  @override
+  String trendUnlinkTitle(String code) {
+    return 'Unlink previous round — $code';
+  }
+
+  @override
+  String get trendReason5 => 'Reason (5+ characters)';
+
+  @override
+  String get trendUnlinkSubmit => 'Unlink';
+
+  @override
+  String get trendUnlinkNote =>
+      'The old link record stays (an unlink event is added).';
+
+  @override
+  String get trendUnlinked => 'Unlinked';
+
+  @override
+  String trendCarryClearTitle(String status) {
+    return 'Clear check state — $status';
+  }
+
+  @override
+  String get trendClear => 'Clear';
+
+  @override
+  String get trendCarryClearNote =>
+      'The old record stays (a clear event is added).';
+
+  @override
+  String get trendCarryCleared => 'Check state cleared';
+
+  @override
+  String trendDetailTitle(String code) {
+    return 'Defect progression — $code';
+  }
+
+  @override
+  String get trendOpenMatching => 'Round matching';
+
+  @override
+  String get trendBackToList => 'Facility list';
+
+  @override
+  String trendTimes(int count) {
+    return '$count';
+  }
+
+  @override
+  String get trendPeriod => 'Period';
+
+  @override
+  String get trendWidthProgress => 'Crack width progression';
+
+  @override
+  String get trendLengthProgress => 'Length progression';
+
+  @override
+  String get trendAssessment => 'Progression assessment';
+
+  @override
+  String trendEvidenceDraft(String text) {
+    return 'Report evidence draft: $text';
+  }
+
+  @override
+  String get trendChartTitle => 'Progression by round';
+
+  @override
+  String get trendChartOne =>
+      'Only one observation — link a previous-round defect from the candidates below to draw the chart.';
+
+  @override
+  String get trendYWidth => 'Crack width (mm)';
+
+  @override
+  String get trendSeriesWidth => 'Crack width';
+
+  @override
+  String get trendYLength => 'Length (m)';
+
+  @override
+  String get trendSeriesLength => 'Length';
+
+  @override
+  String get trendObsTitle => 'Observations by round';
+
+  @override
+  String get trendColObserved => 'Observed on';
+
+  @override
+  String get trendColRound => 'Round';
+
+  @override
+  String get trendColDefect => 'Defect';
+
+  @override
+  String get trendColWidthMm => 'Width (mm)';
+
+  @override
+  String get trendColLengthM => 'Length (m)';
+
+  @override
+  String get trendColSuccession => 'Succession';
+
+  @override
+  String get trendColSincePrevRate => 'Width rate vs previous';
+
+  @override
+  String get trendView => 'View';
+
+  @override
+  String get trendUnlinkAction => 'Unlink…';
+
+  @override
+  String get trendCarryTitle => 'Next-round check state (no next defect)';
+
+  @override
+  String get trendColPrevDefect => 'Previous defect';
+
+  @override
+  String get trendColStatus => 'Status';
+
+  @override
+  String get trendColReason => 'Reason';
+
+  @override
+  String get trendColSetAt => 'Set at';
+
+  @override
+  String get trendClearAction => 'Clear…';
+
+  @override
+  String get trendEventsTitle => 'Link history (events — never deleted)';
+
+  @override
+  String get trendColKind => 'Type';
+
+  @override
+  String get trendColScore => 'Score';
+
+  @override
+  String get trendColAt => 'Time';
+
+  @override
+  String trendCandTitle(String code, String date) {
+    return 'Previous-round link candidates — based on $code ($date)';
+  }
+
+  @override
+  String trendCandFormula(String strong, String candidate, String note) {
+    return 'Score = location (same member · floor) 0.5 + drawing coordinates 0.3 + size 0.2 (⚠️ differs from the 4-term design formula). Strong ≥ $strong, candidate ≥ $candidate — $note';
+  }
+
+  @override
+  String get trendCandEmpty =>
+      'No candidates of the same type in previous rounds';
+
+  @override
+  String get trendColLevel => 'Level';
+
+  @override
+  String get trendColSuggested => 'Suggested succession';
+
+  @override
+  String get trendLinkedMark => 'Linked';
+
+  @override
+  String get trendLinkAction => 'Confirm link…';
+
+  @override
+  String get fldMatchTitle =>
+      'Round matching — previous-round defect succession';
+
+  @override
+  String get fldMatchIntro =>
+      'This is a 1:1 pairing proposal (Hungarian) between this round\'s defects and the previous round\'s defects. Proposals are not saved — confirm each pair with \"Confirm link\" and a succession state. Every previous defect without a pair needs one of repaired · disappeared · inaccessible before the last zone of the round can be locked (BR-FLD-005 · TC-FLD-011).';
+
+  @override
+  String get fldMatchNoPrevious =>
+      'There is no earlier round for this facility — zones can be locked without succession states.';
+
+  @override
+  String get fldMatchReadOnly =>
+      'Only PM · ENG can link or set states. This view is read-only.';
+
+  @override
+  String get fldMatchKpiPrevRound => 'Previous round';
+
+  @override
+  String get fldMatchKpiProposals => 'Proposed pairs';
+
+  @override
+  String get fldMatchKpiNew => 'New candidates';
+
+  @override
+  String get fldMatchKpiUnfound => 'Previous defects not found';
+
+  @override
+  String get fldMatchKpiLockPending => 'Left to set before lock';
+
+  @override
+  String fldMatchRoundLabel(String roundNo, String date) {
+    return 'Round $roundNo · $date';
+  }
+
+  @override
+  String fldMatchProposalsTitle(int count) {
+    return 'Proposed pairs ($count)';
+  }
+
+  @override
+  String get fldMatchProposalsEmpty => 'No proposed pairs';
+
+  @override
+  String get fldMatchColNext => 'This round\'s defect';
+
+  @override
+  String get fldMatchColPrev => 'Previous defect';
+
+  @override
+  String get fldMatchColWidthChange => 'Width previous → now (mm)';
+
+  @override
+  String fldMatchLinkNote(
+    String prev,
+    String next,
+    String score,
+    String level,
+  ) {
+    return '$prev → $next. Score $score ($level). Links are stored as events and never overwritten.';
+  }
+
+  @override
+  String fldMatchUnfoundTitle(int count) {
+    return 'Previous defects not found ($count) — set succession state';
+  }
+
+  @override
+  String get fldMatchUnfoundEmpty => 'No unmatched previous defects';
+
+  @override
+  String get fldMatchPending => 'Not set';
+
+  @override
+  String get fldMatchBtnRepaired => 'Repaired';
+
+  @override
+  String get fldMatchBtnDisappeared => 'Disappeared';
+
+  @override
+  String get fldMatchBtnInaccessible => 'Inaccessible…';
+
+  @override
+  String get fldMatchBtnInaccessibleSubmit => 'Set inaccessible';
+
+  @override
+  String get fldMatchBtnEdit => 'Correct…';
+
+  @override
+  String get fldMatchTipRepaired => 'Repaired, no defect left (REPAIRED)';
+
+  @override
+  String get fldMatchTipDisappeared => 'Not found in this round (DISAPPEARED)';
+
+  @override
+  String get fldMatchTipInaccessible =>
+      'Could not be reached in this round (INACCESSIBLE, reason 5+ characters)';
+
+  @override
+  String fldMatchInaccessibleTitle(String code) {
+    return 'Set inaccessible — $code';
+  }
+
+  @override
+  String get fldMatchInaccessibleNote =>
+      'Write why the location could not be reached (e.g. temporary scaffolding · finishes not removed). The reason needs 5+ characters.';
+
+  @override
+  String get fldMatchReasonShort => 'The reason needs 5+ characters';
+
+  @override
+  String get fldMatchReasonOptional => 'Reason (5+ characters if inaccessible)';
+
+  @override
+  String fldMatchCarrySaved(String code, String status) {
+    return '$code — set to $status';
+  }
+
+  @override
+  String get fldMatchCarryReplayed => 'Same state already set';
+
+  @override
+  String fldMatchEditTitle(String code) {
+    return 'Correct succession state — $code';
+  }
+
+  @override
+  String get fldMatchEditSubmit => 'Correct';
+
+  @override
+  String get fldMatchEditNote =>
+      'A correction adds a new event; the old record stays.';
+
+  @override
+  String fldMatchClearTitle(String code) {
+    return 'Clear succession state — $code';
+  }
+
+  @override
+  String fldMatchNewTitle(int count) {
+    return 'New candidates — no previous defect ($count)';
+  }
+
+  @override
+  String get fldMatchNewEmpty => 'No new candidates';
+
+  @override
+  String fldMatchLinkedTitle(int count) {
+    return 'Already linked ($count)';
+  }
+
+  @override
+  String get fldMatchBack => 'Field survey (admin)';
+
+  @override
+  String get fldAdmTitle => 'Field survey (admin)';
+
+  @override
+  String fldAdmResolveTitle(String field) {
+    return 'Resolve sync conflict — $field';
+  }
+
+  @override
+  String get fldAdmResolution => 'Resolution';
+
+  @override
+  String get fldAdmMerged => 'Merged value (for MERGE)';
+
+  @override
+  String fldAdmResolveNote(String server, String local, String strategy) {
+    return 'Server value: $server · device value: $local ($strategy)';
+  }
+
+  @override
+  String get fldAdmResolve => 'Resolve';
+
+  @override
+  String fldAdmResolved(String resolution) {
+    return 'Resolved — $resolution';
+  }
+
+  @override
+  String get fldAdmNoRounds =>
+      'No rounds — create one in survey round · zone setup';
+
+  @override
+  String get fldAdmRounds => 'Rounds';
+
+  @override
+  String fldAdmRoundChip(String roundNo, String surveyType, String status) {
+    return 'Round $roundNo · $surveyType · $status';
+  }
+
+  @override
+  String get fldAdmOpenMatching => 'Round matching';
+
+  @override
+  String get fldAdmZonesTitle => 'Zone lock status';
+
+  @override
+  String get fldAdmColZone => 'Zone';
+
+  @override
+  String get fldAdmColAssignee => 'Assignee';
+
+  @override
+  String get fldAdmColStatus => 'Status';
+
+  @override
+  String get fldAdmColDefects => 'Defects';
+
+  @override
+  String get fldAdmColDefect => 'Defect';
+
+  @override
+  String get fldAdmLockReady => 'Ready to lock';
+
+  @override
+  String fldAdmLockIssues(int count) {
+    return '$count issues block the lock';
+  }
+
+  @override
+  String get fldAdmIssuesTitle => 'Issues blocking the lock';
+
+  @override
+  String get fldAdmColKind => 'Type';
+
+  @override
+  String get fldAdmColReason => 'Reason';
+
+  @override
+  String get fldAdmClose => 'Close';
+
+  @override
+  String get fldAdmLockCheck => 'Check lock';
+
+  @override
+  String get fldAdmLock => 'Lock';
+
+  @override
+  String get fldAdmLocked => 'Zone locked';
+
+  @override
+  String get fldAdmIssueCarryPending => 'Succession state not set';
+
+  @override
+  String get fldAdmCarryBlockedTitle =>
+      'Set succession states before closing the round';
+
+  @override
+  String fldAdmCarryBlockedNote(int count) {
+    return '$count defects from the previous round have no succession state. Link them or set repaired · disappeared · inaccessible in round matching, then lock again.';
+  }
+
+  @override
+  String get fldAdmGoMatching => 'Go to round matching';
+
+  @override
+  String fldAdmConflictsTitle(int count) {
+    return 'Sync conflicts (open): $count';
+  }
+
+  @override
+  String get fldAdmNoConflicts => 'No open conflicts';
+
+  @override
+  String get fldAdmColField => 'Field';
+
+  @override
+  String get fldAdmColStrategy => 'Strategy';
+
+  @override
+  String get fldAdmColServer => 'Server (applied first)';
+
+  @override
+  String get fldAdmColLocal => 'Device value';
+
+  @override
+  String get fldAdmColDeviceActor => 'Device · author';
+
+  @override
+  String get fldAdmPhotosTitle => 'Photo verification status';
+
+  @override
+  String get fldAdmNoPhotos => 'No photos';
+
+  @override
+  String get fldAdmColDeviceHash => 'Device hash';
+
+  @override
+  String get fldAdmColServerHash => 'Server hash';
+
+  @override
+  String get fldAdmVerify => 'Verify';
+
+  @override
+  String fldAdmVerified(String result) {
+    return 'Verification: $result';
+  }
+
+  @override
+  String get fldSetTitle => 'Survey round · zone setup';
+
+  @override
+  String get fldSetNewRound => 'New survey round';
+
+  @override
+  String get fldSetBuilding => 'Facility';
+
+  @override
+  String get fldSetSurveyType => 'Survey type';
+
+  @override
+  String get fldSetEvidence => 'Evidence mode (photo hash chain required)';
+
+  @override
+  String get fldSetStartedOn => 'Start date';
+
+  @override
+  String get fldSetCreateRound => 'Create round';
+
+  @override
+  String fldSetRoundCreated(String roundNo, String surveyType) {
+    return 'Round $roundNo $surveyType created';
+  }
+
+  @override
+  String get fldSetNoFloor => '(no floor)';
+
+  @override
+  String fldSetAddZoneTitle(String roundNo) {
+    return 'Add zone to round $roundNo';
+  }
+
+  @override
+  String get fldSetZoneName => 'Zone name';
+
+  @override
+  String get fldSetZoneNameHint => 'e.g. 1F-A';
+
+  @override
+  String get fldSetFloor => 'Floor';
+
+  @override
+  String get fldSetAssignee => 'Assigned surveyor';
+
+  @override
+  String get fldSetSheet => 'Drawing sheet (the field app pins on this image)';
+
+  @override
+  String get fldSetNoSheet => '(no drawing — grid)';
+
+  @override
+  String get fldSetAddZone => 'Add zone';
+
+  @override
+  String fldSetZoneAdded(String zone, String assignee) {
+    return 'Zone $zone added — assignee $assignee';
+  }
+
+  @override
+  String fldSetUploadTitle(String file) {
+    return 'Upload drawing sheet — $file';
+  }
+
+  @override
+  String get fldSetSheetName => 'Drawing name';
+
+  @override
+  String get fldSetKind => 'Type';
+
+  @override
+  String get fldSetUpload => 'Upload';
+
+  @override
+  String get fldSetUploadNote =>
+      'PNG · JPEG up to 20 MB, each side up to 16384 px. Pin coordinates are relative to this image (0~1).';
+
+  @override
+  String fldSetSheetUploaded(
+    String title,
+    String version,
+    String width,
+    String height,
+  ) {
+    return 'Drawing $title v$version ($width×$height px) registered';
+  }
+
+  @override
+  String get fldSetProject => 'Project';
+
+  @override
+  String fldSetRoundsTitle(int count) {
+    return 'Survey rounds ($count)';
+  }
+
+  @override
+  String fldSetRoundChip(String roundNo, String surveyType, int count) {
+    return 'Round $roundNo · $surveyType · $count zones';
+  }
+
+  @override
+  String fldSetZonesTitle(String roundNo, String surveyType) {
+    return 'Round $roundNo zone setup — $surveyType';
+  }
+
+  @override
+  String get fldSetNoZones => 'No zones';
+
+  @override
+  String get fldSetColSheet => 'Drawing';
+
+  @override
+  String get fldSetSheetsTitle => 'Drawing sheets of the round\'s building';
+
+  @override
+  String get fldSetUploadSheet => 'Upload drawing';
+
+  @override
+  String fldSetSheetsLoadFailed(String error) {
+    return 'Could not read the drawing list: $error';
+  }
+
+  @override
+  String get fldSetNoSheets =>
+      'No drawings — upload one to attach it to a zone';
+
+  @override
+  String get fldSetColVersion => 'Version';
+
+  @override
+  String get fldSetColSize => 'Size px';
+
+  @override
+  String get fldSetColMode => 'Mode';
+
+  @override
+  String get fldSetModeSingle => 'Single image';
+
+  @override
+  String get fldSheetKindPlan => 'Floor plan';
+
+  @override
+  String get fldSheetKindElevation => 'Elevation';
+
+  @override
+  String get fldSheetKindSection => 'Section';
+
+  @override
+  String get fldSheetKindStruct => 'Structural drawing';
+
+  @override
+  String get fldSheetKindEtc => 'Other';
+
+  @override
+  String get fldSheetCoordsTitle => 'Place pin by coordinates';
+
+  @override
+  String get fldSheetU => 'u (horizontal, left 0 ~ right 1)';
+
+  @override
+  String get fldSheetV => 'v (vertical, top 0 ~ bottom 1)';
+
+  @override
+  String get fldSheetCoordsSubmit => 'Pin here';
+
+  @override
+  String get fldSheetCoordsNote =>
+      'Normalized coordinates relative to the drawing image. Screen zoom does not change them.';
+
+  @override
+  String get fldSheetZoomIn => 'Zoom in';
+
+  @override
+  String get fldSheetZoomOut => 'Zoom out';
+
+  @override
+  String get fldSheetZoomReset => 'Original size';
+
+  @override
+  String get fldSheetPanLeft => 'Move left';
+
+  @override
+  String get fldSheetPanUp => 'Move up';
+
+  @override
+  String get fldSheetPanDown => 'Move down';
+
+  @override
+  String get fldSheetPanRight => 'Move right';
+
+  @override
+  String get fldSheetPinCoords => 'Place pin by coordinates (keyboard)';
+
+  @override
+  String fldSheetStatus(int percent, String mode) {
+    return '$percent%  ·  $mode  ·  zoom with two fingers · wheel · buttons, move by dragging · arrow buttons';
+  }
+
+  @override
+  String get fldSheetGrid => 'Grid (no drawing image)';
+
+  @override
+  String get fldSheetImage => 'Drawing image';
+
+  @override
+  String fldSheetPinSemantics(String label, String u, String v) {
+    return 'Defect pin $label, position u $u, v $v';
+  }
+
+  @override
+  String get fldFieldTitle => 'Field survey recording (offline)';
+
+  @override
+  String fldFieldPinTitle(String u, String v) {
+    return 'Record defect — position ($u, $v)';
+  }
+
+  @override
+  String get fldFieldType => 'Defect type';
+
+  @override
+  String get fldFieldWidth => 'Crack width width_mm (mm)';
+
+  @override
+  String get fldFieldWidthHint => 'e.g. 0.3';
+
+  @override
+  String get fldFieldLength => 'Length length_m (m)';
+
+  @override
+  String get fldFieldLengthHint => 'e.g. 1.2';
+
+  @override
+  String get fldFieldArea => 'Area area_m2 (m2)';
+
+  @override
+  String get fldFieldMethod => 'Measurement method';
+
+  @override
+  String get fldFieldEquipment =>
+      'Equipment ID (required for INSTRUMENT · GAUGE)';
+
+  @override
+  String get fldFieldMemo => 'Memo';
+
+  @override
+  String get fldFieldSaveDevice => 'Save on device';
+
+  @override
+  String get fldFieldSaveNote =>
+      'Saved even without a connection. Sent to the server when online.';
+
+  @override
+  String fldFieldSaved(int count) {
+    return 'Saved on device — $count waiting to send';
+  }
+
+  @override
+  String fldFieldPhotoSaved(String mime, String size, int count) {
+    return 'Photo saved on device — $mime $size · $count waiting to upload';
+  }
+
+  @override
+  String get fldFieldStateMine => 'On server (this device)';
+
+  @override
+  String fldFieldStateOther(String device) {
+    return 'On server (other device $device)';
+  }
+
+  @override
+  String fldFieldPendingBadge(int count) {
+    return 'Waiting to send $count';
+  }
+
+  @override
+  String fldFieldPhotoBadge(int count) {
+    return 'Photos waiting $count';
+  }
+
+  @override
+  String get fldFieldSyncing => 'Sending…';
+
+  @override
+  String get fldFieldSyncNow => 'Sync now';
+
+  @override
+  String get fldFieldClearDone => 'Clear applied items';
+
+  @override
+  String fldFieldDeviceLine(String device, String at) {
+    return 'Device ID $device · last sync $at';
+  }
+
+  @override
+  String get fldFieldStep1 =>
+      '1. Save a round on the device (while online · includes zone drawing images)';
+
+  @override
+  String fldFieldSaveRound(String roundNo, String surveyType) {
+    return 'Save round $roundNo $surveyType';
+  }
+
+  @override
+  String fldFieldRoundSaved(String roundNo, int count) {
+    return 'Round $roundNo saved on device · $count drawing images';
+  }
+
+  @override
+  String get fldFieldNoRounds => 'No rounds';
+
+  @override
+  String get fldFieldStep2 =>
+      '2. Rounds · zones saved on the device (selectable offline)';
+
+  @override
+  String fldFieldRoundChip(String roundNo, String surveyType) {
+    return 'Round $roundNo · $surveyType';
+  }
+
+  @override
+  String get fldFieldNoSavedRounds => 'No saved rounds';
+
+  @override
+  String fldFieldPullLine(String seq, String at, int conflicts) {
+    return 'Pull: up to server seq $seq · $at · open conflicts $conflicts';
+  }
+
+  @override
+  String get fldFieldNotPulled => 'not pulled yet';
+
+  @override
+  String get fldFieldPullLater => 'pull again shortly for just-arrived changes';
+
+  @override
+  String get fldFieldStep3 =>
+      '3. Tap the drawing to pin a defect (normalized drawing coordinates u, v)';
+
+  @override
+  String get fldFieldNoSheetImage =>
+      'This zone\'s drawing image is not on the device — save the round again in step 1 while online (grid for now).';
+
+  @override
+  String get fldFieldLegendPending => 'Waiting to send';
+
+  @override
+  String get fldFieldLegendOther => 'Other device';
+
+  @override
+  String get fldFieldLegendConflict => 'Conflict';
+
+  @override
+  String get fldFieldLegendRejected => 'Rejected';
+
+  @override
+  String fldFieldStep4(int count) {
+    return '4. Defects in this zone ($count) — take · pick photos';
+  }
+
+  @override
+  String get fldFieldNoDefects => 'No defects — tap the drawing to record';
+
+  @override
+  String get fldFieldColUv => 'Position u,v';
+
+  @override
+  String get fldFieldColMeasures => 'Measurements';
+
+  @override
+  String get fldFieldColPhotos => 'Photos';
+
+  @override
+  String get fldFieldCamera => 'Take with camera';
+
+  @override
+  String get fldFieldGallery => 'Pick from gallery · files';
+
+  @override
+  String fldFieldPhotosTitle(int count) {
+    return 'Photo upload ($count) — if interrupted, the next sync resumes from the server offset';
+  }
+
+  @override
+  String get fldFieldClearVerified => 'Clear verified photos';
+
+  @override
+  String get fldFieldColPhoto => 'Photo';
+
+  @override
+  String get fldFieldColFormat => 'Format · size';
+
+  @override
+  String get fldFieldColProgress => 'Progress';
+
+  @override
+  String get fldFieldColMessage => 'Message';
+
+  @override
+  String get fldFieldRetry => 'Upload again';
+
+  @override
+  String fldFieldQueueTitle(int count) {
+    return 'Send queue ($count)';
+  }
+
+  @override
+  String get fldFieldNoEntries => 'No records';
+
+  @override
+  String get fldFieldColEvent => 'Event';
+
+  @override
+  String get fldFieldColContent => 'Content';
+
+  @override
+  String fldFieldPhotoContent(String photo, String size) {
+    return 'Photo $photo $size';
+  }
+
+  @override
+  String get fldFieldColServerMessage => 'Server message';
+
+  @override
+  String get fldFieldDrop => 'Discard';
+
+  @override
+  String fldQPhotoPart(int verified, int waiting) {
+    return 'photos verified $verified · waiting $waiting';
+  }
+
+  @override
+  String fldQPhotoRejected(int count) {
+    return 'rejected $count';
+  }
+
+  @override
+  String fldQPulled(int count) {
+    return 'pulled $count';
+  }
+
+  @override
+  String get fldQOffline => 'Offline — kept in the send queue';
+
+  @override
+  String fldQSendFailed(String error) {
+    return 'Send failed: $error';
+  }
+
+  @override
+  String fldQSummary(int sent, int accepted, int conflicts, int rejected) {
+    return 'sent $sent · applied $accepted · conflicts $conflicts · rejected $rejected';
+  }
+
+  @override
+  String get fldQNotPhoto =>
+      'Not a photo format (JPEG · PNG · WebP · HEIC only)';
+
+  @override
+  String fldQPhotoTooBig(String size, String max) {
+    return 'Photo size $size bytes — $max bytes or less only';
+  }
+
+  @override
+  String fldQPhotoDup(String photoId) {
+    return 'The same photo is already in the queue ($photoId)';
+  }
+
+  @override
+  String fldQPhotoOpRejected(String message) {
+    return 'Photo link op rejected: $message';
+  }
+
+  @override
+  String get fldQAlreadySyncing => 'Already sending';
+
+  @override
+  String fldQReuploadRequested(String reason) {
+    return 'Server requested re-upload ($reason)';
+  }
+
+  @override
+  String fldQPullFailed(String error) {
+    return 'Pull failed: $error';
+  }
+
+  @override
+  String get fldQOriginalMissing =>
+      'The original is not on the device (app storage was cleared) — take the photo again';
+
+  @override
+  String fldQPhotoOffline(String offset, String size) {
+    return 'Offline — waiting at $offset/$size bytes';
+  }
+
+  @override
+  String fldQIdbOpenFailed(String error) {
+    return 'IndexedDB open failed: $error';
+  }
+
+  @override
+  String fldQIdbFailed(String mode, String error) {
+    return 'IndexedDB $mode failed: $error';
+  }
 }

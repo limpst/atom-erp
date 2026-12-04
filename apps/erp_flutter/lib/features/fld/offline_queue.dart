@@ -8,6 +8,7 @@ import '../../api/fac_drawing_api.dart';
 import '../../api/fld_api.dart';
 import '../../api/http_client.dart';
 import '../../app/storage.dart';
+import '../../l10n/app_locale.dart';
 import 'blob_store.dart';
 import 'fld_projection.dart';
 import 'photo_queue.dart';
@@ -55,17 +56,19 @@ class SyncOutcome {
       photosRejected: photosRejected,
       pulled: pulled ?? this.pulled);
 
+  /// 한 줄 결과(현재 화면 언어 — AppLocale). 화면 띠 · SnackBar · lastResult 에 쓴다
   @override
   String toString() {
+    final t = AppLocale.strings;
     final photo = photosVerified + photosWaiting + photosRejected == 0
         ? ''
-        : ' · 사진 검증 $photosVerified · 대기 $photosWaiting${photosRejected > 0 ? ' · 거부 $photosRejected' : ''}';
-    final pull = pulled == null ? '' : ' · 받음 $pulled';
+        : ' · ${t.fldQPhotoPart(photosVerified, photosWaiting)}${photosRejected > 0 ? ' · ${t.fldQPhotoRejected(photosRejected)}' : ''}';
+    final pull = pulled == null ? '' : ' · ${t.fldQPulled(pulled!)}';
     return offline
-        ? '오프라인 — 전송 대기 유지$photo'
+        ? '${t.fldQOffline}$photo'
         : error != null
-            ? '전송 실패: $error'
-            : '전송 $sent건 · 반영 $accepted · 충돌 $conflicts · 거부 $rejected$photo$pull';
+            ? t.fldQSendFailed('$error')
+            : '${t.fldQSummary(sent, accepted, conflicts, rejected)}$photo$pull';
   }
 }
 
@@ -286,11 +289,12 @@ class FldOfflineQueue extends ChangeNotifier {
     DateTime? takenAt,
   }) async {
     final mime = sniffImageMime(bytes);
-    if (mime == null) throw ArgumentError('사진 형식이 아닙니다(JPEG · PNG · WebP · HEIC 만)');
-    if (bytes.length > kMaxPhotoBytes) throw ArgumentError('사진 크기 ${bytes.length} 바이트 — $kMaxPhotoBytes 바이트 이하만');
+    final t = AppLocale.strings;
+    if (mime == null) throw ArgumentError(t.fldQNotPhoto);
+    if (bytes.length > kMaxPhotoBytes) throw ArgumentError(t.fldQPhotoTooBig('${bytes.length}', '$kMaxPhotoBytes'));
     final sha = sha256.convert(bytes).toString();
     final dup = photos.where((p) => p.sha256 == sha).firstOrNull;
-    if (dup != null) throw ArgumentError('같은 사진이 이미 대기열에 있습니다(${dup.photoId})');
+    if (dup != null) throw ArgumentError(t.fldQPhotoDup(dup.photoId));
     final photoId = _idGen();
     final at = (takenAt ?? DateTime.now()).toUtc().toIso8601String();
     final e = PhotoEntry(
@@ -346,7 +350,7 @@ class FldOfflineQueue extends ChangeNotifier {
       if (op != null && op.status == 'REJECTED') {
         p
           ..status = 'REJECTED'
-          ..message = '사진 연결 op 거부: ${op.message ?? ''}';
+          ..message = AppLocale.strings.fldQPhotoOpRejected(op.message ?? '');
         rej++;
         continue;
       }
@@ -369,7 +373,7 @@ class FldOfflineQueue extends ChangeNotifier {
 
   /// 전송 대기 op 를 회차별로 묶어 보낸 뒤 사진을 이어 올린다. 네트워크 오류면 그대로 남긴다(다음에 같은 opId 로 다시).
   Future<SyncOutcome> sync(FldApi api) async {
-    if (syncing) return SyncOutcome(error: '이미 전송 중');
+    if (syncing) return SyncOutcome(error: AppLocale.strings.fldQAlreadySyncing);
     syncing = true;
     notifyListeners();
     var sent = 0, accepted = 0, conflicts = 0, rejected = 0;
@@ -448,7 +452,7 @@ class FldOfflineQueue extends ChangeNotifier {
             ..status = 'QUEUED'
             ..uploadId = null
             ..offset = 0
-            ..message = '서버 재업로드 요청(${r['reason'] ?? ''})';
+            ..message = AppLocale.strings.fldQReuploadRequested('${r['reason'] ?? ''}');
         }
       }
       if (res['hasMore'] != true) break;
@@ -469,7 +473,7 @@ class FldOfflineQueue extends ChangeNotifier {
       }
     } on ProblemError catch (e) {
       if (e.status == 0) return out.copyWith(offline: true);
-      lastResult = '$out · 받기 실패: $e';
+      lastResult = '$out · ${AppLocale.strings.fldQPullFailed('$e')}';
       notifyListeners();
       return out;
     }

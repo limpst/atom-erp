@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/a11y.dart';
 import '../../widgets/common.dart';
 
@@ -90,10 +91,11 @@ class _SheetViewState extends State<SheetView> {
 
   /// 누르기 없이 핀 찍기(WCAG 2.1.1 키보드): u, v(0~1)를 입력
   Future<void> _enterCoords() async {
-    final f = await formDialog(context, '좌표로 핀 찍기', const [
-      FSpec('u', 'u (가로, 왼쪽 0 ~ 오른쪽 1)', kind: FKind.number, required: true, initial: 0.5),
-      FSpec('v', 'v (세로, 위 0 ~ 아래 1)', kind: FKind.number, required: true, initial: 0.5),
-    ], submit: '이 위치에 찍기', note: '도면 그림 기준 정규화 좌표입니다. 화면 확대와 상관없습니다.');
+    final t = context.l10n;
+    final f = await formDialog(context, t.fldSheetCoordsTitle, [
+      FSpec('u', t.fldSheetU, kind: FKind.number, required: true, initial: 0.5),
+      FSpec('v', t.fldSheetV, kind: FKind.number, required: true, initial: 0.5),
+    ], submit: t.fldSheetCoordsSubmit, note: t.fldSheetCoordsNote);
     if (f == null) return;
     final u = ((f['u'] as num?) ?? 0.5).toDouble().clamp(0.0, 1.0), v = ((f['v'] as num?) ?? 0.5).toDouble().clamp(0.0, 1.0);
     widget.onTap(Offset(u, v));
@@ -102,6 +104,7 @@ class _SheetViewState extends State<SheetView> {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final t = context.l10n;
     return LayoutBuilder(builder: (context, c) {
       var w = c.maxWidth;
       var h = w / widget.aspectRatio;
@@ -113,20 +116,20 @@ class _SheetViewState extends State<SheetView> {
       _h = h;
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-          IconButton(key: const ValueKey('sheet-zoom-in'), tooltip: '확대', onPressed: () => _zoom(1.5), icon: const Icon(Icons.zoom_in)),
-          IconButton(key: const ValueKey('sheet-zoom-out'), tooltip: '축소', onPressed: () => _zoom(1 / 1.5), icon: const Icon(Icons.zoom_out)),
+          IconButton(key: const ValueKey('sheet-zoom-in'), tooltip: t.fldSheetZoomIn, onPressed: () => _zoom(1.5), icon: const Icon(Icons.zoom_in)),
+          IconButton(key: const ValueKey('sheet-zoom-out'), tooltip: t.fldSheetZoomOut, onPressed: () => _zoom(1 / 1.5), icon: const Icon(Icons.zoom_out)),
           IconButton(
               key: const ValueKey('sheet-zoom-reset'),
-              tooltip: '처음 크기',
+              tooltip: t.fldSheetZoomReset,
               onPressed: () => _tc.value = Matrix4.identity(),
               icon: const Icon(Icons.fit_screen)),
           // 확대했을 때 끌지 않고 이동(2.5.7) · 누르지 않고 핀 찍기(2.1.1)
-          IconButton(key: const ValueKey('sheet-pan-left'), tooltip: '왼쪽으로 이동', onPressed: _scale > 1 ? () => _pan(1, 0) : null, icon: const Icon(Icons.arrow_back)),
-          IconButton(key: const ValueKey('sheet-pan-up'), tooltip: '위로 이동', onPressed: _scale > 1 ? () => _pan(0, 1) : null, icon: const Icon(Icons.arrow_upward)),
-          IconButton(key: const ValueKey('sheet-pan-down'), tooltip: '아래로 이동', onPressed: _scale > 1 ? () => _pan(0, -1) : null, icon: const Icon(Icons.arrow_downward)),
-          IconButton(key: const ValueKey('sheet-pan-right'), tooltip: '오른쪽으로 이동', onPressed: _scale > 1 ? () => _pan(-1, 0) : null, icon: const Icon(Icons.arrow_forward)),
-          IconButton(key: const ValueKey('sheet-pin-coords'), tooltip: '좌표로 핀 찍기(키보드)', onPressed: _enterCoords, icon: const Icon(Icons.add_location_alt)),
-          Text('${(_scale * 100).round()}%  ·  ${widget.image == null ? '격자(도면 그림 없음)' : '도면 그림'}  ·  두 손가락 · 휠 · 버튼으로 확대, 끌기 · 화살표 버튼으로 이동'),
+          IconButton(key: const ValueKey('sheet-pan-left'), tooltip: t.fldSheetPanLeft, onPressed: _scale > 1 ? () => _pan(1, 0) : null, icon: const Icon(Icons.arrow_back)),
+          IconButton(key: const ValueKey('sheet-pan-up'), tooltip: t.fldSheetPanUp, onPressed: _scale > 1 ? () => _pan(0, 1) : null, icon: const Icon(Icons.arrow_upward)),
+          IconButton(key: const ValueKey('sheet-pan-down'), tooltip: t.fldSheetPanDown, onPressed: _scale > 1 ? () => _pan(0, -1) : null, icon: const Icon(Icons.arrow_downward)),
+          IconButton(key: const ValueKey('sheet-pan-right'), tooltip: t.fldSheetPanRight, onPressed: _scale > 1 ? () => _pan(-1, 0) : null, icon: const Icon(Icons.arrow_forward)),
+          IconButton(key: const ValueKey('sheet-pin-coords'), tooltip: t.fldSheetPinCoords, onPressed: _enterCoords, icon: const Icon(Icons.add_location_alt)),
+          Text(t.fldSheetStatus((_scale * 100).round(), widget.image == null ? t.fldSheetGrid : t.fldSheetImage)),
         ]),
         Center(
           child: SizedBox(
@@ -146,7 +149,7 @@ class _SheetViewState extends State<SheetView> {
                     height: h,
                     child: Stack(fit: StackFit.expand, children: [
                       if (widget.image != null)
-                        Image.memory(widget.image!, semanticLabel: '도면 그림', fit: BoxFit.fill, gaplessPlayback: true, filterQuality: FilterQuality.medium,
+                        Image.memory(widget.image!, semanticLabel: t.fldSheetImage, fit: BoxFit.fill, gaplessPlayback: true, filterQuality: FilterQuality.medium,
                             errorBuilder: (_, _, _) => CustomPaint(painter: GridPainter(scheme)))
                       else
                         CustomPaint(painter: GridPainter(scheme)),
@@ -222,7 +225,7 @@ class PinPainter extends CustomPainter {
           CustomPainterSemantics(
             rect: Rect.fromCircle(center: Offset(p.uv.dx * size.width, p.uv.dy * size.height), radius: 12 * k),
             properties: SemanticsProperties(
-              label: '결함 핀 ${p.semanticLabel ?? p.label}, 위치 u ${p.uv.dx.toStringAsFixed(2)}, v ${p.uv.dy.toStringAsFixed(2)}',
+              label: AppLocale.strings.fldSheetPinSemantics(p.semanticLabel ?? p.label, p.uv.dx.toStringAsFixed(2), p.uv.dy.toStringAsFixed(2)),
               textDirection: TextDirection.ltr,
             ),
           ),

@@ -362,7 +362,13 @@ class _FormDialogState extends State<_FormDialog> {
           width: 480,
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              if (widget.note != null) Text(widget.note!, style: Theme.of(context).textTheme.bodySmall),
+              // 아래 칸의 떠 있는 라벨(outlined)이 칸 위로 반쯤 올라오므로 간격을 둔다 — 없으면 안내문과 겹친다(Android 점검 2026-12-04)
+              if (widget.note != null)
+                Padding(
+                  key: const ValueKey('form-note'),
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(widget.note!, style: Theme.of(context).textTheme.bodySmall),
+                ),
               for (final f in widget.fields) Padding(padding: const EdgeInsets.only(bottom: 8), child: _field(f)),
               // 입력 오류는 글자로 알리고(3.3.1) 화면 낭독기가 바로 읽는다(4.1.3)
               if (_err != null) Semantics(liveRegion: true, child: Text(_err!, style: TextStyle(color: Theme.of(context).colorScheme.error))),

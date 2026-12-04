@@ -55,17 +55,21 @@ class PortalShell extends StatelessWidget {
         const ThemeToggle(),
       ]);
       if (wide) {
+        // 넓은 화면은 AppBar 가 없어 상태 표시줄(시계 · 배터리) 밑으로 그려졌다 — SafeArea 로 비켜 둔다(Android 점검 2026-12-04)
         return Scaffold(
-          body: Row(children: [
-            NavigationRail(
-              selectedIndex: idx,
-              labelType: NavigationRailLabelType.all,
-              onDestinationSelected: go,
-              destinations: [for (final n in _portalNav) NavigationRailDestination(icon: Icon(n.$2), label: Text(portalNavLabel(t, n.$1)))],
-            ),
-            const VerticalDivider(width: 1),
-            Expanded(child: Column(children: [Padding(padding: const EdgeInsets.all(8), child: top), const Divider(height: 1), Expanded(child: child)])),
-          ]),
+          body: SafeArea(
+            key: const ValueKey('portal-wide-safe'),
+            child: Row(children: [
+              NavigationRail(
+                selectedIndex: idx,
+                labelType: NavigationRailLabelType.all,
+                onDestinationSelected: go,
+                destinations: [for (final n in _portalNav) NavigationRailDestination(icon: Icon(n.$2), label: Text(portalNavLabel(t, n.$1)))],
+              ),
+              const VerticalDivider(width: 1),
+              Expanded(child: Column(children: [Padding(padding: const EdgeInsets.all(8), child: top), const Divider(height: 1), Expanded(child: child)])),
+            ]),
+          ),
         );
       }
       return Scaffold(

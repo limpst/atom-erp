@@ -250,6 +250,15 @@ cd apps/erp-web && npm install && npm run dev   # http://127.0.0.1:5173 — 자�
 
 `V0070` 은 쓰지 않습니다. 이후 번호는 작업 묶음마다 배정받아 씁니다(전역 단조 · 기준선 밖 새 파일).
 
+묶음 W(2026-12-04 — 작업자들이 찾은 문제 수정 + 내 할 일 새 출처, 배정 `V0083` · `V0084`):
+
+| 번호 | 모듈 | 내용 | 새 표 · 열 | 권한 |
+|---|---|---|---|---|
+| `V0083` | qar | AI 검토 결과 조회 권한 넓힘(Flutter QAR 패널 "AI 검토 결과" 버튼 역할과 맞춤) | — | `qar:suggestion:read` + PM · ENG(PROJECT, 서비스 범위 검사) · SYSADMIN(ALL). 결정 `qar:suggestion:decide` 는 그대로 QA 만 |
+| `V0084` | — | 쓰지 않음(빈 번호 — 이 묶음에 스키마 변경 없음) | — | — |
+
+같은 묶음의 코드 수정(마이그레이션 없음): RPT 다국어 결함물량표 행마다 코드(`data.rowCodes` → rpt::api `Block.rowCodes`)를 싣고 QAR 자동검사(AC-NUM-001 · 002)가 그 코드로 비교 — en 리비전 AC-NUM-002 오탐 해소(ko 본문 · 해시 · 골든 불변). FAC 건축물대장 · 주소 ACL 의 읽기 전용 GET 은 응답 본문 읽기 중 끊김도 같은 정책으로 재시도(`Retry.read`). QAR 새 API `GET /api/v1/qar/inbox/ai-decisions`(`qar:suggestion:decide`, 현재 라운드 QA 담당의 미결정 AI 지적 수 — Flutter "내 할 일" 출처).
+
 ## 3. 구현 내용 ↔ 설계 대응
 
 | 설계 | 구현 위치 | 핵심 |

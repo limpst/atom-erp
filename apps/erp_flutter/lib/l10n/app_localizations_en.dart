@@ -3039,4 +3039,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String fldQIdbFailed(String mode, String error) {
     return 'IndexedDB $mode failed: $error';
   }
+
+  @override
+  String get inboxSrcCstAllocation => 'Confirm receipt allocation';
+
+  @override
+  String get inboxSrcAipLabelReview => 'Label review';
+
+  @override
+  String get inboxSrcAipMyLabelTasks => 'My labeling tasks';
+
+  @override
+  String get inboxSrcEqpFlightPlan => 'Drone flight plan approval';
+
+  @override
+  String get inboxSrcSalDueLead => 'Inspection-due auto leads';
+
+  @override
+  String get inboxSrcQarAiDecision => 'AI review decisions';
+
+  @override
+  String get inboxSrcHrqDisabilityExpiry =>
+      'Disability recognition expiring soon';
 }

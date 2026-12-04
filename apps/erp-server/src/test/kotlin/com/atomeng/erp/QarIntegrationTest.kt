@@ -306,7 +306,9 @@ class QarIntegrationTest : IntegrationTestBase() {
         ).containsExactly("QUOTE_NOT_FOUND", "UNKNOWN_BLOCK")
         val findings = call(get("/api/v1/qar/rounds/" + round1 + "/ai-findings"), qa, "QA", 200)
         assertThat(findings).hasSize(1)
-        call(get("/api/v1/qar/rounds/" + round1 + "/ai-findings"), pm, "PM", 403)
+        // V0083(묶음 W): 투입 PM 은 AI 지적 조회 가능(결정은 QA 만), 투입 안 된 ENG 는 범위 밖 403
+        assertThat(call(get("/api/v1/qar/rounds/" + round1 + "/ai-findings"), pm, "PM", 200)).hasSize(1)
+        call(get("/api/v1/qar/rounds/" + round1 + "/ai-findings"), flow.employee("QAR-OUT"), "ENG", 403)
 
         // TC-QAR-014: anchors.json 블록 원문 기준 TEXT_RANGE 코멘트
         val opinion = opinionSection(p.rev).get("blocks").get(0)

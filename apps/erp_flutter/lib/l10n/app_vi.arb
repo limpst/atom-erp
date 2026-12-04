@@ -3636,5 +3636,33 @@
   "fldQIdbFailed": "IndexedDB {mode} thất bại: {error}",
   "@fldQIdbFailed": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstAllocation": "Xác nhận phân bổ tiền nhận",
+  "@inboxSrcCstAllocation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipLabelReview": "Duyệt nhãn",
+  "@inboxSrcAipLabelReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipMyLabelTasks": "Nhiệm vụ gán nhãn của tôi",
+  "@inboxSrcAipMyLabelTasks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcEqpFlightPlan": "Phê duyệt kế hoạch bay drone",
+  "@inboxSrcEqpFlightPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcSalDueLead": "Khách hàng tiềm năng tự động (sắp đến hạn kiểm tra)",
+  "@inboxSrcSalDueLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcQarAiDecision": "Quyết định rà soát AI",
+  "@inboxSrcQarAiDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcHrqDisabilityExpiry": "Sắp hết hạn công nhận khuyết tật",
+  "@inboxSrcHrqDisabilityExpiry": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

@@ -150,10 +150,23 @@ class QarAiReviewBoardIntegrationTest : IntegrationTestBase() {
         assertThat(java.math.BigDecimal(data.get("actual").asText())).isEqualByComparingTo("2")
         assertThat(data.get("matches").asBoolean()).isTrue()
 
-        // 다른 QA 는 볼 수 있지만 결정 불가, PM 은 403
+        // 다른 QA 는 볼 수 있지만 결정 불가. V0083(묶음 W): 투입 PM · ENG(PROJECT) · SYSADMIN(ALL) 도 조회만, 범위 밖은 403
         assertThat(call(get("/api/v1/qar/rounds/$roundId/ai-review"), other, "QA", 200).get("canDecide").asBoolean())
             .isFalse()
-        call(get("/api/v1/qar/rounds/$roundId/ai-review"), pm, "PM", 403)
+        assertThat(call(get("/api/v1/qar/rounds/$roundId/ai-review"), pm, "PM", 200).get("canDecide").asBoolean())
+            .isFalse()
+        assertThat(call(get("/api/v1/qar/rounds/$roundId/ai-findings"), pm, "PM", 200)).hasSize(1)
+        val sysadmin = flow.employee("QARB-SYS")
+        assertThat(call(get("/api/v1/qar/rounds/$roundId/ai-review"), sysadmin, "SYSADMIN", 200).get("summary")
+            .get("total").asInt()).isEqualTo(1)
+        val outsider = flow.employee("QARB-OUT")
+        assertThat(call(get("/api/v1/qar/rounds/$roundId/ai-review"), outsider, "PM", 403).get("code").asText())
+            .isEqualTo("CORE-403-002")
+        call(get("/api/v1/qar/rounds/$roundId/ai-review"), outsider, "ENG", 403)
+        call(get("/api/v1/qar/rounds/$roundId/ai-findings"), outsider, "ENG", 403)
+        call(get("/api/v1/qar/rounds/$roundId/ai-review"), outsider, "ADMIN", 403)   // 권한 없는 역할
+        call(json(post("/api/v1/qar/ai-findings/${b.get("findings").get(0).get("id").asText()}/decision"),
+            "{\"decision\":\"DISMISSED\",\"reason\":\"NOT_IMPORTANT\"}"), pm, "PM", 403)   // 결정은 QA 만
 
         // 조치 메모(append-only) — 빈 메모 422(검증), PM 403
         val fid = f.get("id").asText()
@@ -178,6 +191,29 @@ class QarAiReviewBoardIntegrationTest : IntegrationTestBase() {
         assertThat(f2.get("notes")).hasSize(1)
         assertThat(f2.get("notes").get(0).get("body").asText()).isEqualTo("물량표 1F 기둥 수를 다시 셌음")
         assertThat(after.get("summary").get("adopted").asInt()).isEqualTo(1)
+    }
+
+    @Test
+    @DisplayName("내 할 일 — 결정할 AI 지적(/qar/inbox/ai-decisions): 현재 라운드 QA 담당에게만 · 미결정 수 · 결정하면 사라짐 · QA 외 403")
+    fun inboxAiDecisions() {
+        val review = toQaReviewing()
+        val roundId = review.get("round").get("id").asText()
+        val qa = assignee(review)
+        val other = if (qa == qa1) qa2 else qa1
+
+        val mine = call(get("/api/v1/qar/inbox/ai-decisions"), qa, "QA", 200)
+        assertThat(mine).hasSize(1)
+        assertThat(mine.get(0).get("roundId").asText()).isEqualTo(roundId)
+        assertThat(mine.get(0).get("reviewId").asText()).isEqualTo(review.get("id").asText())
+        assertThat(mine.get(0).get("open").asInt()).isEqualTo(1)   // 가드 거부 1건은 세지 않는다
+        assertThat(mine.get(0).get("reportType").asText()).isEqualTo("RT_PRC")
+        assertThat(call(get("/api/v1/qar/inbox/ai-decisions"), other, "QA", 200)).isEmpty()   // 담당 아님
+        call(get("/api/v1/qar/inbox/ai-decisions"), pm, "PM", 403)
+
+        val fid = call(get("/api/v1/qar/rounds/$roundId/ai-review"), qa, "QA", 200).get("findings").get(0).get("id").asText()
+        call(json(post("/api/v1/qar/ai-findings/$fid/decision"), "{\"decision\":\"DISMISSED\",\"reason\":\"NOT_IMPORTANT\"}"),
+            qa, "QA", 200)
+        assertThat(call(get("/api/v1/qar/inbox/ai-decisions"), qa, "QA", 200)).isEmpty()
     }
 
     @Test

@@ -231,7 +231,7 @@ internal class QarController(
     // ------------------------------------------------------------------ AI 검토
 
     @GetMapping("/rounds/{roundId}/ai-findings")
-    @RequirePermission("qar:suggestion:read")
+    @RequirePermission(value = "qar:suggestion:read", scopeCheckedInService = true)   // V0083 PM · ENG PROJECT → 서비스 범위 검사
     fun aiFindings(@PathVariable roundId: UUID): List<Map<String, Any?>> = ai.visibleFindings(roundId)
 
     @PostMapping("/ai-findings/{id}/decision")

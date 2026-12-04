@@ -333,10 +333,9 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
         assertThat(frozen.get("defectCount").asInt()).isEqualTo(1)   // 이번 회차 결함만(fld::api)
         assertThat(frozen.at("/sourceWatermarks/fld").asText()).isEqualTo("fld::api")
         val grade = call(post("/api/v1/rpt/revisions/$rev/compose"), pm, "PM", 200).get("computedGrade").asText()
-        // 언어: en 미리보기(저장 안 함) → 리비전 언어 en(다시 compose) → ko 로 되돌림(다시 compose).
-        // ⚠️ 발견(2026-12-03, 사람 결정 필요): en 리비전 그대로 QAR 에 올리면 자동검사 AC-NUM-002 가 물량표 행을 BLOCKING 2건으로 잡는다
-        // (보고서 행 "B01/1F/Column/Crack" ↔ 스냅샷 키 "B01/1F/COLUMN/CRACK" — 현지화 라벨과 코드 비교). 운영 코드는 이 묶음 범위 밖이라
-        // 시험은 ko 로 되돌린 뒤 QAR 로 간다. QAR 이 en 을 받게 고치면 이 되돌림을 빼고 HWPX opf:language en 을 확인한다.
+        // 언어: en 미리보기(저장 안 함) → 리비전 언어 en(다시 compose) → en 리비전 그대로 QAR 로 간다.
+        // 2026-12-03 발견(en 리비전 AC-NUM-002 BLOCKING 2건 — 물량표 행 "B01/1F/Column/Crack" ↔ 스냅샷 키 "B01/1F/COLUMN/CRACK")은
+        // 2026-12-04 묶음 W 에서 고쳤다: rpt 가 번역 물량표 행마다 코드(data.rowCodes → rpt::api Block.rowCodes)를 싣고 QAR 이 그 코드로 비교한다.
         val preview = call(get("/api/v1/rpt/revisions/$rev/preview").param("language", "en"), pm, "PM", 200)
         assertThat(preview.get("source").asText()).isEqualTo("PREVIEW_COMPOSE")
         assertThat(preview.at("/hwpx/valid").asBoolean()).isTrue()
@@ -346,11 +345,11 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
                 .contentType(MediaType.APPLICATION_JSON).content("{\"language\":\"$language\"}"), pm, "PM", 200)
         }
         assertThat(setLanguage("en").get("recomposed").asBoolean()).isTrue()
-        assertThat(call(get("/api/v1/rpt/revisions/$rev/sections"), pm, "PM", 200).get(0).get("title").asText())
-            .isEqualTo("1. Overview")
-        assertThat(setLanguage("ko").get("language").asText()).isEqualTo("ko")
-        assertThat(call(get("/api/v1/rpt/revisions/$rev/sections"), pm, "PM", 200).get(0).get("title").asText())
-            .isEqualTo("1. 개요")
+        val sections = call(get("/api/v1/rpt/revisions/$rev/sections"), pm, "PM", 200)
+        assertThat(sections.get(0).get("title").asText()).isEqualTo("1. Overview")
+        val qtable = sections.first { it.get("sectionKey").asText() == "ch4.quantities" }.get("blocks").get(0).get("data")
+        assertThat(qtable.at("/rows/0/2").asText()).isEqualTo("Column")        // 보이는 칸 = en 용어
+        assertThat(qtable.at("/rowCodes/0/2").asText()).isEqualTo("COLUMN")    // QAR 비교용 코드
         // 등급 결정은 책임기술자 자격이 HRQ 에 유효해야 한다(RPT → hrq::api, RPT-07): 자격 전 403 → 등록 · 승인 뒤 200
         val decide = { expect: Int ->
             call(put("/api/v1/rpt/revisions/$rev/grade/decision").header("If-Match", etag("/api/v1/rpt/revisions/$rev", pm, "PM"))
@@ -366,7 +365,7 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
         val hwpx = mvc.perform(`as`(get("/api/v1/rpt/revisions/$rev/files/report.hwpx"), pm, "PM")).andReturn()
             .response.contentAsByteArray
         assertThat(HwpxValidator.validate(hwpx).errors).isEmpty()
-        assertThat(HwpxPackage.read(hwpx).text(HwpxPackage.CONTENT_HPF)).contains("<opf:language>ko</opf:language>")
+        assertThat(HwpxPackage.read(hwpx).text(HwpxPackage.CONTENT_HPF)).contains("<opf:language>en</opf:language>")
         call(post("/api/v1/rpt/revisions/$rev/review-request"), pm, "PM", 200)
         assertThat(call(post("/api/v1/rpt/revisions/$rev/publish"), pm, "PM", 409).get("code").asText()).isEqualTo("RPT-409-001")
 
@@ -374,7 +373,7 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
         val review = call(postJson("/api/v1/qar/reviews", "{\"revisionId\":\"$rev\"}"), pm, "PM", 201)
         val reviewId = id(review)
         val autocheck = call(post("/api/v1/qar/reviews/$reviewId/autocheck-runs"), pm, "PM", 201)
-        assertThat(autocheck.get("blocking").asInt()).`as`(autocheck.toString()).isZero()
+        assertThat(autocheck.get("blocking").asInt()).`as`(autocheck.toString()).isZero()   // en 리비전 그대로 통과(묶음 W)
         val roundQ = UUID.fromString(review.get("round").get("id").asText())
         answerChecklist(roundQ, "SELF", pm, "PM")
         // AI 검토 대역: 종합 의견(ch7) 첫 블록의 실제 문장을 인용하는 지적 1건(CitationGuard 통과)
@@ -392,7 +391,9 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
             actor(), "QA", 201)
         val board = call(get("/api/v1/qar/rounds/$roundQ/ai-review"), qa, "QA", 200)
         assertThat(board.at("/summary/total").asInt()).isEqualTo(1)
-        call(get("/api/v1/qar/rounds/$roundQ/ai-review"), pm, "PM", 403)   // 작성자(PM)는 AI 검토 화면 불가
+        // V0083(묶음 W): AI 검토 결과 조회 qar:suggestion:read — PM · ENG 는 투입 프로젝트(PROJECT), 범위 밖은 403. 결정은 QA 만
+        assertThat(call(get("/api/v1/qar/rounds/$roundQ/ai-review"), pm, "PM", 200).get("canDecide").asBoolean()).isFalse()
+        call(get("/api/v1/qar/rounds/$roundQ/ai-review"), outsider, "ENG", 403)
         val finding = board.get("findings").get(0).get("id").asText()
         call(postJson("/api/v1/qar/ai-findings/$finding/decision", "{\"decision\":\"DISMISSED\",\"reason\":\"NOT_IMPORTANT\"}"),
             qa, "QA", 200)
@@ -410,7 +411,7 @@ class CrossModuleScenarioTest : IntegrationTestBase() {
         drain()
         val published = call(post("/api/v1/rpt/revisions/$rev/publish"), pm, "PM", 200)
         assertThat(published.get("status").asText()).isEqualTo("PUBLISHED")
-        assertThat(published.get("language").asText()).isEqualTo("ko")
+        assertThat(published.get("language").asText()).isEqualTo("en")
         drain()
         val grades = call(get("/api/v1/fac/buildings/$building/grades"), pm, "PM", 200)   // RPT → FAC(rpt.report.published)
         assertThat(grades).hasSize(1)

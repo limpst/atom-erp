@@ -23,6 +23,7 @@
 | 승인 게이트 | QAR 승인 전 RPT 발행 409 → 승인 뒤 200(통합 시험) · REOPEN_FOR_CORRECTION | Step 8 step-up 인증(acr loa2 · auth_time 5분) · HRQ `QualificationQuery.asOf` 실제 연결 |
 | 화면 | 없음(`apps/erp-web/src/features` 에 qar 폴더 없음) | SCR-QAR-01~08 |
 | AI 검토 화면 (2026-12-03) | `V0063` `qar.ai_finding_note`(조치 메모, append-only 트리거) · `qar.ai_review_job` + `rerun_reason` · `rerun_requested_by` · API `GET /api/v1/qar/rounds/{roundId}/ai-review` · `POST /ai-findings/{id}/notes` · `POST /rounds/{roundId}/ai-rerun`(QA_REVIEWING 중 같은 라운드 다시 검토, 상태 안 바꿈) · 권한 기존 `qar:suggestion:read · decide` · `qar:ai-job:run` · 코드 `AiReviewBoardController` · `AiReviewBoardService` | 다시 검토 횟수 상한 · 정밀도 지표 |
+| 묶음 W (2026-12-04) | `V0083` `qar:suggestion:read` + PM · ENG(PROJECT) · SYSADMIN(ALL) — AI 검토 결과 조회만(`/rounds/{id}/ai-review` · `/ai-findings` 는 `scopeCheckedInService`) · 새 API `GET /api/v1/qar/inbox/ai-decisions`(`qar:suggestion:decide`, 현재 라운드 QA 담당의 미결정 AI 지적 수) · 자동검사 물량표 비교를 언어 무관 코드로(rpt::api `Block.rowCodes`, en 리비전 AC-NUM-002 오탐 해소) | — |
 
 ## 3. 용어 정리
 

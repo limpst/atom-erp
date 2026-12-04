@@ -1,3 +1,6 @@
+import '../l10n/app_locale.dart';
+import '../l10n/app_localizations.dart';
+import '../l10n/formats.dart';
 import 'core_api.dart';
 import 'fld_api.dart';
 import 'http_client.dart';
@@ -40,10 +43,37 @@ class ErpApi {
 
 /// "내 할 일" 출처 — erp-web src/api/inbox.ts INBOX_SOURCES 와 같은 범위 · 역할
 class InboxSource {
-  const InboxSource(this.id, this.label, this.module, this.roles, this.fetch);
-  final String id, label, module;
+  const InboxSource(this.id, String label, this.module, this.roles, this.fetch)
+      : _label = label,
+        _l10n = null;
+
+  /// 출처 이름을 ARB 키로(지금 화면 언어 [AppLocale.strings]) — 2026-12-04 묶음 W 부터 새 출처
+  const InboxSource.l10n(this.id, String Function(AppLocalizations t) label, this.module, this.roles, this.fetch)
+      : _label = null,
+        _l10n = label;
+
+  final String id, module;
+  final String? _label;
+  final String Function(AppLocalizations t)? _l10n;
   final List<String> roles;
   final Future<List<InboxItem>> Function(ErpApi api, String me, List<String> roles) fetch;
+
+  /// 표시 이름(ARB 출처는 지금 화면 언어)
+  String get label => _l10n?.call(AppLocale.strings) ?? _label!;
+}
+
+/// 장애 정보 인정 기간 "만료 임박" 기준(일) — 인정 끝(validTo)이 오늘부터 이 날 수 안이면 내 할 일에 올린다
+const disabilityExpiryWarnDays = 30;
+
+/// 내 할 일 "오늘"(시험에서 바꾼다)
+DateTime Function() inboxNow = DateTime.now;
+
+String _ymd(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+String _short(Object? id) {
+  final s = '${id ?? ''}';
+  return s.length > 8 ? s.substring(0, 8) : s;
 }
 
 String _won(Object? v) {
@@ -162,6 +192,87 @@ final List<InboxSource> inboxSources = [
       }
     }
     return out;
+  }),
+  // ---------------------------------------------------------------- 2026-12-04 묶음 W: 새 기능의 대기 건(서버 API 가 있는 것만)
+  // CST 입금 ↔ 청구 배분 제안 확정 대기 — GET /cst/inbox/allocation-proposals(cst:allocation:confirm = EXEC · ADMIN ALL, 제안자 본인 제외)
+  InboxSource.l10n('cst-allocation', (t) => t.inboxSrcCstAllocation, 'CST', ['EXEC', 'ADMIN'], (api, me, roles) async => [
+        for (final r in await api.client.list('/cst/inbox/allocation-proposals'))
+          InboxItem(
+            key: 'cst-alloc:${r['proposalId']}', module: 'CST', kind: AppLocale.strings.inboxSrcCstAllocation,
+            title: '${r['invoiceNo']} ← ${formatKrw(r['amountKrw'])}',
+            detail: '${r['clientName'] ?? ''} · ${formatDate(r['valueDate'])}',
+            link: '/cst/receivables', at: r['requestedAt'] as String?,
+          )
+      ]),
+  // AIP 라벨 검수 대기 — GET /aip/label-queue(aip:label-queue:read = QA · SYSADMIN ALL), 제출이 다 모인 과제(SUBMITTED · AGREED · ADJUDICATION)
+  InboxSource.l10n('aip-label-review', (t) => t.inboxSrcAipLabelReview, 'AIP', ['QA', 'SYSADMIN'], (api, me, roles) async => [
+        for (final r in await api.client.list('/aip/label-queue'))
+          if (const {'SUBMITTED', 'AGREED', 'ADJUDICATION'}.contains(r['status']))
+            InboxItem(
+              key: 'aip-label:${r['id']}', module: 'AIP', kind: AppLocale.strings.inboxSrcAipLabelReview,
+              title: '${_short(r['id'])} · ${r['status']} · ${r['submitted']}/${r['needed']}',
+              link: '/aip/label-review', at: r['createdAt'] as String?,
+            )
+      ]),
+  // AIP 내 라벨 과제 — GET /aip/label-tasks/mine(aip:label-task:read, 서비스가 본인 배정만) → active(아직 제출 안 한 배정)
+  InboxSource.l10n('aip-label-mine', (t) => t.inboxSrcAipMyLabelTasks, 'AIP', ['LABELER'], (api, me, roles) async => [
+        for (final r in asList((await api.client.obj('/aip/label-tasks/mine'))['active']))
+          InboxItem(
+            key: 'aip-label-mine:${r['id']}', module: 'AIP', kind: AppLocale.strings.inboxSrcAipMyLabelTasks,
+            title: '${_short(r['id'])} · ${r['status']}${r['dualLabel'] == true ? ' · ×2' : ''}',
+            link: '/aip/labeling', at: r['assignedAt'] as String?,
+          )
+      ]),
+  // EQP 드론 비행계획 승인 대기 — GET /eqp/flight-plans?status=SUBMITTED(읽기 ALL). 승인은 PM = 투입 프로젝트(PROJECT) · ADMIN = ALL,
+  // 조종자 본인은 승인 불가(서버 403 EQP-403-006) → PM 은 내가 볼 수 있는 프로젝트(GET /core/projects)만, 조종자가 나인 건 뺀다
+  InboxSource.l10n('eqp-flight-plan', (t) => t.inboxSrcEqpFlightPlan, 'EQP', ['PM', 'ADMIN'], (api, me, roles) async {
+    final plans = await api.client.list('/eqp/flight-plans', {'status': 'SUBMITTED'});
+    final Set<String>? mine = roles.contains('ADMIN') ? null : {for (final p in await api.core.projects()) p.id};
+    return [
+      for (final r in plans)
+        if (r['pilotId'] != me && (mine == null || mine.contains('${r['projectId']}')))
+          InboxItem(
+            key: 'eqp-fp:${r['id']}', module: 'EQP', kind: AppLocale.strings.inboxSrcEqpFlightPlan,
+            title: '${r['equipmentCode'] ?? ''} ${r['registrationNo'] ?? ''} · ${r['siteName'] ?? ''}',
+            detail: formatDateTime(r['plannedFrom']), link: '/drone/plans/${r['id']}', at: r['createdAt'] as String?,
+          )
+    ];
+  }),
+  // SAL 점검 도래 자동 등록 리드 — GET /sal/opportunities?autoLead=true&stage=LEAD(sal:opportunity:read), 담당 미배정 · 내 담당만
+  InboxSource.l10n('sal-due-lead', (t) => t.inboxSrcSalDueLead, 'SAL', ['SALES'], (api, me, roles) async => [
+        for (final o in await api.client.list('/sal/opportunities', {'autoLead': true, 'stage': 'LEAD', 'page': 0, 'size': 200}))
+          if (o['ownerId'] == null || o['ownerId'] == me)
+            InboxItem(
+              key: 'sal-due:${o['id']}', module: 'SAL', kind: AppLocale.strings.inboxSrcSalDueLead,
+              title: '${o['oppNo'] ?? ''} ${o['title'] ?? ''}'.trim(),
+              detail: formatDate(o['dueDate']), link: '/sal/due-leads', at: o['createdAt'] as String?,
+            )
+      ]),
+  // QAR AI 검토 결정 대기 — GET /qar/inbox/ai-decisions(qar:suggestion:decide = QA, 현재 라운드 QA 담당만 · 미결정 지적 수)
+  InboxSource.l10n('qar-ai-decision', (t) => t.inboxSrcQarAiDecision, 'QAR', ['QA'], (api, me, roles) async => [
+        for (final r in await api.client.list('/qar/inbox/ai-decisions'))
+          InboxItem(
+            key: 'qar-ai:${r['roundId']}', module: 'QAR', kind: AppLocale.strings.inboxSrcQarAiDecision,
+            title: '${r['reportType']} · R${r['roundNo']} · Rev.${r['revNo']} · ${r['open']}',
+            detail: r['dueAt'] == null ? null : formatDateTime(r['dueAt']),
+            link: '/qar/rounds/${r['roundId']}/ai-review', at: r['since'] as String?,
+          )
+      ]),
+  // HRQ 장애 정보 인정 기간 만료 임박 — GET /hrq/disability-profiles(hrq:disability:read = ADMIN · AUDITOR, 이름 가림)
+  // 인정 끝이 오늘 ~ 오늘 + [disabilityExpiryWarnDays] 일. 서버가 조회마다 VIEW_PII 감사를 남긴다(목록 · 이름 가림).
+  InboxSource.l10n('hrq-disability-expiry', (t) => t.inboxSrcHrqDisabilityExpiry, 'HRQ', ['ADMIN'], (api, me, roles) async {
+    final now = inboxNow();
+    final today = _ymd(now);
+    final until = _ymd(DateTime(now.year, now.month, now.day + disabilityExpiryWarnDays));
+    return [
+      for (final r in await api.client.list('/hrq/disability-profiles'))
+        if (r['validTo'] is String && (r['validTo'] as String).compareTo(today) >= 0 && (r['validTo'] as String).compareTo(until) <= 0)
+          InboxItem(
+            key: 'hrq-dis:${r['employeeId']}', module: 'HRQ', kind: AppLocale.strings.inboxSrcHrqDisabilityExpiry,
+            title: '${r['empNo']} ${r['maskedName'] ?? ''}'.trim(),
+            detail: '~ ${formatDate(r['validTo'])}', link: '/hrq/disability', at: r['updatedAt'] as String?,
+          )
+    ];
   }),
 ];
 

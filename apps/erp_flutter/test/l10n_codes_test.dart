@@ -192,7 +192,7 @@ void main() {
       expect(find.text('Quote request · KRW 1,234,567 · Dec 3, 2026'), findsOneWidget);
       AppLocale.set(const Locale('vi'));
       await t.pump();
-      expect(find.text('Yêu cầu báo giá · 1.234.567 ₩ · 03/12/2026'), findsOneWidget);
+      expect(find.text('Yêu cầu báo giá · 1.234.567 KRW · 03/12/2026'), findsOneWidget);
     });
   });
 
@@ -235,12 +235,12 @@ void main() {
       }
     });
 
-    test('fmtKrw: ko 1,234,567원 · en KRW 1,234,567 · vi 1.234.567 ₩ (음수 · 0 · 빈 값)', () {
+    test('fmtKrw: ko 1,234,567원 · en KRW 1,234,567 · vi 1.234.567 KRW (음수 · 0 · 빈 값)', () {
       final cases = <Object?, List<String>>{
-        1234567: ['1,234,567원', 'KRW 1,234,567', '1.234.567 ₩'],
-        -1234567: ['-1,234,567원', '-KRW 1,234,567', '-1.234.567 ₩'],
-        0: ['0원', 'KRW 0', '0 ₩'],
-        999: ['999원', 'KRW 999', '999 ₩'],
+        1234567: ['1,234,567원', 'KRW 1,234,567', '1.234.567 KRW'],
+        -1234567: ['-1,234,567원', '-KRW 1,234,567', '-1.234.567 KRW'],
+        0: ['0원', 'KRW 0', '0 KRW'],
+        999: ['999원', 'KRW 999', '999 KRW'],
         null: ['—', '—', '—'],
         'abc': ['abc', 'abc', 'abc'],
       };
@@ -279,7 +279,7 @@ void main() {
       expect(fmtCurrency(12.5, null), '12.50');
       expect(fmtCurrency(null, 'USD'), '—');
       _use('vi');
-      expect(fmtCurrency(17163568, 'KRW'), '17.163.568 ₩');
+      expect(fmtCurrency(17163568, 'KRW'), '17.163.568 KRW');
       expect(fmtCurrency('12345.6', 'USD'), '12.345,60 USD');
       expect(fmtCurrency(1000000, 'VND'), '1.000.000 ₫');
       expect(fmtCurrency(-250000.5, 'KGS'), '-250.000,50 KGS');

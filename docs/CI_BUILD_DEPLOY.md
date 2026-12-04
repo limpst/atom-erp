@@ -104,7 +104,7 @@ push 마다 서버 · Flutter · erp-web 시험과 데모 이미지 빌드를 �
 3. **erp-server 시험 JVM 힙 peak = GC 직후 915 MB, 100 ms 표본 1,369 MB / 상한 2,048 MB.** 2g 에 GC 직후 기준 약 1.1 GB 여유가 있다. 지금 2g 를 유지한다.
 4. **CI 는 `--parallel` 만 켠다.** 4코어 · 16GB 이상 runner 에서만 켜고 Gradle 힙을 4g 로 올린다. 작은 runner 는 예전 그대로다.
 5. **`CrossModuleScenarioTest` 가 12개 모듈을 한 흐름으로 잇는다.** 단계마다 다음 모듈에 도착한 결과와 권한(403 · 404 · 409)을 단언한다.
-6. **발견 1건(사람 결정 필요)**: en 리비전을 QAR 에 올리면 자동검사 `AC-NUM-002` 가 BLOCKING 2건을 낸다(아래 근거 4).
+6. **발견 1건(사람 결정 필요)**: en 리비전을 QAR 에 올리면 자동검사 `AC-NUM-002` 가 BLOCKING 2건을 낸다(아래 근거 4). → 2026-12-04 묶음 W 에서 고침(RPT `rowCodes` + QAR 코드 비교, 시험은 en 리비전 그대로 QAR 통과를 단언).
 
 ## 근거
 ### 1. fac 부하 재현 (시험 전용 임시 코드, commit 안 함)
@@ -180,15 +180,16 @@ push 마다 서버 · Flutter · erp-web 시험과 데모 이미지 빌드를 �
 
 - 데이터는 모두 합성값이다. 외화는 다른 시험과 겹치지 않게 SGD · 2033년 날짜만 쓴다(환율 표는 시험 JVM 안에서 공유).
 - **발견(사람 결정 필요)**: en 리비전으로 QAR 자동검사를 돌리면 `AC-NUM-002` BLOCKING 2건이 나온다. 보고서 물량표 행은 현지화 라벨(`B01/1F/Column/Crack`), 스냅샷 키는 코드(`B01/1F/COLUMN/CRACK`)라 서로 다르다고 본다. 그래서 en 보고서는 지금 QAR 자동검사를 통과하지 못한다. 시험은 리비전을 ko 로 되돌린 뒤 QAR 로 간다. QAR(또는 RPT 물량표 키)을 고치면 이 되돌림을 빼고 `opf:language en` 을 확인한다.
+  - 2026-12-04 묶음 W: 고쳤다. RPT 가 번역 물량표(en · vi · ru) 행마다 코드 `[동, 층, 부재 코드, 결함 코드]` 를 `data.rowCodes`(rpt::api `Block.rowCodes`)로 같이 싣고, QAR `ReviewContext.quantityRows` 가 그 코드로 키를 만든다. ko 는 싣지 않는다(칸이 이미 코드 — 본문 · 해시 · 골든 불변). 시험은 되돌림을 빼고 en 리비전으로 자동검사 BLOCKING 0 · HWPX `opf:language en` · 발행 언어 en 을 단언한다.
 
 ### 6. 전체 시험 결과
 - 명령: `~/atom-erp-kt/kgradle.sh test --continue`. 1,275개 · 실패 1 · 오류 0 · 건너뜀 5. 이번 묶음 전 1,274개(+ CrossModuleScenarioTest 1).
 - 실패 1 = `ApiNullabilityContractTest`(기준점 a6cf3f1 에서도 같은 실패). `FacDueOutlookApi.DueOutlook` 에 `ruleVerified` · `ruleSourceUrl` 이 생겼는데 `docs/NULLABILITY_CONTRACT.md` 를 다시 만들지 않았다. 이 묶음 범위 밖 파일이라 고치지 않았다. 고치는 명령: `GRADLE=~/atom-erp-kt/kgradle.sh tools/gen_nullability_contract.sh`.
 
 ## 남은 일 · 사람 결정
-- en 보고서 QAR 자동검사(`AC-NUM-002`) 수정 — 사람 결정(QAR 또는 RPT 담당 묶음).
+- ~~en 보고서 QAR 자동검사(`AC-NUM-002`) 수정~~ — 2026-12-04 묶음 W 에서 고침.
 - `docs/NULLABILITY_CONTRACT.md` 재생성 — fac api 를 바꾼 묶음 담당.
-- 운영 `Retry`(fac 건축HUB)가 본문 읽기 중 끊김(`RestClientException`)도 다시 할지 — 사람 결정.
+- ~~운영 `Retry`(fac 건축HUB)가 본문 읽기 중 끊김(`RestClientException`)도 다시 할지~~ — 2026-12-04 묶음 W: 읽기 전용 GET(`Retry.read`)만 같은 횟수 · backoff 로 다시 한다. 쓰기용 `Retry.call` 은 그대로. 끝내 실패하면 사유 `TIMEOUT`.
 - CI 첫 실행에서 `--parallel` 적용 뒤 Gradle job 시간을 이전 실행과 비교한다.
 
 ## 한 줄 요약

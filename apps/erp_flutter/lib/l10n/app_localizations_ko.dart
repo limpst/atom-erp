@@ -3010,4 +3010,25 @@ class AppLocalizationsKo extends AppLocalizations {
   String fldQIdbFailed(String mode, String error) {
     return 'IndexedDB $mode 실패: $error';
   }
+
+  @override
+  String get inboxSrcCstAllocation => '입금 배분 확정';
+
+  @override
+  String get inboxSrcAipLabelReview => '라벨 검수';
+
+  @override
+  String get inboxSrcAipMyLabelTasks => '내 라벨 과제';
+
+  @override
+  String get inboxSrcEqpFlightPlan => '드론 비행계획 승인';
+
+  @override
+  String get inboxSrcSalDueLead => '점검 도래 자동 리드';
+
+  @override
+  String get inboxSrcQarAiDecision => 'AI 검토 결정';
+
+  @override
+  String get inboxSrcHrqDisabilityExpiry => '장애 인정 기간 만료 임박';
 }

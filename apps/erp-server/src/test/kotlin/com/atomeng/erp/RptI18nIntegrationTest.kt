@@ -104,7 +104,12 @@ class RptI18nIntegrationTest : IntegrationTestBase() {
         val sections = flow.call(get("/api/v1/rpt/revisions/$rev/sections"), pm, "PM", 200)
         assertThat(sections.map { it.get("title").asText() }).containsExactly("1. Tổng quan", "4. Bảng khối lượng khuyết tật",
             "5. Sơ đồ khảo sát khuyết tật", "6. Đánh giá tình trạng và cấp an toàn", "7. Ý kiến tổng hợp")
-        assertThat(sections.get(1).toString()).contains("Cột").contains("Vết nứt").doesNotContain("\"COLUMN\"")
+        // 보이는 칸(columns · rows · text)은 vi 용어, 코드는 QAR 비교용 data.rowCodes 에만(묶음 W)
+        val qblock = sections.get(1).get("blocks").get(0)
+        assertThat(qblock.get("text").asText() + qblock.get("data").get("rows").toString()).contains("Cột").contains("Vết nứt")
+            .doesNotContain("COLUMN")
+        assertThat(qblock.get("data").get("rowCodes").map { it.toString() })
+            .containsExactly("[\"B01\",\"1F\",\"COLUMN\",\"CRACK\"]", "[\"B01\",\"2F\",\"COLUMN\",\"CRACK\"]")
         flow.decide(pm, rev, "C", null, null, 200)
         val job = flow.render(pm, rev)
         assertThat(job.get("status").asText()).isEqualTo("DONE")

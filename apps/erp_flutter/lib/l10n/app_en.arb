@@ -3636,5 +3636,33 @@
   "fldQIdbFailed": "IndexedDB {mode} failed: {error}",
   "@fldQIdbFailed": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstAllocation": "Confirm receipt allocation",
+  "@inboxSrcCstAllocation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipLabelReview": "Label review",
+  "@inboxSrcAipLabelReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipMyLabelTasks": "My labeling tasks",
+  "@inboxSrcAipMyLabelTasks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcEqpFlightPlan": "Drone flight plan approval",
+  "@inboxSrcEqpFlightPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcSalDueLead": "Inspection-due auto leads",
+  "@inboxSrcSalDueLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcQarAiDecision": "AI review decisions",
+  "@inboxSrcQarAiDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcHrqDisabilityExpiry": "Disability recognition expiring soon",
+  "@inboxSrcHrqDisabilityExpiry": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

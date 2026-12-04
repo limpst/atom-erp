@@ -23,7 +23,7 @@ services:
     runtime: docker
     dockerfilePath: ./deploy/render/Dockerfile.prod
     dockerContext: .
-    branch: main                 # 운영 배포 브랜치 — 사람 결정(데모는 feat/kotlin-flutter)
+    branch: master               # 운영 배포 브랜치 — 저장소 기본 브랜치 origin/master (2026-12-04 사용자 승인, 데모는 feat/kotlin-flutter)
     plan: standard               # [A-확인] A-5 plan ID. 2 GB. 1 GB 이하는 Spring Boot 모듈 13개가 들어가지 않는다(데모 경험)
     region: singapore            # [A] Render 에 한국 region 없음 → 가장 가까운 singapore
     healthCheckPath: /actuator/health

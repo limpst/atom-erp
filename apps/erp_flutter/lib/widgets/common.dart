@@ -4,43 +4,30 @@ import 'package:provider/provider.dart';
 import '../api/erp_api.dart';
 import '../api/http_client.dart';
 import '../auth/auth_state.dart';
+import '../l10n/formats.dart';
 import '../l10n/l10n.dart';
 
 export '../api/http_client.dart' show Json, asList, asJson, ProblemError;
 
 // ------------------------------------------------------------------ 형식
 
-String fmtMoney(Object? v) {
-  if (v == null || v == '') return '—';
-  final n = v is num ? v : num.tryParse('$v');
-  if (n == null) return '$v';
-  final neg = n < 0;
-  final s = n.abs().round().toString();
-  final b = StringBuffer();
-  for (var i = 0; i < s.length; i++) {
-    if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
-    b.write(s[i]);
-  }
-  return '${neg ? '-' : ''}$b';
-}
+// 언어별 형식(ko 는 예전과 문자 단위로 같음) — 본체는 lib/l10n/formats.dart, 언어는 현재 화면 언어. docs/I18N.md "숫자 · 날짜 형식"
 
-String fmtNum(Object? v, [int digits = 2]) {
-  if (v == null || v == '') return '—';
-  final n = v is num ? v : num.tryParse('$v');
-  if (n == null) return '$v';
-  return n == n.roundToDouble() ? fmtMoney(n) : n.toStringAsFixed(digits);
-}
+/// 정수로 반올림한 금액 · 수, 통화 표시 없음: ko · en 1,234,567 · vi 1.234.567
+String fmtMoney(Object? v) => formatAmount(v);
 
-String fmtDateTime(Object? v) {
-  if (v == null || v == '') return '—';
-  final d = DateTime.tryParse('$v');
-  if (d == null) return '$v';
-  final l = d.toLocal();
-  String two(int x) => x.toString().padLeft(2, '0');
-  return '${l.year}-${two(l.month)}-${two(l.day)} ${two(l.hour)}:${two(l.minute)}';
-}
+/// 원화 금액(통화 표시 포함): ko 1,234,567원 · en KRW 1,234,567 · vi 1.234.567 ₩
+String fmtKrw(Object? v) => formatKrw(v);
 
-String fmtDate(Object? v) => v == null || v == '' ? '—' : '$v'.split('T').first;
+/// 수: 정수면 [fmtMoney], 아니면 소수 [digits] 자리(ko · en 12.35 · vi 12,35)
+String fmtNum(Object? v, [int digits = 2]) => formatDecimal(v, digits: digits);
+
+/// 날짜 · 시각(기기 시간대): ko 2026-12-03 14:05 · en Dec 3, 2026 14:05 · vi 03/12/2026 14:05
+String fmtDateTime(Object? v) => formatDateTime(v);
+
+/// 날짜: ko 2026-12-03 · en Dec 3, 2026 · vi 03/12/2026
+String fmtDate(Object? v) => formatDate(v);
+
 String short(Object? id, [int n = 8]) => id == null ? '—' : ('$id'.length > n ? '${'$id'.substring(0, n)}…' : '$id');
 String todayIso() => DateTime.now().toIso8601String().substring(0, 10);
 String thisMonth() => todayIso().substring(0, 7).replaceAll('-', '');

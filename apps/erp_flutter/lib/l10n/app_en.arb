@@ -436,5 +436,1441 @@
   "navDemLogs": "Supervision log · corrections",
   "@navDemLogs": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "ptlTitle": "Customer portal",
+  "@ptlTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlTitleWithName": "Customer portal · {name}",
+  "@ptlTitleWithName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlNavBuildings": "My facilities",
+  "@ptlNavBuildings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlNavReports": "Delivered reports",
+  "@ptlNavReports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlNavRequests": "Service requests",
+  "@ptlNavRequests": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlNavNotifications": "Notifications",
+  "@ptlNavNotifications": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlSectionBuildings": "Facilities",
+  "@ptlSectionBuildings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColBuilding": "Building",
+  "@ptlColBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColAddress": "Address",
+  "@ptlColAddress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColSafetyGrade": "Safety grade",
+  "@ptlColSafetyGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColNextInspection": "Next inspection",
+  "@ptlColNextInspection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColStatus": "Status",
+  "@ptlColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlSectionSchedule": "Inspection schedule",
+  "@ptlSectionSchedule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColInspectionType": "Inspection type",
+  "@ptlColInspectionType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColDueDate": "Due date",
+  "@ptlColDueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlReportsWatermark": "Each download stamps the PDF with your client number, the time and a download number (watermark).",
+  "@ptlReportsWatermark": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlSectionReports": "Reports",
+  "@ptlSectionReports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColTitle": "Title",
+  "@ptlColTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColType": "Type",
+  "@ptlColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColInspectionDate": "Inspection date",
+  "@ptlColInspectionDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColDelivered": "Delivered",
+  "@ptlColDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlDownloadPdf": "Download PDF",
+  "@ptlDownloadPdf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlNewRequest": "New request",
+  "@ptlNewRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFieldKind": "Request type",
+  "@ptlFieldKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFieldFacility": "Facility",
+  "@ptlFieldFacility": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFacilityNone": "(None)",
+  "@ptlFacilityNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFieldReason": "Reason (emergency inspection)",
+  "@ptlFieldReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFieldDescription": "Details",
+  "@ptlFieldDescription": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlFieldContact": "Contact person",
+  "@ptlFieldContact": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlSubmitRequest": "Submit request",
+  "@ptlSubmitRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlRequestAccepted": "{kind} received — {status}",
+  "@ptlRequestAccepted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlSectionRequestHistory": "Request history",
+  "@ptlSectionRequestHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColReceived": "Received",
+  "@ptlColReceived": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColTime": "Time",
+  "@ptlColTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColCategory": "Category",
+  "@ptlColCategory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlColRead": "Read",
+  "@ptlColRead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlUnread": "Unread",
+  "@ptlUnread": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlMarkRead": "Mark as read",
+  "@ptlMarkRead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "ptlMarkedRead": "Marked as read",
+  "@ptlMarkedRead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminSalesGroupSalesLead": "Sales lead (discount limit 10%)",
+  "@lblAdminSalesGroupSalesLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminRateStatusDraft": "Pending approval",
+  "@lblAdminRateStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminRateStatusApproved": "Approved",
+  "@lblAdminRateStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminRateStatusRejected": "Rejected",
+  "@lblAdminRateStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminGradeJunior": "Junior",
+  "@lblAdminGradeJunior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminGradeInter": "Intermediate",
+  "@lblAdminGradeInter": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminGradeSenior": "Senior",
+  "@lblAdminGradeSenior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAdminGradeMaster": "Master",
+  "@lblAdminGradeMaster": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusQueued": "Queued",
+  "@lblAipJobStatusQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusRunning": "Running",
+  "@lblAipJobStatusRunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusSucceeded": "Succeeded",
+  "@lblAipJobStatusSucceeded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusFailed": "Failed (retry scheduled)",
+  "@lblAipJobStatusFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusDead": "Stopped (DEAD)",
+  "@lblAipJobStatusDead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusPreempted": "Preempted",
+  "@lblAipJobStatusPreempted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipJobStatusCancelled": "Cancelled",
+  "@lblAipJobStatusCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipServiceCrackDetect": "Crack detection",
+  "@lblAipServiceCrackDetect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipServiceCrackMeasure": "Crack measurement",
+  "@lblAipServiceCrackMeasure": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipServiceReportDraft": "Report draft",
+  "@lblAipServiceReportDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipServiceReportReview": "QAR review",
+  "@lblAipServiceReportReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipServiceKbSearch": "Knowledge search",
+  "@lblAipServiceKbSearch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageTrained": "Trained",
+  "@lblAipStageTrained": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageEvaluated": "Evaluated",
+  "@lblAipStageEvaluated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageRejected": "Failed gate",
+  "@lblAipStageRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageShadow": "Shadow",
+  "@lblAipStageShadow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageCanary": "Canary",
+  "@lblAipStageCanary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageProduction": "Production",
+  "@lblAipStageProduction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageRolledBack": "Rolled back",
+  "@lblAipStageRolledBack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipStageArchived": "Archived",
+  "@lblAipStageArchived": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipSuggStatusSuggested": "Awaiting decision",
+  "@lblAipSuggStatusSuggested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipSuggStatusAccepted": "Accepted",
+  "@lblAipSuggStatusAccepted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipSuggStatusModified": "Accepted with changes",
+  "@lblAipSuggStatusModified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipSuggStatusRejected": "Rejected",
+  "@lblAipSuggStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipSuggStatusExpired": "Expired",
+  "@lblAipSuggStatusExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipRejectReasonsFalsePositive": "False positive (not a crack)",
+  "@lblAipRejectReasonsFalsePositive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipRejectReasonsWrongType": "Wrong defect type",
+  "@lblAipRejectReasonsWrongType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipRejectReasonsWidthOff": "Wrong width value",
+  "@lblAipRejectReasonsWidthOff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAipRejectReasonsGeometryOff": "Wrong position · shape",
+  "@lblAipRejectReasonsGeometryOff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusPlanned": "Planned",
+  "@lblCoreProjectStatusPlanned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusInProgress": "In progress",
+  "@lblCoreProjectStatusInProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusFieldDone": "Field work done",
+  "@lblCoreProjectStatusFieldDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusReporting": "Reporting",
+  "@lblCoreProjectStatusReporting": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusInReview": "In review",
+  "@lblCoreProjectStatusInReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusDelivered": "Delivered",
+  "@lblCoreProjectStatusDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusClosed": "Closed",
+  "@lblCoreProjectStatusClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreProjectStatusCancelled": "Cancelled",
+  "@lblCoreProjectStatusCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreRoleInProjectResp": "Responsible",
+  "@lblCoreRoleInProjectResp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreRoleInProjectPart": "Participant",
+  "@lblCoreRoleInProjectPart": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreRoleInProjectQa": "Quality",
+  "@lblCoreRoleInProjectQa": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreRoleInProjectSupport": "Support",
+  "@lblCoreRoleInProjectSupport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCorePeriodStatusOpen": "Open",
+  "@lblCorePeriodStatusOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCorePeriodStatusClosing": "Closing",
+  "@lblCorePeriodStatusClosing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCorePeriodStatusClosed": "Closed",
+  "@lblCorePeriodStatusClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCorePeriodStatusReopened": "Reopened",
+  "@lblCorePeriodStatusReopened": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCloseBlockerHrqMonthNotClosed": "HRQ month not closed (timesheet man-days must be confirmed)",
+  "@lblCoreCloseBlockerHrqMonthNotClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCloseBlockerMandayNotReconciled": "No HRQ↔CST man-day reconciliation result",
+  "@lblCoreCloseBlockerMandayNotReconciled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCloseBlockerMandayReconciliationMismatch": "HRQ↔CST man-day reconciliation mismatch (MISMATCH)",
+  "@lblCoreCloseBlockerMandayReconciliationMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCorrectionRoleOriginal": "Before correction",
+  "@lblCoreCorrectionRoleOriginal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCorrectionRoleReversal": "Reversal",
+  "@lblCoreCorrectionRoleReversal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblCoreCorrectionRoleReplacement": "After correction",
+  "@lblCoreCorrectionRoleReplacement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeDemPlan": "Demolition plan",
+  "@lblDemPackageTypeDemPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeDemSafety": "Demolition safety",
+  "@lblDemPackageTypeDemSafety": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeDemTemp": "Temporary works",
+  "@lblDemPackageTypeDemTemp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeDemSupervision": "Demolition supervision",
+  "@lblDemPackageTypeDemSupervision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeStrDesign": "Structural design",
+  "@lblDemPackageTypeStrDesign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeStrReview": "Structural review",
+  "@lblDemPackageTypeStrReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeStrSupervision": "Structural supervision",
+  "@lblDemPackageTypeStrSupervision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPackageTypeVe": "VE",
+  "@lblDemPackageTypeVe": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusDraft": "Draft",
+  "@lblDemProjectStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusPlanning": "Planning",
+  "@lblDemProjectStatusPlanning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusReviewing": "Reviewing",
+  "@lblDemProjectStatusReviewing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusPermitPending": "Permit pending",
+  "@lblDemProjectStatusPermitPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusInProgress": "Under construction",
+  "@lblDemProjectStatusInProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusSuspended": "Suspended",
+  "@lblDemProjectStatusSuspended": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusCompleting": "Completion report",
+  "@lblDemProjectStatusCompleting": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemProjectStatusClosed": "Closed",
+  "@lblDemProjectStatusClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPhaseTemporary": "Temporary works",
+  "@lblDemPhaseTemporary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPhaseAsbestosCheck": "Asbestos check",
+  "@lblDemPhaseAsbestosCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPhaseUpperDemolition": "Upper demolition",
+  "@lblDemPhaseUpperDemolition": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPhaseLowerDemolition": "Lower demolition",
+  "@lblDemPhaseLowerDemolition": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPhaseDebrisOut": "Debris removal",
+  "@lblDemPhaseDebrisOut": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemRevisionStatusWip": "In progress",
+  "@lblDemRevisionStatusWip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemRevisionStatusInternalReview": "Internal review",
+  "@lblDemRevisionStatusInternalReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemRevisionStatusApproved": "Approved",
+  "@lblDemRevisionStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemRevisionStatusIssued": "Issued",
+  "@lblDemRevisionStatusIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemRevisionStatusSuperseded": "Superseded",
+  "@lblDemRevisionStatusSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPurposeForReview": "For review",
+  "@lblDemPurposeForReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPurposeForApproval": "For approval",
+  "@lblDemPurposeForApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemPurposeForConstruction": "For construction",
+  "@lblDemPurposeForConstruction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemCommentStatusOpen": "Open",
+  "@lblDemCommentStatusOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemCommentStatusResponded": "Responded",
+  "@lblDemCommentStatusResponded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemCommentStatusAccepted": "Accepted",
+  "@lblDemCommentStatusAccepted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemCommentStatusRejected": "Re-review requested",
+  "@lblDemCommentStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemCommentStatusClosed": "Closed",
+  "@lblDemCommentStatusClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsRemarks": "Remarks",
+  "@lblDemAmendableFieldsRemarks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsProgressPct": "Progress (%)",
+  "@lblDemAmendableFieldsProgressPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsWorkersCount": "Workers",
+  "@lblDemAmendableFieldsWorkersCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsPhaseCode": "Phase",
+  "@lblDemAmendableFieldsPhaseCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsWeather": "Weather",
+  "@lblDemAmendableFieldsWeather": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsEquipment": "Equipment",
+  "@lblDemAmendableFieldsEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendableFieldsChecklist": "Checklist",
+  "@lblDemAmendableFieldsChecklist": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendmentStatusApplied": "Applied",
+  "@lblDemAmendmentStatusApplied": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendmentStatusPending": "Pending approval",
+  "@lblDemAmendmentStatusPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendmentStatusRejected": "Rejected",
+  "@lblDemAmendmentStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblDemAmendmentStatusApproved": "Approved · applied",
+  "@lblDemAmendmentStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusRegistered": "Registered (not calibrated)",
+  "@lblEqpEquipmentStatusRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusAvailable": "Available",
+  "@lblEqpEquipmentStatusAvailable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusReserved": "Reserved",
+  "@lblEqpEquipmentStatusReserved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusCheckedOut": "Checked out",
+  "@lblEqpEquipmentStatusCheckedOut": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusCalDue": "Calibration due",
+  "@lblEqpEquipmentStatusCalDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusInCalibration": "In calibration",
+  "@lblEqpEquipmentStatusInCalibration": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusBroken": "Broken",
+  "@lblEqpEquipmentStatusBroken": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusInRepair": "In repair",
+  "@lblEqpEquipmentStatusInRepair": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusLost": "Lost",
+  "@lblEqpEquipmentStatusLost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpEquipmentStatusDisposed": "Disposed",
+  "@lblEqpEquipmentStatusDisposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusValid": "Calibration valid",
+  "@lblEqpCalStatusValid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusDueSoon": "Calibration due soon",
+  "@lblEqpCalStatusDueSoon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusExpired": "Calibration expired",
+  "@lblEqpCalStatusExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusFailed": "Calibration failed",
+  "@lblEqpCalStatusFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusNone": "No calibration history",
+  "@lblEqpCalStatusNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpCalStatusNotRequired": "Calibration not required",
+  "@lblEqpCalStatusNotRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusRequested": "Pending approval",
+  "@lblEqpReservationStatusRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusConfirmed": "Confirmed",
+  "@lblEqpReservationStatusConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusRejected": "Rejected",
+  "@lblEqpReservationStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusInUse": "In use",
+  "@lblEqpReservationStatusInUse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusCancelled": "Cancelled",
+  "@lblEqpReservationStatusCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusExpired": "Expired",
+  "@lblEqpReservationStatusExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusReturned": "Returned",
+  "@lblEqpReservationStatusReturned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblEqpReservationStatusOverdue": "Return overdue",
+  "@lblEqpReservationStatusOverdue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusDraft": "Draft (manual)",
+  "@lblFacBuildingStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusVerified": "Register verified",
+  "@lblFacBuildingStatusVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusClassified": "Classified",
+  "@lblFacBuildingStatusClassified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusActive": "Active",
+  "@lblFacBuildingStatusActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusReclassifyRequired": "Reclassification required",
+  "@lblFacBuildingStatusReclassifyRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusMerged": "Merged",
+  "@lblFacBuildingStatusMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusDemolished": "Demolished",
+  "@lblFacBuildingStatusDemolished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacBuildingStatusInactive": "Inactive",
+  "@lblFacBuildingStatusInactive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDataSourceRegister": "Building register",
+  "@lblFacDataSourceRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDataSourceManual": "Manual entry",
+  "@lblFacDataSourceManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDataSourceMigration": "Migration",
+  "@lblFacDataSourceMigration": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureAddressNotFound": "Address not found",
+  "@lblFacLookupFailureAddressNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureNotConfigured": "Public API not configured",
+  "@lblFacLookupFailureNotConfigured": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureApiError": "Public API error",
+  "@lblFacLookupFailureApiError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureTimeout": "Public API timeout",
+  "@lblFacLookupFailureTimeout": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureHttp5xx": "Public API outage",
+  "@lblFacLookupFailureHttp5xx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacLookupFailureQuotaExceeded": "Public API quota exceeded",
+  "@lblFacLookupFailureQuotaExceeded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacInspectionTypeRegular": "Regular safety inspection",
+  "@lblFacInspectionTypeRegular": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacInspectionTypeDetailed": "Detailed safety inspection",
+  "@lblFacInspectionTypeDetailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacInspectionTypePrecisionDiag": "Precision safety diagnosis",
+  "@lblFacInspectionTypePrecisionDiag": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacInspectionTypeEmergency": "Emergency safety inspection",
+  "@lblFacInspectionTypeEmergency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacInspectionTypeBmaCheck": "Building management inspection",
+  "@lblFacInspectionTypeBmaCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusScheduled": "Scheduled",
+  "@lblFacDueStatusScheduled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusApproaching180": "180 days before",
+  "@lblFacDueStatusApproaching180": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusApproaching90": "90 days before",
+  "@lblFacDueStatusApproaching90": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusApproaching30": "30 days before",
+  "@lblFacDueStatusApproaching30": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusOverdue": "Overdue",
+  "@lblFacDueStatusOverdue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFacDueStatusContracted": "Contracted",
+  "@lblFacDueStatusContracted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdGradeHigh": "High risk",
+  "@lblFcdGradeHigh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdGradeExplain": "Explanation needed",
+  "@lblFcdGradeExplain": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdGradeWatch": "Watch",
+  "@lblFcdGradeWatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdGradeNormal": "Normal",
+  "@lblFcdGradeNormal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusOpen": "Open",
+  "@lblFcdCaseStatusOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusExplanationRequested": "Explanation requested",
+  "@lblFcdCaseStatusExplanationRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusOverdue": "Overdue",
+  "@lblFcdCaseStatusOverdue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusSubmitted": "Explanation submitted",
+  "@lblFcdCaseStatusSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusSupplementRequested": "Supplement requested",
+  "@lblFcdCaseStatusSupplementRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusEscalated": "Escalated",
+  "@lblFcdCaseStatusEscalated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusResolvedLegit": "Ruling: legitimate",
+  "@lblFcdCaseStatusResolvedLegit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusResolvedMisuse": "Ruling: misuse",
+  "@lblFcdCaseStatusResolvedMisuse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusRecovery": "Recovery",
+  "@lblFcdCaseStatusRecovery": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCaseStatusClosed": "Closed",
+  "@lblFcdCaseStatusClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdLabelLegit": "Legitimate use",
+  "@lblFcdLabelLegit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdLabelFalsePositive": "False positive",
+  "@lblFcdLabelFalsePositive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdLabelMinorViolation": "Minor violation",
+  "@lblFcdLabelMinorViolation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdLabelMisuse": "Misuse",
+  "@lblFcdLabelMisuse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusUploaded": "Uploaded",
+  "@lblFcdBatchStatusUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusParsed": "Parsed",
+  "@lblFcdBatchStatusParsed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusNeedsMapping": "Mapping needed",
+  "@lblFcdBatchStatusNeedsMapping": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusValidated": "Validated (not committed)",
+  "@lblFcdBatchStatusValidated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusCommitted": "Committed",
+  "@lblFcdBatchStatusCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusDiscarded": "Discarded",
+  "@lblFcdBatchStatusDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusRolledBack": "Rolled back",
+  "@lblFcdBatchStatusRolledBack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusPartiallyRolledBack": "Partially rolled back",
+  "@lblFcdBatchStatusPartiallyRolledBack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdBatchStatusFailed": "Failed",
+  "@lblFcdBatchStatusFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCardTypePersonalAssigned": "Personally assigned",
+  "@lblFcdCardTypePersonalAssigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFcdCardTypeShared": "Shared (loan)",
+  "@lblFcdCardTypeShared": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypeRegular": "Regular inspection",
+  "@lblFldSurveyTypeRegular": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypePreciseInspection": "Detailed inspection",
+  "@lblFldSurveyTypePreciseInspection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypePreciseDiagnosis": "Precision diagnosis",
+  "@lblFldSurveyTypePreciseDiagnosis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypeAdjacentPre": "Adjacent pre-survey",
+  "@lblFldSurveyTypeAdjacentPre": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypeAdjacentPost": "Adjacent post-survey",
+  "@lblFldSurveyTypeAdjacentPost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldSurveyTypeDemolition": "Demolition",
+  "@lblFldSurveyTypeDemolition": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldZoneStatusNotStarted": "Not started",
+  "@lblFldZoneStatusNotStarted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldZoneStatusInProgress": "Surveying",
+  "@lblFldZoneStatusInProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldZoneStatusLocked": "Locked",
+  "@lblFldZoneStatusLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldLockIssueRequiredMissing": "Required measurement missing",
+  "@lblFldLockIssueRequiredMissing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldLockIssueOpenConflict": "Unresolved conflict",
+  "@lblFldLockIssueOpenConflict": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldLockIssueAiSuggestionPending": "AI suggestion undecided",
+  "@lblFldLockIssueAiSuggestionPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldLockIssuePhotoRejected": "Photo verification failed",
+  "@lblFldLockIssuePhotoRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldResolutionKeepServer": "Keep server value",
+  "@lblFldResolutionKeepServer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldResolutionKeepClient": "Use device value",
+  "@lblFldResolutionKeepClient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldResolutionMerge": "Enter value manually (merge)",
+  "@lblFldResolutionMerge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldUploadStatePending": "Waiting to upload",
+  "@lblFldUploadStatePending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldUploadStateUploading": "Uploading",
+  "@lblFldUploadStateUploading": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldUploadStateVerified": "Hash verified",
+  "@lblFldUploadStateVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldUploadStateRejected": "Verification failed (re-upload)",
+  "@lblFldUploadStateRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeField": "Field",
+  "@lblHrqWorkTypeField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeOffice": "Office",
+  "@lblHrqWorkTypeOffice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeReport": "Report",
+  "@lblHrqWorkTypeReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeTravel": "Business travel",
+  "@lblHrqWorkTypeTravel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeReview": "Review",
+  "@lblHrqWorkTypeReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqWorkTypeLabeling": "Labeling",
+  "@lblHrqWorkTypeLabeling": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqTsStatusDraft": "Draft",
+  "@lblHrqTsStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqTsStatusSubmitted": "Submitted",
+  "@lblHrqTsStatusSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqTsStatusApproved": "Approved",
+  "@lblHrqTsStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqTsStatusLocked": "Locked",
+  "@lblHrqTsStatusLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqTsStatusSuperseded": "Corrected",
+  "@lblHrqTsStatusSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusPending": "Pending approval",
+  "@lblHrqCredStatusPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusValid": "Valid",
+  "@lblHrqCredStatusValid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusExpiring": "Expiring soon",
+  "@lblHrqCredStatusExpiring": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusExpired": "Expired",
+  "@lblHrqCredStatusExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusRejected": "Rejected",
+  "@lblHrqCredStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusSuperseded": "Superseded",
+  "@lblHrqCredStatusSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqCredStatusRevoked": "Revoked",
+  "@lblHrqCredStatusRevoked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqGradeJunior": "Junior",
+  "@lblHrqGradeJunior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqGradeInter": "Intermediate",
+  "@lblHrqGradeInter": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqGradeSenior": "Senior",
+  "@lblHrqGradeSenior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblHrqGradeMaster": "Master",
+  "@lblHrqGradeMaster": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlKindQuote": "Quote request",
+  "@lblPtlKindQuote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlKindEmergency": "Emergency inspection",
+  "@lblPtlKindEmergency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlKindReinspection": "Re-inspection",
+  "@lblPtlKindReinspection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlKindVerifyRepair": "Repair verification",
+  "@lblPtlKindVerifyRepair": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlReasonEarthquake": "Earthquake",
+  "@lblPtlReasonEarthquake": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlReasonFire": "Fire",
+  "@lblPtlReasonFire": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlReasonCrackGrowth": "Crack growth",
+  "@lblPtlReasonCrackGrowth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlReasonLeak": "Water leak",
+  "@lblPtlReasonLeak": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblPtlReasonOther": "Other",
+  "@lblPtlReasonOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtReg": "Regular safety inspection",
+  "@lblRptReportTypeRtReg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtPrc": "Detailed safety inspection",
+  "@lblRptReportTypeRtPrc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtPsd": "Precision safety diagnosis",
+  "@lblRptReportTypeRtPsd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtEmg": "Emergency safety inspection",
+  "@lblRptReportTypeRtEmg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtBld": "Building inspection",
+  "@lblRptReportTypeRtBld": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtSei": "Seismic performance evaluation",
+  "@lblRptReportTypeRtSei": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtAdjPre": "Adjacent pre-survey",
+  "@lblRptReportTypeRtAdjPre": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtAdjPost": "Adjacent post-survey",
+  "@lblRptReportTypeRtAdjPost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptReportTypeRtDem": "Demolition supervision",
+  "@lblRptReportTypeRtDem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptIndicatorCrackWidthMm": "Max crack width",
+  "@lblRptIndicatorCrackWidthMm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptIndicatorSpallM2PerMember": "Delamination · spalling area (per member)",
+  "@lblRptIndicatorSpallM2PerMember": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptIndicatorRebarExposureRatio": "Rebar exposure ratio",
+  "@lblRptIndicatorRebarExposureRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageLead": "Lead",
+  "@lblSalStageLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageQualifying": "Qualifying",
+  "@lblSalStageQualifying": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageProposing": "Proposing",
+  "@lblSalStageProposing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageNegotiating": "Negotiating",
+  "@lblSalStageNegotiating": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageBidding": "Bid preparation",
+  "@lblSalStageBidding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageBidApproved": "Bid approved",
+  "@lblSalStageBidApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageSubmitted": "Submitted",
+  "@lblSalStageSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageWon": "Won",
+  "@lblSalStageWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageLost": "Lost",
+  "@lblSalStageLost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageDropped": "Dropped",
+  "@lblSalStageDropped": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalStageContracted": "Contracted",
+  "@lblSalStageContracted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusDraft": "Draft",
+  "@lblSalEstimateStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusPendingApproval": "Discount approval pending",
+  "@lblSalEstimateStatusPendingApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusIssued": "Issued",
+  "@lblSalEstimateStatusIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusSent": "Sent",
+  "@lblSalEstimateStatusSent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusAccepted": "Accepted",
+  "@lblSalEstimateStatusAccepted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusRejected": "Rejected",
+  "@lblSalEstimateStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusSuperseded": "Superseded",
+  "@lblSalEstimateStatusSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalEstimateStatusExpired": "Expired",
+  "@lblSalEstimateStatusExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonPrice": "Price",
+  "@lblSalLostReasonPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonPerformance": "Track record",
+  "@lblSalLostReasonPerformance": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonStaff": "Staffing",
+  "@lblSalLostReasonStaff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonSchedule": "Schedule",
+  "@lblSalLostReasonSchedule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonCompetitor": "Competitor",
+  "@lblSalLostReasonCompetitor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalLostReasonOther": "Other",
+  "@lblSalLostReasonOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusNew": "New",
+  "@lblSalNoticeStatusNew": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusWatching": "Watching",
+  "@lblSalNoticeStatusWatching": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusIgnored": "Excluded",
+  "@lblSalNoticeStatusIgnored": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusConverted": "Converted to opportunity",
+  "@lblSalNoticeStatusConverted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusSuperseded": "Corrected (previous round)",
+  "@lblSalNoticeStatusSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalNoticeStatusCancelled": "Cancelled",
+  "@lblSalNoticeStatusCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalCapabilitySimilarPerformance": "Similar project record (5 years)",
+  "@lblSalCapabilitySimilarPerformance": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalCapabilityEngineers": "Engineers on staff",
+  "@lblSalCapabilityEngineers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalCapabilityCredit": "Credit rating",
+  "@lblSalCapabilityCredit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblSalCapabilityBonusDisabledStd": "Bonus — standard workplace for persons with disabilities",
+  "@lblSalCapabilityBonusDisabledStd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleExec": "Executive",
+  "@lblAuthRoleExec": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleSales": "Sales",
+  "@lblAuthRoleSales": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRolePm": "Responsible engineer",
+  "@lblAuthRolePm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleEng": "Participating engineer",
+  "@lblAuthRoleEng": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleQa": "Quality reviewer",
+  "@lblAuthRoleQa": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleAdmin": "Management support",
+  "@lblAuthRoleAdmin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleLabeler": "Labeler",
+  "@lblAuthRoleLabeler": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleCustomer": "Customer",
+  "@lblAuthRoleCustomer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleSysadmin": "System administrator",
+  "@lblAuthRoleSysadmin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleEmployee": "Employee",
+  "@lblAuthRoleEmployee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleFin": "Finance",
+  "@lblAuthRoleFin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblAuthRoleAuditor": "Auditor",
+  "@lblAuthRoleAuditor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsDraft": "Draft",
+  "@lblRptRevStepsDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsSnapshotFrozen": "Snapshot frozen",
+  "@lblRptRevStepsSnapshotFrozen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsComposing": "Composing",
+  "@lblRptRevStepsComposing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsInReview": "QAR review",
+  "@lblRptRevStepsInReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsApproved": "Approved",
+  "@lblRptRevStepsApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsPublished": "Published",
+  "@lblRptRevStepsPublished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblRptRevStepsDelivered": "Delivered",
+  "@lblRptRevStepsDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsSelfCheck": "Self-check",
+  "@lblQarReviewStepsSelfCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsSubmitted": "Submitted",
+  "@lblQarReviewStepsSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsAiReviewing": "AI review",
+  "@lblQarReviewStepsAiReviewing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsQaReviewing": "QA review",
+  "@lblQarReviewStepsQaReviewing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsPendingApproval": "Responsible engineer approval",
+  "@lblQarReviewStepsPendingApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblQarReviewStepsApproved": "Approved",
+  "@lblQarReviewStepsApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesCrk": "Crack (width_mm · length_m)",
+  "@lblFldDefectTypesCrk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesSpl": "Delamination (area_m2)",
+  "@lblFldDefectTypesSpl": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesSpa": "Spalling (area_m2)",
+  "@lblFldDefectTypesSpa": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesRbx": "Exposed rebar (length_m)",
+  "@lblFldDefectTypesRbx": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesCor": "Corrosion (area_m2)",
+  "@lblFldDefectTypesCor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesEff": "Efflorescence (area_m2)",
+  "@lblFldDefectTypesEff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesLek": "Water leak (area_m2)",
+  "@lblFldDefectTypesLek": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesHcb": "Honeycombing (area_m2)",
+  "@lblFldDefectTypesHcb": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesDef": "Deflection (deflection_mm)",
+  "@lblFldDefectTypesDef": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesTlt": "Tilt (tilt_permil)",
+  "@lblFldDefectTypesTlt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesDmg": "Damage (area_m2 or count)",
+  "@lblFldDefectTypesDmg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "lblFldDefectTypesFin": "Finish material (area_m2)",
+  "@lblFldDefectTypesFin": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

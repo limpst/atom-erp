@@ -33,6 +33,7 @@ class LocaleState extends ChangeNotifier {
     final s = supportedOrNull(saved);
     chosen = s != null;
     locale = s ?? resolveDeviceLocale(deviceLocales);
+    AppLocale.set(locale); // BuildContext 없는 코드 라벨 · 형식 함수용 전역 값(묶음 R, docs/I18N.md)
     notifyListeners();
   }
 
@@ -41,6 +42,7 @@ class LocaleState extends ChangeNotifier {
     final s = supportedOrNull(l.languageCode);
     if (s == null) return;
     locale = s;
+    AppLocale.set(s); // 코드 라벨 · 형식 함수 언어도 같이(묶음 R)
     chosen = true;
     notifyListeners();
     try {

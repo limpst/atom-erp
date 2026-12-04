@@ -377,4 +377,1096 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get navDemLogs => 'Nhật ký giám sát · đính chính';
+
+  @override
+  String get ptlTitle => 'Cổng khách hàng';
+
+  @override
+  String ptlTitleWithName(String name) {
+    return 'Cổng khách hàng · $name';
+  }
+
+  @override
+  String get ptlNavBuildings => 'Công trình của tôi';
+
+  @override
+  String get ptlNavReports => 'Báo cáo đã bàn giao';
+
+  @override
+  String get ptlNavRequests => 'Yêu cầu dịch vụ';
+
+  @override
+  String get ptlNavNotifications => 'Thông báo';
+
+  @override
+  String get ptlSectionBuildings => 'Công trình';
+
+  @override
+  String get ptlColBuilding => 'Tòa nhà';
+
+  @override
+  String get ptlColAddress => 'Địa chỉ';
+
+  @override
+  String get ptlColSafetyGrade => 'Cấp an toàn';
+
+  @override
+  String get ptlColNextInspection => 'Lần kiểm tra tới';
+
+  @override
+  String get ptlColStatus => 'Trạng thái';
+
+  @override
+  String get ptlSectionSchedule => 'Lịch kiểm tra';
+
+  @override
+  String get ptlColInspectionType => 'Loại kiểm tra';
+
+  @override
+  String get ptlColDueDate => 'Ngày đến hạn';
+
+  @override
+  String get ptlReportsWatermark =>
+      'Mỗi lần tải xuống, PDF được đóng dấu mã khách hàng, thời điểm và số lượt tải (watermark).';
+
+  @override
+  String get ptlSectionReports => 'Báo cáo';
+
+  @override
+  String get ptlColTitle => 'Tiêu đề';
+
+  @override
+  String get ptlColType => 'Loại';
+
+  @override
+  String get ptlColInspectionDate => 'Ngày kiểm tra';
+
+  @override
+  String get ptlColDelivered => 'Bàn giao';
+
+  @override
+  String get ptlDownloadPdf => 'Tải PDF';
+
+  @override
+  String get ptlNewRequest => 'Yêu cầu mới';
+
+  @override
+  String get ptlFieldKind => 'Loại yêu cầu';
+
+  @override
+  String get ptlFieldFacility => 'Công trình';
+
+  @override
+  String get ptlFacilityNone => '(Không chọn)';
+
+  @override
+  String get ptlFieldReason => 'Lý do (kiểm tra khẩn cấp)';
+
+  @override
+  String get ptlFieldDescription => 'Nội dung';
+
+  @override
+  String get ptlFieldContact => 'Người liên hệ';
+
+  @override
+  String get ptlSubmitRequest => 'Gửi yêu cầu';
+
+  @override
+  String ptlRequestAccepted(String kind, String status) {
+    return 'Đã tiếp nhận $kind — $status';
+  }
+
+  @override
+  String get ptlSectionRequestHistory => 'Lịch sử yêu cầu';
+
+  @override
+  String get ptlColReceived => 'Tiếp nhận';
+
+  @override
+  String get ptlColTime => 'Thời gian';
+
+  @override
+  String get ptlColCategory => 'Phân loại';
+
+  @override
+  String get ptlColRead => 'Đã đọc';
+
+  @override
+  String get ptlUnread => 'Chưa đọc';
+
+  @override
+  String get ptlMarkRead => 'Đánh dấu đã đọc';
+
+  @override
+  String get ptlMarkedRead => 'Đã đánh dấu là đã đọc';
+
+  @override
+  String get lblAdminSalesGroupSalesLead =>
+      'Trưởng nhóm kinh doanh (hạn mức chiết khấu 10%)';
+
+  @override
+  String get lblAdminRateStatusDraft => 'Chờ phê duyệt';
+
+  @override
+  String get lblAdminRateStatusApproved => 'Đã phê duyệt';
+
+  @override
+  String get lblAdminRateStatusRejected => 'Bị trả lại';
+
+  @override
+  String get lblAdminGradeJunior => 'Sơ cấp';
+
+  @override
+  String get lblAdminGradeInter => 'Trung cấp';
+
+  @override
+  String get lblAdminGradeSenior => 'Cao cấp';
+
+  @override
+  String get lblAdminGradeMaster => 'Đặc cấp';
+
+  @override
+  String get lblAipJobStatusQueued => 'Đang chờ';
+
+  @override
+  String get lblAipJobStatusRunning => 'Đang chạy';
+
+  @override
+  String get lblAipJobStatusSucceeded => 'Thành công';
+
+  @override
+  String get lblAipJobStatusFailed => 'Thất bại (sẽ thử lại)';
+
+  @override
+  String get lblAipJobStatusDead => 'Đã dừng (DEAD)';
+
+  @override
+  String get lblAipJobStatusPreempted => 'Bị chiếm quyền';
+
+  @override
+  String get lblAipJobStatusCancelled => 'Đã hủy';
+
+  @override
+  String get lblAipServiceCrackDetect => 'Phát hiện vết nứt';
+
+  @override
+  String get lblAipServiceCrackMeasure => 'Đo vết nứt';
+
+  @override
+  String get lblAipServiceReportDraft => 'Bản nháp báo cáo';
+
+  @override
+  String get lblAipServiceReportReview => 'Rà soát QAR';
+
+  @override
+  String get lblAipServiceKbSearch => 'Tìm kiếm tri thức';
+
+  @override
+  String get lblAipStageTrained => 'Đã huấn luyện';
+
+  @override
+  String get lblAipStageEvaluated => 'Đã đánh giá';
+
+  @override
+  String get lblAipStageRejected => 'Không qua cổng kiểm định';
+
+  @override
+  String get lblAipStageShadow => 'Shadow';
+
+  @override
+  String get lblAipStageCanary => 'Canary';
+
+  @override
+  String get lblAipStageProduction => 'Production';
+
+  @override
+  String get lblAipStageRolledBack => 'Đã rollback';
+
+  @override
+  String get lblAipStageArchived => 'Đã lưu trữ';
+
+  @override
+  String get lblAipSuggStatusSuggested => 'Chờ quyết định';
+
+  @override
+  String get lblAipSuggStatusAccepted => 'Đã chấp nhận';
+
+  @override
+  String get lblAipSuggStatusModified => 'Chấp nhận có sửa đổi';
+
+  @override
+  String get lblAipSuggStatusRejected => 'Đã từ chối';
+
+  @override
+  String get lblAipSuggStatusExpired => 'Đã hết hạn';
+
+  @override
+  String get lblAipRejectReasonsFalsePositive =>
+      'Phát hiện sai (không phải vết nứt)';
+
+  @override
+  String get lblAipRejectReasonsWrongType => 'Sai loại khuyết tật';
+
+  @override
+  String get lblAipRejectReasonsWidthOff => 'Sai giá trị bề rộng';
+
+  @override
+  String get lblAipRejectReasonsGeometryOff => 'Sai vị trí · hình dạng';
+
+  @override
+  String get lblCoreProjectStatusPlanned => 'Kế hoạch';
+
+  @override
+  String get lblCoreProjectStatusInProgress => 'Đang thực hiện';
+
+  @override
+  String get lblCoreProjectStatusFieldDone => 'Xong hiện trường';
+
+  @override
+  String get lblCoreProjectStatusReporting => 'Đang lập báo cáo';
+
+  @override
+  String get lblCoreProjectStatusInReview => 'Đang rà soát';
+
+  @override
+  String get lblCoreProjectStatusDelivered => 'Đã bàn giao';
+
+  @override
+  String get lblCoreProjectStatusClosed => 'Đã kết thúc';
+
+  @override
+  String get lblCoreProjectStatusCancelled => 'Đã hủy';
+
+  @override
+  String get lblCoreRoleInProjectResp => 'Chịu trách nhiệm';
+
+  @override
+  String get lblCoreRoleInProjectPart => 'Tham gia';
+
+  @override
+  String get lblCoreRoleInProjectQa => 'Chất lượng';
+
+  @override
+  String get lblCoreRoleInProjectSupport => 'Hỗ trợ';
+
+  @override
+  String get lblCorePeriodStatusOpen => 'Đang mở';
+
+  @override
+  String get lblCorePeriodStatusClosing => 'Đang khóa sổ';
+
+  @override
+  String get lblCorePeriodStatusClosed => 'Đã khóa sổ';
+
+  @override
+  String get lblCorePeriodStatusReopened => 'Đã mở lại';
+
+  @override
+  String get lblCoreCloseBlockerHrqMonthNotClosed =>
+      'HRQ chưa khóa tháng (cần xác nhận ngày công timesheet)';
+
+  @override
+  String get lblCoreCloseBlockerMandayNotReconciled =>
+      'Chưa có kết quả đối chiếu ngày công HRQ↔CST';
+
+  @override
+  String get lblCoreCloseBlockerMandayReconciliationMismatch =>
+      'Đối chiếu ngày công HRQ↔CST không khớp (MISMATCH)';
+
+  @override
+  String get lblCoreCorrectionRoleOriginal => 'Trước điều chỉnh';
+
+  @override
+  String get lblCoreCorrectionRoleReversal => 'Bút toán đảo';
+
+  @override
+  String get lblCoreCorrectionRoleReplacement => 'Sau điều chỉnh';
+
+  @override
+  String get lblDemPackageTypeDemPlan => 'Kế hoạch phá dỡ';
+
+  @override
+  String get lblDemPackageTypeDemSafety => 'An toàn phá dỡ';
+
+  @override
+  String get lblDemPackageTypeDemTemp => 'Công trình tạm';
+
+  @override
+  String get lblDemPackageTypeDemSupervision => 'Giám sát phá dỡ';
+
+  @override
+  String get lblDemPackageTypeStrDesign => 'Thiết kế kết cấu';
+
+  @override
+  String get lblDemPackageTypeStrReview => 'Thẩm tra kết cấu';
+
+  @override
+  String get lblDemPackageTypeStrSupervision => 'Giám sát kết cấu';
+
+  @override
+  String get lblDemPackageTypeVe => 'VE';
+
+  @override
+  String get lblDemProjectStatusDraft => 'Bản nháp';
+
+  @override
+  String get lblDemProjectStatusPlanning => 'Lập kế hoạch';
+
+  @override
+  String get lblDemProjectStatusReviewing => 'Đang rà soát';
+
+  @override
+  String get lblDemProjectStatusPermitPending => 'Chờ giấy phép';
+
+  @override
+  String get lblDemProjectStatusInProgress => 'Đang thi công';
+
+  @override
+  String get lblDemProjectStatusSuspended => 'Tạm dừng';
+
+  @override
+  String get lblDemProjectStatusCompleting => 'Báo cáo hoàn thành';
+
+  @override
+  String get lblDemProjectStatusClosed => 'Đã kết thúc';
+
+  @override
+  String get lblDemPhaseTemporary => 'Công trình tạm';
+
+  @override
+  String get lblDemPhaseAsbestosCheck => 'Kiểm tra amiăng';
+
+  @override
+  String get lblDemPhaseUpperDemolition => 'Phá dỡ phần trên';
+
+  @override
+  String get lblDemPhaseLowerDemolition => 'Phá dỡ phần dưới';
+
+  @override
+  String get lblDemPhaseDebrisOut => 'Vận chuyển phế thải';
+
+  @override
+  String get lblDemRevisionStatusWip => 'Đang soạn';
+
+  @override
+  String get lblDemRevisionStatusInternalReview => 'Rà soát nội bộ';
+
+  @override
+  String get lblDemRevisionStatusApproved => 'Đã phê duyệt';
+
+  @override
+  String get lblDemRevisionStatusIssued => 'Đã phát hành';
+
+  @override
+  String get lblDemRevisionStatusSuperseded => 'Đã bị thay thế';
+
+  @override
+  String get lblDemPurposeForReview => 'Để rà soát';
+
+  @override
+  String get lblDemPurposeForApproval => 'Để phê duyệt';
+
+  @override
+  String get lblDemPurposeForConstruction => 'Để thi công';
+
+  @override
+  String get lblDemCommentStatusOpen => 'Chưa xử lý';
+
+  @override
+  String get lblDemCommentStatusResponded => 'Đã phản hồi';
+
+  @override
+  String get lblDemCommentStatusAccepted => 'Đã chấp nhận';
+
+  @override
+  String get lblDemCommentStatusRejected => 'Yêu cầu xem xét lại';
+
+  @override
+  String get lblDemCommentStatusClosed => 'Đã đóng';
+
+  @override
+  String get lblDemAmendableFieldsRemarks => 'Ghi chú đặc biệt';
+
+  @override
+  String get lblDemAmendableFieldsProgressPct => 'Tiến độ (%)';
+
+  @override
+  String get lblDemAmendableFieldsWorkersCount => 'Số công nhân';
+
+  @override
+  String get lblDemAmendableFieldsPhaseCode => 'Công đoạn';
+
+  @override
+  String get lblDemAmendableFieldsWeather => 'Thời tiết';
+
+  @override
+  String get lblDemAmendableFieldsEquipment => 'Thiết bị';
+
+  @override
+  String get lblDemAmendableFieldsChecklist => 'Bảng kiểm tra';
+
+  @override
+  String get lblDemAmendmentStatusApplied => 'Đã áp dụng';
+
+  @override
+  String get lblDemAmendmentStatusPending => 'Chờ phê duyệt';
+
+  @override
+  String get lblDemAmendmentStatusRejected => 'Bị trả lại';
+
+  @override
+  String get lblDemAmendmentStatusApproved => 'Đã phê duyệt · áp dụng';
+
+  @override
+  String get lblEqpEquipmentStatusRegistered => 'Đã đăng ký (chưa hiệu chuẩn)';
+
+  @override
+  String get lblEqpEquipmentStatusAvailable => 'Sẵn sàng';
+
+  @override
+  String get lblEqpEquipmentStatusReserved => 'Đã đặt trước';
+
+  @override
+  String get lblEqpEquipmentStatusCheckedOut => 'Đang mượn ra';
+
+  @override
+  String get lblEqpEquipmentStatusCalDue => 'Cần hiệu chuẩn';
+
+  @override
+  String get lblEqpEquipmentStatusInCalibration => 'Đang hiệu chuẩn';
+
+  @override
+  String get lblEqpEquipmentStatusBroken => 'Hỏng';
+
+  @override
+  String get lblEqpEquipmentStatusInRepair => 'Đang sửa chữa';
+
+  @override
+  String get lblEqpEquipmentStatusLost => 'Bị mất';
+
+  @override
+  String get lblEqpEquipmentStatusDisposed => 'Đã thanh lý';
+
+  @override
+  String get lblEqpCalStatusValid => 'Hiệu chuẩn còn hiệu lực';
+
+  @override
+  String get lblEqpCalStatusDueSoon => 'Sắp đến hạn hiệu chuẩn';
+
+  @override
+  String get lblEqpCalStatusExpired => 'Hiệu chuẩn hết hạn';
+
+  @override
+  String get lblEqpCalStatusFailed => 'Hiệu chuẩn không đạt';
+
+  @override
+  String get lblEqpCalStatusNone => 'Chưa có lịch sử hiệu chuẩn';
+
+  @override
+  String get lblEqpCalStatusNotRequired => 'Không cần hiệu chuẩn';
+
+  @override
+  String get lblEqpReservationStatusRequested => 'Chờ phê duyệt';
+
+  @override
+  String get lblEqpReservationStatusConfirmed => 'Đã xác nhận';
+
+  @override
+  String get lblEqpReservationStatusRejected => 'Bị trả lại';
+
+  @override
+  String get lblEqpReservationStatusInUse => 'Đang sử dụng';
+
+  @override
+  String get lblEqpReservationStatusCancelled => 'Đã hủy';
+
+  @override
+  String get lblEqpReservationStatusExpired => 'Đã hết hạn';
+
+  @override
+  String get lblEqpReservationStatusReturned => 'Đã trả';
+
+  @override
+  String get lblEqpReservationStatusOverdue => 'Trả trễ hạn';
+
+  @override
+  String get lblFacBuildingStatusDraft => 'Bản nháp (nhập tay)';
+
+  @override
+  String get lblFacBuildingStatusVerified => 'Đã đối chiếu sổ đăng ký';
+
+  @override
+  String get lblFacBuildingStatusClassified => 'Đã phân loại';
+
+  @override
+  String get lblFacBuildingStatusActive => 'Đang vận hành';
+
+  @override
+  String get lblFacBuildingStatusReclassifyRequired => 'Cần phân loại lại';
+
+  @override
+  String get lblFacBuildingStatusMerged => 'Đã gộp';
+
+  @override
+  String get lblFacBuildingStatusDemolished => 'Đã phá dỡ';
+
+  @override
+  String get lblFacBuildingStatusInactive => 'Ngừng hoạt động';
+
+  @override
+  String get lblFacDataSourceRegister => 'Sổ đăng ký công trình';
+
+  @override
+  String get lblFacDataSourceManual => 'Nhập tay';
+
+  @override
+  String get lblFacDataSourceMigration => 'Chuyển đổi dữ liệu';
+
+  @override
+  String get lblFacLookupFailureAddressNotFound => 'Không tìm thấy địa chỉ';
+
+  @override
+  String get lblFacLookupFailureNotConfigured => 'Chưa cấu hình API công';
+
+  @override
+  String get lblFacLookupFailureApiError => 'Lỗi API công';
+
+  @override
+  String get lblFacLookupFailureTimeout => 'API công hết thời gian chờ';
+
+  @override
+  String get lblFacLookupFailureHttp5xx => 'API công gặp sự cố';
+
+  @override
+  String get lblFacLookupFailureQuotaExceeded => 'Vượt hạn mức gọi API công';
+
+  @override
+  String get lblFacInspectionTypeRegular => 'Kiểm tra an toàn định kỳ';
+
+  @override
+  String get lblFacInspectionTypeDetailed => 'Kiểm tra an toàn chi tiết';
+
+  @override
+  String get lblFacInspectionTypePrecisionDiag =>
+      'Chẩn đoán an toàn chuyên sâu';
+
+  @override
+  String get lblFacInspectionTypeEmergency => 'Kiểm tra an toàn khẩn cấp';
+
+  @override
+  String get lblFacInspectionTypeBmaCheck => 'Kiểm tra quản lý công trình';
+
+  @override
+  String get lblFacDueStatusScheduled => 'Đã lên lịch';
+
+  @override
+  String get lblFacDueStatusApproaching180 => 'Trước 180 ngày';
+
+  @override
+  String get lblFacDueStatusApproaching90 => 'Trước 90 ngày';
+
+  @override
+  String get lblFacDueStatusApproaching30 => 'Trước 30 ngày';
+
+  @override
+  String get lblFacDueStatusOverdue => 'Quá hạn';
+
+  @override
+  String get lblFacDueStatusContracted => 'Đã ký hợp đồng';
+
+  @override
+  String get lblFcdGradeHigh => 'Rủi ro cao';
+
+  @override
+  String get lblFcdGradeExplain => 'Cần giải trình';
+
+  @override
+  String get lblFcdGradeWatch => 'Theo dõi';
+
+  @override
+  String get lblFcdGradeNormal => 'Bình thường';
+
+  @override
+  String get lblFcdCaseStatusOpen => 'Đang mở';
+
+  @override
+  String get lblFcdCaseStatusExplanationRequested => 'Đã yêu cầu giải trình';
+
+  @override
+  String get lblFcdCaseStatusOverdue => 'Quá hạn';
+
+  @override
+  String get lblFcdCaseStatusSubmitted => 'Đã nộp giải trình';
+
+  @override
+  String get lblFcdCaseStatusSupplementRequested => 'Yêu cầu bổ sung';
+
+  @override
+  String get lblFcdCaseStatusEscalated => 'Đã chuyển cấp trên';
+
+  @override
+  String get lblFcdCaseStatusResolvedLegit => 'Kết luận: hợp lệ';
+
+  @override
+  String get lblFcdCaseStatusResolvedMisuse => 'Kết luận: sử dụng sai';
+
+  @override
+  String get lblFcdCaseStatusRecovery => 'Thu hồi';
+
+  @override
+  String get lblFcdCaseStatusClosed => 'Đã đóng';
+
+  @override
+  String get lblFcdLabelLegit => 'Sử dụng hợp lệ';
+
+  @override
+  String get lblFcdLabelFalsePositive => 'Phát hiện sai';
+
+  @override
+  String get lblFcdLabelMinorViolation => 'Vi phạm nhẹ';
+
+  @override
+  String get lblFcdLabelMisuse => 'Sử dụng sai mục đích';
+
+  @override
+  String get lblFcdBatchStatusUploaded => 'Đã tải lên';
+
+  @override
+  String get lblFcdBatchStatusParsed => 'Đã phân tích';
+
+  @override
+  String get lblFcdBatchStatusNeedsMapping => 'Cần ánh xạ';
+
+  @override
+  String get lblFcdBatchStatusValidated => 'Đã kiểm tra (chưa xác nhận)';
+
+  @override
+  String get lblFcdBatchStatusCommitted => 'Đã xác nhận';
+
+  @override
+  String get lblFcdBatchStatusDiscarded => 'Đã hủy bỏ';
+
+  @override
+  String get lblFcdBatchStatusRolledBack => 'Đã hoàn tác';
+
+  @override
+  String get lblFcdBatchStatusPartiallyRolledBack => 'Đã hoàn tác một phần';
+
+  @override
+  String get lblFcdBatchStatusFailed => 'Thất bại';
+
+  @override
+  String get lblFcdCardTypePersonalAssigned => 'Cấp cho cá nhân';
+
+  @override
+  String get lblFcdCardTypeShared => 'Dùng chung (cho mượn)';
+
+  @override
+  String get lblFldSurveyTypeRegular => 'Kiểm tra định kỳ';
+
+  @override
+  String get lblFldSurveyTypePreciseInspection => 'Kiểm tra chi tiết';
+
+  @override
+  String get lblFldSurveyTypePreciseDiagnosis => 'Chẩn đoán chuyên sâu';
+
+  @override
+  String get lblFldSurveyTypeAdjacentPre => 'Khảo sát lân cận trước thi công';
+
+  @override
+  String get lblFldSurveyTypeAdjacentPost => 'Khảo sát lân cận sau thi công';
+
+  @override
+  String get lblFldSurveyTypeDemolition => 'Phá dỡ';
+
+  @override
+  String get lblFldZoneStatusNotStarted => 'Chưa bắt đầu';
+
+  @override
+  String get lblFldZoneStatusInProgress => 'Đang khảo sát';
+
+  @override
+  String get lblFldZoneStatusLocked => 'Đã khóa';
+
+  @override
+  String get lblFldLockIssueRequiredMissing => 'Thiếu số đo bắt buộc';
+
+  @override
+  String get lblFldLockIssueOpenConflict => 'Xung đột chưa giải quyết';
+
+  @override
+  String get lblFldLockIssueAiSuggestionPending => 'Đề xuất AI chưa quyết định';
+
+  @override
+  String get lblFldLockIssuePhotoRejected => 'Xác minh ảnh thất bại';
+
+  @override
+  String get lblFldResolutionKeepServer => 'Giữ giá trị máy chủ';
+
+  @override
+  String get lblFldResolutionKeepClient => 'Dùng giá trị thiết bị';
+
+  @override
+  String get lblFldResolutionMerge => 'Nhập giá trị thủ công (gộp)';
+
+  @override
+  String get lblFldUploadStatePending => 'Chờ tải lên';
+
+  @override
+  String get lblFldUploadStateUploading => 'Đang tải lên';
+
+  @override
+  String get lblFldUploadStateVerified => 'Đã xác minh hash';
+
+  @override
+  String get lblFldUploadStateRejected => 'Xác minh thất bại (tải lại)';
+
+  @override
+  String get lblHrqWorkTypeField => 'Hiện trường';
+
+  @override
+  String get lblHrqWorkTypeOffice => 'Văn phòng';
+
+  @override
+  String get lblHrqWorkTypeReport => 'Báo cáo';
+
+  @override
+  String get lblHrqWorkTypeTravel => 'Di chuyển công tác';
+
+  @override
+  String get lblHrqWorkTypeReview => 'Rà soát';
+
+  @override
+  String get lblHrqWorkTypeLabeling => 'Gán nhãn';
+
+  @override
+  String get lblHrqTsStatusDraft => 'Lưu tạm';
+
+  @override
+  String get lblHrqTsStatusSubmitted => 'Đã nộp';
+
+  @override
+  String get lblHrqTsStatusApproved => 'Đã phê duyệt';
+
+  @override
+  String get lblHrqTsStatusLocked => 'Đã khóa sổ';
+
+  @override
+  String get lblHrqTsStatusSuperseded => 'Đã điều chỉnh';
+
+  @override
+  String get lblHrqCredStatusPending => 'Chờ phê duyệt';
+
+  @override
+  String get lblHrqCredStatusValid => 'Còn hiệu lực';
+
+  @override
+  String get lblHrqCredStatusExpiring => 'Sắp hết hạn';
+
+  @override
+  String get lblHrqCredStatusExpired => 'Đã hết hạn';
+
+  @override
+  String get lblHrqCredStatusRejected => 'Bị trả lại';
+
+  @override
+  String get lblHrqCredStatusSuperseded => 'Đã bị thay thế';
+
+  @override
+  String get lblHrqCredStatusRevoked => 'Đã thu hồi';
+
+  @override
+  String get lblHrqGradeJunior => 'Sơ cấp';
+
+  @override
+  String get lblHrqGradeInter => 'Trung cấp';
+
+  @override
+  String get lblHrqGradeSenior => 'Cao cấp';
+
+  @override
+  String get lblHrqGradeMaster => 'Đặc cấp';
+
+  @override
+  String get lblPtlKindQuote => 'Yêu cầu báo giá';
+
+  @override
+  String get lblPtlKindEmergency => 'Kiểm tra khẩn cấp';
+
+  @override
+  String get lblPtlKindReinspection => 'Kiểm tra lại';
+
+  @override
+  String get lblPtlKindVerifyRepair => 'Xác nhận sửa chữa';
+
+  @override
+  String get lblPtlReasonEarthquake => 'Động đất';
+
+  @override
+  String get lblPtlReasonFire => 'Hỏa hoạn';
+
+  @override
+  String get lblPtlReasonCrackGrowth => 'Vết nứt phát triển';
+
+  @override
+  String get lblPtlReasonLeak => 'Rò rỉ nước';
+
+  @override
+  String get lblPtlReasonOther => 'Khác';
+
+  @override
+  String get lblRptReportTypeRtReg => 'Kiểm tra an toàn định kỳ';
+
+  @override
+  String get lblRptReportTypeRtPrc => 'Kiểm tra an toàn chi tiết';
+
+  @override
+  String get lblRptReportTypeRtPsd => 'Chẩn đoán an toàn chuyên sâu';
+
+  @override
+  String get lblRptReportTypeRtEmg => 'Kiểm tra an toàn khẩn cấp';
+
+  @override
+  String get lblRptReportTypeRtBld => 'Kiểm tra công trình';
+
+  @override
+  String get lblRptReportTypeRtSei => 'Đánh giá khả năng kháng chấn';
+
+  @override
+  String get lblRptReportTypeRtAdjPre => 'Khảo sát lân cận trước thi công';
+
+  @override
+  String get lblRptReportTypeRtAdjPost => 'Khảo sát lân cận sau thi công';
+
+  @override
+  String get lblRptReportTypeRtDem => 'Giám sát phá dỡ';
+
+  @override
+  String get lblRptIndicatorCrackWidthMm => 'Bề rộng vết nứt lớn nhất';
+
+  @override
+  String get lblRptIndicatorSpallM2PerMember =>
+      'Diện tích bong tróc · bong lở (mỗi cấu kiện)';
+
+  @override
+  String get lblRptIndicatorRebarExposureRatio => 'Tỷ lệ cốt thép lộ';
+
+  @override
+  String get lblSalStageLead => 'Tiềm năng';
+
+  @override
+  String get lblSalStageQualifying => 'Đánh giá';
+
+  @override
+  String get lblSalStageProposing => 'Đề xuất';
+
+  @override
+  String get lblSalStageNegotiating => 'Đàm phán';
+
+  @override
+  String get lblSalStageBidding => 'Chuẩn bị dự thầu';
+
+  @override
+  String get lblSalStageBidApproved => 'Đã duyệt dự thầu';
+
+  @override
+  String get lblSalStageSubmitted => 'Đã nộp';
+
+  @override
+  String get lblSalStageWon => 'Trúng thầu';
+
+  @override
+  String get lblSalStageLost => 'Trượt thầu';
+
+  @override
+  String get lblSalStageDropped => 'Đã dừng';
+
+  @override
+  String get lblSalStageContracted => 'Đã ký hợp đồng';
+
+  @override
+  String get lblSalEstimateStatusDraft => 'Đang soạn';
+
+  @override
+  String get lblSalEstimateStatusPendingApproval => 'Chờ duyệt chiết khấu';
+
+  @override
+  String get lblSalEstimateStatusIssued => 'Đã phát hành';
+
+  @override
+  String get lblSalEstimateStatusSent => 'Đã gửi';
+
+  @override
+  String get lblSalEstimateStatusAccepted => 'Đã chấp nhận';
+
+  @override
+  String get lblSalEstimateStatusRejected => 'Đã từ chối';
+
+  @override
+  String get lblSalEstimateStatusSuperseded => 'Đã bị thay thế';
+
+  @override
+  String get lblSalEstimateStatusExpired => 'Đã hết hạn';
+
+  @override
+  String get lblSalLostReasonPrice => 'Giá';
+
+  @override
+  String get lblSalLostReasonPerformance => 'Thành tích';
+
+  @override
+  String get lblSalLostReasonStaff => 'Nhân lực';
+
+  @override
+  String get lblSalLostReasonSchedule => 'Tiến độ';
+
+  @override
+  String get lblSalLostReasonCompetitor => 'Đối thủ';
+
+  @override
+  String get lblSalLostReasonOther => 'Khác';
+
+  @override
+  String get lblSalNoticeStatusNew => 'Mới';
+
+  @override
+  String get lblSalNoticeStatusWatching => 'Đang theo dõi';
+
+  @override
+  String get lblSalNoticeStatusIgnored => 'Đã loại';
+
+  @override
+  String get lblSalNoticeStatusConverted => 'Đã chuyển thành cơ hội';
+
+  @override
+  String get lblSalNoticeStatusSuperseded => 'Đã đính chính (lần trước)';
+
+  @override
+  String get lblSalNoticeStatusCancelled => 'Đã hủy';
+
+  @override
+  String get lblSalCapabilitySimilarPerformance =>
+      'Thành tích dự án tương tự (5 năm)';
+
+  @override
+  String get lblSalCapabilityEngineers => 'Kỹ sư hiện có';
+
+  @override
+  String get lblSalCapabilityCredit => 'Xếp hạng tín dụng';
+
+  @override
+  String get lblSalCapabilityBonusDisabledStd =>
+      'Điểm cộng — nơi làm việc tiêu chuẩn cho người khuyết tật';
+
+  @override
+  String get lblAuthRoleExec => 'Lãnh đạo';
+
+  @override
+  String get lblAuthRoleSales => 'Kinh doanh';
+
+  @override
+  String get lblAuthRolePm => 'Kỹ sư chịu trách nhiệm';
+
+  @override
+  String get lblAuthRoleEng => 'Kỹ sư tham gia';
+
+  @override
+  String get lblAuthRoleQa => 'Người rà soát chất lượng';
+
+  @override
+  String get lblAuthRoleAdmin => 'Hỗ trợ quản lý';
+
+  @override
+  String get lblAuthRoleLabeler => 'Người gán nhãn';
+
+  @override
+  String get lblAuthRoleCustomer => 'Khách hàng';
+
+  @override
+  String get lblAuthRoleSysadmin => 'Quản trị hệ thống';
+
+  @override
+  String get lblAuthRoleEmployee => 'Nhân viên';
+
+  @override
+  String get lblAuthRoleFin => 'Tài chính';
+
+  @override
+  String get lblAuthRoleAuditor => 'Kiểm toán viên';
+
+  @override
+  String get lblRptRevStepsDraft => 'Bản nháp';
+
+  @override
+  String get lblRptRevStepsSnapshotFrozen => 'Đã cố định snapshot';
+
+  @override
+  String get lblRptRevStepsComposing => 'Đang soạn';
+
+  @override
+  String get lblRptRevStepsInReview => 'Rà soát QAR';
+
+  @override
+  String get lblRptRevStepsApproved => 'Đã phê duyệt';
+
+  @override
+  String get lblRptRevStepsPublished => 'Đã phát hành';
+
+  @override
+  String get lblRptRevStepsDelivered => 'Đã bàn giao';
+
+  @override
+  String get lblQarReviewStepsSelfCheck => 'Tự kiểm tra';
+
+  @override
+  String get lblQarReviewStepsSubmitted => 'Đã nộp';
+
+  @override
+  String get lblQarReviewStepsAiReviewing => 'AI rà soát';
+
+  @override
+  String get lblQarReviewStepsQaReviewing => 'QA rà soát';
+
+  @override
+  String get lblQarReviewStepsPendingApproval =>
+      'Kỹ sư chịu trách nhiệm phê duyệt';
+
+  @override
+  String get lblQarReviewStepsApproved => 'Đã phê duyệt';
+
+  @override
+  String get lblFldDefectTypesCrk => 'Vết nứt (width_mm · length_m)';
+
+  @override
+  String get lblFldDefectTypesSpl => 'Bong tróc (area_m2)';
+
+  @override
+  String get lblFldDefectTypesSpa => 'Bong lở (area_m2)';
+
+  @override
+  String get lblFldDefectTypesRbx => 'Cốt thép lộ (length_m)';
+
+  @override
+  String get lblFldDefectTypesCor => 'Ăn mòn (area_m2)';
+
+  @override
+  String get lblFldDefectTypesEff => 'Vệt muối trắng (area_m2)';
+
+  @override
+  String get lblFldDefectTypesLek => 'Rò rỉ nước (area_m2)';
+
+  @override
+  String get lblFldDefectTypesHcb => 'Rỗ tổ ong (area_m2)';
+
+  @override
+  String get lblFldDefectTypesDef => 'Võng (deflection_mm)';
+
+  @override
+  String get lblFldDefectTypesTlt => 'Nghiêng (tilt_permil)';
+
+  @override
+  String get lblFldDefectTypesDmg => 'Hư hỏng (area_m2 hoặc count)';
+
+  @override
+  String get lblFldDefectTypesFin => 'Vật liệu hoàn thiện (area_m2)';
 }

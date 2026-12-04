@@ -5,6 +5,7 @@ import '../../api/http_client.dart' show newIdempotencyKey;
 import '../../api/labels.dart';
 import '../../api/models.dart';
 import '../../api/module_apis.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -23,21 +24,22 @@ class _EquipmentPageState extends State<EquipmentPage> {
   int _within = 60;
 
   Future<void> _label(Json e) async {
-    final r = await act(context, () => context.api.eqp.issueLabel('${e['id']}'), ok: (r) => 'QR 라벨 발급 ${r['code']}');
+    final t = context.l10n;
+    final r = await act(context, () => context.api.eqp.issueLabel('${e['id']}'), ok: (r) => t.eqpLabelIssued('${r['code']}'));
     if (r == null || !mounted) return;
     await showDialog(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('QR 라벨 — ${r['code']}'),
+        title: Text(t.eqpLabelDialogTitle('${r['code']}')),
         content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          const Text('서명된 토큰(위조 라벨은 거부):'),
+          Text(t.eqpSignedToken),
           SelectableText('${r['token']}', style: const TextStyle(fontFamily: 'monospace')),
           const SizedBox(height: 8),
           SelectableText('${r['qrUrl']}'),
         ]),
         actions: [
-          TextButton(onPressed: () => Clipboard.setData(ClipboardData(text: '${r['token']}')), child: const Text('복사')),
-          TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기')),
+          TextButton(onPressed: () => Clipboard.setData(ClipboardData(text: '${r['token']}')), child: Text(t.eqpCopy)),
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(t.eqpClose)),
         ],
       ),
     );
@@ -46,44 +48,45 @@ class _EquipmentPageState extends State<EquipmentPage> {
   @override
   Widget build(BuildContext context) {
     final api = context.api.eqp;
-    return PageScaffold(title: '장비', children: [
+    final t = context.l10n;
+    return PageScaffold(title: t.eqpEquipmentTitle, children: [
       Tabs(tabs: {
-        '장비 목록': (c) => Loader<(List<Json>, List<Json>)>(
+        t.eqpTabList: (c) => Loader<(List<Json>, List<Json>)>(
               load: () async => (await api.equipment(), await api.calibrationStatus().catchError((_) => <Json>[])),
               builder: (c, d, _) {
                 final cal = {for (final x in d.$2) '${x['equipmentId']}': x};
                 return DataTableView<Json>(rows: d.$1, columns: [
-                  jc('장비', 'code'),
-                  Col('종류', (e) => '${e['typeCode']} ${e['typeName']}'),
-                  Col('모델', (e) => '${e['manufacturer'] ?? ''} ${e['model'] ?? ''}'),
+                  jc(t.eqpColEquipment, 'code'),
+                  Col(t.eqpColType, (e) => '${e['typeCode']} ${e['typeName']}'),
+                  Col(t.eqpColModel, (e) => '${e['manufacturer'] ?? ''} ${e['model'] ?? ''}'),
                   jc('S/N', 'serialNo'),
-                  Col('장비 상태', (e) => e['status'], cell: (e) => StatusBadge(lbl(eqpEquipmentStatusLabel, e['status']), tone: e['status'] == 'AVAILABLE' ? Tone.ok : Tone.info)),
-                  Col('교정 상태', (e) => cal['${e['id']}']?['calStatus'], cell: (e) {
+                  Col(t.eqpColEquipmentStatus, (e) => e['status'], cell: (e) => StatusBadge(lbl(eqpEquipmentStatusLabel, e['status']), tone: e['status'] == 'AVAILABLE' ? Tone.ok : Tone.info)),
+                  Col(t.eqpColCalStatus, (e) => cal['${e['id']}']?['calStatus'], cell: (e) {
                     final x = cal['${e['id']}'];
                     return x == null ? const Text('—') : StatusBadge(lbl(eqpCalStatus, x['calStatus']), tone: calTone(x['calStatus']));
                   }),
-                  Col('차기 교정일', (e) => cal['${e['id']}']?['nextDueOn']),
-                  jc('일 손료', 'dailyRate', fmt: fmtMoney, numeric: true),
+                  Col(t.eqpColNextCal, (e) => cal['${e['id']}']?['nextDueOn']),
+                  jc(t.eqpColDailyRate, 'dailyRate', fmt: fmtMoney, numeric: true),
                 ], actions: (e) => [
-                  if (c.hasRole(['ADMIN', 'QA', 'PM'])) TextButton(onPressed: () => _label(e), child: const Text('QR 라벨')),
+                  if (c.hasRole(['ADMIN', 'QA', 'PM'])) TextButton(onPressed: () => _label(e), child: Text(t.eqpQrLabel)),
                 ]);
               },
             ),
-        '교정 만료 임박': (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        t.eqpTabCalDue: (c) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Wrap(spacing: 6, children: [
-                for (final d in [7, 30, 60, 90]) ChoiceChip(label: Text('$d일 이내'), selected: _within == d, onSelected: (_) => setState(() => _within = d)),
+                for (final d in [7, 30, 60, 90]) ChoiceChip(label: Text(t.eqpWithinDays('$d')), selected: _within == d, onSelected: (_) => setState(() => _within = d)),
               ]),
               const SizedBox(height: 8),
               Loader<List<Json>>(
                 deps: [_within],
                 load: () => api.calibrationStatus(withinDays: _within),
                 builder: (c, rows, _) => DataTableView<Json>(rows: rows, columns: [
-                  jc('장비', 'code'),
-                  Col('종류', (e) => '${e['typeCode']} ${e['typeName']}'),
-                  Col('교정 상태', (e) => e['calStatus'], cell: (e) => StatusBadge(lbl(eqpCalStatus, e['calStatus']), tone: calTone(e['calStatus']))),
-                  jc('차기 교정일', 'nextDueOn'),
-                  jc('남은 일', 'daysLeft', numeric: true),
-                  jc('장비 상태', 'status', fmt: (v) => lbl(eqpEquipmentStatusLabel, v)),
+                  jc(t.eqpColEquipment, 'code'),
+                  Col(t.eqpColType, (e) => '${e['typeCode']} ${e['typeName']}'),
+                  Col(t.eqpColCalStatus, (e) => e['calStatus'], cell: (e) => StatusBadge(lbl(eqpCalStatus, e['calStatus']), tone: calTone(e['calStatus']))),
+                  jc(t.eqpColNextCal, 'nextDueOn'),
+                  jc(t.eqpColDaysLeft, 'daysLeft', numeric: true),
+                  jc(t.eqpColEquipmentStatus, 'status', fmt: (v) => lbl(eqpEquipmentStatusLabel, v)),
                 ]),
               ),
             ]),
@@ -113,17 +116,18 @@ class _ReservationsPageState extends State<ReservationsPage> {
   }
 
   Future<void> _reserve(List<Json> eqs, List<Project> ps) async {
-    final f = await formDialog(context, '장비 예약', [
-      FSpec('equipmentId', '장비', kind: FKind.select, options: {for (final e in eqs) '${e['id']}': '${e['code']} ${e['typeName']} (${lbl(eqpEquipmentStatusLabel, e['status'])})'}),
-      FSpec('projectId', '프로젝트', kind: FKind.select, options: {for (final p in ps) p.id: '${p.projectNo} ${p.name}'}),
-      FSpec('from', '시작일', kind: FKind.date, initial: todayIso(), required: true),
-      FSpec('to', '종료일', kind: FKind.date, initial: todayIso(), required: true),
-    ], submit: '예약');
+    final t = context.l10n;
+    final f = await formDialog(context, t.eqpReserve, [
+      FSpec('equipmentId', t.eqpColEquipment, kind: FKind.select, options: {for (final e in eqs) '${e['id']}': '${e['code']} ${e['typeName']} (${lbl(eqpEquipmentStatusLabel, e['status'])})'}),
+      FSpec('projectId', t.eqpColProject, kind: FKind.select, options: {for (final p in ps) p.id: '${p.projectNo} ${p.name}'}),
+      FSpec('from', t.eqpFrom, kind: FKind.date, initial: todayIso(), required: true),
+      FSpec('to', t.eqpTo, kind: FKind.date, initial: todayIso(), required: true),
+    ], submit: t.eqpReserveSubmit);
     if (f == null || !mounted) return;
     try {
       final r = await context.api.eqp.reserve(f);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('예약 ${lbl(eqpReservationStatusLabel, r['status'])}${r['conditional'] == true ? ' (조건부)' : ''}')));
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(r['conditional'] == true ? t.eqpReservedConditional(lbl(eqpReservationStatusLabel, r['status'])) : t.eqpReserved(lbl(eqpReservationStatusLabel, r['status'])))));
       _bump();
     } on ProblemError catch (e) {
       if (!mounted) return;
@@ -135,10 +139,10 @@ class _ReservationsPageState extends State<ReservationsPage> {
           content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${e.code ?? ''} ${e.detail}'),
             const SizedBox(height: 8),
-            Text(alts.isEmpty ? '대체 장비 없음' : '대체 장비:'),
-            for (final a in alts) Text('· ${a['code']} (교정 유효 ${a['validUntil'] ?? '—'}, 점수 ${a['score']})'),
+            Text(alts.isEmpty ? t.eqpNoAlternatives : t.eqpAlternatives),
+            for (final a in alts) Text(t.eqpAlternativeItem('${a['code']}', '${a['validUntil'] ?? '—'}', '${a['score']}')),
           ]),
-          actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('닫기'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(t.eqpClose))],
         ),
       );
     }
@@ -154,70 +158,71 @@ class _ReservationsPageState extends State<ReservationsPage> {
         final (rs, eqs, ps) = d;
         final en = {for (final e in eqs) '${e['id']}': '${e['code']} ${e['typeName']}'};
         final pn = {for (final p in ps) p.id: p.projectNo};
-        return PageScaffold(title: '장비 예약 · 반출', actions: [
-          FilledButton.icon(key: const ValueKey('eqp-reserve'), onPressed: () => _reserve(eqs, ps), icon: const Icon(Icons.add), label: const Text('장비 예약')),
+        final t = context.l10n;
+        return PageScaffold(title: t.eqpReservationsTitle, actions: [
+          FilledButton.icon(key: const ValueKey('eqp-reserve'), onPressed: () => _reserve(eqs, ps), icon: const Icon(Icons.add), label: Text(t.eqpReserve)),
         ], children: [
           Section(
-            title: '예약 목록',
+            title: t.eqpReservationList,
             child: DataTableView<Json>(rows: rs, columns: [
-              Col('장비', (r) => en['${r['equipment_id']}'] ?? short(r['equipment_id'])),
-              Col('프로젝트', (r) => pn['${r['project_id']}'] ?? short(r['project_id'])),
-              Col('기간', (r) => r['from_date'], text: (r) => '${r['from_date']} ~ ${r['to_date']}'),
-              Col('상태', (r) => r['status'], cell: (r) => StatusBadge('${lbl(eqpReservationStatusLabel, r['status'])}${r['conditional'] == true ? ' · 조건부' : ''}', tone: r['status'] == 'CONFIRMED' ? Tone.ok : Tone.info)),
-              Col('요청', (r) => empName(r['requested_by'])),
+              Col(t.eqpColEquipment, (r) => en['${r['equipment_id']}'] ?? short(r['equipment_id'])),
+              Col(t.eqpColProject, (r) => pn['${r['project_id']}'] ?? short(r['project_id'])),
+              Col(t.eqpColPeriod, (r) => r['from_date'], text: (r) => '${r['from_date']} ~ ${r['to_date']}'),
+              Col(t.eqpColStatus, (r) => r['status'], cell: (r) => StatusBadge(r['conditional'] == true ? t.eqpStatusConditional(lbl(eqpReservationStatusLabel, r['status'])) : lbl(eqpReservationStatusLabel, r['status']), tone: r['status'] == 'CONFIRMED' ? Tone.ok : Tone.info)),
+              Col(t.eqpColRequestedBy, (r) => empName(r['requested_by'])),
             ], actions: (r) => [
               if (r['status'] == 'REQUESTED' && context.hasRole(['PM', 'ADMIN']))
-                TextButton(onPressed: () => act(context, () => api.approve('${r['id']}'), ok: (_) => '확정', then: _bump), child: const Text('승인')),
+                TextButton(onPressed: () => act(context, () => api.approve('${r['id']}'), ok: (_) => t.eqpConfirmed, then: _bump), child: Text(t.eqpApprove)),
               if (r['status'] == 'REQUESTED' || r['status'] == 'CONFIRMED')
-                TextButton(onPressed: () => act(context, () => api.cancel('${r['id']}'), ok: (_) => '취소', then: _bump), child: const Text('취소')),
+                TextButton(onPressed: () => act(context, () => api.cancel('${r['id']}'), ok: (_) => t.eqpCancel, then: _bump), child: Text(t.eqpCancel)),
             ]),
           ),
           Section(
-            title: 'QR 반출 · 반납',
+            title: t.eqpQrSection,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Row(children: [
-                Expanded(child: TextField(controller: _qr, decoration: const InputDecoration(isDense: true, labelText: 'QR 내용(URL 또는 토큰)'))),
+                Expanded(child: TextField(controller: _qr, decoration: InputDecoration(isDense: true, labelText: t.eqpQrInput))),
                 const SizedBox(width: 8),
                 OutlinedButton(
                   onPressed: () async {
-                    final t = EqpApi.parseQrToken(_qr.text);
-                    final r = await act(context, () => api.scan(t), ok: (r) => '${r['code']} — ${lbl(eqpEquipmentStatusLabel, r['status'])}');
-                    if (r != null) setState(() { _scan = r; _token = t; _out = null; });
+                    final tok = EqpApi.parseQrToken(_qr.text);
+                    final r = await act(context, () => api.scan(tok), ok: (r) => '${r['code']} — ${lbl(eqpEquipmentStatusLabel, r['status'])}');
+                    if (r != null) setState(() { _scan = r; _token = tok; _out = null; });
                   },
-                  child: const Text('스캔'),
+                  child: Text(t.eqpScan),
                 ),
               ]),
               if (_scan != null) ...[
                 const SizedBox(height: 8),
-                KvList({'장비': '${_scan!['code']} ${_scan!['typeName']}', '상태': lbl(eqpEquipmentStatusLabel, _scan!['status']), '가능 동작': ((_scan!['actions'] as List?) ?? const []).join(', '),
-                  '반출 중': asJson(_scan!['activeCheckout']).isEmpty ? '—' : '${pn[asJson(_scan!['activeCheckout'])['project_id']] ?? ''} · ${empName(asJson(_scan!['activeCheckout'])['out_by'])}'}),
+                KvList({t.eqpColEquipment: '${_scan!['code']} ${_scan!['typeName']}', t.eqpColStatus: lbl(eqpEquipmentStatusLabel, _scan!['status']), t.eqpAllowedActions: ((_scan!['actions'] as List?) ?? const []).join(', '),
+                  t.eqpCheckedOut: asJson(_scan!['activeCheckout']).isEmpty ? '—' : '${pn[asJson(_scan!['activeCheckout'])['project_id']] ?? ''} · ${empName(asJson(_scan!['activeCheckout'])['out_by'])}'}),
                 Wrap(spacing: 8, children: [
                   if (((_scan!['actions'] as List?) ?? const []).contains('CHECKOUT'))
                     FilledButton(
                       onPressed: () async {
-                        final f = await formDialog(context, '반출 — 사전 점검', [
-                          FSpec('projectId', '프로젝트', kind: FKind.select, options: {for (final p in ps) p.id: '${p.projectNo} ${p.name}'}),
-                          if (_scan!['typeCode'] == 'NDT-RH') const FSpec('anvil', '앤빌 검정값', kind: FKind.number, required: true),
-                        ], submit: '반출');
+                        final f = await formDialog(context, t.eqpCheckoutTitle, [
+                          FSpec('projectId', t.eqpColProject, kind: FKind.select, options: {for (final p in ps) p.id: '${p.projectNo} ${p.name}'}),
+                          if (_scan!['typeCode'] == 'NDT-RH') FSpec('anvil', t.eqpAnvilValue, kind: FKind.number, required: true),
+                        ], submit: t.eqpCheckout);
                         if (f == null || !context.mounted) return;
                         final r = await act(context, () => api.checkout({
                               'clientOpId': newIdempotencyKey(), 'qrToken': _token, 'projectId': f['projectId'],
                               'preCheck': {'exterior': 'OK', if (f['anvil'] != null) 'anvilValue': f['anvil']},
-                            }), ok: (r) => '반출 ${r['result']} — ${lbl(eqpEquipmentStatusLabel, r['equipmentStatus'])}', then: _bump);
+                            }), ok: (r) => t.eqpCheckedOutMsg('${r['result']}', lbl(eqpEquipmentStatusLabel, r['equipmentStatus'])), then: _bump);
                         if (r != null) setState(() => _out = r);
                       },
-                      child: const Text('반출'),
+                      child: Text(t.eqpCheckout),
                     ),
                   if (asJson(_scan!['activeCheckout']).isNotEmpty || _out != null)
                     OutlinedButton(
                       onPressed: () async {
-                        final f = await formDialog(context, '반납 — 사후 점검', [const FSpec('abnormal', '이상 있음', kind: FKind.check), const FSpec('symptom', '증상')], submit: '반납');
+                        final f = await formDialog(context, t.eqpReturnTitle, [FSpec('abnormal', t.eqpAbnormal, kind: FKind.check), FSpec('symptom', t.eqpSymptom)], submit: t.eqpReturn);
                         if (f == null || !context.mounted) return;
                         final id = '${_out?['checkoutId'] ?? asJson(_scan!['activeCheckout'])['id']}';
                         await act(context, () => api.giveBack(id, {'abnormal': f['abnormal'] == true, if (f['abnormal'] == true) 'symptom': f['symptom']}),
-                            ok: (r) => '반납 — 사용 ${r['usageDays']}일 · ${lbl(eqpEquipmentStatusLabel, r['equipmentStatus'])}', then: () => setState(() { _scan = null; _out = null; _v++; }));
+                            ok: (r) => t.eqpReturnedMsg('${r['usageDays']}', lbl(eqpEquipmentStatusLabel, r['equipmentStatus'])), then: () => setState(() { _scan = null; _out = null; _v++; }));
                       },
-                      child: const Text('반납'),
+                      child: Text(t.eqpReturn),
                     ),
                 ]),
               ],

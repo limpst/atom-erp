@@ -6,6 +6,7 @@ import '../../api/http_client.dart' show newIdempotencyKey;
 import '../../api/labels.dart';
 import '../../api/module_apis.dart';
 import '../../app/storage.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -75,14 +76,15 @@ class DemDraftStore {
       final r = await api.upsertLog(d.wpId, d.date, {...d.body, 'clientOpId': d.clientOpId});
       await remove(d.key);
       final co = asList(r['correctiveOrders']);
-      return (true, '${d.date} ${r['status']}${r['replayed'] == true ? ' (재전송 — 같은 응답)' : ''}${co.isEmpty ? '' : ' · 시정지시 ${co.map((c) => c['orderNo']).join(', ')}'}'
-          '${r['amendmentPending'] == true ? ' · 잠긴 일지 — 정정 대기로 저장' : ''}');
+      final t = AppLocale.strings;
+      return (true, '${d.date} ${r['status']}${r['replayed'] == true ? t.demSendReplayedSuffix : ''}${co.isEmpty ? '' : t.demSendCorrectiveSuffix(co.map((c) => c['orderNo']).join(', '))}'
+          '${r['amendmentPending'] == true ? t.demSendAmendmentSuffix : ''}');
     } on ProblemError catch (e) {
       d.lastError = e.toString();
       if (e.status == 0) {
         d.state = 'PENDING_SEND';
         await put(d);
-        return (false, '오프라인 — 전송 대기로 남김');
+        return (false, AppLocale.strings.demSendOffline);
       }
       d.state = 'DRAFT';
       await put(d);
@@ -108,6 +110,8 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
   int _v = 0;
   late final DemDraftStore _drafts = DemDraftStore(PrefsStore());
   void _bump() => setState(() => _v++);
+  /// 현재 화면 언어 문자열. 요청이 끝난 뒤(화면을 떠난 뒤) 불려도 안전하게 전역 값으로 대신한다.
+  AppLocalizations get t => mounted ? context.l10n : AppLocale.strings;
 
   @override
   void dispose() {
@@ -133,13 +137,14 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
   Future<void> _sendPending() async {
     final m = ScaffoldMessenger.of(context);
     final api = context.api.dem;
+    final tr = t;
     final all = await _drafts.all();
     var ok = 0;
     for (final d in all.values.where((d) => d.state == 'PENDING_SEND')) {
       final (s, _) = await _drafts.send(api, d);
       if (s) ok++;
     }
-    m.showSnackBar(SnackBar(content: Text('전송 대기분 처리 — 성공 $ok건')));
+    m.showSnackBar(SnackBar(content: Text(tr.demSendPendingDone('$ok'))));
     _bump();
   }
 
@@ -152,10 +157,10 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
           ];
           final wps = [for (final p in sup) ...asList(p['workPackages'])];
           final wp = _wp ?? (wps.isEmpty ? null : '${wps.first['id']}');
-          return PageScaffold(title: '감리일지 작성 · 정정', actions: [
-            OutlinedButton(onPressed: _sendPending, child: const Text('전송 대기분 지금 보내기')),
+          return PageScaffold(title: t.demLogPageTitle, actions: [
+            OutlinedButton(onPressed: _sendPending, child: Text(t.demSendPendingNow)),
           ], children: [
-            Section(title: '감리 작업 패키지', child: WpSelector(projects: sup, value: wp, onChanged: (v) => setState(() { _wp = v; _log = null; }))),
+            Section(title: t.demSupervisionWorkPackage, child: WpSelector(projects: sup, value: wp, onChanged: (v) => setState(() { _wp = v; _log = null; }))),
             if (wp != null) ...[
               _writer(context, wp),
               _draftTable(context),
@@ -167,14 +172,14 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
       );
 
   Widget _writer(BuildContext context, String wp) => Section(
-        title: '일지 작성',
+        title: t.demWriteLog,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Wrap(spacing: 12, runSpacing: 8, children: [
             SizedBox(
               width: 150,
               child: TextFormField(
                 initialValue: _date,
-                decoration: const InputDecoration(isDense: true, labelText: '일자'),
+                decoration: InputDecoration(isDense: true, labelText: t.demColDate),
                 onFieldSubmitted: (v) => setState(() => _date = v.trim()),
               ),
             ),
@@ -183,7 +188,7 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
               child: DropdownButtonFormField<String>(
                 initialValue: _phase,
                 isExpanded: true, // 글자 200 % 에서 넘치지 않게(WCAG 1.4.4)
-                decoration: const InputDecoration(isDense: true, labelText: '공정'),
+                decoration: InputDecoration(isDense: true, labelText: t.demColPhase),
                 items: [for (final e in demPhaseLabel.entries) DropdownMenuItem(value: e.key, child: Text(e.value))],
                 onChanged: (v) => setState(() {
                   _phase = v ?? _phase;
@@ -191,28 +196,28 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
                 }),
               ),
             ),
-            SizedBox(width: 120, child: TextField(controller: _progress, decoration: const InputDecoration(isDense: true, labelText: '공정률(%)'))),
-            SizedBox(width: 120, child: TextField(controller: _workers, decoration: const InputDecoration(isDense: true, labelText: '작업 인원'))),
+            SizedBox(width: 120, child: TextField(controller: _progress, decoration: InputDecoration(isDense: true, labelText: t.demProgressPct))),
+            SizedBox(width: 120, child: TextField(controller: _workers, decoration: InputDecoration(isDense: true, labelText: t.demWorkers))),
           ]),
           const SizedBox(height: 8),
-          TextField(controller: _remarks, maxLines: 2, decoration: const InputDecoration(labelText: '특기 사항')),
+          TextField(controller: _remarks, maxLines: 2, decoration: InputDecoration(labelText: t.demRemarks)),
           const SizedBox(height: 8),
           Loader<Json>(
             deps: [_phase, _date],
             load: () => context.api.dem.template(_phase, _date),
-            builder: (context, t, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('점검표 ${t['phaseCode']} v${t['versionNo']} (${t['effectiveFrom']} 시행)${t['example'] == true ? ' — ⚠️ 예시 항목' : ''}', style: Theme.of(context).textTheme.labelMedium),
-              DataTableView<Json>(searchable: false, rows: asList(t['items']), columns: [
+            builder: (context, tpl, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text('${t.demChecklistHeader('${tpl['phaseCode']}', '${tpl['versionNo']}', '${tpl['effectiveFrom']}')}${tpl['example'] == true ? t.demChecklistExampleSuffix : ''}', style: Theme.of(context).textTheme.labelMedium),
+              DataTableView<Json>(searchable: false, rows: asList(tpl['items']), columns: [
                 jc('#', 'seq', numeric: true),
-                Col('항목', (it) => '${it['title']}${it['photoRequired'] == true ? ' (사진 필수)' : ''}'),
-                Col('결과', (it) => _results['${it['id']}']?['result'], cell: (it) => DropdownButton<String>(
+                Col(t.demColItem, (it) => '${it['title']}${it['photoRequired'] == true ? t.demPhotoRequiredSuffix : ''}'),
+                Col(t.demColResult, (it) => _results['${it['id']}']?['result'], cell: (it) => DropdownButton<String>(
                       value: _results['${it['id']}']?['result'] as String?,
                       hint: const Text('—'),
                       isDense: true,
-                      items: const [DropdownMenuItem(value: 'PASS', child: Text('적합')), DropdownMenuItem(value: 'FAIL', child: Text('부적합')), DropdownMenuItem(value: 'NA', child: Text('해당 없음'))],
+                      items: [DropdownMenuItem(value: 'PASS', child: Text(t.demResultPass)), DropdownMenuItem(value: 'FAIL', child: Text(t.demResultFail)), DropdownMenuItem(value: 'NA', child: Text(t.demResultNa))],
                       onChanged: (v) => setState(() => _results['${it['id']}'] = {'result': v, if (v == 'FAIL') 'severity': it['defaultSeverity'] ?? 'MEDIUM'}),
                     )),
-                Col('부적합 심각도', (it) => _results['${it['id']}']?['severity'], cell: (it) => _results['${it['id']}']?['result'] != 'FAIL'
+                Col(t.demColSeverity, (it) => _results['${it['id']}']?['severity'], cell: (it) => _results['${it['id']}']?['result'] != 'FAIL'
                     ? const Text('')
                     : DropdownButton<String>(
                         value: _results['${it['id']}']!['severity'] as String?,
@@ -226,22 +231,23 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
                 OutlinedButton(
                   onPressed: () async {
                     final m = ScaffoldMessenger.of(context);
-                    final d = await _drafts.save(wp, _date, _body(t, submit: false), 'DRAFT');
-                    m.showSnackBar(SnackBar(content: Text('이 기기에 임시 저장 — 작업 ID ${short(d.clientOpId)}')));
+                    final tr = t;
+                    final d = await _drafts.save(wp, _date, _body(tpl, submit: false), 'DRAFT');
+                    m.showSnackBar(SnackBar(content: Text(tr.demSavedLocally(short(d.clientOpId)))));
                     _bump();
                   },
-                  child: const Text('이 기기에 임시 저장'),
+                  child: Text(t.demSaveLocally),
                 ),
                 FilledButton(
                   onPressed: () async {
                     final m = ScaffoldMessenger.of(context);
                     final api = context.api.dem;
-                    final d = await _drafts.save(wp, _date, _body(t, submit: true), 'PENDING_SEND');
+                    final d = await _drafts.save(wp, _date, _body(tpl, submit: true), 'PENDING_SEND');
                     final (_, msg) = await _drafts.send(api, d);
                     m.showSnackBar(SnackBar(content: Text(msg)));
                     _bump();
                   },
-                  child: const Text('제출(서버 전송)'),
+                  child: Text(t.demSubmitToServer),
                 ),
               ]),
             ]),
@@ -253,13 +259,13 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
         deps: [_v],
         load: () => _drafts.all(),
         builder: (context, m, _) => Section(
-          title: '이 기기의 초안 · 전송 대기 (${m.length})',
-          child: DataTableView<LogDraft>(searchable: false, rows: m.values.toList(), empty: '없음', columns: [
-            Col('일자', (d) => d.date),
-            Col('상태', (d) => d.state, cell: (d) => StatusBadge(d.state == 'PENDING_SEND' ? '전송 대기' : '임시 저장됨', tone: d.state == 'PENDING_SEND' ? Tone.warn : Tone.info)),
-            Col('작업 ID(clientOpId)', (d) => d.clientOpId),
-            Col('시도', (d) => d.attempts, numeric: true),
-            Col('마지막 오류', (d) => d.lastError ?? ''),
+          title: t.demDraftsTitle('${m.length}'),
+          child: DataTableView<LogDraft>(searchable: false, rows: m.values.toList(), empty: t.demNone, columns: [
+            Col(t.demColDate, (d) => d.date),
+            Col(t.demStatus, (d) => d.state, cell: (d) => StatusBadge(d.state == 'PENDING_SEND' ? t.demPendingSend : t.demDraftSaved, tone: d.state == 'PENDING_SEND' ? Tone.warn : Tone.info)),
+            Col(t.demColClientOpId, (d) => d.clientOpId),
+            Col(t.demColAttempts, (d) => d.attempts, numeric: true),
+            Col(t.demColLastError, (d) => d.lastError ?? ''),
           ], actions: (d) => [
             TextButton(
               onPressed: () async {
@@ -268,12 +274,12 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
                 msgr.showSnackBar(SnackBar(content: Text(msg)));
                 _bump();
               },
-              child: const Text('보내기'),
+              child: Text(t.demSend),
             ),
             TextButton(onPressed: () async {
               await _drafts.remove(d.key);
               _bump();
-            }, child: const Text('지우기')),
+            }, child: Text(t.demDelete)),
           ]),
         ),
       );
@@ -282,13 +288,13 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
         deps: [wp, _v],
         load: () => context.api.dem.dailyLogs(wp),
         builder: (context, rows, _) => Section(
-          title: '일지 목록',
+          title: t.demLogList,
           child: DataTableView<Json>(rows: rows, onTap: (l) => setState(() => _log = '${l['id']}'), columns: [
-            jc('일자', 'logDate'),
-            jc('공정', 'phaseCode', fmt: (v) => lbl(demPhaseLabel, v)),
-            Col('작성자', (l) => empName(l['authorId'])),
-            Col('상태', (l) => l['status'], cell: (l) => StatusBadge('${l['status']}', tone: l['status'] == 'LOCKED' ? Tone.ok : Tone.info)),
-            Col('정정', (l) => l['pendingAmendments'], text: (l) => '${l['amendments'] ?? 0} (대기 ${l['pendingAmendments'] ?? 0})'),
+            jc(t.demColDate, 'logDate'),
+            jc(t.demColPhase, 'phaseCode', fmt: (v) => lbl(demPhaseLabel, v)),
+            Col(t.demColAuthor, (l) => empName(l['authorId'])),
+            Col(t.demStatus, (l) => l['status'], cell: (l) => StatusBadge('${l['status']}', tone: l['status'] == 'LOCKED' ? Tone.ok : Tone.info)),
+            Col(t.demColAmendments, (l) => l['pendingAmendments'], text: (l) => t.demAmendmentCount('${l['amendments'] ?? 0}', '${l['pendingAmendments'] ?? 0}')),
           ]),
         ),
       );
@@ -297,16 +303,16 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
         deps: [logId, _v],
         load: () => context.api.dem.dailyLog(logId),
         builder: (context, d, _) => Section(
-          title: '정정 — ${d['logDate']} (${d['status']})',
+          title: t.demCorrectionTitle('${d['logDate']}', '${d['status']}'),
           actions: [
             OutlinedButton(
               key: const ValueKey('correction-request'),
               onPressed: () async {
-                final f = await formDialog(context, '정정 요청', [
-                  const FSpec('fieldPath', '항목', kind: FKind.select, options: demAmendableFields),
-                  const FSpec('value', '새 값', required: true),
-                  const FSpec('reason', '사유', required: true),
-                ], note: '잠긴 일지는 원문을 바꾸지 않고 정정 대기로 남습니다. 요청자 본인은 승인할 수 없습니다.', submit: '정정 요청');
+                final f = await formDialog(context, t.demRequestCorrection, [
+                  FSpec('fieldPath', t.demColItem, kind: FKind.select, options: demAmendableFields),
+                  FSpec('value', t.demNewValue, required: true),
+                  FSpec('reason', t.demReason, required: true),
+                ], note: t.demCorrectionNote, submit: t.demRequestCorrection);
                 if (f == null || !context.mounted) return;
                 final field = f['fieldPath'] as String;
                 final v = f['value'] as String;
@@ -314,23 +320,23 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
                       'fieldPath': field,
                       'newValue': field == 'progressPct' || field == 'workersCount' ? num.tryParse(v) : v,
                       'reason': f['reason'],
-                    }, idempotencyKey: newIdempotencyKey()), ok: (_) => '정정 요청 등록', then: _bump);
+                    }, idempotencyKey: newIdempotencyKey()), ok: (_) => t.demCorrectionRequested, then: _bump);
               },
-              child: const Text('정정 요청'),
+              child: Text(t.demRequestCorrection),
             ),
           ],
-          child: DataTableView<Json>(searchable: false, rows: asList(d['amendments']), empty: '정정 없음', columns: [
-            jc('항목', 'fieldPath', fmt: (v) => lbl(demAmendableFields, v)),
-            Col('새 값', (a) => jsonEncode(a['newValue'])),
-            jc('사유', 'reason'),
-            Col('상태', (a) => a['status'], cell: (a) => StatusBadge(lbl(demAmendmentStatus, a['status']), tone: a['status'] == 'PENDING' ? Tone.warn : Tone.ok)),
-            Col('요청자', (a) => empName(a['amendedBy'])),
-            jc('시각', 'amendedAt', fmt: fmtDateTime),
+          child: DataTableView<Json>(searchable: false, rows: asList(d['amendments']), empty: t.demNoCorrections, columns: [
+            jc(t.demColItem, 'fieldPath', fmt: (v) => lbl(demAmendableFields, v)),
+            Col(t.demNewValue, (a) => jsonEncode(a['newValue'])),
+            jc(t.demReason, 'reason'),
+            Col(t.demStatus, (a) => a['status'], cell: (a) => StatusBadge(lbl(demAmendmentStatus, a['status']), tone: a['status'] == 'PENDING' ? Tone.warn : Tone.ok)),
+            Col(t.demColRequester, (a) => empName(a['amendedBy'])),
+            jc(t.demColTime, 'amendedAt', fmt: fmtDateTime),
           ], actions: (a) => [
             if (a['status'] == 'PENDING' && a['amendedBy'] != context.me && context.hasRole(['PM'])) ...[
               if (a['fieldPath'] != r'$')
-                TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'approve'), ok: (_) => '정정 승인', then: _bump), child: const Text('승인')),
-              TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'reject'), ok: (_) => '정정 반려', then: _bump), child: const Text('반려')),
+                TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'approve'), ok: (_) => t.demCorrectionApproved, then: _bump), child: Text(t.demApprove)),
+              TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'reject'), ok: (_) => t.demCorrectionRejected, then: _bump), child: Text(t.demReject)),
             ],
           ]),
         ),

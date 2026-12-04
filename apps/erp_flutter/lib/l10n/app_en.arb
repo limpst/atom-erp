@@ -3664,5 +3664,5285 @@
   "inboxSrcHrqDisabilityExpiry": "Disability recognition expiring soon",
   "@inboxSrcHrqDisabilityExpiry": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "homeCurrentUser": "Current user",
+  "@homeCurrentUser": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeSyntheticNotice": "All data is synthetic (fake) data.",
+  "@homeSyntheticNotice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardProjects": "Projects · details",
+  "@homeCardProjects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardProjectsDesc": "Staffing · execution budget · EVM · profitability (CORE · CST)",
+  "@homeCardProjectsDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardEstimates": "Estimates · issue · discount approval",
+  "@homeCardEstimates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardEstimatesDesc": "Fee calculation → estimate version → issue · executive discount approval (SAL)",
+  "@homeCardEstimatesDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardTimesheets": "Timesheets",
+  "@homeCardTimesheets": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardTimesheetsDesc": "Weekly entry · submit → PM approval → correction (revision) (HRQ)",
+  "@homeCardTimesheetsDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardFcdCases": "Corporate card review queue",
+  "@homeCardFcdCases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardFcdCasesDesc": "Case → explanation request · explanation → audit decision (FCD)",
+  "@homeCardFcdCasesDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardReports": "Reports · QAR",
+  "@homeCardReports": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardReportsDesc": "Revision → QAR review status → publish (RPT · QAR)",
+  "@homeCardReportsDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardFldField": "Field survey log (offline)",
+  "@homeCardFldField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "homeCardFldFieldDesc": "Defect pins on drawing · crack width/length → local queue → sync when online (FLD)",
+  "@homeCardFldFieldDesc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjServicePreciseDiag": "PRECISE_DIAG Precise safety diagnosis",
+  "@prjServicePreciseDiag": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjServicePreciseInsp": "PRECISE_INSP Precise safety inspection",
+  "@prjServicePreciseInsp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjServiceSeismicEval": "SEISMIC_EVAL Seismic performance evaluation",
+  "@prjServiceSeismicEval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjCreateTitle": "New project (core:project:create)",
+  "@prjCreateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjName": "Name",
+  "@prjName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjClient": "Client",
+  "@prjClient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjStartDate": "Start date",
+  "@prjStartDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjEndDate": "End date",
+  "@prjEndDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjContractAmountWon": "Contract amount (KRW)",
+  "@prjContractAmountWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjCreateSubmit": "Create",
+  "@prjCreateSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjCreated": "Project created {projectNo}",
+  "@prjCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjStatus": "Status",
+  "@prjStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjAll": "All",
+  "@prjAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjNew": "New project",
+  "@prjNew": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjList": "Project list",
+  "@prjList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjNo": "No.",
+  "@prjNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjPeriod": "Period",
+  "@prjPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjContractAmount": "Contract amount",
+  "@prjContractAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjAssign": "Assign staff",
+  "@prjAssign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjEmployee": "Employee",
+  "@prjEmployee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjRole": "Role",
+  "@prjRole": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjAssignSubmit": "Assign",
+  "@prjAssignSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjAssignDone": "Assigned",
+  "@prjAssignDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjDetailTitle": "Project {projectNo}",
+  "@prjDetailTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjTabMembers": "Staff",
+  "@prjTabMembers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjTabBudget": "Execution budget",
+  "@prjTabBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjTabProfit": "Profitability",
+  "@prjTabProfit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjTabLedger": "Cost ledger",
+  "@prjTabLedger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjEmpNo": "Emp. no.",
+  "@prjEmpNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjProfitTitle": "Profitability",
+  "@prjProfitTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMargin": "Margin",
+  "@prjMargin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMarginPct": "Margin %",
+  "@prjMarginPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMandays": "Man-days",
+  "@prjMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjCostElement": "Cost element",
+  "@prjCostElement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjAmount": "Amount",
+  "@prjAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjNoAlerts": "No alerts",
+  "@prjNoAlerts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjCode": "Code",
+  "@prjCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjGrade": "Level",
+  "@prjGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMessage": "Message",
+  "@prjMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjLedgerTitle": "Cost ledger (append-only ledger)",
+  "@prjLedgerTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjPostingDate": "Posting date",
+  "@prjPostingDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjSource": "Source",
+  "@prjSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjHours": "Hours",
+  "@prjHours": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjStdAmount": "Standard amount",
+  "@prjStdAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjActualAmount": "Actual amount",
+  "@prjActualAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMasked": "(masked)",
+  "@prjMasked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjReversal": "Reversal",
+  "@prjReversal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjBudgetTitle": "Execution budget (CST budget revisions)",
+  "@prjBudgetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjBudgetEmpty": "No budget revisions (a draft is created when the contract is signed)",
+  "@prjBudgetEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjBudgetRevTitle": "Rev.{revNo} · {status} · BAC {bac} · expected margin {marginPct}%",
+  "@prjBudgetRevTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjBudgetApproved": "Approved {by} {at}",
+  "@prjBudgetApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjSubmit": "Submit",
+  "@prjSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjSubmitted": "Submitted → {status}",
+  "@prjSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjSelfApprovalBlocked": "The author or submitter cannot approve (CST-01)",
+  "@prjSelfApprovalBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjApprove": "Approve",
+  "@prjApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjApproved": "Approved → {status}",
+  "@prjApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjWeight": "Weight",
+  "@prjWeight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjMilestone": "Milestone",
+  "@prjMilestone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "prjBudget": "Budget",
+  "@prjBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSalesGroupTitle": "Sales lead group",
+  "@admSalesGroupTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSgAdd": "Add to group",
+  "@admSgAdd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admEmployee": "Employee",
+  "@admEmployee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admGroup": "Group",
+  "@admGroup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admNote": "Note",
+  "@admNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRegistered": "Registered",
+  "@admRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSgBanner": "Sales lead group members have a 10% estimate discount limit (regular sales 5%). Anything above needs executive approval.",
+  "@admSgBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSgMembers": "Members",
+  "@admSgMembers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admActive": "Active",
+  "@admActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admInactive": "Inactive",
+  "@admInactive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admDeactivate": "Deactivate",
+  "@admDeactivate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admActivate": "Activate",
+  "@admActivate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admChanged": "Changed",
+  "@admChanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admEditNote": "Edit note",
+  "@admEditNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSaved": "Saved",
+  "@admSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admEdit": "Edit",
+  "@admEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admEdited": "Updated",
+  "@admEdited": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admExpertiseFormatError": "Invalid expertise format: \"{text}\" — e.g. RT_PSD=3",
+  "@admExpertiseFormatError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admReviewerAdd": "Add reviewer",
+  "@admReviewerAdd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admReviewerEdit": "Edit reviewer — {name}",
+  "@admReviewerEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admMaxOpen": "Max open assignments",
+  "@admMaxOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admExpertiseField": "Expertise (report type=level)",
+  "@admExpertiseField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admQualificationsField": "Qualifications (comma-separated)",
+  "@admQualificationsField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admQaReviewersTitle": "QA reviewers",
+  "@admQaReviewersTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admReviewerList": "Reviewers",
+  "@admReviewerList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admStep": "Step",
+  "@admStep": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admOpenAssignments": "Open assignments",
+  "@admOpenAssignments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admExpertise": "Expertise",
+  "@admExpertise": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admQualifications": "Qualifications",
+  "@admQualifications": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateStdLabor": "Standard daily labor rate",
+  "@admRateStdLabor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateOverheadPct": "Overhead rate",
+  "@admRateOverheadPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateTechfeePct": "Technical fee rate",
+  "@admRateTechfeePct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateEquipDaily": "Equipment usage fee (daily)",
+  "@admRateEquipDaily": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateRegisterTitle": "Register draft (ADMIN) — {kind}",
+  "@admRateRegisterTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admGrade": "Grade",
+  "@admGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValuePct": "Value (ratio, e.g. 1.1 = 110%)",
+  "@admValuePct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValueWon": "Value (KRW)",
+  "@admValueWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValidFrom": "Effective from",
+  "@admValidFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValidToOptional": "End date (leave empty if none)",
+  "@admValidToOptional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSourceRef": "Source",
+  "@admSourceRef": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSourceRefInitial": "⚠️ Example — ",
+  "@admSourceRefInitial": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRegister": "Register",
+  "@admRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateRegistered": "Draft registered {keyCode}",
+  "@admRateRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admLaborRatesTitle": "Standard labor rates",
+  "@admLaborRatesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateKind": "Rate type",
+  "@admRateKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateRegisterButton": "Register draft",
+  "@admRateRegisterButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateBanner": "Draft (ADMIN) → approval (EXEC, not by the registrant — 4-eyes). Only approved rates are used in cost calculation.",
+  "@admRateBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRateList": "{kind} list",
+  "@admRateList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValue": "Value",
+  "@admValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admPeriod": "Period",
+  "@admPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admStatus": "Status",
+  "@admStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admInEffect": "In effect",
+  "@admInEffect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRegisteredBy": "Registered by",
+  "@admRegisteredBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admApprovedBy": "Approved by",
+  "@admApprovedBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRejectReason": "Rejection reason",
+  "@admRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admSelfApprovalBlocked": "The registrant cannot approve (4-eyes)",
+  "@admSelfApprovalBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admApprove": "Approve",
+  "@admApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admApproved": "Approved",
+  "@admApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admReject": "Reject",
+  "@admReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRejected": "Rejected",
+  "@admRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admReason": "Reason",
+  "@admReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admEditDraft": "Edit draft",
+  "@admEditDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRetireTitle": "Retire",
+  "@admRetireTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admValidTo": "End date",
+  "@admValidTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRetire": "Retire",
+  "@admRetire": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "admRetireDone": "End date set",
+  "@admRetireDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNote": "Note",
+  "@salNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salAdd": "Add",
+  "@salAdd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDelete": "Delete",
+  "@salDelete": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salRegister": "Register",
+  "@salRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salReject": "Reject",
+  "@salReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCalc": "Calculate",
+  "@salCalc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salMove": "Move",
+  "@salMove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salComment": "Comment",
+  "@salComment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salTitle": "Title",
+  "@salTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNo": "No.",
+  "@salNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salStatus": "Status",
+  "@salStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salStage": "Stage",
+  "@salStage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salKind": "Type",
+  "@salKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salAmount": "Amount",
+  "@salAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeriod": "Period",
+  "@salPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salRange": "Range",
+  "@salRange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salStartedAt": "Started",
+  "@salStartedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salResult": "Result",
+  "@salResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salResultOk": "Success",
+  "@salResultOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salResultFail": "Failed",
+  "@salResultFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salResultRunning": "Running",
+  "@salResultRunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFetched": "Fetched",
+  "@salFetched": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salInserted": "New",
+  "@salInserted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salError": "Error",
+  "@salError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOn": "On",
+  "@salOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOff": "Off",
+  "@salOff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salMonths": "{months} mo",
+  "@salMonths": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDays": "{days} d",
+  "@salDays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCount": "{count}",
+  "@salCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salAsOfDate": "Base date",
+  "@salAsOfDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salColSeverity": "Severity",
+  "@salColSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salColRule": "Rule",
+  "@salColRule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salColEmployee": "Employee",
+  "@salColEmployee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salColGrade": "Grade",
+  "@salColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salColReason": "Reason",
+  "@salColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salRoleResponsible": "Lead engineer",
+  "@salRoleResponsible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salRoleParticipant": "Participating engineer",
+  "@salRoleParticipant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salGradeSpecial": "Special",
+  "@salGradeSpecial": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salGradeAdvanced": "Advanced",
+  "@salGradeAdvanced": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salGradeIntermediate": "Intermediate",
+  "@salGradeIntermediate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salGradeBeginner": "Beginner",
+  "@salGradeBeginner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salHrqGradeMaster": "Special (MASTER)",
+  "@salHrqGradeMaster": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salHrqGradeSenior": "Advanced (SENIOR)",
+  "@salHrqGradeSenior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salHrqGradeInter": "Intermediate (INTER)",
+  "@salHrqGradeInter": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salHrqGradeJunior": "Beginner (JUNIOR)",
+  "@salHrqGradeJunior": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusDraft": "Draft",
+  "@salCtStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusPending": "Awaiting client signature",
+  "@salCtStatusPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusApproved": "Signed",
+  "@salCtStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusActive": "In progress",
+  "@salCtStatusActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusCompleted": "Completed",
+  "@salCtStatusCompleted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStatusTerminated": "Terminated",
+  "@salCtStatusTerminated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasResigned": "Resigned (or leaving)",
+  "@salFeasResigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasLoad150": "Allocation over 150%",
+  "@salFeasLoad150": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasLoad100": "Allocation over 100%",
+  "@salFeasLoad100": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasCapacity": "Insufficient capacity by grade",
+  "@salFeasCapacity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasGrade": "HRQ grade lower than proposed grade",
+  "@salFeasGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasInput": "Input error",
+  "@salFeasInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeasConc": "Concurrent project limit ({code})",
+  "@salFeasConc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSignBlockHard": "Signing blocked — engineer cannot be assigned (HARD violation)",
+  "@salSignBlockHard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSignBlockCapacity": "Signing blocked — insufficient capacity by grade",
+  "@salSignBlockCapacity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSignBlock": "Signing blocked",
+  "@salSignBlock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeContractPeriod": "Contract period",
+  "@salPeContractPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salViolNone": "No violations",
+  "@salViolNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salViolBlockReasons": "Blocking reasons",
+  "@salViolBlockReasons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salViolSoftWarnings": "Warnings (SOFT — do not block signing)",
+  "@salViolSoftWarnings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salViolHint": "Fix the proposed engineers or period, or adjust the HRQ allocation plan, then sign again. No contract or project was created.",
+  "@salViolHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeNoCandidates": "No candidates (employed HRQ engineers with a grade)",
+  "@salPeNoCandidates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeAddTitle": "Add proposed engineer",
+  "@salPeAddTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeEngineer": "Engineer",
+  "@salPeEngineer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeRole": "Role",
+  "@salPeRole": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeProposedGrade": "Proposed grade",
+  "@salPeProposedGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeGradeSameAsHrq": "(same as HRQ grade)",
+  "@salPeGradeSameAsHrq": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeRatioPct": "Allocation (%)",
+  "@salPeRatioPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeRatioHint": "Over 0, up to 150",
+  "@salPeRatioHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeFromDate": "Start (blank = contract period)",
+  "@salPeFromDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeToDate": "End",
+  "@salPeToDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeAddNote": "At signing, HRQ checks resignation · concurrent project limit · allocation (100% warning · 150% block).",
+  "@salPeAddNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeSaved": "{count} proposed engineers saved",
+  "@salPeSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeRemoved": "{name} removed",
+  "@salPeRemoved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckTitle": "Conflict preview — contract period",
+  "@salPeCheckTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckFrom": "Start",
+  "@salPeCheckFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckTo": "End",
+  "@salPeCheckTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckSubmit": "Check",
+  "@salPeCheckSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckNote": "Nothing is saved. Previews the HRQ decision from the estimate labor (man-days by grade) and proposed engineers.",
+  "@salPeCheckNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeWouldBlock": "Signing now would be blocked ({code})",
+  "@salPeWouldBlock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeSignable": "Can be signed",
+  "@salPeSignable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeSectionTitle": "Proposed engineers (BR-SAL-011)",
+  "@salPeSectionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeLocked": "Locked (contracted · lost · dropped)",
+  "@salPeLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeCheckButton": "Conflict preview",
+  "@salPeCheckButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeAddButton": "Add engineer",
+  "@salPeAddButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeEmpty": "No proposed engineers — only capacity by grade is checked at signing",
+  "@salPeEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPeRatio": "Allocation",
+  "@salPeRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPePreviewBlocked": "Signing now would be blocked — {code} ({from} ~ {to})",
+  "@salPePreviewBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPePreviewOk": "Can be signed — 0 HARD, {warnings} warnings ({from} ~ {to})",
+  "@salPePreviewOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtCreateTitle": "Register contract — estimate {estimateNo} v{versionNo}",
+  "@salCtCreateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtTitle": "Contract name",
+  "@salCtTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtMethod": "Contract method",
+  "@salCtMethod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtMethodPrivate": "Private-sector contract",
+  "@salCtMethodPrivate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtMethodCompetitive": "Competitive bidding",
+  "@salCtMethodCompetitive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtMethodNegotiated": "Negotiated contract",
+  "@salCtMethodNegotiated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtMethodOverseas": "Overseas",
+  "@salCtMethodOverseas": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtNegotiatedReason": "Negotiated contract reason code",
+  "@salCtNegotiatedReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtAmountWon": "Contract amount (KRW)",
+  "@salCtAmountWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtSignDate": "Contract date",
+  "@salCtSignDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtStartDate": "Start date",
+  "@salCtStartDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtEndDate": "End date",
+  "@salCtEndDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtCreated": "Contract {contractNo} registered",
+  "@salCtCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtSigned": "Signature recorded — project {projectNo}",
+  "@salCtSigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtSignedWarn": "Signature recorded — project {projectNo} · {count} HRQ warnings",
+  "@salCtSignedWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtSection": "Contracts",
+  "@salCtSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtCreateButton": "Register contract",
+  "@salCtCreateButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtEmpty": "No contracts",
+  "@salCtEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtEmptyNotWon": "Register the contract after winning (WON)",
+  "@salCtEmptyNotWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtApproved": "Internally approved — awaiting client signature",
+  "@salCtApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtApproveButton": "Internal approval",
+  "@salCtApproveButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtSignButton": "Record signature",
+  "@salCtSignButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtNo": "Contract no.",
+  "@salCtNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtAmountKrw": "Amount (KRW)",
+  "@salCtAmountKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCtProject": "Project",
+  "@salCtProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salLostReason": "Loss reason",
+  "@salLostReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salBoardAutoOnly": "Due-inspection auto leads only ({count})",
+  "@salBoardAutoOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salBoardCardAmount": "KRW {amount} · {probability}%",
+  "@salBoardCardAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salBoardCriteriaChanged": "Criteria changed",
+  "@salBoardCriteriaChanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticeSearch": "Server search (title · agency)",
+  "@salNoticeSearch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCollectDone": "Collected {from}~{to}: {fetched} · new {inserted}",
+  "@salCollectDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCollectFailed": "Collection failed: {error}",
+  "@salCollectFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCollectNow": "Collect now",
+  "@salCollectNow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticesTitle": "Collected notices",
+  "@salNoticesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticeNo": "Notice no.",
+  "@salNoticeNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticeOrgs": "Issuer · demand agency",
+  "@salNoticeOrgs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstPrice": "Estimated price",
+  "@salEstPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticeCloseAt": "Deadline",
+  "@salNoticeCloseAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salNoticeFit": "Fit",
+  "@salNoticeFit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOppCreatedLead": "Opportunity {oppNo} created (lead)",
+  "@salOppCreatedLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOppCreateButton": "Create opportunity",
+  "@salOppCreateButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salCollectLogTitle": "Collection history (KONEPS)",
+  "@salCollectLogTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOpp": "Opportunity",
+  "@salOpp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimTitle": "Qualification review simulation",
+  "@salSimTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimNoticeDate": "Notice date",
+  "@salSimNoticeDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimEstPrice": "Estimated price (KRW, blank = notice value)",
+  "@salSimEstPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimBidRates": "Bid rates (%, comma-separated)",
+  "@salSimBidRates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimEngQualified": "Engineers on staff",
+  "@salSimEngQualified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimEngRequired": "Engineers required",
+  "@salSimEngRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCreditGrade": "Credit rating",
+  "@salSimCreditGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimDisabledWorkplace": "Standard workplace for the disabled",
+  "@salSimDisabledWorkplace": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimDone": "Calculated — recommended bid rate {rate}",
+  "@salSimDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCriteria": "Criteria",
+  "@salSimCriteria": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimPassScore": "Pass score",
+  "@salSimPassScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimLowerLimit": "Lower limit rate",
+  "@salSimLowerLimit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCapabilityTotal": "Capability total",
+  "@salSimCapabilityTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimRecommendedRate": "Recommended bid rate",
+  "@salSimRecommendedRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCapabilityItems": "Capability items",
+  "@salSimCapabilityItems": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimItem": "Item",
+  "@salSimItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimInput": "Input",
+  "@salSimInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimRatio": "Ratio",
+  "@salSimRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimScoreMax": "Score / max",
+  "@salSimScoreMax": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimScenarios": "Bid rate scenarios",
+  "@salSimScenarios": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimBidRate": "Bid rate",
+  "@salSimBidRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimPriceScore": "Price score",
+  "@salSimPriceScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimTotal": "Total",
+  "@salSimTotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimVerdict": "Decision",
+  "@salSimVerdict": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimBelowLower": "Below lower limit",
+  "@salSimBelowLower": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimPass": "Pass",
+  "@salSimPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimFail": "Fail",
+  "@salSimFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimPerfRecords": "Performance certificates (performance_record)",
+  "@salSimPerfRecords": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCert": "Certificate",
+  "@salSimCert": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimJointShare": "Share",
+  "@salSimJointShare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSimCredited": "Credited amount",
+  "@salSimCredited": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salPipelineTitle": "Sales pipeline · notices",
+  "@salPipelineTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salTabBoard": "Pipeline board",
+  "@salTabBoard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salTabNotices": "Notice collection",
+  "@salTabNotices": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeGrossArea": "Gross floor area (m2)",
+  "@salFeeGrossArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeStructure": "Structure",
+  "@salFeeStructure": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeFloors": "Floors above ground",
+  "@salFeeFloors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeBasementFloors": "Basement floors",
+  "@salFeeBasementFloors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeCompletionYear": "Completion year",
+  "@salFeeCompletionYear": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeInUse": "In use",
+  "@salFeeInUse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeTravelQty": "Site trips",
+  "@salFeeTravelQty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeDiscountPct": "Discount rate (%)",
+  "@salFeeDiscountPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeOverheadRate": "Overhead rate",
+  "@salFeeOverheadRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeTechFeeRate": "Technical fee rate",
+  "@salFeeTechFeeRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeWork": "Work",
+  "@salFeeWork": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeManDays": "Man-days",
+  "@salFeeManDays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeUnitPrice": "Unit price",
+  "@salFeeUnitPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeQuantity": "Quantity",
+  "@salFeeQuantity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOppCreateTitle": "Register opportunity",
+  "@salOppCreateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salClient": "Client",
+  "@salClient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salUndecided": "(undecided)",
+  "@salUndecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salExpectedAmount": "Expected amount",
+  "@salExpectedAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOppCreated": "Opportunity {oppNo} registered",
+  "@salOppCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstCreateVersion": "Create estimate version",
+  "@salEstCreateVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeePreview": "Fee calculation preview",
+  "@salFeePreview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstCreate": "Create estimate",
+  "@salEstCreate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstCreated": "Estimate {estimateNo} v{versionNo} — {status}",
+  "@salEstCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeResult": "Service fee KRW {amount} ({ruleVersion})",
+  "@salFeeResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstPageTitle": "Opportunities · estimates",
+  "@salEstPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOppSection": "Opportunities (SAL opportunities)",
+  "@salOppSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salSource": "Source",
+  "@salSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salProbability": "Probability",
+  "@salProbability": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDue": "Due",
+  "@salDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeSectionTitle": "Fee calculation — {ruleVersion} ({legalBasis})",
+  "@salFeeSectionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeDirectLabor": "Direct labor",
+  "@salFeeDirectLabor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeDirectExpense": "Direct expenses",
+  "@salFeeDirectExpense": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeOverhead": "Overhead",
+  "@salFeeOverhead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeTechFee": "Technical fee",
+  "@salFeeTechFee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFeeSubtotal": "Service fee (before discount)",
+  "@salFeeSubtotal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstVersions": "Estimate versions",
+  "@salEstVersions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salVersion": "Version",
+  "@salVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDiscountRate": "Discount rate",
+  "@salDiscountRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salOfferAmount": "Offer amount",
+  "@salOfferAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstTitle": "Estimate {estimateNo} v{versionNo}",
+  "@salEstTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salFee": "Service fee",
+  "@salFee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salAuthorDiscountLimit": "Author discount limit",
+  "@salAuthorDiscountLimit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salValidUntil": "Valid until",
+  "@salValidUntil": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstIssue": "Issue",
+  "@salEstIssue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstIssued": "Issued → {status}",
+  "@salEstIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstApproveDiscount": "Approve discount",
+  "@salEstApproveDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstDiscountApproved": "Discount approved → {status}",
+  "@salEstDiscountApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstRejectDiscount": "Reject discount",
+  "@salEstRejectDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstRejected": "Rejected → {status}",
+  "@salEstRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstSend": "Send to client",
+  "@salEstSend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstAccept": "Record acceptance",
+  "@salEstAccept": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salEstDecline": "Record decline",
+  "@salEstDecline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecCreate": "Register",
+  "@salDueDecCreate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecEnrich": "Evidence added",
+  "@salDueDecEnrich": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecSkipType": "Not a target type",
+  "@salDueDecSkipType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecSkipDuplicate": "Already registered",
+  "@salDueDecSkipDuplicate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecSkipContracted": "Contract in progress",
+  "@salDueDecSkipContracted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDecSkipOpen": "Open opportunity exists",
+  "@salDueDecSkipOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRelRepeat": "Repeat (our past work)",
+  "@salDueRelRepeat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRelNew": "New",
+  "@salDueRelNew": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAutoLead": "Due-inspection auto lead",
+  "@salDueAutoLead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueEvidenceLoaded": "Evidence loaded",
+  "@salDueEvidenceLoaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueEvidenceTitle": "Due-inspection auto lead evidence",
+  "@salDueEvidenceTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueInspectionType": "Inspection type",
+  "@salDueInspectionType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDate": "Due date",
+  "@salDueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDaysLeftAtReg": "Days left at registration",
+  "@salDueDaysLeftAtReg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLastInspectedOn": "Last inspection date",
+  "@salDueLastInspectedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLastInspectionType": "Last inspection type",
+  "@salDueLastInspectionType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueBaseDate": "Cycle base date",
+  "@salDueBaseDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueBasisFrom": "Base date source",
+  "@salDueBasisFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueBasisApproval": "Use approval date (first inspection)",
+  "@salDueBasisApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSafetyGrade": "Safety grade",
+  "@salDueSafetyGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueGradeOn": "{grade} ({date})",
+  "@salDueGradeOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueGradeUndecided": "Undecided",
+  "@salDueGradeUndecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueCycle": "Cycle",
+  "@salDueCycle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLegalRef": "Legal basis",
+  "@salDueLegalRef": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAtomPerformed": "Our past work",
+  "@salDueAtomPerformed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAtomPerformedValue": "{count} (last {date})",
+  "@salDueAtomPerformedValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDuePastContracts": "Past contracts",
+  "@salDuePastContracts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLookahead": "Lookahead period",
+  "@salDueLookahead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueOrigin": "Registration method",
+  "@salDueOrigin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueOriginEnriched": "Evidence added to existing D-180 lead",
+  "@salDueOriginEnriched": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueOriginAuto": "Auto registration",
+  "@salDueOriginAuto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueIdempotencyKey": "Idempotency key",
+  "@salDueIdempotencyKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSettingsTitle": "Due-inspection auto lead settings",
+  "@salDueSettingsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueEnable": "Enable auto registration",
+  "@salDueEnable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLookaheadMonths": "Lookahead (months)",
+  "@salDueLookaheadMonths": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueTarget": "Target: {type}",
+  "@salDueTarget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSettingsNote": "Runs daily at 02:30 (KST). Registers facilities whose due date falls within the period from today as leads.",
+  "@salDueSettingsNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSettingsSaved": "Settings saved — {state} · {months} mo",
+  "@salDueSettingsSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSettings": "Settings",
+  "@salDueSettings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueSettingsEdit": "Edit settings",
+  "@salDueSettingsEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueTargetInspections": "Target inspections",
+  "@salDueTargetInspections": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDuePreviewDone": "Preview — {candidates} candidates · {created} to register",
+  "@salDuePreviewDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDuePreview": "Preview",
+  "@salDuePreview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRunDone": "Run — registered {created} · enriched {enriched} · open {open} · contracted {contracted} · duplicate {duplicate}",
+  "@salDueRunDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRunNow": "Run now",
+  "@salDueRunNow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRunResult": "Run result",
+  "@salDueRunResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueItemsTitle": "{kind} — {from} ~ {to} ({months} mo)",
+  "@salDueItemsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDisabledBanner": "Auto registration is off. Only preview is available.",
+  "@salDueDisabledBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueCandidates": "Candidates",
+  "@salDueCandidates": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueOpenOpps": "Open opportunities",
+  "@salDueOpenOpps": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAlready": "Already registered",
+  "@salDueAlready": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueFacility": "Facility",
+  "@salDueFacility": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueInspection": "Inspection",
+  "@salDueInspection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueDaysLeft": "Days left",
+  "@salDueDaysLeft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueOpp": "Opportunity",
+  "@salDueOpp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueReasonEvidence": "Reason · evidence",
+  "@salDueReasonEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLeadsTitle": "Auto-registered opportunities ({count})",
+  "@salDueLeadsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAllStages": "All stages",
+  "@salDueAllStages": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueLeadsEmpty": "No auto-registered opportunities",
+  "@salDueLeadsEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueClientOrg": "Client",
+  "@salDueClientOrg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueUnlinked": "Not linked",
+  "@salDueUnlinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueEvidence": "Evidence",
+  "@salDueEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRuns": "Run history",
+  "@salDueRuns": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueRunsEmpty": "No run history",
+  "@salDueRunsEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueTrigger": "Trigger",
+  "@salDueTrigger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueTriggerSchedule": "Scheduled",
+  "@salDueTriggerSchedule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueTriggerManual": "Manual",
+  "@salDueTriggerManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueColEnriched": "Enriched",
+  "@salDueColEnriched": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueColOpen": "Open",
+  "@salDueColOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueColContracted": "Contracted",
+  "@salDueColContracted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueColDuplicate": "Duplicate",
+  "@salDueColDuplicate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salDueAutoSalesTitle": "Due-inspection auto sales",
+  "@salDueAutoSalesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClass1": "Class 1",
+  "@facClass1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClass2": "Class 2",
+  "@facClass2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClass3": "Class 3",
+  "@facClass3": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassNone": "Not applicable",
+  "@facClassNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegister": "Register facility",
+  "@facRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisterLookupOption": "Address lookup (auto-fill from building register)",
+  "@facRegisterLookupOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisterManualOption": "Manual entry",
+  "@facRegisterManualOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facLookupTitle": "Address lookup",
+  "@facLookupTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facAddress": "Address",
+  "@facAddress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRoadAddress": "Road address",
+  "@facRoadAddress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facLookupSubmit": "Look up",
+  "@facLookupSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facLookupDone": "Lookup complete",
+  "@facLookupDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facNoTitleSection": "No register title section — {reason} · continue with manual entry",
+  "@facNoTitleSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facPickTitleSection": "Select title section",
+  "@facPickTitleSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facDong": "Building wing",
+  "@facDong": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisterSubmit": "Register",
+  "@facRegisterSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisteredLookup": "Registered {name} {dong}",
+  "@facRegisteredLookup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisterManualTitle": "Register facility (manual entry)",
+  "@facRegisterManualTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facBuildingName": "Building name",
+  "@facBuildingName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMainPurpose": "Main use",
+  "@facMainPurpose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facStructure": "Structure",
+  "@facStructure": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facGrossFloorAreaM2": "Gross floor area (m2)",
+  "@facGrossFloorAreaM2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facFloorsAbove": "Floors above ground",
+  "@facFloorsAbove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facFloorsBelow": "Floors below ground",
+  "@facFloorsBelow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facApprovalDate": "Use approval date",
+  "@facApprovalDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facRegisteredManual": "Registered {name} ({status})",
+  "@facRegisteredManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facBuildingsTitle": "Facilities",
+  "@facBuildingsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facServerSearch": "Server search (name · address)",
+  "@facServerSearch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facSearch": "Search",
+  "@facSearch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facBuildingList": "Facility list",
+  "@facBuildingList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColName": "Name",
+  "@facColName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facGrossFloorArea": "Floor area",
+  "@facGrossFloorArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facFloor": "Floor",
+  "@facFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facStatus": "Status",
+  "@facStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facSource": "Source",
+  "@facSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassifyTitle": "Confirm legal class (Facility Safety Act)",
+  "@facClassifyTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassKind": "Class",
+  "@facClassKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassifyNote": "Basis note",
+  "@facClassifyNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassifyHint": "Confirming calculates inspection due dates",
+  "@facClassifyHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassifySubmit": "Confirm",
+  "@facClassifySubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassified": "Class confirmed → {status}",
+  "@facClassified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMergeTitle": "Merge duplicate facility — merge this facility into the target",
+  "@facMergeTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMergeTarget": "Target (facility to keep)",
+  "@facMergeTarget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facReason": "Reason",
+  "@facReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMergeSubmit": "Merge",
+  "@facMergeSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMerged": "Merged — nodes {nodes} · drawings {drawings} · grades {grades} · dues cancelled {dues}",
+  "@facMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facClassifyButton": "Confirm legal class",
+  "@facClassifyButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facMergeButton": "Merge duplicate…",
+  "@facMergeButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facBasicInfo": "Basic info",
+  "@facBasicInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facFloors": "Floors",
+  "@facFloors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facUseRestriction": "Use restricted",
+  "@facUseRestriction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facYes": "Yes",
+  "@facYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facNo": "No",
+  "@facNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facTabTree": "Location tree",
+  "@facTabTree": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColNode": "Location node",
+  "@facColNode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColKind": "Type",
+  "@facColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColLtreePath": "ltree path",
+  "@facColLtreePath": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facTabGrades": "Grade history",
+  "@facTabGrades": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColGrade": "Grade",
+  "@facColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColInspectionType": "Inspection type",
+  "@facColInspectionType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColPerformedOn": "Performed on",
+  "@facColPerformedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColPerformer": "Performed by",
+  "@facColPerformer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColCorrection": "Correction",
+  "@facColCorrection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facCorrectionOf": "Corrects {id}",
+  "@facCorrectionOf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facDuesTitle": "Inspection dues",
+  "@facDuesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColBaseDate": "Base date",
+  "@facColBaseDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColDueDate": "Due date",
+  "@facColDueDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColRule": "Rule",
+  "@facColRule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facWithinDays": "Within {days} days",
+  "@facWithinDays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facDueList": "Statutory inspection dues",
+  "@facDueList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "facColBuilding": "Building",
+  "@facColBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpLabelIssued": "QR label issued {code}",
+  "@eqpLabelIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpLabelDialogTitle": "QR label — {code}",
+  "@eqpLabelDialogTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpSignedToken": "Signed token (forged labels are rejected):",
+  "@eqpSignedToken": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCopy": "Copy",
+  "@eqpCopy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpClose": "Close",
+  "@eqpClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpEquipmentTitle": "Equipment",
+  "@eqpEquipmentTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpTabList": "Equipment list",
+  "@eqpTabList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColEquipment": "Equipment",
+  "@eqpColEquipment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColType": "Type",
+  "@eqpColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColModel": "Model",
+  "@eqpColModel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColEquipmentStatus": "Equipment status",
+  "@eqpColEquipmentStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColCalStatus": "Calibration status",
+  "@eqpColCalStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColNextCal": "Next calibration",
+  "@eqpColNextCal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColDailyRate": "Daily rate",
+  "@eqpColDailyRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpQrLabel": "QR label",
+  "@eqpQrLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpTabCalDue": "Calibration due soon",
+  "@eqpTabCalDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpWithinDays": "Within {days} days",
+  "@eqpWithinDays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColDaysLeft": "Days left",
+  "@eqpColDaysLeft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReserve": "Reserve equipment",
+  "@eqpReserve": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColProject": "Project",
+  "@eqpColProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpFrom": "Start date",
+  "@eqpFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpTo": "End date",
+  "@eqpTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReserveSubmit": "Reserve",
+  "@eqpReserveSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReserved": "Reservation {status}",
+  "@eqpReserved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReservedConditional": "Reservation {status} (conditional)",
+  "@eqpReservedConditional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpNoAlternatives": "No alternative equipment",
+  "@eqpNoAlternatives": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpAlternatives": "Alternative equipment:",
+  "@eqpAlternatives": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpAlternativeItem": "· {code} (calibration valid until {validUntil}, score {score})",
+  "@eqpAlternativeItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReservationsTitle": "Equipment reservations · checkout",
+  "@eqpReservationsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReservationList": "Reservations",
+  "@eqpReservationList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColPeriod": "Period",
+  "@eqpColPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColStatus": "Status",
+  "@eqpColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpStatusConditional": "{status} · conditional",
+  "@eqpStatusConditional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpColRequestedBy": "Requested by",
+  "@eqpColRequestedBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpConfirmed": "Confirmed",
+  "@eqpConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpApprove": "Approve",
+  "@eqpApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCancel": "Cancel",
+  "@eqpCancel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpQrSection": "QR checkout · return",
+  "@eqpQrSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpQrInput": "QR content (URL or token)",
+  "@eqpQrInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpScan": "Scan",
+  "@eqpScan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpAllowedActions": "Allowed actions",
+  "@eqpAllowedActions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCheckedOut": "Checked out",
+  "@eqpCheckedOut": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCheckoutTitle": "Checkout — pre-check",
+  "@eqpCheckoutTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpAnvilValue": "Anvil verification value",
+  "@eqpAnvilValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCheckout": "Check out",
+  "@eqpCheckout": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpCheckedOutMsg": "Checkout {result} — {status}",
+  "@eqpCheckedOutMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReturnTitle": "Return — post-check",
+  "@eqpReturnTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpAbnormal": "Abnormal",
+  "@eqpAbnormal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpSymptom": "Symptom",
+  "@eqpSymptom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReturn": "Return",
+  "@eqpReturn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "eqpReturnedMsg": "Returned — used {days} days · {status}",
+  "@eqpReturnedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSupervisorGapSuffix": " · no supervisor",
+  "@demSupervisorGapSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNoProjects": "No demolition · supervision projects",
+  "@demNoProjects": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demTitle": "Demolition · supervision",
+  "@demTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demWorkPackage": "Work package",
+  "@demWorkPackage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demTabSupervisors": "Supervisors",
+  "@demTabSupervisors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demDailyLog": "Supervision log",
+  "@demDailyLog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demTabDocs": "Documents · transmittals · review comments",
+  "@demTabDocs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSupervisorAlert": "{kind} — {name} · log entry is blocked until a replacement supervisor is assigned",
+  "@demSupervisorAlert": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCredentialExpired": "Credential expired",
+  "@demCredentialExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demResigned": "Resigned",
+  "@demResigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSupervisor": "Supervisor",
+  "@demSupervisor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demAssignTitle": "Assign supervisor (HRQ credential check)",
+  "@demAssignTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRole": "Role",
+  "@demRole": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRoleAssistant": "Assistant",
+  "@demRoleAssistant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRoleChief": "Chief",
+  "@demRoleChief": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demValidFrom": "Start date",
+  "@demValidFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demReason": "Reason",
+  "@demReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demAssign": "Assign",
+  "@demAssign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demAssigned": "{name} assigned as {role} supervisor",
+  "@demAssigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demPeriod": "Period",
+  "@demPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demStatus": "Status",
+  "@demStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demQualificationAtAssign": "Credentials (checked at assignment)",
+  "@demQualificationAtAssign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demQualified": "Qualified",
+  "@demQualified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNotQualified": "Not qualified",
+  "@demNotQualified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRelease": "Release",
+  "@demRelease": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demGoToLogs": "Write · correct logs →",
+  "@demGoToLogs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demLogDialogTitle": "Supervision log {date}",
+  "@demLogDialogTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColDate": "Date",
+  "@demColDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColPhase": "Phase",
+  "@demColPhase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColProgress": "Progress",
+  "@demColProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColWorkers": "Workers",
+  "@demColWorkers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColAuthor": "Author",
+  "@demColAuthor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demLateSyncSuffix": " · late sync",
+  "@demLateSyncSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColLockedAt": "Locked at",
+  "@demColLockedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColContentHash": "Content hash",
+  "@demColContentHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColAmendments": "Corrections",
+  "@demColAmendments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demAmendmentCount": "{total} (pending {pending})",
+  "@demAmendmentCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demDocsRevisions": "Documents · revisions",
+  "@demDocsRevisions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demIssueTransmittal": "Issue transmittal",
+  "@demIssueTransmittal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColDoc": "Document",
+  "@demColDoc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColDiscipline": "Discipline",
+  "@demColDiscipline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColRevision": "Revision",
+  "@demColRevision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRevIssued": "{rev} (issued {issued})",
+  "@demRevIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColOpenComments": "Open comments",
+  "@demColOpenComments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColIssued": "Issued",
+  "@demColIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demReviewRequested": "Internal review requested",
+  "@demReviewRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRequestReview": "Request review",
+  "@demRequestReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demApprove": "Approve",
+  "@demApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demReject": "Reject",
+  "@demReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demComments": "Review comments",
+  "@demComments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demTransmittalHistory": "Transmittal history",
+  "@demTransmittalHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColTransmittalNo": "Transmittal no.",
+  "@demColTransmittalNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColPurpose": "Purpose",
+  "@demColPurpose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColRecipient": "Recipient",
+  "@demColRecipient": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNoApprovedRevisions": "No approved revisions",
+  "@demNoApprovedRevisions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demIssueRevOption": "{docNo} Rev.{rev} (open comments {open})",
+  "@demIssueRevOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demIssueNote": "FOR_CONSTRUCTION is not issued while any review comment is open.",
+  "@demIssueNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demIssue": "Issue",
+  "@demIssue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demIssued": "Issued {no}",
+  "@demIssued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCommentsTitle": "Review comments — {docNo} Rev.{rev}",
+  "@demCommentsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNoComments": "No comments",
+  "@demNoComments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColNo": "No.",
+  "@demColNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColSourceSeverity": "Source · severity",
+  "@demColSourceSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColBody": "Content",
+  "@demColBody": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColReplies": "Replies",
+  "@demColReplies": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demReplyTitle": "Reply → {status}",
+  "@demReplyTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demReply": "Reply",
+  "@demReply": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demAddComment": "Add comment",
+  "@demAddComment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSeverity": "Severity",
+  "@demSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRegister": "Add",
+  "@demRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demClose": "Close",
+  "@demClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendReplayedSuffix": " (resent — same response)",
+  "@demSendReplayedSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendCorrectiveSuffix": " · corrective orders {orders}",
+  "@demSendCorrectiveSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendAmendmentSuffix": " · locked log — saved as pending correction",
+  "@demSendAmendmentSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendOffline": "Offline — kept as pending send",
+  "@demSendOffline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendPendingDone": "Pending items processed — {ok} succeeded",
+  "@demSendPendingDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demLogPageTitle": "Supervision log entry · correction",
+  "@demLogPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSendPendingNow": "Send pending now",
+  "@demSendPendingNow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSupervisionWorkPackage": "Supervision work package",
+  "@demSupervisionWorkPackage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demWriteLog": "Write log",
+  "@demWriteLog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demProgressPct": "Progress (%)",
+  "@demProgressPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demWorkers": "Workers",
+  "@demWorkers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRemarks": "Remarks",
+  "@demRemarks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demChecklistHeader": "Checklist {phase} v{version} (effective {from})",
+  "@demChecklistHeader": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demChecklistExampleSuffix": " — ⚠️ example items",
+  "@demChecklistExampleSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColItem": "Item",
+  "@demColItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demPhotoRequiredSuffix": " (photo required)",
+  "@demPhotoRequiredSuffix": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColResult": "Result",
+  "@demColResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demResultPass": "Pass",
+  "@demResultPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demResultFail": "Fail",
+  "@demResultFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demResultNa": "N/A",
+  "@demResultNa": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColSeverity": "Failure severity",
+  "@demColSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSavedLocally": "Saved on this device — operation ID {id}",
+  "@demSavedLocally": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSaveLocally": "Save on this device",
+  "@demSaveLocally": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSubmitToServer": "Submit (send to server)",
+  "@demSubmitToServer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demDraftsTitle": "Drafts · pending on this device ({count})",
+  "@demDraftsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNone": "None",
+  "@demNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demPendingSend": "Pending send",
+  "@demPendingSend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demDraftSaved": "Draft saved",
+  "@demDraftSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColClientOpId": "Operation ID (clientOpId)",
+  "@demColClientOpId": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColAttempts": "Attempts",
+  "@demColAttempts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColLastError": "Last error",
+  "@demColLastError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demSend": "Send",
+  "@demSend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demDelete": "Delete",
+  "@demDelete": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demLogList": "Logs",
+  "@demLogList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCorrectionTitle": "Correction — {date} ({status})",
+  "@demCorrectionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demRequestCorrection": "Request correction",
+  "@demRequestCorrection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNewValue": "New value",
+  "@demNewValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCorrectionNote": "A locked log keeps its original text; the change stays as a pending correction. The requester cannot approve it.",
+  "@demCorrectionNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCorrectionRequested": "Correction requested",
+  "@demCorrectionRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demNoCorrections": "No corrections",
+  "@demNoCorrections": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColRequester": "Requested by",
+  "@demColRequester": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demColTime": "Time",
+  "@demColTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCorrectionApproved": "Correction approved",
+  "@demCorrectionApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "demCorrectionRejected": "Correction rejected",
+  "@demCorrectionRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmpNo": "Emp. no.",
+  "@hrqEmpNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqName": "Name",
+  "@hrqName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMaskedName": "Name (masked)",
+  "@hrqMaskedName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqStatus": "Status",
+  "@hrqStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqReason": "Reason",
+  "@hrqReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSource": "Source",
+  "@hrqSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRecordedAt": "Recorded at",
+  "@hrqRecordedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqApprove": "Approve",
+  "@hrqApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqReject": "Reject",
+  "@hrqReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCorrect": "Correct",
+  "@hrqCorrect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqHistory": "History",
+  "@hrqHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRegister": "Register",
+  "@hrqRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEdit": "Edit",
+  "@hrqEdit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEnd": "End",
+  "@hrqEnd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqOpen": "Open",
+  "@hrqOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNewRegister": "New",
+  "@hrqNewRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqError": "Error",
+  "@hrqError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCsvUpload": "CSV bulk upload",
+  "@hrqCsvUpload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqGoStandardWorkplace": "Standard workplace metrics",
+  "@hrqGoStandardWorkplace": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisabilityInfo": "Disability info",
+  "@hrqDisabilityInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthlyWage": "Monthly wage",
+  "@hrqMonthlyWage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisabilityInput": "Disability input",
+  "@hrqDisabilityInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageInput": "Monthly wage input",
+  "@hrqWageInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEvidenceDoc": "Evidence document",
+  "@hrqEvidenceDoc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqHas": "Yes",
+  "@hrqHas": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNone": "None",
+  "@hrqNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPersons": "{count} people",
+  "@hrqPersons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPersonsPct": "{count} people · {pct}",
+  "@hrqPersonsPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSevere": "Severe",
+  "@hrqSevere": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMild": "Mild",
+  "@hrqMild": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPass": "Met",
+  "@hrqPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqFail": "Not met",
+  "@hrqFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqYearMonth": "Year-month",
+  "@hrqYearMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRecognizedFrom": "Recognized from",
+  "@hrqRecognizedFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPaidAmount": "Paid (KRW)",
+  "@hrqPaidAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPaidHours": "Hours worked",
+  "@hrqPaidHours": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqHourlyWage": "Hourly wage (KRW)",
+  "@hrqHourlyWage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmployee": "Employee",
+  "@hrqEmployee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRegisteredRev": "Registered (revision {rev})",
+  "@hrqRegisteredRev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEditedRev": "Edited (revision {rev})",
+  "@hrqEditedRev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEndedRev": "Ended (revision {rev})",
+  "@hrqEndedRev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCorrectedRev": "Corrected (revision {rev})",
+  "@hrqCorrectedRev": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEvtBaseline": "Baseline (history start)",
+  "@hrqEvtBaseline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSrcManual": "Screen input",
+  "@hrqSrcManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSrcCsv": "CSV upload",
+  "@hrqSrcCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSrcSystem": "System",
+  "@hrqSrcSystem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSrcBaseline": "Baseline",
+  "@hrqSrcBaseline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqActNoChange": "No change",
+  "@hrqActNoChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageErrAmount": "Paid amount must be an integer ≥ 0 (KRW)",
+  "@hrqWageErrAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageErrHours": "Hours worked must be > 0 and ≤ 744",
+  "@hrqWageErrHours": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageErrHoursDecimal": "Hours worked allow at most 1 decimal place",
+  "@hrqWageErrHoursDecimal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageErrExemptBasis": "If the minimum wage exemption is approved, enter its basis (number · date)",
+  "@hrqWageErrExemptBasis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNoEndDate": "no end date",
+  "@hrqNoEndDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmpActive": "Employed",
+  "@hrqEmpActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmpLeave": "On leave",
+  "@hrqEmpLeave": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmpResignPlanned": "Leaving",
+  "@hrqEmpResignPlanned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmpResigned": "Resigned",
+  "@hrqEmpResigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCredExpired": "Expired",
+  "@hrqCredExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCredPending": "Pending approval",
+  "@hrqCredPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCredExpiresIn": "Expires D-{days}",
+  "@hrqCredExpiresIn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPeopleTitle": "People · credentials",
+  "@hrqPeopleTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTabRoster": "Employee register",
+  "@hrqTabRoster": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCredential": "Credentials",
+  "@hrqCredential": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqField": "Field",
+  "@hrqField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEmployment": "Employment",
+  "@hrqEmployment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRegisteredField": "Registered field",
+  "@hrqRegisteredField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqYes": "Yes",
+  "@hrqYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqHiredOn": "Hired",
+  "@hrqHiredOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqResignedOn": "Left (planned)",
+  "@hrqResignedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAll": "All",
+  "@hrqAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCertNo": "No.",
+  "@hrqCertNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAcquired": "Acquired",
+  "@hrqAcquired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqExpiresOn": "Expires",
+  "@hrqExpiresOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRejectReason": "Rejection reason",
+  "@hrqRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCredRejectTitle": "Reject credential",
+  "@hrqCredRejectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqComplianceTitle": "Registration requirements (safety diagnosis agency)",
+  "@hrqComplianceTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqBaseDate": "Base date",
+  "@hrqBaseDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqComplianceBanner": "⚠️ Sample criteria — minimum headcount by field · grade. Planned resignations · credential expiries are used to forecast one year ahead.",
+  "@hrqComplianceBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqComplianceToday": "Status today (by field · grade) — {date}",
+  "@hrqComplianceToday": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAllMet": "All met",
+  "@hrqAllMet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqShortBy": "Short by {count}",
+  "@hrqShortBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMinGrade": "Min. grade",
+  "@hrqMinGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRequired": "Required",
+  "@hrqRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAssignedEmpNos": "Assigned emp. no.",
+  "@hrqAssignedEmpNos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqShortage": "Shortage",
+  "@hrqShortage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqVerdict": "Result",
+  "@hrqVerdict": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqBasis": "Basis",
+  "@hrqBasis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqForecastTitle": "1-year forecast (change points: planned resignation · credential expiry · grade change · rule effective date)",
+  "@hrqForecastTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNoShortfall": "No shortfall in period",
+  "@hrqNoShortfall": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqFirstShortfall": "First shortfall {date}",
+  "@hrqFirstShortfall": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqUnitPersons": "people",
+  "@hrqUnitPersons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSeriesRequired": "Required (people)",
+  "@hrqSeriesRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSeriesShort": "Shortfall (people)",
+  "@hrqSeriesShort": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqChangePoint": "Change point",
+  "@hrqChangePoint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthCloseTitle": "HRQ month close (timesheet man-days)",
+  "@hrqMonthCloseTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthCloseRunTitle": "Run month close (ADMIN)",
+  "@hrqMonthCloseRunTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthYm": "Month (yyyy-MM)",
+  "@hrqMonthYm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCloseSubmit": "Close",
+  "@hrqCloseSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthClosedMsg": "{ym} closed — {mandays} man-days · {locked} locked",
+  "@hrqMonthClosedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthCloseRun": "Run month close",
+  "@hrqMonthCloseRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthCloseBanner": "Timesheets of a closed month are locked (LOCKED); corrections go into the next open month as adjustments. CST receives the close event and only reconciles man-days (no re-posting to the ledger).",
+  "@hrqMonthCloseBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonthCloseHistory": "Month close history",
+  "@hrqMonthCloseHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMonth": "Month",
+  "@hrqMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqStOpen": "Open",
+  "@hrqStOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqStClosed": "Closed",
+  "@hrqStClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqStReopened": "Reopened",
+  "@hrqStReopened": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMandays": "Man-days",
+  "@hrqMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqClosedAt": "Closed at",
+  "@hrqClosedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqReopenedAt": "Reopened at",
+  "@hrqReopenedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqReopenTitle": "Reopen — {ym}",
+  "@hrqReopenTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqReopen": "Reopen",
+  "@hrqReopen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsAddRow": "Add row",
+  "@hrqTsAddRow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqProject": "Project",
+  "@hrqProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDate": "Date",
+  "@hrqDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWork": "Work",
+  "@hrqWork": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqHours": "Hours",
+  "@hrqHours": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAdd": "Add",
+  "@hrqAdd": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsTitle": "Timesheet {week}",
+  "@hrqTsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPrevWeek": "Previous week",
+  "@hrqPrevWeek": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqThisWeek": "This week",
+  "@hrqThisWeek": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNextWeek": "Next week",
+  "@hrqNextWeek": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsWeekInput": "Weekly input (open items = draft · submit) — total {total} h",
+  "@hrqTsWeekInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsDraftSaved": "Draft saved: {count}",
+  "@hrqTsDraftSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsDraft": "Save draft",
+  "@hrqTsDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsSubmitted": "Submitted {count} → awaiting PM approval",
+  "@hrqTsSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsSubmit": "Submit",
+  "@hrqTsSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsNoRows": "No rows entered",
+  "@hrqTsNoRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsDeleteRow": "Delete row",
+  "@hrqTsDeleteRow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsApproveSection": "Approve · correct (PM · ADMIN) — selected {count}",
+  "@hrqTsApproveSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsSelectAll": "Select all submitted",
+  "@hrqTsSelectAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsApproved": "Approved {count}",
+  "@hrqTsApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsClosedSection": "Approved · closed · corrected items",
+  "@hrqTsClosedSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsCorrectTitle": "Correct — {date} {project}",
+  "@hrqTsCorrectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsNewHours": "New hours",
+  "@hrqTsNewHours": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsAdjustment": "Closed-month adjustment (applied to next open month)",
+  "@hrqTsAdjustment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqTsCorrected": "Corrected Rev.{rev} — {status}",
+  "@hrqTsCorrected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRevisionHistory": "Revision history",
+  "@hrqRevisionHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisBanner": "Disability info is sensitive data. Severity is stored encrypted and is not shown in the list. Every time you open the list · details · evidence, a view record (audit log) is kept.",
+  "@hrqDisBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisRegisteredPeople": "Registered people",
+  "@hrqDisRegisteredPeople": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisOpenConfirm": "This opens the disability info list. A view record is kept. Open?",
+  "@hrqDisOpenConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisOpenList": "Open list (view is logged)",
+  "@hrqDisOpenList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisRegisteredCount": "Registered people: {count}",
+  "@hrqDisRegisteredCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEmpty": "No disability info registered",
+  "@hrqDisEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEmptySentence": "No disability info registered.",
+  "@hrqDisEmptySentence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRecognizedTo": "Recognized to",
+  "@hrqRecognizedTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisValid": "Valid",
+  "@hrqDisValid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisInactive": "Ended · not started",
+  "@hrqDisInactive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDetail": "Details",
+  "@hrqDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisDetailTitle": "{empNo} {name} disability info (view logged)",
+  "@hrqDisDetailTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSeverity": "Severity",
+  "@hrqSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRecognizedPeriod": "Recognized period",
+  "@hrqRecognizedPeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisHistoryTitle": "History (appended, never overwritten)",
+  "@hrqDisHistoryTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNoHistory": "No history",
+  "@hrqNoHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqKind": "Type",
+  "@hrqKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisNoEvidence": "No evidence documents uploaded",
+  "@hrqDisNoEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqFile": "File",
+  "@hrqFile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqFormat": "Format",
+  "@hrqFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSizeBytes": "Size (byte)",
+  "@hrqSizeBytes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqUploadedAt": "Uploaded at",
+  "@hrqUploadedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDownload": "Download",
+  "@hrqDownload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqRecognizedOn": "Recognized from (date)",
+  "@hrqRecognizedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqValidToField": "Recognized to (blank if none)",
+  "@hrqValidToField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqAttachEvidence": "Also upload evidence file (PDF · PNG · JPEG, up to 5 MB)",
+  "@hrqAttachEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEditReason": "Edit reason",
+  "@hrqEditReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEvidenceSaved": "Evidence saved (encrypted)",
+  "@hrqEvidenceSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisRegisterTitle": "Register disability info",
+  "@hrqDisRegisterTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisRegisterNote": "Severity is stored encrypted. Changes after registration are kept in history.",
+  "@hrqDisRegisterNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEditTitle": "Edit disability info",
+  "@hrqDisEditTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEditNote": "The current value stays in history and a new revision is created.",
+  "@hrqDisEditNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEndTitle": "End disability recognition",
+  "@hrqDisEndTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqDisEndOn": "End date (counted as disabled through this day)",
+  "@hrqDisEndOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqEndReason": "End reason",
+  "@hrqEndReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpGoInput": "Go to input screen",
+  "@hrqImpGoInput": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpStep1": "1. Type · file",
+  "@hrqImpStep1": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpWageHelp": "Columns: {columns}. An existing month is a correction, so correction_reason is required. If exemption is approved (true), exempt_basis is required.",
+  "@hrqImpWageHelp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpDisHelp": "Columns: {columns}. severity = SEVERE (severe) · MILD (mild). An already registered person is an update, so reason is required. Evidence documents cannot be uploaded by CSV — upload them on the disability input screen.",
+  "@hrqImpDisHelp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpTemplate": "Download template",
+  "@hrqImpTemplate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpPick": "Choose file",
+  "@hrqImpPick": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpTextLabel": "CSV content (choose a file or paste)",
+  "@hrqImpTextLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpFormulaWarn": "⚠️ Lines with cells that look like formulas: {lines} — the server will return these lines as errors",
+  "@hrqImpFormulaWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpPreview": "Preview",
+  "@hrqImpPreview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpStep2": "2. Preview — {kind} {rows} rows · OK {ok} · errors {errors}",
+  "@hrqImpStep2": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpConfirm": "Confirm",
+  "@hrqImpConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpDiscard": "Discard",
+  "@hrqImpDiscard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpErrBanner": "{count} error rows — fix the file and preview again. You cannot confirm while there are errors.",
+  "@hrqImpErrBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpRows": "{count} rows",
+  "@hrqImpRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpLine": "Line",
+  "@hrqImpLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpAction": "Action",
+  "@hrqImpAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpSummary": "Summary",
+  "@hrqImpSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpFileRead": "{file} loaded — press Preview",
+  "@hrqImpFileRead": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpPreviewMsg": "Preview {rows} rows · errors {errors}",
+  "@hrqImpPreviewMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpPreviewDone": "Preview done — {errors} error rows",
+  "@hrqImpPreviewDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpConfirmAsk": "This saves {count} rows. History is kept; to undo you must correct again. Confirm?",
+  "@hrqImpConfirmAsk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpConfirmed": "Confirmed {applied}",
+  "@hrqImpConfirmed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpConfirmedMsg": "Confirmed — {applied}",
+  "@hrqImpConfirmedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpDiscarded": "Preview discarded (server copy deleted too)",
+  "@hrqImpDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqImpAppliedItem": "{action} {count} rows",
+  "@hrqImpAppliedItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPrevMonth": "Previous month",
+  "@hrqPrevMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqNextMonth": "Next month",
+  "@hrqNextMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageYmFor": "For {ym}",
+  "@hrqWageYmFor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageSection": "{ym} employees {count} · no wage {missing}",
+  "@hrqWageSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageExempt": "Exemption approved",
+  "@hrqWageExempt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqExemptShort": "Exempt",
+  "@hrqExemptShort": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqUpdatedAt": "Updated at",
+  "@hrqUpdatedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqPaidHoursField": "Hours worked (scheduled + paid, h)",
+  "@hrqPaidHoursField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqMinWageExemptField": "Minimum wage exemption approved (Minimum Wage Act Art. 7)",
+  "@hrqMinWageExemptField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqExemptBasisField": "Exemption basis (number · date — required if approved)",
+  "@hrqExemptBasisField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqBasisNoteField": "Basis (payroll ledger, etc.)",
+  "@hrqBasisNoteField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqCorrectReason": "Correction reason",
+  "@hrqCorrectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageRegisterTitle": "{empNo} {ym} register wage",
+  "@hrqWageRegisterTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageCorrectTitle": "{empNo} {ym} correct wage",
+  "@hrqWageCorrectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageCorrectNote": "The current value stays in history and revision {rev} is created.",
+  "@hrqWageCorrectNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqWageHistoryTitle": "{empNo} {ym} wage history",
+  "@hrqWageHistoryTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChkDisabledCount": "Disabled workers",
+  "@hrqSwChkDisabledCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChkDisabledRatio": "Disabled ratio (of regular workers)",
+  "@hrqSwChkDisabledRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChkSevereShare": "Severe share (of disabled)",
+  "@hrqSwChkSevereShare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChkSevereCountRatio": "Severely disabled count (vs regular workers)",
+  "@hrqSwChkSevereCountRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChkMinWage": "Paid below minimum wage",
+  "@hrqSwChkMinWage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwUnknown": "Undetermined",
+  "@hrqSwUnknown": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwExempt": "Exempt",
+  "@hrqSwExempt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValRatioReq": "{actual} · required {required} (threshold {threshold}, rounded down)",
+  "@hrqSwValRatioReq": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValSevereCount": "{actual} (required {required} · regular workers × {threshold} + band add-on)",
+  "@hrqSwValSevereCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValRatio": "{actual} (threshold ≥ {threshold})",
+  "@hrqSwValRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValWage": "{actual} (hourly threshold KRW {threshold})",
+  "@hrqSwValWage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValCount": "{actual} (threshold ≥ {threshold})",
+  "@hrqSwValCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwBandMin": "{min} or more",
+  "@hrqSwBandMin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwBandRange": "{min}–{max}",
+  "@hrqSwBandRange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwTitle": "Standard workplace employment metrics",
+  "@hrqSwTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwNoMonths": "No months to calculate.",
+  "@hrqSwNoMonths": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwUnverifiedBanner": "⚠️ Needs check — requirement values (headcount · ratio · minimum wage) have not yet been checked against the official law · notice text. Results are for reference only. Employees are counted at month end (may differ from the legal regular-worker count).",
+  "@hrqSwUnverifiedBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwMonthStatus": "{ym} status",
+  "@hrqSwMonthStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwOverallBadge": "Overall {status}",
+  "@hrqSwOverallBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwOverall": "Overall",
+  "@hrqSwOverall": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwHeadcount": "Regular workers",
+  "@hrqSwHeadcount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwDisabledWorkers": "Disabled workers",
+  "@hrqSwDisabledWorkers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwBelowMin": "Below minimum wage",
+  "@hrqSwBelowMin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwWageMissing": "No wage data",
+  "@hrqSwWageMissing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwChecksTitle": "Results by requirement",
+  "@hrqSwChecksTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwCheckSemantics": "{label}: {value}, {status}",
+  "@hrqSwCheckSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwCheckSemanticsUnverified": "{label}: {value}, {status}, threshold needs check",
+  "@hrqSwCheckSemanticsUnverified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwNeedsCheck": "⚠️ Needs check",
+  "@hrqSwNeedsCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwTrend": "Monthly trend",
+  "@hrqSwTrend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwRatioPct": "Ratio (%)",
+  "@hrqSwRatioPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwDisabledRatioPct": "Disabled ratio (%)",
+  "@hrqSwDisabledRatioPct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwSevereSharePct": "Severe share (%)",
+  "@hrqSwSevereSharePct": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwMonthlyTable": "Monthly table",
+  "@hrqSwMonthlyTable": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwEmployed": "Employed",
+  "@hrqSwEmployed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwDisabled": "Disabled",
+  "@hrqSwDisabled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwDisabledRatio": "Disabled ratio",
+  "@hrqSwDisabledRatio": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwSevereShare": "Severe share",
+  "@hrqSwSevereShare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwRoster": "Roster",
+  "@hrqSwRoster": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwRulesTitle": "Requirement thresholds (by effective date)",
+  "@hrqSwRulesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwItem": "Item",
+  "@hrqSwItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwEffectiveFrom": "Effective from",
+  "@hrqSwEffectiveFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwBand": "Headcount band",
+  "@hrqSwBand": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwValue": "Value",
+  "@hrqSwValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwPlus": "Add-on",
+  "@hrqSwPlus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwPlusPersons": "+{count}",
+  "@hrqSwPlusPersons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwUnit": "Unit",
+  "@hrqSwUnit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwVerified": "Checked",
+  "@hrqSwVerified": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwVerifiedOn": "Checked {date}",
+  "@hrqSwVerifiedOn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwArticle": "Article",
+  "@hrqSwArticle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwSourceNote": "Source note",
+  "@hrqSwSourceNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwRosterTitle": "{ym} individual roster (names masked · view logged)",
+  "@hrqSwRosterTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwDisability": "Disability",
+  "@hrqSwDisability": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwMinWage": "Minimum wage",
+  "@hrqSwMinWage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "hrqSwRosterConfirm": "The individual roster contains disability info. Opening it leaves a view record (audit log). Open?",
+  "@hrqSwRosterConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipPageTitle": "AI Job · Models",
+  "@aipPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipAll": "All",
+  "@aipAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipJobEvents": "Job {id} events",
+  "@aipJobEvents": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColService": "Service",
+  "@aipColService": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColStatus": "Status",
+  "@aipColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColAttempts": "Attempts",
+  "@aipColAttempts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColProgress": "Progress",
+  "@aipColProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColQueuedAt": "Queued at",
+  "@aipColQueuedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColError": "Error",
+  "@aipColError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipCancelRequested": "Cancel requested",
+  "@aipCancelRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipCancel": "Cancel",
+  "@aipCancel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipModelRegistry": "Model registry",
+  "@aipModelRegistry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColModel": "Model",
+  "@aipColModel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColBase": "Base",
+  "@aipColBase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColStage": "Stage",
+  "@aipColStage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColQaApproval": "QA approval",
+  "@aipColQaApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColExecApproval": "EXEC approval",
+  "@aipColExecApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColAliases": "Aliases (service · traffic)",
+  "@aipColAliases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColNext": "Next",
+  "@aipColNext": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipApprovedMsg": "{approver} approved ({to})",
+  "@aipApprovedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipApproveButton": "{approver} approve",
+  "@aipApproveButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipPromoteTitle": "Stage transition — {model}",
+  "@aipPromoteTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipNextStage": "Next stage",
+  "@aipNextStage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipCanaryTraffic": "Canary traffic (%)",
+  "@aipCanaryTraffic": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipPromoteSubmit": "Transition",
+  "@aipPromoteSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipPromoteButton": "Stage transition…",
+  "@aipPromoteButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipSuggestions": "AI suggestions",
+  "@aipSuggestions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipPendingCount": "Pending ({n})",
+  "@aipPendingCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipDecidedCount": "Decided ({n})",
+  "@aipDecidedCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipSuggBanner": "AI results are always \"suggestions\" — they apply only after an engineer accepts or rejects them. Photos without a marker show no width value: \"on-site measurement needed\".",
+  "@aipSuggBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColType": "Type",
+  "@aipColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColPattern": "Pattern",
+  "@aipColPattern": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColWidthMax": "Max width (mm)",
+  "@aipColWidthMax": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColLength": "Length (m)",
+  "@aipColLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColConfidence": "Confidence",
+  "@aipColConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColReason": "Reason",
+  "@aipColReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipAccept": "Accept",
+  "@aipAccept": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipRejectTitle": "Reject AI suggestion",
+  "@aipRejectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipReject": "Reject",
+  "@aipReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipAuditTitle": "Inference audit (hashes · metadata only)",
+  "@aipAuditTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipAuditTab": "Inference audit",
+  "@aipAuditTab": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aipColTime": "Time",
+  "@aipColTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusDraft": "Draft",
+  "@droneStatusDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusSubmitted": "Submitted (awaiting approval)",
+  "@droneStatusSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusApproved": "Approved",
+  "@droneStatusApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusRejected": "Rejected",
+  "@droneStatusRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusCompleted": "Flight completed",
+  "@droneStatusCompleted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStatusCancelled": "Cancelled",
+  "@droneStatusCancelled": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStepSubmitted": "Submitted",
+  "@droneStepSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckPilot": "Pilot qualification",
+  "@droneCheckPilot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckInsurance": "Aircraft insurance",
+  "@droneCheckInsurance": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckCalibration": "Aircraft calibration · condition",
+  "@droneCheckCalibration": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckAuthority": "Authority flight approval",
+  "@droneCheckAuthority": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckAltitude": "Altitude limit",
+  "@droneCheckAltitude": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckReservation": "Equipment reservation",
+  "@droneCheckReservation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckCheckout": "Equipment checkout",
+  "@droneCheckCheckout": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideoUploading": "Awaiting upload",
+  "@droneVideoUploading": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideoStored": "Stored (WORM)",
+  "@droneVideoStored": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideoRejected": "Rejected",
+  "@droneVideoRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneGeoTelemetry": "Video telemetry",
+  "@droneGeoTelemetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneGeoInterpolated": "Interpolated from flight record",
+  "@droneGeoInterpolated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneGeoNone": "No location",
+  "@droneGeoNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCrackText": "Crack detection {status} · suggestions {n} ({pending} pending review) · linked defects {linked}",
+  "@droneCrackText": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFlowNote": "Flight plan → enter authority flight approval (approval no. · period; no external agency API is called) → pre-checks (pilot qualification · insurance · calibration · reservation) → submit → approval (by a PM who is not the author or pilot) → flight record (actual time · track · log file) → video upload → frame extraction → AI crack review → defect draft. 3D reconstruction is the next stage.",
+  "@droneFlowNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoDrones": "No drone (UAV) equipment — register it on the equipment · calibration screen",
+  "@droneNoDrones": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCreatePlan": "Register flight plan",
+  "@droneCreatePlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAircraft": "Aircraft",
+  "@droneAircraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneSite": "Site",
+  "@droneSite": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFacility": "Facility",
+  "@droneFacility": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePurpose": "Purpose",
+  "@dronePurpose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFlightDate": "Flight date (KST)",
+  "@droneFlightDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneStartHhmm": "Start (HH:mm)",
+  "@droneStartHhmm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneEndHhmm": "End (HH:mm)",
+  "@droneEndHhmm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneMaxAltM": "Max altitude (m)",
+  "@droneMaxAltM": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneArea": "Flight area (lng,lat; … at least 3 points)",
+  "@droneArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneReservationLink": "Link equipment reservation",
+  "@droneReservationLink": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNotLinked": "Not linked",
+  "@droneNotLinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRegister": "Register",
+  "@droneRegister": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCreateNote": "The pilot is the person registering (you). Check results appear on the detail screen after registration.",
+  "@droneCreateNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckFormat": "Check the date · time · area format",
+  "@droneCheckFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePlansTitle": "Drone inspection · Flight plans",
+  "@dronePlansTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePlansCount": "Flight plans ({n})",
+  "@dronePlansCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRefresh": "Refresh",
+  "@droneRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoPlans": "No flight plans",
+  "@droneNoPlans": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColPlannedFrom": "Planned start (KST)",
+  "@droneColPlannedFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColAltM": "Altitude (m)",
+  "@droneColAltM": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColAuthorityNo": "Authority approval no.",
+  "@droneColAuthorityNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColStatus": "Status",
+  "@droneColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthorityTitle": "Enter authority flight approval",
+  "@droneAuthorityTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthorityName": "Authority",
+  "@droneAuthorityName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneApprovalNo": "Approval no.",
+  "@droneApprovalNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneApprovalFrom": "Approval start date (KST)",
+  "@droneApprovalFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneApprovalTo": "Approval end date (KST, through end of day)",
+  "@droneApprovalTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePhotoPermitNo": "Aerial photography permit no.",
+  "@dronePhotoPermitNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneEnter": "Enter",
+  "@droneEnter": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthorityNote": "No external agency system is called. Enter the number · period exactly as on the approval you received.",
+  "@droneAuthorityNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthorityEntered": "Authority approval entered",
+  "@droneAuthorityEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRejectTitle": "Reject flight plan",
+  "@droneRejectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneReason": "Reason",
+  "@droneReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneReject": "Reject",
+  "@droneReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCancelConfirm": "Cancel this flight plan?",
+  "@droneCancelConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCancelOk": "Cancel plan",
+  "@droneCancelOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFlightRecord": "Flight record",
+  "@droneFlightRecord": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneTakeoffHhmm": "Takeoff (HH:mm)",
+  "@droneTakeoffHhmm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneLandingHhmm": "Landing (HH:mm)",
+  "@droneLandingHhmm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneTrack": "Flight track (lng,lat,alt; …)",
+  "@droneTrack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneMaxAltOptional": "Max altitude (m, blank = track maximum)",
+  "@droneMaxAltOptional": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAttachLog": "Attach log file (PDF · image · CSV · DAT)",
+  "@droneAttachLog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRecordSubmit": "Record",
+  "@droneRecordSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRecordNote": "Only the pilot can record. Flights outside the area · approval period are kept as warnings.",
+  "@droneRecordNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckTrackFormat": "Check the time · track format",
+  "@droneCheckTrackFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRecordedWarn": "Flight record (warnings: {warnings})",
+  "@droneRecordedWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideoStoredMsg": "Video stored · frame extraction requested — {file}",
+  "@droneVideoStoredMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePlanTitle": "Flight plan — {site}",
+  "@dronePlanTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePlanKst": "Plan (KST)",
+  "@dronePlanKst": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneMaxAlt": "Max altitude",
+  "@droneMaxAlt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePilot": "Pilot",
+  "@dronePilot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneReservation": "Reservation",
+  "@droneReservation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthority": "Authority approval",
+  "@droneAuthority": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNotEntered": "Not entered",
+  "@droneNotEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRejectReason": "Rejection reason",
+  "@droneRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "dronePreChecks": "Pre-checks",
+  "@dronePreChecks": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneBlockingItems": "Items blocking submit · approval: {items}",
+  "@droneBlockingItems": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCheckWarnTitle": "{check} (advisory)",
+  "@droneCheckWarnTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAuthorityButton": "Enter authority approval…",
+  "@droneAuthorityButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneSubmit": "Submit",
+  "@droneSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneApprove": "Approve",
+  "@droneApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRejectButton": "Reject…",
+  "@droneRejectButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRecordButton": "Flight record…",
+  "@droneRecordButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneCancelPlan": "Cancel plan",
+  "@droneCancelPlan": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFourEyes": "The author · pilot cannot approve (4-eyes) — another PM approves.",
+  "@droneFourEyes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneTakeoffLanding": "Takeoff ~ landing (KST)",
+  "@droneTakeoffLanding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneActualTime": "Actual flight time",
+  "@droneActualTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneMinutes": "{n} min",
+  "@droneMinutes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneOutOfArea": "Left area",
+  "@droneOutOfArea": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneExists": "Yes",
+  "@droneExists": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNone": "None",
+  "@droneNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneOutsidePeriod": "Outside approval period",
+  "@droneOutsidePeriod": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneYes": "Yes",
+  "@droneYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNo": "No",
+  "@droneNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneLogFile": "Log file",
+  "@droneLogFile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideosCount": "Drone videos ({n})",
+  "@droneVideosCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneUploadVideo": "Upload video · extract frames",
+  "@droneUploadVideo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoVideos": "No videos uploaded",
+  "@droneNoVideos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideosAfterRecord": "Upload videos after recording the flight",
+  "@droneVideosAfterRecord": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColFile": "File",
+  "@droneColFile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColSizeB": "Size (B)",
+  "@droneColSizeB": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColExtract": "Extraction",
+  "@droneColExtract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFrame": "Frame",
+  "@droneFrame": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneHistory": "History",
+  "@droneHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColTimeKst": "Time (KST)",
+  "@droneColTimeKst": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColAction": "Action",
+  "@droneColAction": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneColActor": "Actor",
+  "@droneColActor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneVideoTitle": "Drone video — {file}",
+  "@droneVideoTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneSize": "Size",
+  "@droneSize": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRecordedAt": "Recording start (KST)",
+  "@droneRecordedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFlight": "Flight",
+  "@droneFlight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoFlightLink": "No flight record linked (location = telemetry only)",
+  "@droneNoFlightLink": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneExtract": "Frame extraction",
+  "@droneExtract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNotRequested": "Not requested",
+  "@droneNotRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneExtractInfo": "{job} (every {ms} ms · up to {max} frames)",
+  "@droneExtractInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRejectedReason": "Rejection reason",
+  "@droneRejectedReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneExtractRequested": "Frame extraction requested",
+  "@droneExtractRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneExtracting": "Extracting frames — if the worker (ffmpeg) is off, it stays \"queued\". Refresh to check.",
+  "@droneExtracting": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFramesCount": "Frames ({n})",
+  "@droneFramesCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoFrames": "No extracted frames",
+  "@droneNoFrames": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneAiReview": "AI review →",
+  "@droneAiReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneFrameReviewTitle": "Drone frame AI review — #{index}",
+  "@droneFrameReviewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneMemoBanner": "Location kept in the defect draft memo: {memo}",
+  "@droneMemoBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneNoRounds": "This project has no field survey rounds — first create a round for the defect draft (survey rounds · zone setup)",
+  "@droneNoRounds": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRoundLabel": "Survey round for the defect draft",
+  "@droneRoundLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "droneRoundText": "Round {no} · {type} · {status}",
+  "@droneRoundText": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageUndecided": "Undecided",
+  "@crackStageUndecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageNotQueued": "Not in label queue",
+  "@crackStageNotQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageLabelQueue": "Label queue (awaiting review)",
+  "@crackStageLabelQueue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageAdjudicated": "Review approved (awaiting commit)",
+  "@crackStageAdjudicated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageDiscarded": "Review rejected",
+  "@crackStageDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackStageCommitted": "Dataset commit (trainable)",
+  "@crackStageCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBlockerNoConsent": "No project training consent",
+  "@crackBlockerNoConsent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBlockerBlur": "Face · license plate blurring not done",
+  "@crackBlockerBlur": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBlockerSample": "Only a sample (20%) of accepts goes to the label queue",
+  "@crackBlockerSample": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTitle": "AI crack review",
+  "@crackTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBanner": "AI results are \"suggestions\". They go into defect drafts · reports only after an engineer accepts, modifies or rejects them. Photos without a marker show no width value: \"on-site measurement needed\".",
+  "@crackBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRound": "Survey round",
+  "@crackRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRoundText": "Round {no} · {type} · {status}",
+  "@crackRoundText": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackVerifiedPhotos": "Verified field photos ({n})",
+  "@crackVerifiedPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackNoPhotos": "No photos have passed hash verification (VERIFIED) — upload photos from the field app and check again",
+  "@crackNoPhotos": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColDefect": "Defect",
+  "@crackColDefect": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColKind": "Kind",
+  "@crackColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColTaken": "Taken",
+  "@crackColTaken": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColSizeB": "Size (B)",
+  "@crackColSizeB": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackReviewing": "Reviewing",
+  "@crackReviewing": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackReview": "Review",
+  "@crackReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDetectRequested": "Crack detection requested — {status}",
+  "@crackDetectRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDetectRequestedQueue": "Crack detection requested — {status} (queue position {position})",
+  "@crackDetectRequestedQueue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackJobs": "Crack detection Jobs",
+  "@crackJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRequest": "Request crack detection",
+  "@crackRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRefresh": "Refresh",
+  "@crackRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackPendingJobs": "{n} Job(s) in progress — if the AI worker is off they stay \"queued\" (other ERP functions are unaffected). Refresh to see the results.",
+  "@crackPendingJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackNoJobs": "No detection requests yet",
+  "@crackNoJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColService": "Service",
+  "@crackColService": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColStatus": "Status",
+  "@crackColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColAttempts": "Attempts",
+  "@crackColAttempts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColRequested": "Requested",
+  "@crackColRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColError": "Error",
+  "@crackColError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackSuggestionsCount": "AI suggestions ({n})",
+  "@crackSuggestionsCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackNoSuggestions": "No suggestions — when detection finishes, boxes · types · crack widths appear on the photo.",
+  "@crackNoSuggestions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColType": "Type",
+  "@crackColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColWidthMax": "Max width (mm)",
+  "@crackColWidthMax": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColConfidence": "Confidence",
+  "@crackColConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackColDraft": "Defect draft",
+  "@crackColDraft": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackLinked": "✓ Linked",
+  "@crackLinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackMeasureOnSite": "On-site measurement needed",
+  "@crackMeasureOnSite": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackImageFailed": "Could not load the original photo (box positions only)",
+  "@crackImageFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackImageLoading": "Loading photo…",
+  "@crackImageLoading": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackImageSemantic": "Original crack photo (under AI suggestion boxes)",
+  "@crackImageSemantic": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBoxSemantic": "AI suggestion box {label}",
+  "@crackBoxSemantic": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifyTitle": "Modify and accept AI suggestion",
+  "@crackModifyTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDefectType": "Defect type",
+  "@crackDefectType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeCrack": "Crack",
+  "@crackTypeCrack": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeSpall": "Spalling",
+  "@crackTypeSpall": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeScaling": "Scaling",
+  "@crackTypeScaling": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeEfflorescence": "Efflorescence",
+  "@crackTypeEfflorescence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeRebar": "Exposed rebar",
+  "@crackTypeRebar": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTypeLeak": "Leak",
+  "@crackTypeLeak": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackWidthMaxField": "Max crack width (mm)",
+  "@crackWidthMaxField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackLengthM": "Length (m)",
+  "@crackLengthM": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackPatternField": "Crack pattern",
+  "@crackPatternField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackBboxField": "Box px (top row,left col,bottom row,right col)",
+  "@crackBboxField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDescription": "Description",
+  "@crackDescription": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifyReason": "Modification reason",
+  "@crackModifyReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifySubmit": "Accept with changes",
+  "@crackModifySubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifyNote": "Only changed fields are sent to the server (before · after is kept as a feedback diff, and photos with consent · blurring done go to the label queue).",
+  "@crackModifyNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackNoChange": "Nothing changed — press \"Accept\" to keep it as is",
+  "@crackNoChange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifiedMsg": "Accepted with changes ({fields})",
+  "@crackModifiedMsg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRejectTitle": "Reject AI suggestion",
+  "@crackRejectTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackReason": "Reason",
+  "@crackReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackReject": "Reject",
+  "@crackReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackNoZones": "No open zone to put the defect in",
+  "@crackNoZones": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftTitle": "Create defect draft",
+  "@crackDraftTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackZone": "Zone",
+  "@crackZone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftSubmit": "Create draft",
+  "@crackDraftSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftNote": "Creates an FLD defect from the accepted values (measurement method AI) and links it to this suggestion. Correct the drawing position in the field app.",
+  "@crackDraftNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftOpRejected": "Defect draft op rejected",
+  "@crackDraftOpRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftLinked": "Defect draft linked — {id}",
+  "@crackDraftLinked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackSuggestionId": "Suggestion {id}",
+  "@crackSuggestionId": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackPattern": "Pattern",
+  "@crackPattern": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackWidthMax": "Max width",
+  "@crackWidthMax": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackLength": "Length",
+  "@crackLength": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackScale": "Scale",
+  "@crackScale": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackAccept": "Accept",
+  "@crackAccept": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackModifyButton": "Modify…",
+  "@crackModifyButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackRejectButton": "Reject…",
+  "@crackRejectButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDecision": "Decision: {decision} · {at}",
+  "@crackDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDecisionReason": "Decision: {decision} · {reason} · {at}",
+  "@crackDecisionReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftButton": "Create defect draft…",
+  "@crackDraftButton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftNone": "Defect draft: none yet",
+  "@crackDraftNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackDraftLinkedInfo": "Defect draft: {id} (FLD defect — correct position · photos on the field survey screen)",
+  "@crackDraftLinkedInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackTrainingPath": "Training data path",
+  "@crackTrainingPath": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackLabelTask": "Label task {id} · {status} · priority {score}",
+  "@crackLabelTask": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackEligibleYes": "Trainable (training_eligible): yes — committed to dataset",
+  "@crackEligibleYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "crackEligibleNo": "Trainable (training_eligible): no — yes only after review approval and dataset commit",
+  "@crackEligibleNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackNone": "No crack",
+  "@labelingCrackNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackHorizontal": "Horizontal crack",
+  "@labelingCrackHorizontal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackVertical": "Vertical crack",
+  "@labelingCrackVertical": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackDiagonal": "Diagonal crack",
+  "@labelingCrackDiagonal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackMap": "Map (network) crack",
+  "@labelingCrackMap": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackOther": "Other",
+  "@labelingCrackOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingConfLow": "Low",
+  "@labelingConfLow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingConfMedium": "Medium",
+  "@labelingConfMedium": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingConfHigh": "High",
+  "@labelingConfHigh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusOpen": "Waiting",
+  "@labelingStatusOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusInProgress": "In progress",
+  "@labelingStatusInProgress": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusSubmitted": "Submitted (awaiting review)",
+  "@labelingStatusSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusAgreed": "Dual labels agree",
+  "@labelingStatusAgreed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusAdjudication": "Mismatch (review needed)",
+  "@labelingStatusAdjudication": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusDone": "Approved",
+  "@labelingStatusDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusDiscarded": "Rejected",
+  "@labelingStatusDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStepLocate": "1. Mark crack location",
+  "@labelingStepLocate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStepType": "2. Choose crack type",
+  "@labelingStepType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStepConfidence": "3. Choose confidence",
+  "@labelingStepConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStepConfirm": "4. Check · submit",
+  "@labelingStepConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxDescribe": "Box {n}: horizontal {x0} ~ {x1}, vertical {y0} ~ {y1}",
+  "@labelingBoxDescribe": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingProblemType": "Choose a crack type.",
+  "@labelingProblemType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingProblemConfidence": "Choose a confidence level.",
+  "@labelingProblemConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingProblemNoneWithBox": "\"No crack\" must not have boxes. Delete the boxes.",
+  "@labelingProblemNoneWithBox": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingProblemNoBox": "Mark the crack location with at least 1 box.",
+  "@labelingProblemNoBox": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingWorkload": "Today: {n} submitted · {minutes} min worked",
+  "@labelingWorkload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAgreementNone": "Not compared because there are not exactly 2 submissions.",
+  "@labelingAgreementNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSameType": "Same type",
+  "@labelingSameType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDiffType": "Different type",
+  "@labelingDiffType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAgreement": "{same} · {iou} (threshold {minIou}) → {result}",
+  "@labelingAgreement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAgreed": "agreed",
+  "@labelingAgreed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDisagreed": "mismatch",
+  "@labelingDisagreed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingOpened": "Task opened. {step}.",
+  "@labelingOpened": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingNoTask": "No task available now. Try again in a moment.",
+  "@labelingNoTask": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSubmittedOk": "Submitted",
+  "@labelingSubmittedOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSubmittedNext": "Submitted. Press \"Get next task\" to get the next task.",
+  "@labelingSubmittedNext": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingReleaseConfirm": "Return this task? Someone else will continue it.",
+  "@labelingReleaseConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRelease": "Return",
+  "@labelingRelease": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingReleasedOk": "Returned",
+  "@labelingReleasedOk": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingReleasedSay": "Returned.",
+  "@labelingReleasedSay": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSayType": "Crack type: {type}.",
+  "@labelingSayType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSayConfidence": "Confidence: {confidence}.",
+  "@labelingSayConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxRemoved": "Box {n} deleted. {left} boxes left.",
+  "@labelingBoxRemoved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingFirstCorner": "First corner set. Tap the opposite corner.",
+  "@labelingFirstCorner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxTooSmallRetry": "The box is too small and was not added. Tap two points again.",
+  "@labelingBoxTooSmallRetry": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxAdded": "{box} added.",
+  "@labelingBoxAdded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAddByNumbersTitle": "Add box by coordinates (%)",
+  "@labelingAddByNumbersTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLeftX": "Left horizontal position %",
+  "@labelingLeftX": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingTopY": "Top vertical position %",
+  "@labelingTopY": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRightX": "Right horizontal position %",
+  "@labelingRightX": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBottomY": "Bottom vertical position %",
+  "@labelingBottomY": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingInsert": "Add",
+  "@labelingInsert": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxTooSmall": "The box is too small. Each side must be at least 1 %.",
+  "@labelingBoxTooSmall": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingTodayWorkload": "Today's workload",
+  "@labelingTodayWorkload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBreakBanner": "You have worked over {every} min. Take a 10 min break. Your task stays as it is while you rest.",
+  "@labelingBreakBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRested": "I took a break",
+  "@labelingRested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBreakRecorded": "Break time recorded.",
+  "@labelingBreakRecorded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatusSemantics": "Notice: {status}",
+  "@labelingStatusSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingClaimSection": "Get a task",
+  "@labelingClaimSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingClaimInfo": "You get one task at a time. Photos are shown only after faces and license plates are blurred.",
+  "@labelingClaimInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingClaimNext": "Get next task (N)",
+  "@labelingClaimNext": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingTaskTitle": "Task {id} · {mode}",
+  "@labelingTaskTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDual": "Dual label (2 people)",
+  "@labelingDual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSingle": "Single label",
+  "@labelingSingle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingPrevKey": "Back (Esc)",
+  "@labelingPrevKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSubmitKey": "Submit (Ctrl+Enter)",
+  "@labelingSubmitKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingNextKey": "Next (Ctrl+Enter)",
+  "@labelingNextKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLocateInfo": "Tap the photo twice so the box covers both ends of the crack (top left → bottom right, any order). If there is no crack, press \"No crack\".",
+  "@labelingLocateInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingImageSemantics": "Task photo. Tap twice to make a box. Boxes now: {n}.",
+  "@labelingImageSemantics": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingImageSemanticsPending": "Task photo. Tap twice to make a box. Boxes now: {n}. The first corner is set.",
+  "@labelingImageSemanticsPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingImageFailed": "Could not load the photo. You can use coordinate input or \"No crack\".",
+  "@labelingImageFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAddByNumbers": "Add box by coordinates",
+  "@labelingAddByNumbers": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRemoveBox": "Delete box {n}",
+  "@labelingRemoveBox": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCrackType": "Crack type",
+  "@labelingCrackType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingConfidence": "Confidence",
+  "@labelingConfidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxes": "Boxes",
+  "@labelingBoxes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingNotChosen": "Not chosen yet",
+  "@labelingNotChosen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBoxCount": "{n}",
+  "@labelingBoxCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCanSubmit": "Ready to submit.",
+  "@labelingCanSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingShortcuts": "Keyboard shortcuts",
+  "@labelingShortcuts": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingShortcutHelp": "N next task · 1~6 crack type · Q low · W medium · E high · Delete remove last box · Ctrl+Enter next step · submit · Esc previous step. Use Tab to move between buttons and Enter · Space to press.",
+  "@labelingShortcutHelp": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLetterKeys": "Use single-key shortcuts (N · 1~6 · Q W E)",
+  "@labelingLetterKeys": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLetterKeysHint": "Turn off if you use voice input or a switch device.",
+  "@labelingLetterKeysHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAllBeforeDecision": "All before decision",
+  "@labelingAllBeforeDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingQueue": "Label queue",
+  "@labelingQueue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingTask": "Task",
+  "@labelingTask": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingStatus": "Status",
+  "@labelingStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingPriority": "Priority",
+  "@labelingPriority": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLabeler": "Labeler",
+  "@labelingLabeler": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSubmitted": "Submitted",
+  "@labelingSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBlur": "Blur",
+  "@labelingBlur": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBlurDone": "Done",
+  "@labelingBlurDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingBlurNotDone": "Not done",
+  "@labelingBlurNotDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSource": "Source",
+  "@labelingSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingOpen": "Open",
+  "@labelingOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingTaskId": "Task {id}",
+  "@labelingTaskId": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDualLabel": "Dual label",
+  "@labelingDualLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingYesTwo": "Yes (2 people)",
+  "@labelingYesTwo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingNoOne": "No (1 person)",
+  "@labelingNoOne": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingGuideline": "Guideline",
+  "@labelingGuideline": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingFirstSubmitter": "First submitter",
+  "@labelingFirstSubmitter": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAssign": "Assign labeler",
+  "@labelingAssign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingLabelerIdField": "Labeler employee ID (UUID)",
+  "@labelingLabelerIdField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingMakeDual": "Switch to dual label (2 people)",
+  "@labelingMakeDual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAssignSubmit": "Assign",
+  "@labelingAssignSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingAssigned": "Assigned",
+  "@labelingAssigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingCompare": "Submission comparison: {text}",
+  "@labelingCompare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingSlot": "Slot",
+  "@labelingSlot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingPolygons": "Polygons",
+  "@labelingPolygons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDurationSec": "Time taken (s)",
+  "@labelingDurationSec": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingApprovedWith": "Approved with this submission",
+  "@labelingApprovedWith": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingApproveSlot": "Approve this label (slot {slot})",
+  "@labelingApproveSlot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingApproved": "Approved",
+  "@labelingApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingApprove": "Approve",
+  "@labelingApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingReject": "Reject",
+  "@labelingReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRejectReason": "Rejection reason (message to the labeler)",
+  "@labelingRejectReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingRejected": "Rejected",
+  "@labelingRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDecided": "Decision made: {result} · {at}",
+  "@labelingDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDecisionApproved": "approved",
+  "@labelingDecisionApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "labelingDecisionRejected": "rejected",
+  "@labelingDecisionRejected": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

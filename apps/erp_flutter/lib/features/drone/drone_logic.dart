@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart' as crypto;
 
+import '../../l10n/l10n.dart' show AppLocale;
 import '../../widgets/common.dart' show Tone;
 
 /// 바이트 SHA-256(소문자 16진수) — 서버가 다시 계산해 비교한다
@@ -60,36 +61,53 @@ List<List<double>>? parsePoints(String? text, {int min = 1}) {
   return out.length < min ? null : out;
 }
 
-const flightPlanStatusLabel = <String, String>{
-  'DRAFT': '작성',
-  'SUBMITTED': '제출(승인 대기)',
-  'APPROVED': '승인',
-  'REJECTED': '반려',
-  'COMPLETED': '비행 완료',
-  'CANCELLED': '취소',
-};
+// 상태 · 검사 · 위치 출처 이름 — 현재 화면 언어(AppLocale, docs/I18N.md). ko 는 예전 값 그대로.
+
+Map<String, String> get flightPlanStatusLabel {
+  final t = AppLocale.strings;
+  return {
+    'DRAFT': t.droneStatusDraft,
+    'SUBMITTED': t.droneStatusSubmitted,
+    'APPROVED': t.droneStatusApproved,
+    'REJECTED': t.droneStatusRejected,
+    'COMPLETED': t.droneStatusCompleted,
+    'CANCELLED': t.droneStatusCancelled,
+  };
+}
 
 /// 상태 진행 표시용(반려 · 취소는 따로 배지)
-const flightPlanSteps = <String, String>{
-  'DRAFT': '작성',
-  'SUBMITTED': '제출',
-  'APPROVED': '승인',
-  'COMPLETED': '비행 기록',
-};
+Map<String, String> get flightPlanSteps {
+  final t = AppLocale.strings;
+  return {
+    'DRAFT': t.droneStatusDraft,
+    'SUBMITTED': t.droneStepSubmitted,
+    'APPROVED': t.droneStatusApproved,
+    'COMPLETED': t.droneFlightRecord,
+  };
+}
 
-const flightCheckLabel = <String, String>{
-  'PILOT_QUALIFICATION': '조종자 자격',
-  'DRONE_INSURANCE': '기체 보험',
-  'DRONE_CALIBRATION': '기체 검교정 · 상태',
-  'AUTHORITY_APPROVAL': '관할 기관 비행승인',
-  'ALTITUDE_LIMIT': '고도 상한',
-  'RESERVATION': '장비 예약',
-  'CHECKOUT': '장비 반출',
-};
+Map<String, String> get flightCheckLabel {
+  final t = AppLocale.strings;
+  return {
+    'PILOT_QUALIFICATION': t.droneCheckPilot,
+    'DRONE_INSURANCE': t.droneCheckInsurance,
+    'DRONE_CALIBRATION': t.droneCheckCalibration,
+    'AUTHORITY_APPROVAL': t.droneCheckAuthority,
+    'ALTITUDE_LIMIT': t.droneCheckAltitude,
+    'RESERVATION': t.droneCheckReservation,
+    'CHECKOUT': t.droneCheckCheckout,
+  };
+}
 
-const videoStatusLabel = <String, String>{'UPLOADING': '업로드 대기', 'STORED': '보관(WORM)', 'REJECTED': '거부'};
+Map<String, String> get videoStatusLabel {
+  final t = AppLocale.strings;
+  return {'UPLOADING': t.droneVideoUploading, 'STORED': t.droneVideoStored, 'REJECTED': t.droneVideoRejected};
+}
 
-const geoSourceLabel = <String, String>{'TELEMETRY': '영상 텔레메트리', 'TRACK_INTERPOLATED': '비행 기록 보간', 'NONE': '위치 없음'};
+Map<String, String> get geoSourceLabel {
+  final t = AppLocale.strings;
+  return {'TELEMETRY': t.droneGeoTelemetry, 'TRACK_INTERPOLATED': t.droneGeoInterpolated, 'NONE': t.droneGeoNone};
+}
 
 Tone planTone(Object? s) => switch ('$s') {
       'APPROVED' || 'COMPLETED' => Tone.ok,
@@ -107,7 +125,7 @@ List<String> blockingChecks(List<Map<String, dynamic>> checks) =>
 
 /// 프레임 위치 한 줄(갤러리 카드)
 String geoText(Map<String, dynamic> f) {
-  if (f['lat'] == null || f['lng'] == null) return '위치 없음';
+  if (f['lat'] == null || f['lng'] == null) return AppLocale.strings.droneGeoNone;
   final alt = f['altM'] == null ? '' : ' · ${f['altM']} m';
   return '${f['lat']}, ${f['lng']}$alt (${geoSourceLabel[f['geoSource']] ?? f['geoSource']})';
 }
@@ -116,5 +134,5 @@ String geoText(Map<String, dynamic> f) {
 String crackText(Map<String, dynamic> f) {
   final st = '${f['crackStatus'] ?? '—'}';
   final n = f['suggestions'] ?? 0, p = f['pendingSuggestions'] ?? 0, l = f['linkedDefects'] ?? 0;
-  return '균열 검출 $st · 제안 $n(검토 대기 $p) · 결함 연결 $l';
+  return AppLocale.strings.droneCrackText(st, '$n', '$p', '$l');
 }

@@ -3061,4 +3061,4451 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get inboxSrcHrqDisabilityExpiry =>
       'Disability recognition expiring soon';
+
+  @override
+  String get homeCurrentUser => 'Current user';
+
+  @override
+  String get homeSyntheticNotice => 'All data is synthetic (fake) data.';
+
+  @override
+  String get homeCardProjects => 'Projects · details';
+
+  @override
+  String get homeCardProjectsDesc =>
+      'Staffing · execution budget · EVM · profitability (CORE · CST)';
+
+  @override
+  String get homeCardEstimates => 'Estimates · issue · discount approval';
+
+  @override
+  String get homeCardEstimatesDesc =>
+      'Fee calculation → estimate version → issue · executive discount approval (SAL)';
+
+  @override
+  String get homeCardTimesheets => 'Timesheets';
+
+  @override
+  String get homeCardTimesheetsDesc =>
+      'Weekly entry · submit → PM approval → correction (revision) (HRQ)';
+
+  @override
+  String get homeCardFcdCases => 'Corporate card review queue';
+
+  @override
+  String get homeCardFcdCasesDesc =>
+      'Case → explanation request · explanation → audit decision (FCD)';
+
+  @override
+  String get homeCardReports => 'Reports · QAR';
+
+  @override
+  String get homeCardReportsDesc =>
+      'Revision → QAR review status → publish (RPT · QAR)';
+
+  @override
+  String get homeCardFldField => 'Field survey log (offline)';
+
+  @override
+  String get homeCardFldFieldDesc =>
+      'Defect pins on drawing · crack width/length → local queue → sync when online (FLD)';
+
+  @override
+  String get prjServicePreciseDiag => 'PRECISE_DIAG Precise safety diagnosis';
+
+  @override
+  String get prjServicePreciseInsp => 'PRECISE_INSP Precise safety inspection';
+
+  @override
+  String get prjServiceSeismicEval =>
+      'SEISMIC_EVAL Seismic performance evaluation';
+
+  @override
+  String get prjCreateTitle => 'New project (core:project:create)';
+
+  @override
+  String get prjName => 'Name';
+
+  @override
+  String get prjClient => 'Client';
+
+  @override
+  String get prjStartDate => 'Start date';
+
+  @override
+  String get prjEndDate => 'End date';
+
+  @override
+  String get prjContractAmountWon => 'Contract amount (KRW)';
+
+  @override
+  String get prjCreateSubmit => 'Create';
+
+  @override
+  String prjCreated(String projectNo) {
+    return 'Project created $projectNo';
+  }
+
+  @override
+  String get prjStatus => 'Status';
+
+  @override
+  String get prjAll => 'All';
+
+  @override
+  String get prjNew => 'New project';
+
+  @override
+  String get prjList => 'Project list';
+
+  @override
+  String get prjNo => 'No.';
+
+  @override
+  String get prjPeriod => 'Period';
+
+  @override
+  String get prjContractAmount => 'Contract amount';
+
+  @override
+  String get prjAssign => 'Assign staff';
+
+  @override
+  String get prjEmployee => 'Employee';
+
+  @override
+  String get prjRole => 'Role';
+
+  @override
+  String get prjAssignSubmit => 'Assign';
+
+  @override
+  String get prjAssignDone => 'Assigned';
+
+  @override
+  String prjDetailTitle(String projectNo) {
+    return 'Project $projectNo';
+  }
+
+  @override
+  String get prjTabMembers => 'Staff';
+
+  @override
+  String get prjTabBudget => 'Execution budget';
+
+  @override
+  String get prjTabProfit => 'Profitability';
+
+  @override
+  String get prjTabLedger => 'Cost ledger';
+
+  @override
+  String get prjEmpNo => 'Emp. no.';
+
+  @override
+  String get prjProfitTitle => 'Profitability';
+
+  @override
+  String get prjMargin => 'Margin';
+
+  @override
+  String get prjMarginPct => 'Margin %';
+
+  @override
+  String get prjMandays => 'Man-days';
+
+  @override
+  String get prjCostElement => 'Cost element';
+
+  @override
+  String get prjAmount => 'Amount';
+
+  @override
+  String get prjNoAlerts => 'No alerts';
+
+  @override
+  String get prjCode => 'Code';
+
+  @override
+  String get prjGrade => 'Level';
+
+  @override
+  String get prjMessage => 'Message';
+
+  @override
+  String get prjLedgerTitle => 'Cost ledger (append-only ledger)';
+
+  @override
+  String get prjPostingDate => 'Posting date';
+
+  @override
+  String get prjSource => 'Source';
+
+  @override
+  String get prjHours => 'Hours';
+
+  @override
+  String get prjStdAmount => 'Standard amount';
+
+  @override
+  String get prjActualAmount => 'Actual amount';
+
+  @override
+  String get prjMasked => '(masked)';
+
+  @override
+  String get prjReversal => 'Reversal';
+
+  @override
+  String get prjBudgetTitle => 'Execution budget (CST budget revisions)';
+
+  @override
+  String get prjBudgetEmpty =>
+      'No budget revisions (a draft is created when the contract is signed)';
+
+  @override
+  String prjBudgetRevTitle(
+    String revNo,
+    String status,
+    String bac,
+    String marginPct,
+  ) {
+    return 'Rev.$revNo · $status · BAC $bac · expected margin $marginPct%';
+  }
+
+  @override
+  String prjBudgetApproved(String by, String at) {
+    return 'Approved $by $at';
+  }
+
+  @override
+  String get prjSubmit => 'Submit';
+
+  @override
+  String prjSubmitted(String status) {
+    return 'Submitted → $status';
+  }
+
+  @override
+  String get prjSelfApprovalBlocked =>
+      'The author or submitter cannot approve (CST-01)';
+
+  @override
+  String get prjApprove => 'Approve';
+
+  @override
+  String prjApproved(String status) {
+    return 'Approved → $status';
+  }
+
+  @override
+  String get prjWeight => 'Weight';
+
+  @override
+  String get prjMilestone => 'Milestone';
+
+  @override
+  String get prjBudget => 'Budget';
+
+  @override
+  String get admSalesGroupTitle => 'Sales lead group';
+
+  @override
+  String get admSgAdd => 'Add to group';
+
+  @override
+  String get admEmployee => 'Employee';
+
+  @override
+  String get admGroup => 'Group';
+
+  @override
+  String get admNote => 'Note';
+
+  @override
+  String get admRegistered => 'Registered';
+
+  @override
+  String get admSgBanner =>
+      'Sales lead group members have a 10% estimate discount limit (regular sales 5%). Anything above needs executive approval.';
+
+  @override
+  String get admSgMembers => 'Members';
+
+  @override
+  String get admActive => 'Active';
+
+  @override
+  String get admInactive => 'Inactive';
+
+  @override
+  String get admDeactivate => 'Deactivate';
+
+  @override
+  String get admActivate => 'Activate';
+
+  @override
+  String get admChanged => 'Changed';
+
+  @override
+  String get admEditNote => 'Edit note';
+
+  @override
+  String get admSaved => 'Saved';
+
+  @override
+  String get admEdit => 'Edit';
+
+  @override
+  String get admEdited => 'Updated';
+
+  @override
+  String admExpertiseFormatError(String text) {
+    return 'Invalid expertise format: \"$text\" — e.g. RT_PSD=3';
+  }
+
+  @override
+  String get admReviewerAdd => 'Add reviewer';
+
+  @override
+  String admReviewerEdit(String name) {
+    return 'Edit reviewer — $name';
+  }
+
+  @override
+  String get admMaxOpen => 'Max open assignments';
+
+  @override
+  String get admExpertiseField => 'Expertise (report type=level)';
+
+  @override
+  String get admQualificationsField => 'Qualifications (comma-separated)';
+
+  @override
+  String get admQaReviewersTitle => 'QA reviewers';
+
+  @override
+  String get admReviewerList => 'Reviewers';
+
+  @override
+  String get admStep => 'Step';
+
+  @override
+  String get admOpenAssignments => 'Open assignments';
+
+  @override
+  String get admExpertise => 'Expertise';
+
+  @override
+  String get admQualifications => 'Qualifications';
+
+  @override
+  String get admRateStdLabor => 'Standard daily labor rate';
+
+  @override
+  String get admRateOverheadPct => 'Overhead rate';
+
+  @override
+  String get admRateTechfeePct => 'Technical fee rate';
+
+  @override
+  String get admRateEquipDaily => 'Equipment usage fee (daily)';
+
+  @override
+  String admRateRegisterTitle(String kind) {
+    return 'Register draft (ADMIN) — $kind';
+  }
+
+  @override
+  String get admGrade => 'Grade';
+
+  @override
+  String get admValuePct => 'Value (ratio, e.g. 1.1 = 110%)';
+
+  @override
+  String get admValueWon => 'Value (KRW)';
+
+  @override
+  String get admValidFrom => 'Effective from';
+
+  @override
+  String get admValidToOptional => 'End date (leave empty if none)';
+
+  @override
+  String get admSourceRef => 'Source';
+
+  @override
+  String get admSourceRefInitial => '⚠️ Example — ';
+
+  @override
+  String get admRegister => 'Register';
+
+  @override
+  String admRateRegistered(String keyCode) {
+    return 'Draft registered $keyCode';
+  }
+
+  @override
+  String get admLaborRatesTitle => 'Standard labor rates';
+
+  @override
+  String get admRateKind => 'Rate type';
+
+  @override
+  String get admRateRegisterButton => 'Register draft';
+
+  @override
+  String get admRateBanner =>
+      'Draft (ADMIN) → approval (EXEC, not by the registrant — 4-eyes). Only approved rates are used in cost calculation.';
+
+  @override
+  String admRateList(String kind) {
+    return '$kind list';
+  }
+
+  @override
+  String get admValue => 'Value';
+
+  @override
+  String get admPeriod => 'Period';
+
+  @override
+  String get admStatus => 'Status';
+
+  @override
+  String get admInEffect => 'In effect';
+
+  @override
+  String get admRegisteredBy => 'Registered by';
+
+  @override
+  String get admApprovedBy => 'Approved by';
+
+  @override
+  String get admRejectReason => 'Rejection reason';
+
+  @override
+  String get admSelfApprovalBlocked => 'The registrant cannot approve (4-eyes)';
+
+  @override
+  String get admApprove => 'Approve';
+
+  @override
+  String get admApproved => 'Approved';
+
+  @override
+  String get admReject => 'Reject';
+
+  @override
+  String get admRejected => 'Rejected';
+
+  @override
+  String get admReason => 'Reason';
+
+  @override
+  String get admEditDraft => 'Edit draft';
+
+  @override
+  String get admRetireTitle => 'Retire';
+
+  @override
+  String get admValidTo => 'End date';
+
+  @override
+  String get admRetire => 'Retire';
+
+  @override
+  String get admRetireDone => 'End date set';
+
+  @override
+  String get salNote => 'Note';
+
+  @override
+  String get salAdd => 'Add';
+
+  @override
+  String get salDelete => 'Delete';
+
+  @override
+  String get salRegister => 'Register';
+
+  @override
+  String get salReject => 'Reject';
+
+  @override
+  String get salCalc => 'Calculate';
+
+  @override
+  String get salMove => 'Move';
+
+  @override
+  String get salComment => 'Comment';
+
+  @override
+  String get salTitle => 'Title';
+
+  @override
+  String get salNo => 'No.';
+
+  @override
+  String get salStatus => 'Status';
+
+  @override
+  String get salStage => 'Stage';
+
+  @override
+  String get salKind => 'Type';
+
+  @override
+  String get salAmount => 'Amount';
+
+  @override
+  String get salPeriod => 'Period';
+
+  @override
+  String get salRange => 'Range';
+
+  @override
+  String get salStartedAt => 'Started';
+
+  @override
+  String get salResult => 'Result';
+
+  @override
+  String get salResultOk => 'Success';
+
+  @override
+  String get salResultFail => 'Failed';
+
+  @override
+  String get salResultRunning => 'Running';
+
+  @override
+  String get salFetched => 'Fetched';
+
+  @override
+  String get salInserted => 'New';
+
+  @override
+  String get salError => 'Error';
+
+  @override
+  String get salOn => 'On';
+
+  @override
+  String get salOff => 'Off';
+
+  @override
+  String salMonths(String months) {
+    return '$months mo';
+  }
+
+  @override
+  String salDays(String days) {
+    return '$days d';
+  }
+
+  @override
+  String salCount(String count) {
+    return '$count';
+  }
+
+  @override
+  String get salAsOfDate => 'Base date';
+
+  @override
+  String get salColSeverity => 'Severity';
+
+  @override
+  String get salColRule => 'Rule';
+
+  @override
+  String get salColEmployee => 'Employee';
+
+  @override
+  String get salColGrade => 'Grade';
+
+  @override
+  String get salColReason => 'Reason';
+
+  @override
+  String get salRoleResponsible => 'Lead engineer';
+
+  @override
+  String get salRoleParticipant => 'Participating engineer';
+
+  @override
+  String get salGradeSpecial => 'Special';
+
+  @override
+  String get salGradeAdvanced => 'Advanced';
+
+  @override
+  String get salGradeIntermediate => 'Intermediate';
+
+  @override
+  String get salGradeBeginner => 'Beginner';
+
+  @override
+  String get salHrqGradeMaster => 'Special (MASTER)';
+
+  @override
+  String get salHrqGradeSenior => 'Advanced (SENIOR)';
+
+  @override
+  String get salHrqGradeInter => 'Intermediate (INTER)';
+
+  @override
+  String get salHrqGradeJunior => 'Beginner (JUNIOR)';
+
+  @override
+  String get salCtStatusDraft => 'Draft';
+
+  @override
+  String get salCtStatusPending => 'Awaiting client signature';
+
+  @override
+  String get salCtStatusApproved => 'Signed';
+
+  @override
+  String get salCtStatusActive => 'In progress';
+
+  @override
+  String get salCtStatusCompleted => 'Completed';
+
+  @override
+  String get salCtStatusTerminated => 'Terminated';
+
+  @override
+  String get salFeasResigned => 'Resigned (or leaving)';
+
+  @override
+  String get salFeasLoad150 => 'Allocation over 150%';
+
+  @override
+  String get salFeasLoad100 => 'Allocation over 100%';
+
+  @override
+  String get salFeasCapacity => 'Insufficient capacity by grade';
+
+  @override
+  String get salFeasGrade => 'HRQ grade lower than proposed grade';
+
+  @override
+  String get salFeasInput => 'Input error';
+
+  @override
+  String salFeasConc(String code) {
+    return 'Concurrent project limit ($code)';
+  }
+
+  @override
+  String get salSignBlockHard =>
+      'Signing blocked — engineer cannot be assigned (HARD violation)';
+
+  @override
+  String get salSignBlockCapacity =>
+      'Signing blocked — insufficient capacity by grade';
+
+  @override
+  String get salSignBlock => 'Signing blocked';
+
+  @override
+  String get salPeContractPeriod => 'Contract period';
+
+  @override
+  String get salViolNone => 'No violations';
+
+  @override
+  String get salViolBlockReasons => 'Blocking reasons';
+
+  @override
+  String get salViolSoftWarnings => 'Warnings (SOFT — do not block signing)';
+
+  @override
+  String get salViolHint =>
+      'Fix the proposed engineers or period, or adjust the HRQ allocation plan, then sign again. No contract or project was created.';
+
+  @override
+  String get salPeNoCandidates =>
+      'No candidates (employed HRQ engineers with a grade)';
+
+  @override
+  String get salPeAddTitle => 'Add proposed engineer';
+
+  @override
+  String get salPeEngineer => 'Engineer';
+
+  @override
+  String get salPeRole => 'Role';
+
+  @override
+  String get salPeProposedGrade => 'Proposed grade';
+
+  @override
+  String get salPeGradeSameAsHrq => '(same as HRQ grade)';
+
+  @override
+  String get salPeRatioPct => 'Allocation (%)';
+
+  @override
+  String get salPeRatioHint => 'Over 0, up to 150';
+
+  @override
+  String get salPeFromDate => 'Start (blank = contract period)';
+
+  @override
+  String get salPeToDate => 'End';
+
+  @override
+  String get salPeAddNote =>
+      'At signing, HRQ checks resignation · concurrent project limit · allocation (100% warning · 150% block).';
+
+  @override
+  String salPeSaved(String count) {
+    return '$count proposed engineers saved';
+  }
+
+  @override
+  String salPeRemoved(String name) {
+    return '$name removed';
+  }
+
+  @override
+  String get salPeCheckTitle => 'Conflict preview — contract period';
+
+  @override
+  String get salPeCheckFrom => 'Start';
+
+  @override
+  String get salPeCheckTo => 'End';
+
+  @override
+  String get salPeCheckSubmit => 'Check';
+
+  @override
+  String get salPeCheckNote =>
+      'Nothing is saved. Previews the HRQ decision from the estimate labor (man-days by grade) and proposed engineers.';
+
+  @override
+  String salPeWouldBlock(String code) {
+    return 'Signing now would be blocked ($code)';
+  }
+
+  @override
+  String get salPeSignable => 'Can be signed';
+
+  @override
+  String get salPeSectionTitle => 'Proposed engineers (BR-SAL-011)';
+
+  @override
+  String get salPeLocked => 'Locked (contracted · lost · dropped)';
+
+  @override
+  String get salPeCheckButton => 'Conflict preview';
+
+  @override
+  String get salPeAddButton => 'Add engineer';
+
+  @override
+  String get salPeEmpty =>
+      'No proposed engineers — only capacity by grade is checked at signing';
+
+  @override
+  String get salPeRatio => 'Allocation';
+
+  @override
+  String salPePreviewBlocked(String code, String from, String to) {
+    return 'Signing now would be blocked — $code ($from ~ $to)';
+  }
+
+  @override
+  String salPePreviewOk(String warnings, String from, String to) {
+    return 'Can be signed — 0 HARD, $warnings warnings ($from ~ $to)';
+  }
+
+  @override
+  String salCtCreateTitle(String estimateNo, String versionNo) {
+    return 'Register contract — estimate $estimateNo v$versionNo';
+  }
+
+  @override
+  String get salCtTitle => 'Contract name';
+
+  @override
+  String get salCtMethod => 'Contract method';
+
+  @override
+  String get salCtMethodPrivate => 'Private-sector contract';
+
+  @override
+  String get salCtMethodCompetitive => 'Competitive bidding';
+
+  @override
+  String get salCtMethodNegotiated => 'Negotiated contract';
+
+  @override
+  String get salCtMethodOverseas => 'Overseas';
+
+  @override
+  String get salCtNegotiatedReason => 'Negotiated contract reason code';
+
+  @override
+  String get salCtAmountWon => 'Contract amount (KRW)';
+
+  @override
+  String get salCtSignDate => 'Contract date';
+
+  @override
+  String get salCtStartDate => 'Start date';
+
+  @override
+  String get salCtEndDate => 'End date';
+
+  @override
+  String salCtCreated(String contractNo) {
+    return 'Contract $contractNo registered';
+  }
+
+  @override
+  String salCtSigned(String projectNo) {
+    return 'Signature recorded — project $projectNo';
+  }
+
+  @override
+  String salCtSignedWarn(String projectNo, String count) {
+    return 'Signature recorded — project $projectNo · $count HRQ warnings';
+  }
+
+  @override
+  String get salCtSection => 'Contracts';
+
+  @override
+  String get salCtCreateButton => 'Register contract';
+
+  @override
+  String get salCtEmpty => 'No contracts';
+
+  @override
+  String get salCtEmptyNotWon => 'Register the contract after winning (WON)';
+
+  @override
+  String get salCtApproved => 'Internally approved — awaiting client signature';
+
+  @override
+  String get salCtApproveButton => 'Internal approval';
+
+  @override
+  String get salCtSignButton => 'Record signature';
+
+  @override
+  String get salCtNo => 'Contract no.';
+
+  @override
+  String get salCtAmountKrw => 'Amount (KRW)';
+
+  @override
+  String get salCtProject => 'Project';
+
+  @override
+  String get salLostReason => 'Loss reason';
+
+  @override
+  String salBoardAutoOnly(String count) {
+    return 'Due-inspection auto leads only ($count)';
+  }
+
+  @override
+  String salBoardCardAmount(String amount, String probability) {
+    return 'KRW $amount · $probability%';
+  }
+
+  @override
+  String get salBoardCriteriaChanged => 'Criteria changed';
+
+  @override
+  String get salNoticeSearch => 'Server search (title · agency)';
+
+  @override
+  String salCollectDone(
+    String from,
+    String to,
+    String fetched,
+    String inserted,
+  ) {
+    return 'Collected $from~$to: $fetched · new $inserted';
+  }
+
+  @override
+  String salCollectFailed(String error) {
+    return 'Collection failed: $error';
+  }
+
+  @override
+  String get salCollectNow => 'Collect now';
+
+  @override
+  String get salNoticesTitle => 'Collected notices';
+
+  @override
+  String get salNoticeNo => 'Notice no.';
+
+  @override
+  String get salNoticeOrgs => 'Issuer · demand agency';
+
+  @override
+  String get salEstPrice => 'Estimated price';
+
+  @override
+  String get salNoticeCloseAt => 'Deadline';
+
+  @override
+  String get salNoticeFit => 'Fit';
+
+  @override
+  String salOppCreatedLead(String oppNo) {
+    return 'Opportunity $oppNo created (lead)';
+  }
+
+  @override
+  String get salOppCreateButton => 'Create opportunity';
+
+  @override
+  String get salCollectLogTitle => 'Collection history (KONEPS)';
+
+  @override
+  String get salOpp => 'Opportunity';
+
+  @override
+  String get salSimTitle => 'Qualification review simulation';
+
+  @override
+  String get salSimNoticeDate => 'Notice date';
+
+  @override
+  String get salSimEstPrice => 'Estimated price (KRW, blank = notice value)';
+
+  @override
+  String get salSimBidRates => 'Bid rates (%, comma-separated)';
+
+  @override
+  String get salSimEngQualified => 'Engineers on staff';
+
+  @override
+  String get salSimEngRequired => 'Engineers required';
+
+  @override
+  String get salSimCreditGrade => 'Credit rating';
+
+  @override
+  String get salSimDisabledWorkplace => 'Standard workplace for the disabled';
+
+  @override
+  String salSimDone(String rate) {
+    return 'Calculated — recommended bid rate $rate';
+  }
+
+  @override
+  String get salSimCriteria => 'Criteria';
+
+  @override
+  String get salSimPassScore => 'Pass score';
+
+  @override
+  String get salSimLowerLimit => 'Lower limit rate';
+
+  @override
+  String get salSimCapabilityTotal => 'Capability total';
+
+  @override
+  String get salSimRecommendedRate => 'Recommended bid rate';
+
+  @override
+  String get salSimCapabilityItems => 'Capability items';
+
+  @override
+  String get salSimItem => 'Item';
+
+  @override
+  String get salSimInput => 'Input';
+
+  @override
+  String get salSimRatio => 'Ratio';
+
+  @override
+  String get salSimScoreMax => 'Score / max';
+
+  @override
+  String get salSimScenarios => 'Bid rate scenarios';
+
+  @override
+  String get salSimBidRate => 'Bid rate';
+
+  @override
+  String get salSimPriceScore => 'Price score';
+
+  @override
+  String get salSimTotal => 'Total';
+
+  @override
+  String get salSimVerdict => 'Decision';
+
+  @override
+  String get salSimBelowLower => 'Below lower limit';
+
+  @override
+  String get salSimPass => 'Pass';
+
+  @override
+  String get salSimFail => 'Fail';
+
+  @override
+  String get salSimPerfRecords =>
+      'Performance certificates (performance_record)';
+
+  @override
+  String get salSimCert => 'Certificate';
+
+  @override
+  String get salSimJointShare => 'Share';
+
+  @override
+  String get salSimCredited => 'Credited amount';
+
+  @override
+  String get salPipelineTitle => 'Sales pipeline · notices';
+
+  @override
+  String get salTabBoard => 'Pipeline board';
+
+  @override
+  String get salTabNotices => 'Notice collection';
+
+  @override
+  String get salFeeGrossArea => 'Gross floor area (m2)';
+
+  @override
+  String get salFeeStructure => 'Structure';
+
+  @override
+  String get salFeeFloors => 'Floors above ground';
+
+  @override
+  String get salFeeBasementFloors => 'Basement floors';
+
+  @override
+  String get salFeeCompletionYear => 'Completion year';
+
+  @override
+  String get salFeeInUse => 'In use';
+
+  @override
+  String get salFeeTravelQty => 'Site trips';
+
+  @override
+  String get salFeeDiscountPct => 'Discount rate (%)';
+
+  @override
+  String get salFeeOverheadRate => 'Overhead rate';
+
+  @override
+  String get salFeeTechFeeRate => 'Technical fee rate';
+
+  @override
+  String get salFeeWork => 'Work';
+
+  @override
+  String get salFeeManDays => 'Man-days';
+
+  @override
+  String get salFeeUnitPrice => 'Unit price';
+
+  @override
+  String get salFeeQuantity => 'Quantity';
+
+  @override
+  String get salOppCreateTitle => 'Register opportunity';
+
+  @override
+  String get salClient => 'Client';
+
+  @override
+  String get salUndecided => '(undecided)';
+
+  @override
+  String get salExpectedAmount => 'Expected amount';
+
+  @override
+  String salOppCreated(String oppNo) {
+    return 'Opportunity $oppNo registered';
+  }
+
+  @override
+  String get salEstCreateVersion => 'Create estimate version';
+
+  @override
+  String get salFeePreview => 'Fee calculation preview';
+
+  @override
+  String get salEstCreate => 'Create estimate';
+
+  @override
+  String salEstCreated(String estimateNo, String versionNo, String status) {
+    return 'Estimate $estimateNo v$versionNo — $status';
+  }
+
+  @override
+  String salFeeResult(String amount, String ruleVersion) {
+    return 'Service fee KRW $amount ($ruleVersion)';
+  }
+
+  @override
+  String get salEstPageTitle => 'Opportunities · estimates';
+
+  @override
+  String get salOppSection => 'Opportunities (SAL opportunities)';
+
+  @override
+  String get salSource => 'Source';
+
+  @override
+  String get salProbability => 'Probability';
+
+  @override
+  String get salDue => 'Due';
+
+  @override
+  String salFeeSectionTitle(String ruleVersion, String legalBasis) {
+    return 'Fee calculation — $ruleVersion ($legalBasis)';
+  }
+
+  @override
+  String get salFeeDirectLabor => 'Direct labor';
+
+  @override
+  String get salFeeDirectExpense => 'Direct expenses';
+
+  @override
+  String get salFeeOverhead => 'Overhead';
+
+  @override
+  String get salFeeTechFee => 'Technical fee';
+
+  @override
+  String get salFeeSubtotal => 'Service fee (before discount)';
+
+  @override
+  String get salEstVersions => 'Estimate versions';
+
+  @override
+  String get salVersion => 'Version';
+
+  @override
+  String get salDiscountRate => 'Discount rate';
+
+  @override
+  String get salOfferAmount => 'Offer amount';
+
+  @override
+  String salEstTitle(String estimateNo, String versionNo) {
+    return 'Estimate $estimateNo v$versionNo';
+  }
+
+  @override
+  String get salFee => 'Service fee';
+
+  @override
+  String get salAuthorDiscountLimit => 'Author discount limit';
+
+  @override
+  String get salValidUntil => 'Valid until';
+
+  @override
+  String get salEstIssue => 'Issue';
+
+  @override
+  String salEstIssued(String status) {
+    return 'Issued → $status';
+  }
+
+  @override
+  String get salEstApproveDiscount => 'Approve discount';
+
+  @override
+  String salEstDiscountApproved(String status) {
+    return 'Discount approved → $status';
+  }
+
+  @override
+  String get salEstRejectDiscount => 'Reject discount';
+
+  @override
+  String salEstRejected(String status) {
+    return 'Rejected → $status';
+  }
+
+  @override
+  String get salEstSend => 'Send to client';
+
+  @override
+  String get salEstAccept => 'Record acceptance';
+
+  @override
+  String get salEstDecline => 'Record decline';
+
+  @override
+  String get salDueDecCreate => 'Register';
+
+  @override
+  String get salDueDecEnrich => 'Evidence added';
+
+  @override
+  String get salDueDecSkipType => 'Not a target type';
+
+  @override
+  String get salDueDecSkipDuplicate => 'Already registered';
+
+  @override
+  String get salDueDecSkipContracted => 'Contract in progress';
+
+  @override
+  String get salDueDecSkipOpen => 'Open opportunity exists';
+
+  @override
+  String get salDueRelRepeat => 'Repeat (our past work)';
+
+  @override
+  String get salDueRelNew => 'New';
+
+  @override
+  String get salDueAutoLead => 'Due-inspection auto lead';
+
+  @override
+  String get salDueEvidenceLoaded => 'Evidence loaded';
+
+  @override
+  String get salDueEvidenceTitle => 'Due-inspection auto lead evidence';
+
+  @override
+  String get salDueInspectionType => 'Inspection type';
+
+  @override
+  String get salDueDate => 'Due date';
+
+  @override
+  String get salDueDaysLeftAtReg => 'Days left at registration';
+
+  @override
+  String get salDueLastInspectedOn => 'Last inspection date';
+
+  @override
+  String get salDueLastInspectionType => 'Last inspection type';
+
+  @override
+  String get salDueBaseDate => 'Cycle base date';
+
+  @override
+  String get salDueBasisFrom => 'Base date source';
+
+  @override
+  String get salDueBasisApproval => 'Use approval date (first inspection)';
+
+  @override
+  String get salDueSafetyGrade => 'Safety grade';
+
+  @override
+  String salDueGradeOn(String grade, String date) {
+    return '$grade ($date)';
+  }
+
+  @override
+  String get salDueGradeUndecided => 'Undecided';
+
+  @override
+  String get salDueCycle => 'Cycle';
+
+  @override
+  String get salDueLegalRef => 'Legal basis';
+
+  @override
+  String get salDueAtomPerformed => 'Our past work';
+
+  @override
+  String salDueAtomPerformedValue(String count, String date) {
+    return '$count (last $date)';
+  }
+
+  @override
+  String get salDuePastContracts => 'Past contracts';
+
+  @override
+  String get salDueLookahead => 'Lookahead period';
+
+  @override
+  String get salDueOrigin => 'Registration method';
+
+  @override
+  String get salDueOriginEnriched => 'Evidence added to existing D-180 lead';
+
+  @override
+  String get salDueOriginAuto => 'Auto registration';
+
+  @override
+  String get salDueIdempotencyKey => 'Idempotency key';
+
+  @override
+  String get salDueSettingsTitle => 'Due-inspection auto lead settings';
+
+  @override
+  String get salDueEnable => 'Enable auto registration';
+
+  @override
+  String get salDueLookaheadMonths => 'Lookahead (months)';
+
+  @override
+  String salDueTarget(String type) {
+    return 'Target: $type';
+  }
+
+  @override
+  String get salDueSettingsNote =>
+      'Runs daily at 02:30 (KST). Registers facilities whose due date falls within the period from today as leads.';
+
+  @override
+  String salDueSettingsSaved(String state, String months) {
+    return 'Settings saved — $state · $months mo';
+  }
+
+  @override
+  String get salDueSettings => 'Settings';
+
+  @override
+  String get salDueSettingsEdit => 'Edit settings';
+
+  @override
+  String get salDueTargetInspections => 'Target inspections';
+
+  @override
+  String salDuePreviewDone(String candidates, String created) {
+    return 'Preview — $candidates candidates · $created to register';
+  }
+
+  @override
+  String get salDuePreview => 'Preview';
+
+  @override
+  String salDueRunDone(
+    String created,
+    String enriched,
+    String open,
+    String contracted,
+    String duplicate,
+  ) {
+    return 'Run — registered $created · enriched $enriched · open $open · contracted $contracted · duplicate $duplicate';
+  }
+
+  @override
+  String get salDueRunNow => 'Run now';
+
+  @override
+  String get salDueRunResult => 'Run result';
+
+  @override
+  String salDueItemsTitle(String kind, String from, String to, String months) {
+    return '$kind — $from ~ $to ($months mo)';
+  }
+
+  @override
+  String get salDueDisabledBanner =>
+      'Auto registration is off. Only preview is available.';
+
+  @override
+  String get salDueCandidates => 'Candidates';
+
+  @override
+  String get salDueOpenOpps => 'Open opportunities';
+
+  @override
+  String get salDueAlready => 'Already registered';
+
+  @override
+  String get salDueFacility => 'Facility';
+
+  @override
+  String get salDueInspection => 'Inspection';
+
+  @override
+  String get salDueDaysLeft => 'Days left';
+
+  @override
+  String get salDueOpp => 'Opportunity';
+
+  @override
+  String get salDueReasonEvidence => 'Reason · evidence';
+
+  @override
+  String salDueLeadsTitle(String count) {
+    return 'Auto-registered opportunities ($count)';
+  }
+
+  @override
+  String get salDueAllStages => 'All stages';
+
+  @override
+  String get salDueLeadsEmpty => 'No auto-registered opportunities';
+
+  @override
+  String get salDueClientOrg => 'Client';
+
+  @override
+  String get salDueUnlinked => 'Not linked';
+
+  @override
+  String get salDueEvidence => 'Evidence';
+
+  @override
+  String get salDueRuns => 'Run history';
+
+  @override
+  String get salDueRunsEmpty => 'No run history';
+
+  @override
+  String get salDueTrigger => 'Trigger';
+
+  @override
+  String get salDueTriggerSchedule => 'Scheduled';
+
+  @override
+  String get salDueTriggerManual => 'Manual';
+
+  @override
+  String get salDueColEnriched => 'Enriched';
+
+  @override
+  String get salDueColOpen => 'Open';
+
+  @override
+  String get salDueColContracted => 'Contracted';
+
+  @override
+  String get salDueColDuplicate => 'Duplicate';
+
+  @override
+  String get salDueAutoSalesTitle => 'Due-inspection auto sales';
+
+  @override
+  String get facClass1 => 'Class 1';
+
+  @override
+  String get facClass2 => 'Class 2';
+
+  @override
+  String get facClass3 => 'Class 3';
+
+  @override
+  String get facClassNone => 'Not applicable';
+
+  @override
+  String get facRegister => 'Register facility';
+
+  @override
+  String get facRegisterLookupOption =>
+      'Address lookup (auto-fill from building register)';
+
+  @override
+  String get facRegisterManualOption => 'Manual entry';
+
+  @override
+  String get facLookupTitle => 'Address lookup';
+
+  @override
+  String get facAddress => 'Address';
+
+  @override
+  String get facRoadAddress => 'Road address';
+
+  @override
+  String get facLookupSubmit => 'Look up';
+
+  @override
+  String get facLookupDone => 'Lookup complete';
+
+  @override
+  String facNoTitleSection(String reason) {
+    return 'No register title section — $reason · continue with manual entry';
+  }
+
+  @override
+  String get facPickTitleSection => 'Select title section';
+
+  @override
+  String get facDong => 'Building wing';
+
+  @override
+  String get facRegisterSubmit => 'Register';
+
+  @override
+  String facRegisteredLookup(String name, String dong) {
+    return 'Registered $name $dong';
+  }
+
+  @override
+  String get facRegisterManualTitle => 'Register facility (manual entry)';
+
+  @override
+  String get facBuildingName => 'Building name';
+
+  @override
+  String get facMainPurpose => 'Main use';
+
+  @override
+  String get facStructure => 'Structure';
+
+  @override
+  String get facGrossFloorAreaM2 => 'Gross floor area (m2)';
+
+  @override
+  String get facFloorsAbove => 'Floors above ground';
+
+  @override
+  String get facFloorsBelow => 'Floors below ground';
+
+  @override
+  String get facApprovalDate => 'Use approval date';
+
+  @override
+  String facRegisteredManual(String name, String status) {
+    return 'Registered $name ($status)';
+  }
+
+  @override
+  String get facBuildingsTitle => 'Facilities';
+
+  @override
+  String get facServerSearch => 'Server search (name · address)';
+
+  @override
+  String get facSearch => 'Search';
+
+  @override
+  String get facBuildingList => 'Facility list';
+
+  @override
+  String get facColName => 'Name';
+
+  @override
+  String get facGrossFloorArea => 'Floor area';
+
+  @override
+  String get facFloor => 'Floor';
+
+  @override
+  String get facStatus => 'Status';
+
+  @override
+  String get facSource => 'Source';
+
+  @override
+  String get facClassifyTitle => 'Confirm legal class (Facility Safety Act)';
+
+  @override
+  String get facClassKind => 'Class';
+
+  @override
+  String get facClassifyNote => 'Basis note';
+
+  @override
+  String get facClassifyHint => 'Confirming calculates inspection due dates';
+
+  @override
+  String get facClassifySubmit => 'Confirm';
+
+  @override
+  String facClassified(String status) {
+    return 'Class confirmed → $status';
+  }
+
+  @override
+  String get facMergeTitle =>
+      'Merge duplicate facility — merge this facility into the target';
+
+  @override
+  String get facMergeTarget => 'Target (facility to keep)';
+
+  @override
+  String get facReason => 'Reason';
+
+  @override
+  String get facMergeSubmit => 'Merge';
+
+  @override
+  String facMerged(String nodes, String drawings, String grades, String dues) {
+    return 'Merged — nodes $nodes · drawings $drawings · grades $grades · dues cancelled $dues';
+  }
+
+  @override
+  String get facClassifyButton => 'Confirm legal class';
+
+  @override
+  String get facMergeButton => 'Merge duplicate…';
+
+  @override
+  String get facBasicInfo => 'Basic info';
+
+  @override
+  String get facFloors => 'Floors';
+
+  @override
+  String get facUseRestriction => 'Use restricted';
+
+  @override
+  String get facYes => 'Yes';
+
+  @override
+  String get facNo => 'No';
+
+  @override
+  String get facTabTree => 'Location tree';
+
+  @override
+  String get facColNode => 'Location node';
+
+  @override
+  String get facColKind => 'Type';
+
+  @override
+  String get facColLtreePath => 'ltree path';
+
+  @override
+  String get facTabGrades => 'Grade history';
+
+  @override
+  String get facColGrade => 'Grade';
+
+  @override
+  String get facColInspectionType => 'Inspection type';
+
+  @override
+  String get facColPerformedOn => 'Performed on';
+
+  @override
+  String get facColPerformer => 'Performed by';
+
+  @override
+  String get facColCorrection => 'Correction';
+
+  @override
+  String facCorrectionOf(String id) {
+    return 'Corrects $id';
+  }
+
+  @override
+  String get facDuesTitle => 'Inspection dues';
+
+  @override
+  String get facColBaseDate => 'Base date';
+
+  @override
+  String get facColDueDate => 'Due date';
+
+  @override
+  String get facColRule => 'Rule';
+
+  @override
+  String facWithinDays(String days) {
+    return 'Within $days days';
+  }
+
+  @override
+  String get facDueList => 'Statutory inspection dues';
+
+  @override
+  String get facColBuilding => 'Building';
+
+  @override
+  String eqpLabelIssued(String code) {
+    return 'QR label issued $code';
+  }
+
+  @override
+  String eqpLabelDialogTitle(String code) {
+    return 'QR label — $code';
+  }
+
+  @override
+  String get eqpSignedToken => 'Signed token (forged labels are rejected):';
+
+  @override
+  String get eqpCopy => 'Copy';
+
+  @override
+  String get eqpClose => 'Close';
+
+  @override
+  String get eqpEquipmentTitle => 'Equipment';
+
+  @override
+  String get eqpTabList => 'Equipment list';
+
+  @override
+  String get eqpColEquipment => 'Equipment';
+
+  @override
+  String get eqpColType => 'Type';
+
+  @override
+  String get eqpColModel => 'Model';
+
+  @override
+  String get eqpColEquipmentStatus => 'Equipment status';
+
+  @override
+  String get eqpColCalStatus => 'Calibration status';
+
+  @override
+  String get eqpColNextCal => 'Next calibration';
+
+  @override
+  String get eqpColDailyRate => 'Daily rate';
+
+  @override
+  String get eqpQrLabel => 'QR label';
+
+  @override
+  String get eqpTabCalDue => 'Calibration due soon';
+
+  @override
+  String eqpWithinDays(String days) {
+    return 'Within $days days';
+  }
+
+  @override
+  String get eqpColDaysLeft => 'Days left';
+
+  @override
+  String get eqpReserve => 'Reserve equipment';
+
+  @override
+  String get eqpColProject => 'Project';
+
+  @override
+  String get eqpFrom => 'Start date';
+
+  @override
+  String get eqpTo => 'End date';
+
+  @override
+  String get eqpReserveSubmit => 'Reserve';
+
+  @override
+  String eqpReserved(String status) {
+    return 'Reservation $status';
+  }
+
+  @override
+  String eqpReservedConditional(String status) {
+    return 'Reservation $status (conditional)';
+  }
+
+  @override
+  String get eqpNoAlternatives => 'No alternative equipment';
+
+  @override
+  String get eqpAlternatives => 'Alternative equipment:';
+
+  @override
+  String eqpAlternativeItem(String code, String validUntil, String score) {
+    return '· $code (calibration valid until $validUntil, score $score)';
+  }
+
+  @override
+  String get eqpReservationsTitle => 'Equipment reservations · checkout';
+
+  @override
+  String get eqpReservationList => 'Reservations';
+
+  @override
+  String get eqpColPeriod => 'Period';
+
+  @override
+  String get eqpColStatus => 'Status';
+
+  @override
+  String eqpStatusConditional(String status) {
+    return '$status · conditional';
+  }
+
+  @override
+  String get eqpColRequestedBy => 'Requested by';
+
+  @override
+  String get eqpConfirmed => 'Confirmed';
+
+  @override
+  String get eqpApprove => 'Approve';
+
+  @override
+  String get eqpCancel => 'Cancel';
+
+  @override
+  String get eqpQrSection => 'QR checkout · return';
+
+  @override
+  String get eqpQrInput => 'QR content (URL or token)';
+
+  @override
+  String get eqpScan => 'Scan';
+
+  @override
+  String get eqpAllowedActions => 'Allowed actions';
+
+  @override
+  String get eqpCheckedOut => 'Checked out';
+
+  @override
+  String get eqpCheckoutTitle => 'Checkout — pre-check';
+
+  @override
+  String get eqpAnvilValue => 'Anvil verification value';
+
+  @override
+  String get eqpCheckout => 'Check out';
+
+  @override
+  String eqpCheckedOutMsg(String result, String status) {
+    return 'Checkout $result — $status';
+  }
+
+  @override
+  String get eqpReturnTitle => 'Return — post-check';
+
+  @override
+  String get eqpAbnormal => 'Abnormal';
+
+  @override
+  String get eqpSymptom => 'Symptom';
+
+  @override
+  String get eqpReturn => 'Return';
+
+  @override
+  String eqpReturnedMsg(String days, String status) {
+    return 'Returned — used $days days · $status';
+  }
+
+  @override
+  String get demSupervisorGapSuffix => ' · no supervisor';
+
+  @override
+  String get demNoProjects => 'No demolition · supervision projects';
+
+  @override
+  String get demTitle => 'Demolition · supervision';
+
+  @override
+  String get demWorkPackage => 'Work package';
+
+  @override
+  String get demTabSupervisors => 'Supervisors';
+
+  @override
+  String get demDailyLog => 'Supervision log';
+
+  @override
+  String get demTabDocs => 'Documents · transmittals · review comments';
+
+  @override
+  String demSupervisorAlert(String kind, String name) {
+    return '$kind — $name · log entry is blocked until a replacement supervisor is assigned';
+  }
+
+  @override
+  String get demCredentialExpired => 'Credential expired';
+
+  @override
+  String get demResigned => 'Resigned';
+
+  @override
+  String get demSupervisor => 'Supervisor';
+
+  @override
+  String get demAssignTitle => 'Assign supervisor (HRQ credential check)';
+
+  @override
+  String get demRole => 'Role';
+
+  @override
+  String get demRoleAssistant => 'Assistant';
+
+  @override
+  String get demRoleChief => 'Chief';
+
+  @override
+  String get demValidFrom => 'Start date';
+
+  @override
+  String get demReason => 'Reason';
+
+  @override
+  String get demAssign => 'Assign';
+
+  @override
+  String demAssigned(String name, String role) {
+    return '$name assigned as $role supervisor';
+  }
+
+  @override
+  String get demPeriod => 'Period';
+
+  @override
+  String get demStatus => 'Status';
+
+  @override
+  String get demQualificationAtAssign => 'Credentials (checked at assignment)';
+
+  @override
+  String get demQualified => 'Qualified';
+
+  @override
+  String get demNotQualified => 'Not qualified';
+
+  @override
+  String get demRelease => 'Release';
+
+  @override
+  String get demGoToLogs => 'Write · correct logs →';
+
+  @override
+  String demLogDialogTitle(String date) {
+    return 'Supervision log $date';
+  }
+
+  @override
+  String get demColDate => 'Date';
+
+  @override
+  String get demColPhase => 'Phase';
+
+  @override
+  String get demColProgress => 'Progress';
+
+  @override
+  String get demColWorkers => 'Workers';
+
+  @override
+  String get demColAuthor => 'Author';
+
+  @override
+  String get demLateSyncSuffix => ' · late sync';
+
+  @override
+  String get demColLockedAt => 'Locked at';
+
+  @override
+  String get demColContentHash => 'Content hash';
+
+  @override
+  String get demColAmendments => 'Corrections';
+
+  @override
+  String demAmendmentCount(String total, String pending) {
+    return '$total (pending $pending)';
+  }
+
+  @override
+  String get demDocsRevisions => 'Documents · revisions';
+
+  @override
+  String get demIssueTransmittal => 'Issue transmittal';
+
+  @override
+  String get demColDoc => 'Document';
+
+  @override
+  String get demColDiscipline => 'Discipline';
+
+  @override
+  String get demColRevision => 'Revision';
+
+  @override
+  String demRevIssued(String rev, String issued) {
+    return '$rev (issued $issued)';
+  }
+
+  @override
+  String get demColOpenComments => 'Open comments';
+
+  @override
+  String get demColIssued => 'Issued';
+
+  @override
+  String get demReviewRequested => 'Internal review requested';
+
+  @override
+  String get demRequestReview => 'Request review';
+
+  @override
+  String get demApprove => 'Approve';
+
+  @override
+  String get demReject => 'Reject';
+
+  @override
+  String get demComments => 'Review comments';
+
+  @override
+  String get demTransmittalHistory => 'Transmittal history';
+
+  @override
+  String get demColTransmittalNo => 'Transmittal no.';
+
+  @override
+  String get demColPurpose => 'Purpose';
+
+  @override
+  String get demColRecipient => 'Recipient';
+
+  @override
+  String get demNoApprovedRevisions => 'No approved revisions';
+
+  @override
+  String demIssueRevOption(String docNo, String rev, String open) {
+    return '$docNo Rev.$rev (open comments $open)';
+  }
+
+  @override
+  String get demIssueNote =>
+      'FOR_CONSTRUCTION is not issued while any review comment is open.';
+
+  @override
+  String get demIssue => 'Issue';
+
+  @override
+  String demIssued(String no) {
+    return 'Issued $no';
+  }
+
+  @override
+  String demCommentsTitle(String docNo, String rev) {
+    return 'Review comments — $docNo Rev.$rev';
+  }
+
+  @override
+  String get demNoComments => 'No comments';
+
+  @override
+  String get demColNo => 'No.';
+
+  @override
+  String get demColSourceSeverity => 'Source · severity';
+
+  @override
+  String get demColBody => 'Content';
+
+  @override
+  String get demColReplies => 'Replies';
+
+  @override
+  String demReplyTitle(String status) {
+    return 'Reply → $status';
+  }
+
+  @override
+  String get demReply => 'Reply';
+
+  @override
+  String get demAddComment => 'Add comment';
+
+  @override
+  String get demSeverity => 'Severity';
+
+  @override
+  String get demRegister => 'Add';
+
+  @override
+  String get demClose => 'Close';
+
+  @override
+  String get demSendReplayedSuffix => ' (resent — same response)';
+
+  @override
+  String demSendCorrectiveSuffix(String orders) {
+    return ' · corrective orders $orders';
+  }
+
+  @override
+  String get demSendAmendmentSuffix =>
+      ' · locked log — saved as pending correction';
+
+  @override
+  String get demSendOffline => 'Offline — kept as pending send';
+
+  @override
+  String demSendPendingDone(String ok) {
+    return 'Pending items processed — $ok succeeded';
+  }
+
+  @override
+  String get demLogPageTitle => 'Supervision log entry · correction';
+
+  @override
+  String get demSendPendingNow => 'Send pending now';
+
+  @override
+  String get demSupervisionWorkPackage => 'Supervision work package';
+
+  @override
+  String get demWriteLog => 'Write log';
+
+  @override
+  String get demProgressPct => 'Progress (%)';
+
+  @override
+  String get demWorkers => 'Workers';
+
+  @override
+  String get demRemarks => 'Remarks';
+
+  @override
+  String demChecklistHeader(String phase, String version, String from) {
+    return 'Checklist $phase v$version (effective $from)';
+  }
+
+  @override
+  String get demChecklistExampleSuffix => ' — ⚠️ example items';
+
+  @override
+  String get demColItem => 'Item';
+
+  @override
+  String get demPhotoRequiredSuffix => ' (photo required)';
+
+  @override
+  String get demColResult => 'Result';
+
+  @override
+  String get demResultPass => 'Pass';
+
+  @override
+  String get demResultFail => 'Fail';
+
+  @override
+  String get demResultNa => 'N/A';
+
+  @override
+  String get demColSeverity => 'Failure severity';
+
+  @override
+  String demSavedLocally(String id) {
+    return 'Saved on this device — operation ID $id';
+  }
+
+  @override
+  String get demSaveLocally => 'Save on this device';
+
+  @override
+  String get demSubmitToServer => 'Submit (send to server)';
+
+  @override
+  String demDraftsTitle(String count) {
+    return 'Drafts · pending on this device ($count)';
+  }
+
+  @override
+  String get demNone => 'None';
+
+  @override
+  String get demPendingSend => 'Pending send';
+
+  @override
+  String get demDraftSaved => 'Draft saved';
+
+  @override
+  String get demColClientOpId => 'Operation ID (clientOpId)';
+
+  @override
+  String get demColAttempts => 'Attempts';
+
+  @override
+  String get demColLastError => 'Last error';
+
+  @override
+  String get demSend => 'Send';
+
+  @override
+  String get demDelete => 'Delete';
+
+  @override
+  String get demLogList => 'Logs';
+
+  @override
+  String demCorrectionTitle(String date, String status) {
+    return 'Correction — $date ($status)';
+  }
+
+  @override
+  String get demRequestCorrection => 'Request correction';
+
+  @override
+  String get demNewValue => 'New value';
+
+  @override
+  String get demCorrectionNote =>
+      'A locked log keeps its original text; the change stays as a pending correction. The requester cannot approve it.';
+
+  @override
+  String get demCorrectionRequested => 'Correction requested';
+
+  @override
+  String get demNoCorrections => 'No corrections';
+
+  @override
+  String get demColRequester => 'Requested by';
+
+  @override
+  String get demColTime => 'Time';
+
+  @override
+  String get demCorrectionApproved => 'Correction approved';
+
+  @override
+  String get demCorrectionRejected => 'Correction rejected';
+
+  @override
+  String get hrqEmpNo => 'Emp. no.';
+
+  @override
+  String get hrqName => 'Name';
+
+  @override
+  String get hrqMaskedName => 'Name (masked)';
+
+  @override
+  String get hrqStatus => 'Status';
+
+  @override
+  String get hrqReason => 'Reason';
+
+  @override
+  String get hrqSource => 'Source';
+
+  @override
+  String get hrqRecordedAt => 'Recorded at';
+
+  @override
+  String get hrqApprove => 'Approve';
+
+  @override
+  String get hrqReject => 'Reject';
+
+  @override
+  String get hrqCorrect => 'Correct';
+
+  @override
+  String get hrqHistory => 'History';
+
+  @override
+  String get hrqRegister => 'Register';
+
+  @override
+  String get hrqEdit => 'Edit';
+
+  @override
+  String get hrqEnd => 'End';
+
+  @override
+  String get hrqOpen => 'Open';
+
+  @override
+  String get hrqNewRegister => 'New';
+
+  @override
+  String get hrqError => 'Error';
+
+  @override
+  String get hrqCsvUpload => 'CSV bulk upload';
+
+  @override
+  String get hrqGoStandardWorkplace => 'Standard workplace metrics';
+
+  @override
+  String get hrqDisabilityInfo => 'Disability info';
+
+  @override
+  String get hrqMonthlyWage => 'Monthly wage';
+
+  @override
+  String get hrqDisabilityInput => 'Disability input';
+
+  @override
+  String get hrqWageInput => 'Monthly wage input';
+
+  @override
+  String get hrqEvidenceDoc => 'Evidence document';
+
+  @override
+  String get hrqHas => 'Yes';
+
+  @override
+  String get hrqNone => 'None';
+
+  @override
+  String hrqPersons(String count) {
+    return '$count people';
+  }
+
+  @override
+  String hrqPersonsPct(String count, String pct) {
+    return '$count people · $pct';
+  }
+
+  @override
+  String get hrqSevere => 'Severe';
+
+  @override
+  String get hrqMild => 'Mild';
+
+  @override
+  String get hrqPass => 'Met';
+
+  @override
+  String get hrqFail => 'Not met';
+
+  @override
+  String get hrqYearMonth => 'Year-month';
+
+  @override
+  String get hrqRecognizedFrom => 'Recognized from';
+
+  @override
+  String get hrqPaidAmount => 'Paid (KRW)';
+
+  @override
+  String get hrqPaidHours => 'Hours worked';
+
+  @override
+  String get hrqHourlyWage => 'Hourly wage (KRW)';
+
+  @override
+  String get hrqEmployee => 'Employee';
+
+  @override
+  String hrqRegisteredRev(String rev) {
+    return 'Registered (revision $rev)';
+  }
+
+  @override
+  String hrqEditedRev(String rev) {
+    return 'Edited (revision $rev)';
+  }
+
+  @override
+  String hrqEndedRev(String rev) {
+    return 'Ended (revision $rev)';
+  }
+
+  @override
+  String hrqCorrectedRev(String rev) {
+    return 'Corrected (revision $rev)';
+  }
+
+  @override
+  String get hrqEvtBaseline => 'Baseline (history start)';
+
+  @override
+  String get hrqSrcManual => 'Screen input';
+
+  @override
+  String get hrqSrcCsv => 'CSV upload';
+
+  @override
+  String get hrqSrcSystem => 'System';
+
+  @override
+  String get hrqSrcBaseline => 'Baseline';
+
+  @override
+  String get hrqActNoChange => 'No change';
+
+  @override
+  String get hrqWageErrAmount => 'Paid amount must be an integer ≥ 0 (KRW)';
+
+  @override
+  String get hrqWageErrHours => 'Hours worked must be > 0 and ≤ 744';
+
+  @override
+  String get hrqWageErrHoursDecimal =>
+      'Hours worked allow at most 1 decimal place';
+
+  @override
+  String get hrqWageErrExemptBasis =>
+      'If the minimum wage exemption is approved, enter its basis (number · date)';
+
+  @override
+  String get hrqNoEndDate => 'no end date';
+
+  @override
+  String get hrqEmpActive => 'Employed';
+
+  @override
+  String get hrqEmpLeave => 'On leave';
+
+  @override
+  String get hrqEmpResignPlanned => 'Leaving';
+
+  @override
+  String get hrqEmpResigned => 'Resigned';
+
+  @override
+  String get hrqCredExpired => 'Expired';
+
+  @override
+  String get hrqCredPending => 'Pending approval';
+
+  @override
+  String hrqCredExpiresIn(String days) {
+    return 'Expires D-$days';
+  }
+
+  @override
+  String get hrqPeopleTitle => 'People · credentials';
+
+  @override
+  String get hrqTabRoster => 'Employee register';
+
+  @override
+  String get hrqCredential => 'Credentials';
+
+  @override
+  String get hrqField => 'Field';
+
+  @override
+  String get hrqEmployment => 'Employment';
+
+  @override
+  String get hrqRegisteredField => 'Registered field';
+
+  @override
+  String get hrqYes => 'Yes';
+
+  @override
+  String get hrqHiredOn => 'Hired';
+
+  @override
+  String get hrqResignedOn => 'Left (planned)';
+
+  @override
+  String get hrqAll => 'All';
+
+  @override
+  String get hrqCertNo => 'No.';
+
+  @override
+  String get hrqAcquired => 'Acquired';
+
+  @override
+  String get hrqExpiresOn => 'Expires';
+
+  @override
+  String get hrqRejectReason => 'Rejection reason';
+
+  @override
+  String get hrqCredRejectTitle => 'Reject credential';
+
+  @override
+  String get hrqComplianceTitle =>
+      'Registration requirements (safety diagnosis agency)';
+
+  @override
+  String get hrqBaseDate => 'Base date';
+
+  @override
+  String get hrqComplianceBanner =>
+      '⚠️ Sample criteria — minimum headcount by field · grade. Planned resignations · credential expiries are used to forecast one year ahead.';
+
+  @override
+  String hrqComplianceToday(String date) {
+    return 'Status today (by field · grade) — $date';
+  }
+
+  @override
+  String get hrqAllMet => 'All met';
+
+  @override
+  String hrqShortBy(String count) {
+    return 'Short by $count';
+  }
+
+  @override
+  String get hrqMinGrade => 'Min. grade';
+
+  @override
+  String get hrqRequired => 'Required';
+
+  @override
+  String get hrqAssignedEmpNos => 'Assigned emp. no.';
+
+  @override
+  String get hrqShortage => 'Shortage';
+
+  @override
+  String get hrqVerdict => 'Result';
+
+  @override
+  String get hrqBasis => 'Basis';
+
+  @override
+  String get hrqForecastTitle =>
+      '1-year forecast (change points: planned resignation · credential expiry · grade change · rule effective date)';
+
+  @override
+  String get hrqNoShortfall => 'No shortfall in period';
+
+  @override
+  String hrqFirstShortfall(String date) {
+    return 'First shortfall $date';
+  }
+
+  @override
+  String get hrqUnitPersons => 'people';
+
+  @override
+  String get hrqSeriesRequired => 'Required (people)';
+
+  @override
+  String get hrqSeriesShort => 'Shortfall (people)';
+
+  @override
+  String get hrqChangePoint => 'Change point';
+
+  @override
+  String get hrqMonthCloseTitle => 'HRQ month close (timesheet man-days)';
+
+  @override
+  String get hrqMonthCloseRunTitle => 'Run month close (ADMIN)';
+
+  @override
+  String get hrqMonthYm => 'Month (yyyy-MM)';
+
+  @override
+  String get hrqCloseSubmit => 'Close';
+
+  @override
+  String hrqMonthClosedMsg(String ym, String mandays, String locked) {
+    return '$ym closed — $mandays man-days · $locked locked';
+  }
+
+  @override
+  String get hrqMonthCloseRun => 'Run month close';
+
+  @override
+  String get hrqMonthCloseBanner =>
+      'Timesheets of a closed month are locked (LOCKED); corrections go into the next open month as adjustments. CST receives the close event and only reconciles man-days (no re-posting to the ledger).';
+
+  @override
+  String get hrqMonthCloseHistory => 'Month close history';
+
+  @override
+  String get hrqMonth => 'Month';
+
+  @override
+  String get hrqStOpen => 'Open';
+
+  @override
+  String get hrqStClosed => 'Closed';
+
+  @override
+  String get hrqStReopened => 'Reopened';
+
+  @override
+  String get hrqMandays => 'Man-days';
+
+  @override
+  String get hrqClosedAt => 'Closed at';
+
+  @override
+  String get hrqReopenedAt => 'Reopened at';
+
+  @override
+  String hrqReopenTitle(String ym) {
+    return 'Reopen — $ym';
+  }
+
+  @override
+  String get hrqReopen => 'Reopen';
+
+  @override
+  String get hrqTsAddRow => 'Add row';
+
+  @override
+  String get hrqProject => 'Project';
+
+  @override
+  String get hrqDate => 'Date';
+
+  @override
+  String get hrqWork => 'Work';
+
+  @override
+  String get hrqHours => 'Hours';
+
+  @override
+  String get hrqAdd => 'Add';
+
+  @override
+  String hrqTsTitle(String week) {
+    return 'Timesheet $week';
+  }
+
+  @override
+  String get hrqPrevWeek => 'Previous week';
+
+  @override
+  String get hrqThisWeek => 'This week';
+
+  @override
+  String get hrqNextWeek => 'Next week';
+
+  @override
+  String hrqTsWeekInput(String total) {
+    return 'Weekly input (open items = draft · submit) — total $total h';
+  }
+
+  @override
+  String hrqTsDraftSaved(String count) {
+    return 'Draft saved: $count';
+  }
+
+  @override
+  String get hrqTsDraft => 'Save draft';
+
+  @override
+  String hrqTsSubmitted(String count) {
+    return 'Submitted $count → awaiting PM approval';
+  }
+
+  @override
+  String get hrqTsSubmit => 'Submit';
+
+  @override
+  String get hrqTsNoRows => 'No rows entered';
+
+  @override
+  String get hrqTsDeleteRow => 'Delete row';
+
+  @override
+  String hrqTsApproveSection(String count) {
+    return 'Approve · correct (PM · ADMIN) — selected $count';
+  }
+
+  @override
+  String get hrqTsSelectAll => 'Select all submitted';
+
+  @override
+  String hrqTsApproved(String count) {
+    return 'Approved $count';
+  }
+
+  @override
+  String get hrqTsClosedSection => 'Approved · closed · corrected items';
+
+  @override
+  String hrqTsCorrectTitle(String date, String project) {
+    return 'Correct — $date $project';
+  }
+
+  @override
+  String get hrqTsNewHours => 'New hours';
+
+  @override
+  String get hrqTsAdjustment =>
+      'Closed-month adjustment (applied to next open month)';
+
+  @override
+  String hrqTsCorrected(String rev, String status) {
+    return 'Corrected Rev.$rev — $status';
+  }
+
+  @override
+  String get hrqRevisionHistory => 'Revision history';
+
+  @override
+  String get hrqDisBanner =>
+      'Disability info is sensitive data. Severity is stored encrypted and is not shown in the list. Every time you open the list · details · evidence, a view record (audit log) is kept.';
+
+  @override
+  String get hrqDisRegisteredPeople => 'Registered people';
+
+  @override
+  String get hrqDisOpenConfirm =>
+      'This opens the disability info list. A view record is kept. Open?';
+
+  @override
+  String get hrqDisOpenList => 'Open list (view is logged)';
+
+  @override
+  String hrqDisRegisteredCount(String count) {
+    return 'Registered people: $count';
+  }
+
+  @override
+  String get hrqDisEmpty => 'No disability info registered';
+
+  @override
+  String get hrqDisEmptySentence => 'No disability info registered.';
+
+  @override
+  String get hrqRecognizedTo => 'Recognized to';
+
+  @override
+  String get hrqDisValid => 'Valid';
+
+  @override
+  String get hrqDisInactive => 'Ended · not started';
+
+  @override
+  String get hrqDetail => 'Details';
+
+  @override
+  String hrqDisDetailTitle(String empNo, String name) {
+    return '$empNo $name disability info (view logged)';
+  }
+
+  @override
+  String get hrqSeverity => 'Severity';
+
+  @override
+  String get hrqRecognizedPeriod => 'Recognized period';
+
+  @override
+  String get hrqDisHistoryTitle => 'History (appended, never overwritten)';
+
+  @override
+  String get hrqNoHistory => 'No history';
+
+  @override
+  String get hrqKind => 'Type';
+
+  @override
+  String get hrqDisNoEvidence => 'No evidence documents uploaded';
+
+  @override
+  String get hrqFile => 'File';
+
+  @override
+  String get hrqFormat => 'Format';
+
+  @override
+  String get hrqSizeBytes => 'Size (byte)';
+
+  @override
+  String get hrqUploadedAt => 'Uploaded at';
+
+  @override
+  String get hrqDownload => 'Download';
+
+  @override
+  String get hrqRecognizedOn => 'Recognized from (date)';
+
+  @override
+  String get hrqValidToField => 'Recognized to (blank if none)';
+
+  @override
+  String get hrqAttachEvidence =>
+      'Also upload evidence file (PDF · PNG · JPEG, up to 5 MB)';
+
+  @override
+  String get hrqEditReason => 'Edit reason';
+
+  @override
+  String get hrqEvidenceSaved => 'Evidence saved (encrypted)';
+
+  @override
+  String get hrqDisRegisterTitle => 'Register disability info';
+
+  @override
+  String get hrqDisRegisterNote =>
+      'Severity is stored encrypted. Changes after registration are kept in history.';
+
+  @override
+  String get hrqDisEditTitle => 'Edit disability info';
+
+  @override
+  String get hrqDisEditNote =>
+      'The current value stays in history and a new revision is created.';
+
+  @override
+  String get hrqDisEndTitle => 'End disability recognition';
+
+  @override
+  String get hrqDisEndOn => 'End date (counted as disabled through this day)';
+
+  @override
+  String get hrqEndReason => 'End reason';
+
+  @override
+  String get hrqImpGoInput => 'Go to input screen';
+
+  @override
+  String get hrqImpStep1 => '1. Type · file';
+
+  @override
+  String hrqImpWageHelp(String columns) {
+    return 'Columns: $columns. An existing month is a correction, so correction_reason is required. If exemption is approved (true), exempt_basis is required.';
+  }
+
+  @override
+  String hrqImpDisHelp(String columns) {
+    return 'Columns: $columns. severity = SEVERE (severe) · MILD (mild). An already registered person is an update, so reason is required. Evidence documents cannot be uploaded by CSV — upload them on the disability input screen.';
+  }
+
+  @override
+  String get hrqImpTemplate => 'Download template';
+
+  @override
+  String get hrqImpPick => 'Choose file';
+
+  @override
+  String get hrqImpTextLabel => 'CSV content (choose a file or paste)';
+
+  @override
+  String hrqImpFormulaWarn(String lines) {
+    return '⚠️ Lines with cells that look like formulas: $lines — the server will return these lines as errors';
+  }
+
+  @override
+  String get hrqImpPreview => 'Preview';
+
+  @override
+  String hrqImpStep2(String kind, String rows, String ok, String errors) {
+    return '2. Preview — $kind $rows rows · OK $ok · errors $errors';
+  }
+
+  @override
+  String get hrqImpConfirm => 'Confirm';
+
+  @override
+  String get hrqImpDiscard => 'Discard';
+
+  @override
+  String hrqImpErrBanner(String count) {
+    return '$count error rows — fix the file and preview again. You cannot confirm while there are errors.';
+  }
+
+  @override
+  String hrqImpRows(String count) {
+    return '$count rows';
+  }
+
+  @override
+  String get hrqImpLine => 'Line';
+
+  @override
+  String get hrqImpAction => 'Action';
+
+  @override
+  String get hrqImpSummary => 'Summary';
+
+  @override
+  String hrqImpFileRead(String file) {
+    return '$file loaded — press Preview';
+  }
+
+  @override
+  String hrqImpPreviewMsg(String rows, String errors) {
+    return 'Preview $rows rows · errors $errors';
+  }
+
+  @override
+  String hrqImpPreviewDone(String errors) {
+    return 'Preview done — $errors error rows';
+  }
+
+  @override
+  String hrqImpConfirmAsk(String count) {
+    return 'This saves $count rows. History is kept; to undo you must correct again. Confirm?';
+  }
+
+  @override
+  String hrqImpConfirmed(String applied) {
+    return 'Confirmed $applied';
+  }
+
+  @override
+  String hrqImpConfirmedMsg(String applied) {
+    return 'Confirmed — $applied';
+  }
+
+  @override
+  String get hrqImpDiscarded => 'Preview discarded (server copy deleted too)';
+
+  @override
+  String hrqImpAppliedItem(String action, String count) {
+    return '$action $count rows';
+  }
+
+  @override
+  String get hrqPrevMonth => 'Previous month';
+
+  @override
+  String get hrqNextMonth => 'Next month';
+
+  @override
+  String hrqWageYmFor(String ym) {
+    return 'For $ym';
+  }
+
+  @override
+  String hrqWageSection(String ym, String count, String missing) {
+    return '$ym employees $count · no wage $missing';
+  }
+
+  @override
+  String get hrqWageExempt => 'Exemption approved';
+
+  @override
+  String get hrqExemptShort => 'Exempt';
+
+  @override
+  String get hrqUpdatedAt => 'Updated at';
+
+  @override
+  String get hrqPaidHoursField => 'Hours worked (scheduled + paid, h)';
+
+  @override
+  String get hrqMinWageExemptField =>
+      'Minimum wage exemption approved (Minimum Wage Act Art. 7)';
+
+  @override
+  String get hrqExemptBasisField =>
+      'Exemption basis (number · date — required if approved)';
+
+  @override
+  String get hrqBasisNoteField => 'Basis (payroll ledger, etc.)';
+
+  @override
+  String get hrqCorrectReason => 'Correction reason';
+
+  @override
+  String hrqWageRegisterTitle(String empNo, String ym) {
+    return '$empNo $ym register wage';
+  }
+
+  @override
+  String hrqWageCorrectTitle(String empNo, String ym) {
+    return '$empNo $ym correct wage';
+  }
+
+  @override
+  String hrqWageCorrectNote(String rev) {
+    return 'The current value stays in history and revision $rev is created.';
+  }
+
+  @override
+  String hrqWageHistoryTitle(String empNo, String ym) {
+    return '$empNo $ym wage history';
+  }
+
+  @override
+  String get hrqSwChkDisabledCount => 'Disabled workers';
+
+  @override
+  String get hrqSwChkDisabledRatio => 'Disabled ratio (of regular workers)';
+
+  @override
+  String get hrqSwChkSevereShare => 'Severe share (of disabled)';
+
+  @override
+  String get hrqSwChkSevereCountRatio =>
+      'Severely disabled count (vs regular workers)';
+
+  @override
+  String get hrqSwChkMinWage => 'Paid below minimum wage';
+
+  @override
+  String get hrqSwUnknown => 'Undetermined';
+
+  @override
+  String get hrqSwExempt => 'Exempt';
+
+  @override
+  String hrqSwValRatioReq(String actual, String required, String threshold) {
+    return '$actual · required $required (threshold $threshold, rounded down)';
+  }
+
+  @override
+  String hrqSwValSevereCount(String actual, String required, String threshold) {
+    return '$actual (required $required · regular workers × $threshold + band add-on)';
+  }
+
+  @override
+  String hrqSwValRatio(String actual, String threshold) {
+    return '$actual (threshold ≥ $threshold)';
+  }
+
+  @override
+  String hrqSwValWage(String actual, String threshold) {
+    return '$actual (hourly threshold KRW $threshold)';
+  }
+
+  @override
+  String hrqSwValCount(String actual, String threshold) {
+    return '$actual (threshold ≥ $threshold)';
+  }
+
+  @override
+  String hrqSwBandMin(String min) {
+    return '$min or more';
+  }
+
+  @override
+  String hrqSwBandRange(String min, String max) {
+    return '$min–$max';
+  }
+
+  @override
+  String get hrqSwTitle => 'Standard workplace employment metrics';
+
+  @override
+  String get hrqSwNoMonths => 'No months to calculate.';
+
+  @override
+  String get hrqSwUnverifiedBanner =>
+      '⚠️ Needs check — requirement values (headcount · ratio · minimum wage) have not yet been checked against the official law · notice text. Results are for reference only. Employees are counted at month end (may differ from the legal regular-worker count).';
+
+  @override
+  String hrqSwMonthStatus(String ym) {
+    return '$ym status';
+  }
+
+  @override
+  String hrqSwOverallBadge(String status) {
+    return 'Overall $status';
+  }
+
+  @override
+  String get hrqSwOverall => 'Overall';
+
+  @override
+  String get hrqSwHeadcount => 'Regular workers';
+
+  @override
+  String get hrqSwDisabledWorkers => 'Disabled workers';
+
+  @override
+  String get hrqSwBelowMin => 'Below minimum wage';
+
+  @override
+  String get hrqSwWageMissing => 'No wage data';
+
+  @override
+  String get hrqSwChecksTitle => 'Results by requirement';
+
+  @override
+  String hrqSwCheckSemantics(String label, String value, String status) {
+    return '$label: $value, $status';
+  }
+
+  @override
+  String hrqSwCheckSemanticsUnverified(
+    String label,
+    String value,
+    String status,
+  ) {
+    return '$label: $value, $status, threshold needs check';
+  }
+
+  @override
+  String get hrqSwNeedsCheck => '⚠️ Needs check';
+
+  @override
+  String get hrqSwTrend => 'Monthly trend';
+
+  @override
+  String get hrqSwRatioPct => 'Ratio (%)';
+
+  @override
+  String get hrqSwDisabledRatioPct => 'Disabled ratio (%)';
+
+  @override
+  String get hrqSwSevereSharePct => 'Severe share (%)';
+
+  @override
+  String get hrqSwMonthlyTable => 'Monthly table';
+
+  @override
+  String get hrqSwEmployed => 'Employed';
+
+  @override
+  String get hrqSwDisabled => 'Disabled';
+
+  @override
+  String get hrqSwDisabledRatio => 'Disabled ratio';
+
+  @override
+  String get hrqSwSevereShare => 'Severe share';
+
+  @override
+  String get hrqSwRoster => 'Roster';
+
+  @override
+  String get hrqSwRulesTitle => 'Requirement thresholds (by effective date)';
+
+  @override
+  String get hrqSwItem => 'Item';
+
+  @override
+  String get hrqSwEffectiveFrom => 'Effective from';
+
+  @override
+  String get hrqSwBand => 'Headcount band';
+
+  @override
+  String get hrqSwValue => 'Value';
+
+  @override
+  String get hrqSwPlus => 'Add-on';
+
+  @override
+  String hrqSwPlusPersons(String count) {
+    return '+$count';
+  }
+
+  @override
+  String get hrqSwUnit => 'Unit';
+
+  @override
+  String get hrqSwVerified => 'Checked';
+
+  @override
+  String hrqSwVerifiedOn(String date) {
+    return 'Checked $date';
+  }
+
+  @override
+  String get hrqSwArticle => 'Article';
+
+  @override
+  String get hrqSwSourceNote => 'Source note';
+
+  @override
+  String hrqSwRosterTitle(String ym) {
+    return '$ym individual roster (names masked · view logged)';
+  }
+
+  @override
+  String get hrqSwDisability => 'Disability';
+
+  @override
+  String get hrqSwMinWage => 'Minimum wage';
+
+  @override
+  String get hrqSwRosterConfirm =>
+      'The individual roster contains disability info. Opening it leaves a view record (audit log). Open?';
+
+  @override
+  String get aipPageTitle => 'AI Job · Models';
+
+  @override
+  String get aipAll => 'All';
+
+  @override
+  String aipJobEvents(String id) {
+    return 'Job $id events';
+  }
+
+  @override
+  String get aipColService => 'Service';
+
+  @override
+  String get aipColStatus => 'Status';
+
+  @override
+  String get aipColAttempts => 'Attempts';
+
+  @override
+  String get aipColProgress => 'Progress';
+
+  @override
+  String get aipColQueuedAt => 'Queued at';
+
+  @override
+  String get aipColError => 'Error';
+
+  @override
+  String get aipCancelRequested => 'Cancel requested';
+
+  @override
+  String get aipCancel => 'Cancel';
+
+  @override
+  String get aipModelRegistry => 'Model registry';
+
+  @override
+  String get aipColModel => 'Model';
+
+  @override
+  String get aipColBase => 'Base';
+
+  @override
+  String get aipColStage => 'Stage';
+
+  @override
+  String get aipColQaApproval => 'QA approval';
+
+  @override
+  String get aipColExecApproval => 'EXEC approval';
+
+  @override
+  String get aipColAliases => 'Aliases (service · traffic)';
+
+  @override
+  String get aipColNext => 'Next';
+
+  @override
+  String aipApprovedMsg(String approver, String to) {
+    return '$approver approved ($to)';
+  }
+
+  @override
+  String aipApproveButton(String approver) {
+    return '$approver approve';
+  }
+
+  @override
+  String aipPromoteTitle(String model) {
+    return 'Stage transition — $model';
+  }
+
+  @override
+  String get aipNextStage => 'Next stage';
+
+  @override
+  String get aipCanaryTraffic => 'Canary traffic (%)';
+
+  @override
+  String get aipPromoteSubmit => 'Transition';
+
+  @override
+  String get aipPromoteButton => 'Stage transition…';
+
+  @override
+  String get aipSuggestions => 'AI suggestions';
+
+  @override
+  String aipPendingCount(String n) {
+    return 'Pending ($n)';
+  }
+
+  @override
+  String aipDecidedCount(String n) {
+    return 'Decided ($n)';
+  }
+
+  @override
+  String get aipSuggBanner =>
+      'AI results are always \"suggestions\" — they apply only after an engineer accepts or rejects them. Photos without a marker show no width value: \"on-site measurement needed\".';
+
+  @override
+  String get aipColType => 'Type';
+
+  @override
+  String get aipColPattern => 'Pattern';
+
+  @override
+  String get aipColWidthMax => 'Max width (mm)';
+
+  @override
+  String get aipColLength => 'Length (m)';
+
+  @override
+  String get aipColConfidence => 'Confidence';
+
+  @override
+  String get aipColReason => 'Reason';
+
+  @override
+  String get aipAccept => 'Accept';
+
+  @override
+  String get aipRejectTitle => 'Reject AI suggestion';
+
+  @override
+  String get aipReject => 'Reject';
+
+  @override
+  String get aipAuditTitle => 'Inference audit (hashes · metadata only)';
+
+  @override
+  String get aipAuditTab => 'Inference audit';
+
+  @override
+  String get aipColTime => 'Time';
+
+  @override
+  String get droneStatusDraft => 'Draft';
+
+  @override
+  String get droneStatusSubmitted => 'Submitted (awaiting approval)';
+
+  @override
+  String get droneStatusApproved => 'Approved';
+
+  @override
+  String get droneStatusRejected => 'Rejected';
+
+  @override
+  String get droneStatusCompleted => 'Flight completed';
+
+  @override
+  String get droneStatusCancelled => 'Cancelled';
+
+  @override
+  String get droneStepSubmitted => 'Submitted';
+
+  @override
+  String get droneCheckPilot => 'Pilot qualification';
+
+  @override
+  String get droneCheckInsurance => 'Aircraft insurance';
+
+  @override
+  String get droneCheckCalibration => 'Aircraft calibration · condition';
+
+  @override
+  String get droneCheckAuthority => 'Authority flight approval';
+
+  @override
+  String get droneCheckAltitude => 'Altitude limit';
+
+  @override
+  String get droneCheckReservation => 'Equipment reservation';
+
+  @override
+  String get droneCheckCheckout => 'Equipment checkout';
+
+  @override
+  String get droneVideoUploading => 'Awaiting upload';
+
+  @override
+  String get droneVideoStored => 'Stored (WORM)';
+
+  @override
+  String get droneVideoRejected => 'Rejected';
+
+  @override
+  String get droneGeoTelemetry => 'Video telemetry';
+
+  @override
+  String get droneGeoInterpolated => 'Interpolated from flight record';
+
+  @override
+  String get droneGeoNone => 'No location';
+
+  @override
+  String droneCrackText(
+    String status,
+    String n,
+    String pending,
+    String linked,
+  ) {
+    return 'Crack detection $status · suggestions $n ($pending pending review) · linked defects $linked';
+  }
+
+  @override
+  String get droneFlowNote =>
+      'Flight plan → enter authority flight approval (approval no. · period; no external agency API is called) → pre-checks (pilot qualification · insurance · calibration · reservation) → submit → approval (by a PM who is not the author or pilot) → flight record (actual time · track · log file) → video upload → frame extraction → AI crack review → defect draft. 3D reconstruction is the next stage.';
+
+  @override
+  String get droneNoDrones =>
+      'No drone (UAV) equipment — register it on the equipment · calibration screen';
+
+  @override
+  String get droneCreatePlan => 'Register flight plan';
+
+  @override
+  String get droneAircraft => 'Aircraft';
+
+  @override
+  String get droneSite => 'Site';
+
+  @override
+  String get droneFacility => 'Facility';
+
+  @override
+  String get dronePurpose => 'Purpose';
+
+  @override
+  String get droneFlightDate => 'Flight date (KST)';
+
+  @override
+  String get droneStartHhmm => 'Start (HH:mm)';
+
+  @override
+  String get droneEndHhmm => 'End (HH:mm)';
+
+  @override
+  String get droneMaxAltM => 'Max altitude (m)';
+
+  @override
+  String get droneArea => 'Flight area (lng,lat; … at least 3 points)';
+
+  @override
+  String get droneReservationLink => 'Link equipment reservation';
+
+  @override
+  String get droneNotLinked => 'Not linked';
+
+  @override
+  String get droneRegister => 'Register';
+
+  @override
+  String get droneCreateNote =>
+      'The pilot is the person registering (you). Check results appear on the detail screen after registration.';
+
+  @override
+  String get droneCheckFormat => 'Check the date · time · area format';
+
+  @override
+  String get dronePlansTitle => 'Drone inspection · Flight plans';
+
+  @override
+  String dronePlansCount(String n) {
+    return 'Flight plans ($n)';
+  }
+
+  @override
+  String get droneRefresh => 'Refresh';
+
+  @override
+  String get droneNoPlans => 'No flight plans';
+
+  @override
+  String get droneColPlannedFrom => 'Planned start (KST)';
+
+  @override
+  String get droneColAltM => 'Altitude (m)';
+
+  @override
+  String get droneColAuthorityNo => 'Authority approval no.';
+
+  @override
+  String get droneColStatus => 'Status';
+
+  @override
+  String get droneAuthorityTitle => 'Enter authority flight approval';
+
+  @override
+  String get droneAuthorityName => 'Authority';
+
+  @override
+  String get droneApprovalNo => 'Approval no.';
+
+  @override
+  String get droneApprovalFrom => 'Approval start date (KST)';
+
+  @override
+  String get droneApprovalTo => 'Approval end date (KST, through end of day)';
+
+  @override
+  String get dronePhotoPermitNo => 'Aerial photography permit no.';
+
+  @override
+  String get droneEnter => 'Enter';
+
+  @override
+  String get droneAuthorityNote =>
+      'No external agency system is called. Enter the number · period exactly as on the approval you received.';
+
+  @override
+  String get droneAuthorityEntered => 'Authority approval entered';
+
+  @override
+  String get droneRejectTitle => 'Reject flight plan';
+
+  @override
+  String get droneReason => 'Reason';
+
+  @override
+  String get droneReject => 'Reject';
+
+  @override
+  String get droneCancelConfirm => 'Cancel this flight plan?';
+
+  @override
+  String get droneCancelOk => 'Cancel plan';
+
+  @override
+  String get droneFlightRecord => 'Flight record';
+
+  @override
+  String get droneTakeoffHhmm => 'Takeoff (HH:mm)';
+
+  @override
+  String get droneLandingHhmm => 'Landing (HH:mm)';
+
+  @override
+  String get droneTrack => 'Flight track (lng,lat,alt; …)';
+
+  @override
+  String get droneMaxAltOptional => 'Max altitude (m, blank = track maximum)';
+
+  @override
+  String get droneAttachLog => 'Attach log file (PDF · image · CSV · DAT)';
+
+  @override
+  String get droneRecordSubmit => 'Record';
+
+  @override
+  String get droneRecordNote =>
+      'Only the pilot can record. Flights outside the area · approval period are kept as warnings.';
+
+  @override
+  String get droneCheckTrackFormat => 'Check the time · track format';
+
+  @override
+  String droneRecordedWarn(String warnings) {
+    return 'Flight record (warnings: $warnings)';
+  }
+
+  @override
+  String droneVideoStoredMsg(String file) {
+    return 'Video stored · frame extraction requested — $file';
+  }
+
+  @override
+  String dronePlanTitle(String site) {
+    return 'Flight plan — $site';
+  }
+
+  @override
+  String get dronePlanKst => 'Plan (KST)';
+
+  @override
+  String get droneMaxAlt => 'Max altitude';
+
+  @override
+  String get dronePilot => 'Pilot';
+
+  @override
+  String get droneReservation => 'Reservation';
+
+  @override
+  String get droneAuthority => 'Authority approval';
+
+  @override
+  String get droneNotEntered => 'Not entered';
+
+  @override
+  String get droneRejectReason => 'Rejection reason';
+
+  @override
+  String get dronePreChecks => 'Pre-checks';
+
+  @override
+  String droneBlockingItems(String items) {
+    return 'Items blocking submit · approval: $items';
+  }
+
+  @override
+  String droneCheckWarnTitle(String check) {
+    return '$check (advisory)';
+  }
+
+  @override
+  String get droneAuthorityButton => 'Enter authority approval…';
+
+  @override
+  String get droneSubmit => 'Submit';
+
+  @override
+  String get droneApprove => 'Approve';
+
+  @override
+  String get droneRejectButton => 'Reject…';
+
+  @override
+  String get droneRecordButton => 'Flight record…';
+
+  @override
+  String get droneCancelPlan => 'Cancel plan';
+
+  @override
+  String get droneFourEyes =>
+      'The author · pilot cannot approve (4-eyes) — another PM approves.';
+
+  @override
+  String get droneTakeoffLanding => 'Takeoff ~ landing (KST)';
+
+  @override
+  String get droneActualTime => 'Actual flight time';
+
+  @override
+  String droneMinutes(String n) {
+    return '$n min';
+  }
+
+  @override
+  String get droneOutOfArea => 'Left area';
+
+  @override
+  String get droneExists => 'Yes';
+
+  @override
+  String get droneNone => 'None';
+
+  @override
+  String get droneOutsidePeriod => 'Outside approval period';
+
+  @override
+  String get droneYes => 'Yes';
+
+  @override
+  String get droneNo => 'No';
+
+  @override
+  String get droneLogFile => 'Log file';
+
+  @override
+  String droneVideosCount(String n) {
+    return 'Drone videos ($n)';
+  }
+
+  @override
+  String get droneUploadVideo => 'Upload video · extract frames';
+
+  @override
+  String get droneNoVideos => 'No videos uploaded';
+
+  @override
+  String get droneVideosAfterRecord =>
+      'Upload videos after recording the flight';
+
+  @override
+  String get droneColFile => 'File';
+
+  @override
+  String get droneColSizeB => 'Size (B)';
+
+  @override
+  String get droneColExtract => 'Extraction';
+
+  @override
+  String get droneFrame => 'Frame';
+
+  @override
+  String get droneHistory => 'History';
+
+  @override
+  String get droneColTimeKst => 'Time (KST)';
+
+  @override
+  String get droneColAction => 'Action';
+
+  @override
+  String get droneColActor => 'Actor';
+
+  @override
+  String droneVideoTitle(String file) {
+    return 'Drone video — $file';
+  }
+
+  @override
+  String get droneSize => 'Size';
+
+  @override
+  String get droneRecordedAt => 'Recording start (KST)';
+
+  @override
+  String get droneFlight => 'Flight';
+
+  @override
+  String get droneNoFlightLink =>
+      'No flight record linked (location = telemetry only)';
+
+  @override
+  String get droneExtract => 'Frame extraction';
+
+  @override
+  String get droneNotRequested => 'Not requested';
+
+  @override
+  String droneExtractInfo(String job, String ms, String max) {
+    return '$job (every $ms ms · up to $max frames)';
+  }
+
+  @override
+  String get droneRejectedReason => 'Rejection reason';
+
+  @override
+  String get droneExtractRequested => 'Frame extraction requested';
+
+  @override
+  String get droneExtracting =>
+      'Extracting frames — if the worker (ffmpeg) is off, it stays \"queued\". Refresh to check.';
+
+  @override
+  String droneFramesCount(String n) {
+    return 'Frames ($n)';
+  }
+
+  @override
+  String get droneNoFrames => 'No extracted frames';
+
+  @override
+  String get droneAiReview => 'AI review →';
+
+  @override
+  String droneFrameReviewTitle(String index) {
+    return 'Drone frame AI review — #$index';
+  }
+
+  @override
+  String droneMemoBanner(String memo) {
+    return 'Location kept in the defect draft memo: $memo';
+  }
+
+  @override
+  String get droneNoRounds =>
+      'This project has no field survey rounds — first create a round for the defect draft (survey rounds · zone setup)';
+
+  @override
+  String get droneRoundLabel => 'Survey round for the defect draft';
+
+  @override
+  String droneRoundText(String no, String type, String status) {
+    return 'Round $no · $type · $status';
+  }
+
+  @override
+  String get crackStageUndecided => 'Undecided';
+
+  @override
+  String get crackStageNotQueued => 'Not in label queue';
+
+  @override
+  String get crackStageLabelQueue => 'Label queue (awaiting review)';
+
+  @override
+  String get crackStageAdjudicated => 'Review approved (awaiting commit)';
+
+  @override
+  String get crackStageDiscarded => 'Review rejected';
+
+  @override
+  String get crackStageCommitted => 'Dataset commit (trainable)';
+
+  @override
+  String get crackBlockerNoConsent => 'No project training consent';
+
+  @override
+  String get crackBlockerBlur => 'Face · license plate blurring not done';
+
+  @override
+  String get crackBlockerSample =>
+      'Only a sample (20%) of accepts goes to the label queue';
+
+  @override
+  String get crackTitle => 'AI crack review';
+
+  @override
+  String get crackBanner =>
+      'AI results are \"suggestions\". They go into defect drafts · reports only after an engineer accepts, modifies or rejects them. Photos without a marker show no width value: \"on-site measurement needed\".';
+
+  @override
+  String get crackRound => 'Survey round';
+
+  @override
+  String crackRoundText(String no, String type, String status) {
+    return 'Round $no · $type · $status';
+  }
+
+  @override
+  String crackVerifiedPhotos(String n) {
+    return 'Verified field photos ($n)';
+  }
+
+  @override
+  String get crackNoPhotos =>
+      'No photos have passed hash verification (VERIFIED) — upload photos from the field app and check again';
+
+  @override
+  String get crackColDefect => 'Defect';
+
+  @override
+  String get crackColKind => 'Kind';
+
+  @override
+  String get crackColTaken => 'Taken';
+
+  @override
+  String get crackColSizeB => 'Size (B)';
+
+  @override
+  String get crackReviewing => 'Reviewing';
+
+  @override
+  String get crackReview => 'Review';
+
+  @override
+  String crackDetectRequested(String status) {
+    return 'Crack detection requested — $status';
+  }
+
+  @override
+  String crackDetectRequestedQueue(String status, String position) {
+    return 'Crack detection requested — $status (queue position $position)';
+  }
+
+  @override
+  String get crackJobs => 'Crack detection Jobs';
+
+  @override
+  String get crackRequest => 'Request crack detection';
+
+  @override
+  String get crackRefresh => 'Refresh';
+
+  @override
+  String crackPendingJobs(String n) {
+    return '$n Job(s) in progress — if the AI worker is off they stay \"queued\" (other ERP functions are unaffected). Refresh to see the results.';
+  }
+
+  @override
+  String get crackNoJobs => 'No detection requests yet';
+
+  @override
+  String get crackColService => 'Service';
+
+  @override
+  String get crackColStatus => 'Status';
+
+  @override
+  String get crackColAttempts => 'Attempts';
+
+  @override
+  String get crackColRequested => 'Requested';
+
+  @override
+  String get crackColError => 'Error';
+
+  @override
+  String crackSuggestionsCount(String n) {
+    return 'AI suggestions ($n)';
+  }
+
+  @override
+  String get crackNoSuggestions =>
+      'No suggestions — when detection finishes, boxes · types · crack widths appear on the photo.';
+
+  @override
+  String get crackColType => 'Type';
+
+  @override
+  String get crackColWidthMax => 'Max width (mm)';
+
+  @override
+  String get crackColConfidence => 'Confidence';
+
+  @override
+  String get crackColDraft => 'Defect draft';
+
+  @override
+  String get crackLinked => '✓ Linked';
+
+  @override
+  String get crackMeasureOnSite => 'On-site measurement needed';
+
+  @override
+  String get crackImageFailed =>
+      'Could not load the original photo (box positions only)';
+
+  @override
+  String get crackImageLoading => 'Loading photo…';
+
+  @override
+  String get crackImageSemantic =>
+      'Original crack photo (under AI suggestion boxes)';
+
+  @override
+  String crackBoxSemantic(String label) {
+    return 'AI suggestion box $label';
+  }
+
+  @override
+  String get crackModifyTitle => 'Modify and accept AI suggestion';
+
+  @override
+  String get crackDefectType => 'Defect type';
+
+  @override
+  String get crackTypeCrack => 'Crack';
+
+  @override
+  String get crackTypeSpall => 'Spalling';
+
+  @override
+  String get crackTypeScaling => 'Scaling';
+
+  @override
+  String get crackTypeEfflorescence => 'Efflorescence';
+
+  @override
+  String get crackTypeRebar => 'Exposed rebar';
+
+  @override
+  String get crackTypeLeak => 'Leak';
+
+  @override
+  String get crackWidthMaxField => 'Max crack width (mm)';
+
+  @override
+  String get crackLengthM => 'Length (m)';
+
+  @override
+  String get crackPatternField => 'Crack pattern';
+
+  @override
+  String get crackBboxField => 'Box px (top row,left col,bottom row,right col)';
+
+  @override
+  String get crackDescription => 'Description';
+
+  @override
+  String get crackModifyReason => 'Modification reason';
+
+  @override
+  String get crackModifySubmit => 'Accept with changes';
+
+  @override
+  String get crackModifyNote =>
+      'Only changed fields are sent to the server (before · after is kept as a feedback diff, and photos with consent · blurring done go to the label queue).';
+
+  @override
+  String get crackNoChange =>
+      'Nothing changed — press \"Accept\" to keep it as is';
+
+  @override
+  String crackModifiedMsg(String fields) {
+    return 'Accepted with changes ($fields)';
+  }
+
+  @override
+  String get crackRejectTitle => 'Reject AI suggestion';
+
+  @override
+  String get crackReason => 'Reason';
+
+  @override
+  String get crackReject => 'Reject';
+
+  @override
+  String get crackNoZones => 'No open zone to put the defect in';
+
+  @override
+  String get crackDraftTitle => 'Create defect draft';
+
+  @override
+  String get crackZone => 'Zone';
+
+  @override
+  String get crackDraftSubmit => 'Create draft';
+
+  @override
+  String get crackDraftNote =>
+      'Creates an FLD defect from the accepted values (measurement method AI) and links it to this suggestion. Correct the drawing position in the field app.';
+
+  @override
+  String get crackDraftOpRejected => 'Defect draft op rejected';
+
+  @override
+  String crackDraftLinked(String id) {
+    return 'Defect draft linked — $id';
+  }
+
+  @override
+  String crackSuggestionId(String id) {
+    return 'Suggestion $id';
+  }
+
+  @override
+  String get crackPattern => 'Pattern';
+
+  @override
+  String get crackWidthMax => 'Max width';
+
+  @override
+  String get crackLength => 'Length';
+
+  @override
+  String get crackScale => 'Scale';
+
+  @override
+  String get crackAccept => 'Accept';
+
+  @override
+  String get crackModifyButton => 'Modify…';
+
+  @override
+  String get crackRejectButton => 'Reject…';
+
+  @override
+  String crackDecision(String decision, String at) {
+    return 'Decision: $decision · $at';
+  }
+
+  @override
+  String crackDecisionReason(String decision, String reason, String at) {
+    return 'Decision: $decision · $reason · $at';
+  }
+
+  @override
+  String get crackDraftButton => 'Create defect draft…';
+
+  @override
+  String get crackDraftNone => 'Defect draft: none yet';
+
+  @override
+  String crackDraftLinkedInfo(String id) {
+    return 'Defect draft: $id (FLD defect — correct position · photos on the field survey screen)';
+  }
+
+  @override
+  String get crackTrainingPath => 'Training data path';
+
+  @override
+  String crackLabelTask(String id, String status, String score) {
+    return 'Label task $id · $status · priority $score';
+  }
+
+  @override
+  String get crackEligibleYes =>
+      'Trainable (training_eligible): yes — committed to dataset';
+
+  @override
+  String get crackEligibleNo =>
+      'Trainable (training_eligible): no — yes only after review approval and dataset commit';
+
+  @override
+  String get labelingCrackNone => 'No crack';
+
+  @override
+  String get labelingCrackHorizontal => 'Horizontal crack';
+
+  @override
+  String get labelingCrackVertical => 'Vertical crack';
+
+  @override
+  String get labelingCrackDiagonal => 'Diagonal crack';
+
+  @override
+  String get labelingCrackMap => 'Map (network) crack';
+
+  @override
+  String get labelingCrackOther => 'Other';
+
+  @override
+  String get labelingConfLow => 'Low';
+
+  @override
+  String get labelingConfMedium => 'Medium';
+
+  @override
+  String get labelingConfHigh => 'High';
+
+  @override
+  String get labelingStatusOpen => 'Waiting';
+
+  @override
+  String get labelingStatusInProgress => 'In progress';
+
+  @override
+  String get labelingStatusSubmitted => 'Submitted (awaiting review)';
+
+  @override
+  String get labelingStatusAgreed => 'Dual labels agree';
+
+  @override
+  String get labelingStatusAdjudication => 'Mismatch (review needed)';
+
+  @override
+  String get labelingStatusDone => 'Approved';
+
+  @override
+  String get labelingStatusDiscarded => 'Rejected';
+
+  @override
+  String get labelingStepLocate => '1. Mark crack location';
+
+  @override
+  String get labelingStepType => '2. Choose crack type';
+
+  @override
+  String get labelingStepConfidence => '3. Choose confidence';
+
+  @override
+  String get labelingStepConfirm => '4. Check · submit';
+
+  @override
+  String labelingBoxDescribe(
+    String n,
+    String x0,
+    String x1,
+    String y0,
+    String y1,
+  ) {
+    return 'Box $n: horizontal $x0 ~ $x1, vertical $y0 ~ $y1';
+  }
+
+  @override
+  String get labelingProblemType => 'Choose a crack type.';
+
+  @override
+  String get labelingProblemConfidence => 'Choose a confidence level.';
+
+  @override
+  String get labelingProblemNoneWithBox =>
+      '\"No crack\" must not have boxes. Delete the boxes.';
+
+  @override
+  String get labelingProblemNoBox =>
+      'Mark the crack location with at least 1 box.';
+
+  @override
+  String labelingWorkload(String n, String minutes) {
+    return 'Today: $n submitted · $minutes min worked';
+  }
+
+  @override
+  String get labelingAgreementNone =>
+      'Not compared because there are not exactly 2 submissions.';
+
+  @override
+  String get labelingSameType => 'Same type';
+
+  @override
+  String get labelingDiffType => 'Different type';
+
+  @override
+  String labelingAgreement(
+    String same,
+    String iou,
+    String minIou,
+    String result,
+  ) {
+    return '$same · $iou (threshold $minIou) → $result';
+  }
+
+  @override
+  String get labelingAgreed => 'agreed';
+
+  @override
+  String get labelingDisagreed => 'mismatch';
+
+  @override
+  String labelingOpened(String step) {
+    return 'Task opened. $step.';
+  }
+
+  @override
+  String get labelingNoTask => 'No task available now. Try again in a moment.';
+
+  @override
+  String get labelingSubmittedOk => 'Submitted';
+
+  @override
+  String get labelingSubmittedNext =>
+      'Submitted. Press \"Get next task\" to get the next task.';
+
+  @override
+  String get labelingReleaseConfirm =>
+      'Return this task? Someone else will continue it.';
+
+  @override
+  String get labelingRelease => 'Return';
+
+  @override
+  String get labelingReleasedOk => 'Returned';
+
+  @override
+  String get labelingReleasedSay => 'Returned.';
+
+  @override
+  String labelingSayType(String type) {
+    return 'Crack type: $type.';
+  }
+
+  @override
+  String labelingSayConfidence(String confidence) {
+    return 'Confidence: $confidence.';
+  }
+
+  @override
+  String labelingBoxRemoved(String n, String left) {
+    return 'Box $n deleted. $left boxes left.';
+  }
+
+  @override
+  String get labelingFirstCorner =>
+      'First corner set. Tap the opposite corner.';
+
+  @override
+  String get labelingBoxTooSmallRetry =>
+      'The box is too small and was not added. Tap two points again.';
+
+  @override
+  String labelingBoxAdded(String box) {
+    return '$box added.';
+  }
+
+  @override
+  String get labelingAddByNumbersTitle => 'Add box by coordinates (%)';
+
+  @override
+  String get labelingLeftX => 'Left horizontal position %';
+
+  @override
+  String get labelingTopY => 'Top vertical position %';
+
+  @override
+  String get labelingRightX => 'Right horizontal position %';
+
+  @override
+  String get labelingBottomY => 'Bottom vertical position %';
+
+  @override
+  String get labelingInsert => 'Add';
+
+  @override
+  String get labelingBoxTooSmall =>
+      'The box is too small. Each side must be at least 1 %.';
+
+  @override
+  String get labelingTodayWorkload => 'Today\'s workload';
+
+  @override
+  String labelingBreakBanner(String every) {
+    return 'You have worked over $every min. Take a 10 min break. Your task stays as it is while you rest.';
+  }
+
+  @override
+  String get labelingRested => 'I took a break';
+
+  @override
+  String get labelingBreakRecorded => 'Break time recorded.';
+
+  @override
+  String labelingStatusSemantics(String status) {
+    return 'Notice: $status';
+  }
+
+  @override
+  String get labelingClaimSection => 'Get a task';
+
+  @override
+  String get labelingClaimInfo =>
+      'You get one task at a time. Photos are shown only after faces and license plates are blurred.';
+
+  @override
+  String get labelingClaimNext => 'Get next task (N)';
+
+  @override
+  String labelingTaskTitle(String id, String mode) {
+    return 'Task $id · $mode';
+  }
+
+  @override
+  String get labelingDual => 'Dual label (2 people)';
+
+  @override
+  String get labelingSingle => 'Single label';
+
+  @override
+  String get labelingPrevKey => 'Back (Esc)';
+
+  @override
+  String get labelingSubmitKey => 'Submit (Ctrl+Enter)';
+
+  @override
+  String get labelingNextKey => 'Next (Ctrl+Enter)';
+
+  @override
+  String get labelingLocateInfo =>
+      'Tap the photo twice so the box covers both ends of the crack (top left → bottom right, any order). If there is no crack, press \"No crack\".';
+
+  @override
+  String labelingImageSemantics(String n) {
+    return 'Task photo. Tap twice to make a box. Boxes now: $n.';
+  }
+
+  @override
+  String labelingImageSemanticsPending(String n) {
+    return 'Task photo. Tap twice to make a box. Boxes now: $n. The first corner is set.';
+  }
+
+  @override
+  String get labelingImageFailed =>
+      'Could not load the photo. You can use coordinate input or \"No crack\".';
+
+  @override
+  String get labelingAddByNumbers => 'Add box by coordinates';
+
+  @override
+  String labelingRemoveBox(String n) {
+    return 'Delete box $n';
+  }
+
+  @override
+  String get labelingCrackType => 'Crack type';
+
+  @override
+  String get labelingConfidence => 'Confidence';
+
+  @override
+  String get labelingBoxes => 'Boxes';
+
+  @override
+  String get labelingNotChosen => 'Not chosen yet';
+
+  @override
+  String labelingBoxCount(String n) {
+    return '$n';
+  }
+
+  @override
+  String get labelingCanSubmit => 'Ready to submit.';
+
+  @override
+  String get labelingShortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get labelingShortcutHelp =>
+      'N next task · 1~6 crack type · Q low · W medium · E high · Delete remove last box · Ctrl+Enter next step · submit · Esc previous step. Use Tab to move between buttons and Enter · Space to press.';
+
+  @override
+  String get labelingLetterKeys => 'Use single-key shortcuts (N · 1~6 · Q W E)';
+
+  @override
+  String get labelingLetterKeysHint =>
+      'Turn off if you use voice input or a switch device.';
+
+  @override
+  String get labelingAllBeforeDecision => 'All before decision';
+
+  @override
+  String get labelingQueue => 'Label queue';
+
+  @override
+  String get labelingTask => 'Task';
+
+  @override
+  String get labelingStatus => 'Status';
+
+  @override
+  String get labelingPriority => 'Priority';
+
+  @override
+  String get labelingLabeler => 'Labeler';
+
+  @override
+  String get labelingSubmitted => 'Submitted';
+
+  @override
+  String get labelingBlur => 'Blur';
+
+  @override
+  String get labelingBlurDone => 'Done';
+
+  @override
+  String get labelingBlurNotDone => 'Not done';
+
+  @override
+  String get labelingSource => 'Source';
+
+  @override
+  String get labelingOpen => 'Open';
+
+  @override
+  String labelingTaskId(String id) {
+    return 'Task $id';
+  }
+
+  @override
+  String get labelingDualLabel => 'Dual label';
+
+  @override
+  String get labelingYesTwo => 'Yes (2 people)';
+
+  @override
+  String get labelingNoOne => 'No (1 person)';
+
+  @override
+  String get labelingGuideline => 'Guideline';
+
+  @override
+  String get labelingFirstSubmitter => 'First submitter';
+
+  @override
+  String get labelingAssign => 'Assign labeler';
+
+  @override
+  String get labelingLabelerIdField => 'Labeler employee ID (UUID)';
+
+  @override
+  String get labelingMakeDual => 'Switch to dual label (2 people)';
+
+  @override
+  String get labelingAssignSubmit => 'Assign';
+
+  @override
+  String get labelingAssigned => 'Assigned';
+
+  @override
+  String labelingCompare(String text) {
+    return 'Submission comparison: $text';
+  }
+
+  @override
+  String get labelingSlot => 'Slot';
+
+  @override
+  String get labelingPolygons => 'Polygons';
+
+  @override
+  String get labelingDurationSec => 'Time taken (s)';
+
+  @override
+  String get labelingApprovedWith => 'Approved with this submission';
+
+  @override
+  String labelingApproveSlot(String slot) {
+    return 'Approve this label (slot $slot)';
+  }
+
+  @override
+  String get labelingApproved => 'Approved';
+
+  @override
+  String get labelingApprove => 'Approve';
+
+  @override
+  String get labelingReject => 'Reject';
+
+  @override
+  String get labelingRejectReason =>
+      'Rejection reason (message to the labeler)';
+
+  @override
+  String get labelingRejected => 'Rejected';
+
+  @override
+  String labelingDecided(String result, String at) {
+    return 'Decision made: $result · $at';
+  }
+
+  @override
+  String get labelingDecisionApproved => 'approved';
+
+  @override
+  String get labelingDecisionRejected => 'rejected';
 }

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/http_client.dart' show newIdempotencyKey;
 import '../../api/labels.dart';
 import '../../api/models.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/loader.dart';
@@ -68,12 +69,13 @@ class _TimesheetPageState extends State<TimesheetPage> {
       });
 
   Future<void> _addLine(List<Project> projects) async {
-    final f = await formDialog(context, '행 추가', [
-      FSpec('projectId', '프로젝트', kind: FKind.select, options: {for (final p in projects) p.id: '${p.projectNo} ${p.name}'}),
-      FSpec('workDate', '일자', kind: FKind.select, options: {for (final d in weekDates(_week)) d: d}),
-      FSpec('workType', '작업', kind: FKind.select, options: hrqWorkTypeLabel, initial: 'FIELD'),
-      const FSpec('hours', '시간', kind: FKind.number, initial: 8, required: true),
-    ], submit: '추가');
+    final t = context.l10n;
+    final f = await formDialog(context, t.hrqTsAddRow, [
+      FSpec('projectId', t.hrqProject, kind: FKind.select, options: {for (final p in projects) p.id: '${p.projectNo} ${p.name}'}),
+      FSpec('workDate', t.hrqDate, kind: FKind.select, options: {for (final d in weekDates(_week)) d: d}),
+      FSpec('workType', t.hrqWork, kind: FKind.select, options: hrqWorkTypeLabel, initial: 'FIELD'),
+      FSpec('hours', t.hrqHours, kind: FKind.number, initial: 8, required: true),
+    ], submit: t.hrqAdd);
     if (f == null) return;
     setState(() => _lines!.add(_Line(f['projectId'], f['workDate'], f['workType'], f['hours'])));
   }
@@ -81,6 +83,7 @@ class _TimesheetPageState extends State<TimesheetPage> {
   @override
   Widget build(BuildContext context) {
     final emp = _emp ?? context.me;
+    final t = context.l10n;
     return Loader<(List<Json>, List<Json>, List<Project>)>(
       deps: [emp, _week, _v],
       load: () async {
@@ -106,15 +109,15 @@ class _TimesheetPageState extends State<TimesheetPage> {
         final canApprove = context.hasRole(['PM', 'ADMIN', 'EXEC']);
         final mine = emp == context.me;
         final total = _lines!.fold<num>(0, (s, l) => s + l.hours);
-        return PageScaffold(title: '타임시트 $_week', actions: [
-          IconButton(tooltip: '이전 주', onPressed: () => setState(() { _week = shiftWeek(_week, -1); _lines = null; }), icon: const Icon(Icons.chevron_left)),
-          OutlinedButton(onPressed: () => setState(() { _week = isoWeekOf(DateTime.now()); _lines = null; }), child: const Text('이번 주')),
-          IconButton(tooltip: '다음 주', onPressed: () => setState(() { _week = shiftWeek(_week, 1); _lines = null; }), icon: const Icon(Icons.chevron_right)),
+        return PageScaffold(title: t.hrqTsTitle(_week), actions: [
+          IconButton(tooltip: t.hrqPrevWeek, onPressed: () => setState(() { _week = shiftWeek(_week, -1); _lines = null; }), icon: const Icon(Icons.chevron_left)),
+          OutlinedButton(onPressed: () => setState(() { _week = isoWeekOf(DateTime.now()); _lines = null; }), child: Text(t.hrqThisWeek)),
+          IconButton(tooltip: t.hrqNextWeek, onPressed: () => setState(() { _week = shiftWeek(_week, 1); _lines = null; }), icon: const Icon(Icons.chevron_right)),
           if (emps.isNotEmpty)
             JsonDropdown(
               items: emps,
               value: emp,
-              label: '직원',
+              label: t.hrqEmployee,
               text: (e) => '${e['empNo']} ${e['name']}',
               onChanged: (v) => setState(() {
                 _emp = v;
@@ -123,42 +126,42 @@ class _TimesheetPageState extends State<TimesheetPage> {
             ),
         ], children: [
           Section(
-            title: '주간 입력 (열린 항목 = 임시저장 · 제출) — 합계 ${fmtNum(total)}시간',
+            title: t.hrqTsWeekInput(fmtNum(total)),
             actions: [
-              if (mine) OutlinedButton(onPressed: () => _addLine(projects), child: const Text('행 추가')),
+              if (mine) OutlinedButton(onPressed: () => _addLine(projects), child: Text(t.hrqTsAddRow)),
               if (mine)
                 OutlinedButton(
                   onPressed: () => act(context, () => context.api.hrq.putWeek(emp, _week, {'entries': _lines!.map((l) => l.toJson()).toList(), 'submit': false}),
-                      ok: (r) => '임시저장 ${r.length}건', then: _bump),
-                  child: const Text('임시저장'),
+                      ok: (r) => t.hrqTsDraftSaved('${r.length}'), then: _bump),
+                  child: Text(t.hrqTsDraft),
                 ),
               if (mine)
                 FilledButton(
                   onPressed: _lines!.isEmpty
                       ? null
                       : () => act(context, () => context.api.hrq.putWeek(emp, _week, {'entries': _lines!.map((l) => l.toJson()).toList(), 'submit': true}),
-                          ok: (r) => '제출 ${r.length}건 → PM 승인 대기', then: _bump),
-                  child: const Text('제출'),
+                          ok: (r) => t.hrqTsSubmitted('${r.length}'), then: _bump),
+                  child: Text(t.hrqTsSubmit),
                 ),
             ],
-            child: DataTableView<_Line>(searchable: false, rows: _lines!, empty: '입력한 행이 없습니다', columns: [
-              Col('프로젝트', (l) => pn[l.projectId] ?? short(l.projectId)),
-              Col('일자', (l) => l.workDate),
-              Col('작업', (l) => lbl(hrqWorkTypeLabel, l.workType)),
-              Col('시간', (l) => l.hours, numeric: true),
+            child: DataTableView<_Line>(searchable: false, rows: _lines!, empty: t.hrqTsNoRows, columns: [
+              Col(t.hrqProject, (l) => pn[l.projectId] ?? short(l.projectId)),
+              Col(t.hrqDate, (l) => l.workDate),
+              Col(t.hrqWork, (l) => lbl(hrqWorkTypeLabel, l.workType)),
+              Col(t.hrqHours, (l) => l.hours, numeric: true),
             ], actions: (l) => [
-              if (mine) IconButton(tooltip: '행 삭제', onPressed: () => setState(() => _lines!.remove(l)), icon: const Icon(Icons.delete_outline)),
+              if (mine) IconButton(tooltip: t.hrqTsDeleteRow, onPressed: () => setState(() => _lines!.remove(l)), icon: const Icon(Icons.delete_outline)),
             ]),
           ),
           if (canApprove && submitted.isNotEmpty)
             Section(
-              title: '승인 · 정정 (PM · ADMIN) — 선택 ${_sel.length}',
+              title: t.hrqTsApproveSection('${_sel.length}'),
               actions: [
-                OutlinedButton(onPressed: () => setState(() => _sel.addAll(submitted.map((r) => '${r['id']}'))), child: const Text('제출분 전체 선택')),
+                OutlinedButton(onPressed: () => setState(() => _sel.addAll(submitted.map((r) => '${r['id']}'))), child: Text(t.hrqTsSelectAll)),
                 FilledButton(
                   key: const ValueKey('ts-approve'),
-                  onPressed: _sel.isEmpty ? null : () => act(context, () => context.api.hrq.approve(_sel.toList()), ok: (r) => '승인 ${r['approved']}건', then: _bump),
-                  child: const Text('승인'),
+                  onPressed: _sel.isEmpty ? null : () => act(context, () => context.api.hrq.approve(_sel.toList()), ok: (r) => t.hrqTsApproved('${r['approved']}'), then: _bump),
+                  child: Text(t.hrqApprove),
                 ),
               ],
               child: DataTableView<Json>(
@@ -167,32 +170,32 @@ class _TimesheetPageState extends State<TimesheetPage> {
                 selected: _sel,
                 rowKey: (r) => '${r['id']}',
                 onSelect: (r, on) => setState(() => on ? _sel.add('${r['id']}') : _sel.remove('${r['id']}')),
-                columns: _cols(pn),
+                columns: _cols(t, pn),
               ),
             ),
           Section(
-            title: '승인 · 마감 · 정정된 항목',
-            child: DataTableView<Json>(rows: closed, columns: _cols(pn), actions: (r) => [
+            title: t.hrqTsClosedSection,
+            child: DataTableView<Json>(rows: closed, columns: _cols(t, pn), actions: (r) => [
               if ((r['status'] == 'APPROVED' || r['status'] == 'LOCKED') && (mine || canApprove))
                 TextButton(
                   onPressed: () async {
-                    final f = await formDialog(context, '정정 — ${r['workDate']} ${pn[r['projectId']] ?? ''}', [
-                      FSpec('hours', '새 시간', kind: FKind.number, initial: r['hours'], required: true),
-                      const FSpec('reason', '사유', required: true),
-                      FSpec('adjustment', '마감 월 조정(다음 열린 달에 반영)', kind: FKind.check, initial: r['status'] == 'LOCKED'),
-                    ], submit: '정정');
+                    final f = await formDialog(context, t.hrqTsCorrectTitle('${r['workDate']}', pn[r['projectId']] ?? ''), [
+                      FSpec('hours', t.hrqTsNewHours, kind: FKind.number, initial: r['hours'], required: true),
+                      FSpec('reason', t.hrqReason, required: true),
+                      FSpec('adjustment', t.hrqTsAdjustment, kind: FKind.check, initial: r['status'] == 'LOCKED'),
+                    ], submit: t.hrqCorrect);
                     if (f == null || !context.mounted) return;
                     await act(context, () => context.api.hrq.correct('${r['id']}', {'hours': f['hours'], 'reason': f['reason'], if (f['adjustment'] == true) 'adjustment': true},
-                        idempotencyKey: newIdempotencyKey()), ok: (x) => '정정 Rev.${x['revisionNo']} — ${lbl(hrqTsStatusLabel, x['status'])}', then: _bump);
+                        idempotencyKey: newIdempotencyKey()), ok: (x) => t.hrqTsCorrected('${x['revisionNo']}', lbl(hrqTsStatusLabel, x['status'])), then: _bump);
                   },
-                  child: const Text('정정'),
+                  child: Text(t.hrqCorrect),
                 ),
               TextButton(
                 onPressed: () async {
                   final rv = await context.api.hrq.revisions('${r['timesheetKey']}').catchError((_) => <Json>[]);
-                  if (context.mounted) await showJson(context, '리비전 이력', rv);
+                  if (context.mounted) await showJson(context, t.hrqRevisionHistory, rv);
                 },
-                child: const Text('이력'),
+                child: Text(t.hrqHistory),
               ),
             ]),
           ),
@@ -201,14 +204,14 @@ class _TimesheetPageState extends State<TimesheetPage> {
     );
   }
 
-  List<Col<Json>> _cols(Map<String, String> pn) => [
-        Col('프로젝트', (r) => pn[r['projectId']] ?? short(r['projectId'])),
-        jc('일자', 'workDate'),
-        jc('작업', 'workType', fmt: (v) => lbl(hrqWorkTypeLabel, v)),
-        jc('시간', 'hours', fmt: fmtNum, numeric: true),
-        Col('상태', (r) => r['status'], cell: (r) => StatusBadge(lbl(hrqTsStatusLabel, r['status']), tone: tsTone(r['status']))),
+  List<Col<Json>> _cols(AppLocalizations t, Map<String, String> pn) => [
+        Col(t.hrqProject, (r) => pn[r['projectId']] ?? short(r['projectId'])),
+        jc(t.hrqDate, 'workDate'),
+        jc(t.hrqWork, 'workType', fmt: (v) => lbl(hrqWorkTypeLabel, v)),
+        jc(t.hrqHours, 'hours', fmt: fmtNum, numeric: true),
+        Col(t.hrqStatus, (r) => r['status'], cell: (r) => StatusBadge(lbl(hrqTsStatusLabel, r['status']), tone: tsTone(r['status']))),
         jc('Rev', 'revisionNo', numeric: true),
         jc('Posting', 'postingPeriod'),
-        jc('사유', 'correctionReason'),
+        jc(t.hrqReason, 'correctionReason'),
       ];
 }

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/csv_export.dart';
 import '../../widgets/data_table_view.dart';
@@ -59,17 +60,18 @@ class _HrqImportPageState extends State<HrqImportPage> {
     final rows = [for (final x in (p?['rows'] as List? ?? const [])) asJson(x)];
     final errors = (p?['errorCount'] as num? ?? 0).toInt();
     final warn = formulaLines(_text.text);
+    final t = context.l10n;
     return RoleGate(
       roles: const ['ADMIN'],
-      what: 'CSV 일괄 업로드',
+      what: t.hrqCsvUpload,
       child: PageScaffold(
-        title: 'CSV 일괄 업로드',
+        title: t.hrqCsvUpload,
         actions: [
-          TextButton(onPressed: () => context.go(_kind == 'DISABILITY' ? '/hrq/disability' : '/hrq/wages'), child: const Text('입력 화면으로')),
+          TextButton(onPressed: () => context.go(_kind == 'DISABILITY' ? '/hrq/disability' : '/hrq/wages'), child: Text(t.hrqImpGoInput)),
         ],
         children: [
           Section(
-            title: '1. 종류 · 파일',
+            title: t.hrqImpStep1,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final e in importKindLabels.entries)
@@ -78,14 +80,13 @@ class _HrqImportPageState extends State<HrqImportPage> {
               const SizedBox(height: 8),
               Text(
                 _kind == 'WAGE'
-                    ? '칸: ${wageCsvHeader.join(', ')}. 이미 있는 달은 정정이라 correction_reason 필수. 적용 제외 인가(true)면 exempt_basis 필수.'
-                    : '칸: ${disabilityCsvHeader.join(', ')}. severity = SEVERE(중증) · MILD(경증). 이미 등록된 사람은 수정이라 reason 필수. '
-                        '근거 문서는 CSV 로 못 올립니다 — 장애 정보 입력 화면에서 올리세요.',
+                    ? t.hrqImpWageHelp(wageCsvHeader.join(', '))
+                    : t.hrqImpDisHelp(disabilityCsvHeader.join(', ')),
               ),
               const SizedBox(height: 8),
               Wrap(spacing: 8, runSpacing: 8, children: [
-                OutlinedButton(onPressed: _template, child: const Text('양식 받기')),
-                OutlinedButton(key: const ValueKey('import-pick'), onPressed: _pick, child: const Text('파일 고르기')),
+                OutlinedButton(onPressed: _template, child: Text(t.hrqImpTemplate)),
+                OutlinedButton(key: const ValueKey('import-pick'), onPressed: _pick, child: Text(t.hrqImpPick)),
               ]),
               const SizedBox(height: 8),
               TextField(
@@ -94,12 +95,12 @@ class _HrqImportPageState extends State<HrqImportPage> {
                 minLines: 4,
                 maxLines: 12,
                 onChanged: (_) => setState(() {}),
-                decoration: const InputDecoration(labelText: 'CSV 내용(파일을 고르거나 붙여 넣기)', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: t.hrqImpTextLabel, border: const OutlineInputBorder()),
               ),
               if (warn.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),
-                  child: Text('⚠️ 수식처럼 보이는 칸이 있는 줄: ${warn.join(', ')} — 서버가 이 줄을 오류로 돌려줍니다',
+                  child: Text(t.hrqImpFormulaWarn(warn.join(', ')),
                       style: TextStyle(color: toneColor(context, Tone.warn))),
                 ),
               const SizedBox(height: 8),
@@ -108,7 +109,7 @@ class _HrqImportPageState extends State<HrqImportPage> {
                 child: FilledButton(
                   key: const ValueKey('import-preview'),
                   onPressed: _busy || _text.text.trim().isEmpty ? null : _doPreview,
-                  child: const Text('미리보기'),
+                  child: Text(t.hrqImpPreview),
                 ),
               ),
             ]),
@@ -116,33 +117,33 @@ class _HrqImportPageState extends State<HrqImportPage> {
           if (_message != null) Semantics(liveRegion: true, child: Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(_message!, key: const ValueKey('import-message')))),
           if (p != null)
             Section(
-              title: '2. 미리보기 — ${importKindLabels['${p['kind']}']} ${p['rowCount']}행 · 정상 ${p['okCount']} · 오류 $errors',
+              title: t.hrqImpStep2('${importKindLabels['${p['kind']}']}', '${p['rowCount']}', '${p['okCount']}', '$errors'),
               actions: [
                 FilledButton(
                   key: const ValueKey('import-confirm'),
                   onPressed: _busy || errors > 0 || p['status'] != 'PREVIEW' ? null : _confirm,
-                  child: const Text('확정'),
+                  child: Text(t.hrqImpConfirm),
                 ),
-                TextButton(onPressed: _busy || p['status'] != 'PREVIEW' ? null : _discard, child: const Text('폐기')),
+                TextButton(onPressed: _busy || p['status'] != 'PREVIEW' ? null : _discard, child: Text(t.hrqImpDiscard)),
               ],
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 if (errors > 0)
-                  Banner2('오류 행 $errors개 — 파일을 고친 뒤 다시 미리보기 하세요. 오류가 있으면 확정할 수 없습니다.', tone: Tone.danger),
+                  Banner2(t.hrqImpErrBanner('$errors'), tone: Tone.danger),
                 Wrap(spacing: 12, runSpacing: 8, children: [
-                  for (final e in asJson(p['actions']).entries) Kpi(importActionLabels[e.key] ?? e.key, '${e.value}행', tone: e.key == 'ERROR' ? Tone.danger : Tone.none),
+                  for (final e in asJson(p['actions']).entries) Kpi(importActionLabels[e.key] ?? e.key, t.hrqImpRows('${e.value}'), tone: e.key == 'ERROR' ? Tone.danger : Tone.none),
                 ]),
                 const SizedBox(height: 8),
                 DataTableView<Json>(
                   rows: rows,
                   columns: [
-                    Col('줄', (r) => r['lineNo'], numeric: true),
-                    Col('사번', (r) => r['empNo']),
-                    Col(_kind == 'WAGE' ? '연월' : '인정 시작', (r) => r['key'] ?? ''),
-                    Col('동작', (r) => r['action'],
+                    Col(t.hrqImpLine, (r) => r['lineNo'], numeric: true),
+                    Col(t.hrqEmpNo, (r) => r['empNo']),
+                    Col(_kind == 'WAGE' ? t.hrqYearMonth : t.hrqRecognizedFrom, (r) => r['key'] ?? ''),
+                    Col(t.hrqImpAction, (r) => r['action'],
                         cell: (r) => StatusBadge(importActionLabels['${r['action']}'] ?? '${r['action']}',
                             tone: r['action'] == 'ERROR' ? Tone.danger : (r['action'] == 'NOCHANGE' ? Tone.none : Tone.ok))),
-                    Col('요약', (r) => r['summary'] ?? ''),
-                    Col('오류', (r) => (r['errors'] as List? ?? const []).join(' / ')),
+                    Col(t.hrqImpSummary, (r) => r['summary'] ?? ''),
+                    Col(t.hrqError, (r) => (r['errors'] as List? ?? const []).join(' / ')),
                   ],
                 ),
               ]),
@@ -166,48 +167,51 @@ class _HrqImportPageState extends State<HrqImportPage> {
     setState(() {
       _text.text = text;
       _preview = null;
-      _message = '${f.$1} 읽음 — 미리보기를 누르세요';
+      _message = context.l10n.hrqImpFileRead(f.$1);
     });
   }
 
   Future<void> _doPreview() async {
+    final t = context.l10n;
     setState(() => _busy = true);
-    final r = await act(context, () => _api.preview(_kind, _text.text), ok: (x) => '미리보기 ${x['rowCount']}행 · 오류 ${x['errorCount']}');
+    final r = await act(context, () => _api.preview(_kind, _text.text), ok: (x) => t.hrqImpPreviewMsg('${x['rowCount']}', '${x['errorCount']}'));
     if (!mounted) return;
     setState(() {
       _busy = false;
       if (r != null) {
         _preview = r;
-        _message = '미리보기 완료 — 오류 ${r['errorCount']}행';
+        _message = t.hrqImpPreviewDone('${r['errorCount']}');
       }
     });
   }
 
   Future<void> _confirm() async {
     final p = _preview!;
-    if (!await confirm(context, '${p['okCount']}행을 저장합니다. 이력이 남고 되돌리려면 다시 정정해야 합니다. 확정할까요?', ok: '확정')) return;
+    final t = context.l10n;
+    if (!await confirm(context, t.hrqImpConfirmAsk('${p['okCount']}'), ok: t.hrqImpConfirm)) return;
     if (!mounted) return;
     setState(() => _busy = true);
-    final r = await act(context, () => _api.confirmImport(_kind, '${p['batchId']}'), ok: (x) => '확정 ${_appliedText(asJson(x['applied']))}');
+    final r = await act(context, () => _api.confirmImport(_kind, '${p['batchId']}'), ok: (x) => t.hrqImpConfirmed(_appliedText(t, asJson(x['applied']))));
     if (!mounted) return;
     setState(() {
       _busy = false;
       if (r != null) {
         _preview = {...p, 'status': 'CONFIRMED'};
-        _message = '확정 — ${_appliedText(asJson(r['applied']))}';
+        _message = t.hrqImpConfirmedMsg(_appliedText(t, asJson(r['applied'])));
       }
     });
   }
 
   Future<void> _discard() async {
     final p = _preview!;
-    final r = await act(context, () => _api.discardImport(_kind, '${p['batchId']}'), ok: (_) => '폐기');
+    final t = context.l10n;
+    final r = await act(context, () => _api.discardImport(_kind, '${p['batchId']}'), ok: (_) => t.hrqImpDiscard);
     if (!mounted || r == null) return;
     setState(() {
       _preview = null;
-      _message = '미리보기를 폐기했습니다(서버에 남은 사본도 지움)';
+      _message = t.hrqImpDiscarded;
     });
   }
 
-  String _appliedText(Json a) => a.entries.map((e) => '${importActionLabels[e.key] ?? e.key} ${e.value}행').join(' · ');
+  String _appliedText(AppLocalizations t, Json a) => a.entries.map((e) => t.hrqImpAppliedItem(importActionLabels[e.key] ?? e.key, '${e.value}')).join(' · ');
 }

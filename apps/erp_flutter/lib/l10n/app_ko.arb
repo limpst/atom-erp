@@ -4432,5 +4432,6527 @@
   "inboxSrcHrqDisabilityExpiry": "장애 인정 기간 만료 임박",
   "@inboxSrcHrqDisabilityExpiry": {
     "description": "내 할 일 출처 — HRQ 장애 정보 인정 끝이 30일 안(ADMIN)"
+  },
+  "homeCurrentUser": "현재 사용자",
+  "@homeCurrentUser": {
+    "description": "대시보드 — 현재 사용자 구역 제목"
+  },
+  "homeSyntheticNotice": "모든 데이터는 합성(가짜) 데이터입니다.",
+  "@homeSyntheticNotice": {
+    "description": "대시보드 아래 안내"
+  },
+  "homeCardProjects": "프로젝트 목록 · 상세",
+  "@homeCardProjects": {
+    "description": "대시보드 카드 제목 — /projects"
+  },
+  "homeCardProjectsDesc": "투입 인원 · 실행예산 · EVM · 수익성 (CORE · CST)",
+  "@homeCardProjectsDesc": {
+    "description": "대시보드 카드 설명 — /projects"
+  },
+  "homeCardEstimates": "견적 작성 · 발행 · 할인 승인",
+  "@homeCardEstimates": {
+    "description": "대시보드 카드 제목 — /sal/estimates"
+  },
+  "homeCardEstimatesDesc": "대가 산정 → 견적 버전 → 발행 · 임원 할인 승인 (SAL)",
+  "@homeCardEstimatesDesc": {
+    "description": "대시보드 카드 설명 — /sal/estimates"
+  },
+  "homeCardTimesheets": "타임시트",
+  "@homeCardTimesheets": {
+    "description": "대시보드 카드 제목 — /hrq/timesheets"
+  },
+  "homeCardTimesheetsDesc": "주간 입력 · 제출 → PM 승인 → 정정(리비전) (HRQ)",
+  "@homeCardTimesheetsDesc": {
+    "description": "대시보드 카드 설명 — /hrq/timesheets"
+  },
+  "homeCardFcdCases": "법인카드 검토 큐",
+  "@homeCardFcdCases": {
+    "description": "대시보드 카드 제목 — /fcd/cases"
+  },
+  "homeCardFcdCasesDesc": "케이스 → 소명 요청 · 소명 → 감사 판정 (FCD)",
+  "@homeCardFcdCasesDesc": {
+    "description": "대시보드 카드 설명 — /fcd/cases"
+  },
+  "homeCardReports": "보고서 · QAR",
+  "@homeCardReports": {
+    "description": "대시보드 카드 제목 — /reports"
+  },
+  "homeCardReportsDesc": "리비전 → QAR 검토 상태 → 발행 (RPT · QAR)",
+  "@homeCardReportsDesc": {
+    "description": "대시보드 카드 설명 — /reports"
+  },
+  "homeCardFldField": "현장조사 기록 (오프라인)",
+  "@homeCardFldField": {
+    "description": "대시보드 카드 제목 — /fld/field"
+  },
+  "homeCardFldFieldDesc": "도면 위 결함 핀 · 균열폭/길이 → 로컬 큐 → 온라인 때 동기화 (FLD)",
+  "@homeCardFldFieldDesc": {
+    "description": "대시보드 카드 설명 — /fld/field"
+  },
+  "prjServicePreciseDiag": "PRECISE_DIAG 정밀안전진단",
+  "@prjServicePreciseDiag": {
+    "description": "서비스 유형 선택지(projects_page serviceTypeOptions)"
+  },
+  "prjServicePreciseInsp": "PRECISE_INSP 정밀안전점검",
+  "@prjServicePreciseInsp": {
+    "description": "서비스 유형 선택지"
+  },
+  "prjServiceSeismicEval": "SEISMIC_EVAL 내진성능평가",
+  "@prjServiceSeismicEval": {
+    "description": "서비스 유형 선택지"
+  },
+  "prjCreateTitle": "새 프로젝트 (core:project:create)",
+  "@prjCreateTitle": {
+    "description": "프로젝트 생성 대화상자 제목"
+  },
+  "prjName": "이름",
+  "@prjName": {
+    "description": "입력 칸 · 표 칸 — 이름"
+  },
+  "prjClient": "고객",
+  "@prjClient": {
+    "description": "입력 칸 · 표 칸 — 고객"
+  },
+  "prjStartDate": "시작일",
+  "@prjStartDate": {
+    "description": "입력 칸 — 시작일"
+  },
+  "prjEndDate": "종료일",
+  "@prjEndDate": {
+    "description": "입력 칸 — 종료일"
+  },
+  "prjContractAmountWon": "계약 금액(원)",
+  "@prjContractAmountWon": {
+    "description": "프로젝트 생성 입력 칸"
+  },
+  "prjCreateSubmit": "생성",
+  "@prjCreateSubmit": {
+    "description": "프로젝트 생성 대화상자 버튼"
+  },
+  "prjCreated": "프로젝트 생성 {projectNo}",
+  "@prjCreated": {
+    "description": "프로젝트 생성 성공 알림",
+    "placeholders": {
+      "projectNo": {
+        "type": "String"
+      }
+    }
+  },
+  "prjStatus": "상태",
+  "@prjStatus": {
+    "description": "상태 필터 · 표 칸"
+  },
+  "prjAll": "전체",
+  "@prjAll": {
+    "description": "상태 필터 — 전체"
+  },
+  "prjNew": "새 프로젝트",
+  "@prjNew": {
+    "description": "프로젝트 목록 버튼"
+  },
+  "prjList": "프로젝트 목록",
+  "@prjList": {
+    "description": "프로젝트 목록 구역 제목"
+  },
+  "prjNo": "번호",
+  "@prjNo": {
+    "description": "프로젝트 목록 표 칸 — 번호"
+  },
+  "prjPeriod": "기간",
+  "@prjPeriod": {
+    "description": "표 칸 · 항목 — 기간"
+  },
+  "prjContractAmount": "계약 금액",
+  "@prjContractAmount": {
+    "description": "표 칸 · KPI — 계약 금액"
+  },
+  "prjAssign": "인원 투입",
+  "@prjAssign": {
+    "description": "인원 투입 대화상자 제목 · 버튼"
+  },
+  "prjEmployee": "직원",
+  "@prjEmployee": {
+    "description": "입력 칸 · 표 칸 — 직원"
+  },
+  "prjRole": "역할",
+  "@prjRole": {
+    "description": "입력 칸 · 표 칸 — 역할"
+  },
+  "prjAssignSubmit": "투입",
+  "@prjAssignSubmit": {
+    "description": "인원 투입 대화상자 버튼"
+  },
+  "prjAssignDone": "투입 완료",
+  "@prjAssignDone": {
+    "description": "인원 투입 성공 알림"
+  },
+  "prjDetailTitle": "프로젝트 {projectNo}",
+  "@prjDetailTitle": {
+    "description": "프로젝트 상세 화면 제목",
+    "placeholders": {
+      "projectNo": {
+        "type": "String"
+      }
+    }
+  },
+  "prjTabMembers": "투입 인원",
+  "@prjTabMembers": {
+    "description": "프로젝트 상세 탭 · 구역 제목"
+  },
+  "prjTabBudget": "실행예산",
+  "@prjTabBudget": {
+    "description": "프로젝트 상세 탭"
+  },
+  "prjTabProfit": "수익성",
+  "@prjTabProfit": {
+    "description": "프로젝트 상세 탭"
+  },
+  "prjTabLedger": "원가 원장",
+  "@prjTabLedger": {
+    "description": "프로젝트 상세 탭"
+  },
+  "prjEmpNo": "사번",
+  "@prjEmpNo": {
+    "description": "투입 인원 표 칸 — 사번"
+  },
+  "prjProfitTitle": "수익성 (profitability)",
+  "@prjProfitTitle": {
+    "description": "수익성 구역 제목"
+  },
+  "prjMargin": "이익",
+  "@prjMargin": {
+    "description": "수익성 KPI — 이익"
+  },
+  "prjMarginPct": "이익률",
+  "@prjMarginPct": {
+    "description": "수익성 KPI — 이익률"
+  },
+  "prjMandays": "인·일",
+  "@prjMandays": {
+    "description": "수익성 KPI — 인·일"
+  },
+  "prjCostElement": "원가 요소",
+  "@prjCostElement": {
+    "description": "표 칸 — 원가 요소"
+  },
+  "prjAmount": "금액",
+  "@prjAmount": {
+    "description": "표 칸 — 금액"
+  },
+  "prjNoAlerts": "경보 없음",
+  "@prjNoAlerts": {
+    "description": "EVM 경보 표 빈 상태"
+  },
+  "prjCode": "코드",
+  "@prjCode": {
+    "description": "EVM 경보 표 칸 — 코드"
+  },
+  "prjGrade": "등급",
+  "@prjGrade": {
+    "description": "표 칸 — 등급(경보 등급 · 직급 등급)"
+  },
+  "prjMessage": "내용",
+  "@prjMessage": {
+    "description": "EVM 경보 표 칸 — 내용"
+  },
+  "prjLedgerTitle": "원가 원장 (append-only ledger)",
+  "@prjLedgerTitle": {
+    "description": "원가 원장 구역 제목"
+  },
+  "prjPostingDate": "전기일",
+  "@prjPostingDate": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjSource": "출처",
+  "@prjSource": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjHours": "시간",
+  "@prjHours": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjStdAmount": "표준 금액",
+  "@prjStdAmount": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjActualAmount": "실 금액",
+  "@prjActualAmount": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjMasked": "(가림)",
+  "@prjMasked": {
+    "description": "원가 원장 — 권한 없어 가린 금액"
+  },
+  "prjReversal": "역분개",
+  "@prjReversal": {
+    "description": "원가 원장 표 칸"
+  },
+  "prjBudgetTitle": "실행예산 (CST budget revisions)",
+  "@prjBudgetTitle": {
+    "description": "실행예산 구역 제목"
+  },
+  "prjBudgetEmpty": "예산 리비전 없음(계약 서명 시 초안이 생깁니다)",
+  "@prjBudgetEmpty": {
+    "description": "실행예산 빈 상태"
+  },
+  "prjBudgetRevTitle": "Rev.{revNo} · {status} · BAC {bac} · 예상 이익률 {marginPct}%",
+  "@prjBudgetRevTitle": {
+    "description": "실행예산 리비전 줄 제목",
+    "placeholders": {
+      "revNo": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "bac": {
+        "type": "String"
+      },
+      "marginPct": {
+        "type": "String"
+      }
+    }
+  },
+  "prjBudgetApproved": "승인 {by} {at}",
+  "@prjBudgetApproved": {
+    "description": "실행예산 리비전 줄 — 승인자 · 시각",
+    "placeholders": {
+      "by": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "prjSubmit": "제출",
+  "@prjSubmit": {
+    "description": "실행예산 제출 버튼"
+  },
+  "prjSubmitted": "제출 → {status}",
+  "@prjSubmitted": {
+    "description": "실행예산 제출 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "prjSelfApprovalBlocked": "작성 · 상신자는 결재할 수 없습니다(CST-01)",
+  "@prjSelfApprovalBlocked": {
+    "description": "실행예산 자기 결재 금지 안내"
+  },
+  "prjApprove": "승인",
+  "@prjApprove": {
+    "description": "실행예산 승인 버튼"
+  },
+  "prjApproved": "승인 → {status}",
+  "@prjApproved": {
+    "description": "실행예산 승인 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "prjWeight": "비중",
+  "@prjWeight": {
+    "description": "WBS 표 칸"
+  },
+  "prjMilestone": "마일스톤",
+  "@prjMilestone": {
+    "description": "WBS 표 칸"
+  },
+  "prjBudget": "예산",
+  "@prjBudget": {
+    "description": "WBS 표 칸"
+  },
+  "admSalesGroupTitle": "영업팀장 그룹",
+  "@admSalesGroupTitle": {
+    "description": "영업팀장 그룹 화면 제목"
+  },
+  "admSgAdd": "그룹 등록",
+  "@admSgAdd": {
+    "description": "영업팀장 그룹 등록 버튼 · 대화상자 제목"
+  },
+  "admEmployee": "직원",
+  "@admEmployee": {
+    "description": "입력 칸 · 표 칸 — 직원"
+  },
+  "admGroup": "그룹",
+  "@admGroup": {
+    "description": "입력 칸 · 표 칸 — 그룹"
+  },
+  "admNote": "메모",
+  "@admNote": {
+    "description": "입력 칸 · 표 칸 — 메모"
+  },
+  "admRegistered": "등록",
+  "@admRegistered": {
+    "description": "등록 성공 알림 · 표 칸(등록 시각)"
+  },
+  "admSgBanner": "영업팀장 그룹 소속은 견적 할인 한도 10% 를 씁니다(일반 영업 5%). 그 이상은 임원 승인.",
+  "@admSgBanner": {
+    "description": "영업팀장 그룹 안내 띠"
+  },
+  "admSgMembers": "소속 목록",
+  "@admSgMembers": {
+    "description": "영업팀장 그룹 표 제목"
+  },
+  "admActive": "활성",
+  "@admActive": {
+    "description": "표 칸 · 상태 · 입력 칸 — 활성"
+  },
+  "admInactive": "비활성",
+  "@admInactive": {
+    "description": "상태 — 비활성"
+  },
+  "admDeactivate": "비활성화",
+  "@admDeactivate": {
+    "description": "버튼 — 비활성화"
+  },
+  "admActivate": "활성화",
+  "@admActivate": {
+    "description": "버튼 — 활성화"
+  },
+  "admChanged": "변경",
+  "@admChanged": {
+    "description": "활성 전환 성공 알림"
+  },
+  "admEditNote": "메모 수정",
+  "@admEditNote": {
+    "description": "메모 수정 대화상자 제목"
+  },
+  "admSaved": "저장",
+  "@admSaved": {
+    "description": "저장 성공 알림"
+  },
+  "admEdit": "수정",
+  "@admEdit": {
+    "description": "수정 버튼"
+  },
+  "admEdited": "수정",
+  "@admEdited": {
+    "description": "수정 성공 알림"
+  },
+  "admExpertiseFormatError": "전문성 형식 오류: \"{text}\" — 예: RT_PSD=3",
+  "@admExpertiseFormatError": {
+    "description": "QA 검토자 전문성 입력 형식 오류",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "admReviewerAdd": "검토자 등록",
+  "@admReviewerAdd": {
+    "description": "QA 검토자 등록 버튼 · 대화상자 제목"
+  },
+  "admReviewerEdit": "검토자 수정 — {name}",
+  "@admReviewerEdit": {
+    "description": "QA 검토자 수정 대화상자 제목",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "admMaxOpen": "동시 배정 한도",
+  "@admMaxOpen": {
+    "description": "QA 검토자 입력 칸 · 표 칸"
+  },
+  "admExpertiseField": "전문성(보고서 유형=등급)",
+  "@admExpertiseField": {
+    "description": "QA 검토자 입력 칸"
+  },
+  "admQualificationsField": "자격(쉼표)",
+  "@admQualificationsField": {
+    "description": "QA 검토자 입력 칸"
+  },
+  "admQaReviewersTitle": "QA 검토자",
+  "@admQaReviewersTitle": {
+    "description": "QA 검토자 화면 제목"
+  },
+  "admReviewerList": "검토자 목록",
+  "@admReviewerList": {
+    "description": "QA 검토자 표 제목"
+  },
+  "admStep": "단계",
+  "@admStep": {
+    "description": "QA 검토자 표 칸"
+  },
+  "admOpenAssignments": "진행 중 배정",
+  "@admOpenAssignments": {
+    "description": "QA 검토자 표 칸"
+  },
+  "admExpertise": "전문성",
+  "@admExpertise": {
+    "description": "QA 검토자 표 칸"
+  },
+  "admQualifications": "자격",
+  "@admQualifications": {
+    "description": "QA 검토자 표 칸"
+  },
+  "admRateStdLabor": "표준 노임 일 단가",
+  "@admRateStdLabor": {
+    "description": "요율 종류 STD_LABOR"
+  },
+  "admRateOverheadPct": "제경비율",
+  "@admRateOverheadPct": {
+    "description": "요율 종류 OVERHEAD_PCT"
+  },
+  "admRateTechfeePct": "기술료율",
+  "@admRateTechfeePct": {
+    "description": "요율 종류 TECHFEE_PCT"
+  },
+  "admRateEquipDaily": "장비 손료(일)",
+  "@admRateEquipDaily": {
+    "description": "요율 종류 EQUIP_DAILY"
+  },
+  "admRateRegisterTitle": "초안 등록 (ADMIN) — {kind}",
+  "@admRateRegisterTitle": {
+    "description": "요율 초안 등록 대화상자 제목",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "admGrade": "등급",
+  "@admGrade": {
+    "description": "요율 입력 칸 — 기술자 등급"
+  },
+  "admValuePct": "값(비율, 예 1.1 = 110%)",
+  "@admValuePct": {
+    "description": "요율 입력 칸 — 비율 값"
+  },
+  "admValueWon": "값(원)",
+  "@admValueWon": {
+    "description": "요율 입력 칸 — 원화 값"
+  },
+  "admValidFrom": "시행일",
+  "@admValidFrom": {
+    "description": "요율 입력 칸 — 시행일"
+  },
+  "admValidToOptional": "종료일(없으면 비움)",
+  "@admValidToOptional": {
+    "description": "요율 입력 칸 — 종료일"
+  },
+  "admSourceRef": "근거",
+  "@admSourceRef": {
+    "description": "요율 입력 칸 · 표 칸 — 근거"
+  },
+  "admSourceRefInitial": "⚠️ 예시 — ",
+  "@admSourceRefInitial": {
+    "description": "요율 근거 입력 칸 처음 값"
+  },
+  "admRegister": "등록",
+  "@admRegister": {
+    "description": "요율 초안 등록 대화상자 버튼"
+  },
+  "admRateRegistered": "초안 등록 {keyCode}",
+  "@admRateRegistered": {
+    "description": "요율 초안 등록 성공 알림",
+    "placeholders": {
+      "keyCode": {
+        "type": "String"
+      }
+    }
+  },
+  "admLaborRatesTitle": "표준 노임 단가",
+  "@admLaborRatesTitle": {
+    "description": "표준 노임 단가 화면 제목 · 권한 안내 대상"
+  },
+  "admRateKind": "요율 종류",
+  "@admRateKind": {
+    "description": "요율 종류 선택"
+  },
+  "admRateRegisterButton": "초안 등록",
+  "@admRateRegisterButton": {
+    "description": "요율 초안 등록 버튼"
+  },
+  "admRateBanner": "초안(ADMIN) → 승인(EXEC, 등록자 본인 불가 — 4-eyes). 승인된 단가만 원가 계산에 쓰입니다.",
+  "@admRateBanner": {
+    "description": "표준 노임 단가 안내 띠"
+  },
+  "admRateList": "{kind} 목록",
+  "@admRateList": {
+    "description": "요율 표 제목",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      }
+    }
+  },
+  "admValue": "값",
+  "@admValue": {
+    "description": "요율 표 칸 · 입력 칸 — 값"
+  },
+  "admPeriod": "기간",
+  "@admPeriod": {
+    "description": "요율 표 칸 — 기간"
+  },
+  "admStatus": "상태",
+  "@admStatus": {
+    "description": "요율 표 칸 — 상태"
+  },
+  "admInEffect": "시행 중",
+  "@admInEffect": {
+    "description": "요율 상태 표시 — 시행 중"
+  },
+  "admRegisteredBy": "등록",
+  "@admRegisteredBy": {
+    "description": "요율 표 칸 — 등록자"
+  },
+  "admApprovedBy": "승인",
+  "@admApprovedBy": {
+    "description": "요율 표 칸 — 승인자"
+  },
+  "admRejectReason": "반려 사유",
+  "@admRejectReason": {
+    "description": "요율 표 칸"
+  },
+  "admSelfApprovalBlocked": "등록자는 승인할 수 없습니다(4-eyes)",
+  "@admSelfApprovalBlocked": {
+    "description": "요율 자기 승인 금지 안내"
+  },
+  "admApprove": "승인",
+  "@admApprove": {
+    "description": "요율 승인 버튼"
+  },
+  "admApproved": "승인",
+  "@admApproved": {
+    "description": "요율 승인 성공 알림"
+  },
+  "admReject": "반려",
+  "@admReject": {
+    "description": "요율 반려 버튼 · 대화상자 제목 · 대화상자 버튼"
+  },
+  "admRejected": "반려",
+  "@admRejected": {
+    "description": "요율 반려 성공 알림"
+  },
+  "admReason": "사유",
+  "@admReason": {
+    "description": "반려 사유 입력 칸"
+  },
+  "admEditDraft": "초안 수정",
+  "@admEditDraft": {
+    "description": "요율 초안 수정 대화상자 제목"
+  },
+  "admRetireTitle": "종료(retire)",
+  "@admRetireTitle": {
+    "description": "요율 종료 대화상자 제목"
+  },
+  "admValidTo": "종료일",
+  "@admValidTo": {
+    "description": "요율 종료 입력 칸"
+  },
+  "admRetire": "종료",
+  "@admRetire": {
+    "description": "요율 종료 버튼 · 대화상자 버튼"
+  },
+  "admRetireDone": "종료일 설정",
+  "@admRetireDone": {
+    "description": "요율 종료 성공 알림"
+  },
+  "salNote": "메모",
+  "@salNote": {
+    "description": "sal 입력 칸 · 표 칸 — 메모"
+  },
+  "salAdd": "추가",
+  "@salAdd": {
+    "description": "sal 대화상자 버튼 — 추가"
+  },
+  "salDelete": "삭제",
+  "@salDelete": {
+    "description": "sal 표 동작 — 삭제"
+  },
+  "salRegister": "등록",
+  "@salRegister": {
+    "description": "sal 대화상자 버튼 — 등록"
+  },
+  "salReject": "반려",
+  "@salReject": {
+    "description": "sal 견적 할인 반려 버튼"
+  },
+  "salCalc": "계산",
+  "@salCalc": {
+    "description": "sal 계산 버튼"
+  },
+  "salMove": "이동",
+  "@salMove": {
+    "description": "sal 단계 이동 대화상자 버튼"
+  },
+  "salComment": "의견",
+  "@salComment": {
+    "description": "sal 할인 반려 의견 칸"
+  },
+  "salTitle": "제목",
+  "@salTitle": {
+    "description": "sal 표 칸 · 입력 칸 — 제목"
+  },
+  "salNo": "번호",
+  "@salNo": {
+    "description": "sal 표 칸 — 번호"
+  },
+  "salStatus": "상태",
+  "@salStatus": {
+    "description": "sal 표 칸 — 상태"
+  },
+  "salStage": "단계",
+  "@salStage": {
+    "description": "sal 표 칸 — 영업 단계"
+  },
+  "salKind": "구분",
+  "@salKind": {
+    "description": "sal 표 칸 — 구분"
+  },
+  "salAmount": "금액",
+  "@salAmount": {
+    "description": "sal 표 칸 — 금액"
+  },
+  "salPeriod": "기간",
+  "@salPeriod": {
+    "description": "sal 표 칸 — 기간"
+  },
+  "salRange": "구간",
+  "@salRange": {
+    "description": "sal 수집 · 실행 기록 표 칸 — 구간"
+  },
+  "salStartedAt": "시작",
+  "@salStartedAt": {
+    "description": "sal 수집 · 실행 기록 표 칸 — 시작 시각"
+  },
+  "salResult": "결과",
+  "@salResult": {
+    "description": "sal 수집 이력 표 칸 — 결과"
+  },
+  "salResultOk": "성공",
+  "@salResultOk": {
+    "description": "sal 수집 이력 결과 — 성공"
+  },
+  "salResultFail": "실패",
+  "@salResultFail": {
+    "description": "sal 수집 이력 결과 — 실패"
+  },
+  "salResultRunning": "진행",
+  "@salResultRunning": {
+    "description": "sal 수집 이력 결과 — 진행 중"
+  },
+  "salFetched": "받음",
+  "@salFetched": {
+    "description": "sal 수집 이력 표 칸 — 받은 건수"
+  },
+  "salInserted": "신규",
+  "@salInserted": {
+    "description": "sal 수집 이력 표 칸 — 신규 건수"
+  },
+  "salError": "오류",
+  "@salError": {
+    "description": "sal 수집 이력 표 칸 — 오류"
+  },
+  "salOn": "켜짐",
+  "@salOn": {
+    "description": "sal 자동 등록 상태 — 켜짐"
+  },
+  "salOff": "꺼짐",
+  "@salOff": {
+    "description": "sal 자동 등록 상태 — 꺼짐"
+  },
+  "salMonths": "{months}개월",
+  "@salMonths": {
+    "description": "sal 개월 수 표시",
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "salDays": "{days}일",
+  "@salDays": {
+    "description": "sal 일 수 표시",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "salCount": "{count}건",
+  "@salCount": {
+    "description": "sal 건수 표시",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salAsOfDate": "기준일",
+  "@salAsOfDate": {
+    "description": "sal 대가 산정 · 견적 버전 — 기준일"
+  },
+  "salColSeverity": "강도",
+  "@salColSeverity": {
+    "description": "sal 위반 표 칸 — HARD/SOFT 강도"
+  },
+  "salColRule": "규칙",
+  "@salColRule": {
+    "description": "sal 위반 표 칸 — 규칙"
+  },
+  "salColEmployee": "직원",
+  "@salColEmployee": {
+    "description": "sal 위반 표 칸 — 직원"
+  },
+  "salColGrade": "등급",
+  "@salColGrade": {
+    "description": "sal 표 칸 — 등급"
+  },
+  "salColReason": "사유",
+  "@salColReason": {
+    "description": "sal 위반 표 칸 — 사유"
+  },
+  "salRoleResponsible": "책임기술자",
+  "@salRoleResponsible": {
+    "description": "제안 기술자 역할 RESPONSIBLE"
+  },
+  "salRoleParticipant": "참여기술자",
+  "@salRoleParticipant": {
+    "description": "제안 기술자 역할 PARTICIPANT"
+  },
+  "salGradeSpecial": "특급",
+  "@salGradeSpecial": {
+    "description": "SAL 대가 등급 SPECIAL"
+  },
+  "salGradeAdvanced": "고급",
+  "@salGradeAdvanced": {
+    "description": "SAL 대가 등급 ADVANCED"
+  },
+  "salGradeIntermediate": "중급",
+  "@salGradeIntermediate": {
+    "description": "SAL 대가 등급 INTERMEDIATE"
+  },
+  "salGradeBeginner": "초급",
+  "@salGradeBeginner": {
+    "description": "SAL 대가 등급 BEGINNER"
+  },
+  "salHrqGradeMaster": "특급(MASTER)",
+  "@salHrqGradeMaster": {
+    "description": "HRQ 기술자 등급 MASTER(planned_engineers 표)"
+  },
+  "salHrqGradeSenior": "고급(SENIOR)",
+  "@salHrqGradeSenior": {
+    "description": "HRQ 기술자 등급 SENIOR"
+  },
+  "salHrqGradeInter": "중급(INTER)",
+  "@salHrqGradeInter": {
+    "description": "HRQ 기술자 등급 INTER"
+  },
+  "salHrqGradeJunior": "초급(JUNIOR)",
+  "@salHrqGradeJunior": {
+    "description": "HRQ 기술자 등급 JUNIOR"
+  },
+  "salCtStatusDraft": "작성",
+  "@salCtStatusDraft": {
+    "description": "계약 상태 DRAFT"
+  },
+  "salCtStatusPending": "고객 서명 대기",
+  "@salCtStatusPending": {
+    "description": "계약 상태 PENDING"
+  },
+  "salCtStatusApproved": "서명 완료",
+  "@salCtStatusApproved": {
+    "description": "계약 상태 APPROVED"
+  },
+  "salCtStatusActive": "수행 중",
+  "@salCtStatusActive": {
+    "description": "계약 상태 ACTIVE"
+  },
+  "salCtStatusCompleted": "완료",
+  "@salCtStatusCompleted": {
+    "description": "계약 상태 COMPLETED"
+  },
+  "salCtStatusTerminated": "해지",
+  "@salCtStatusTerminated": {
+    "description": "계약 상태 TERMINATED"
+  },
+  "salFeasResigned": "퇴사(예정)",
+  "@salFeasResigned": {
+    "description": "HRQ 투입 규칙 R-RESIGNED"
+  },
+  "salFeasLoad150": "투입률 150% 초과",
+  "@salFeasLoad150": {
+    "description": "HRQ 투입 규칙 R-LOAD-150"
+  },
+  "salFeasLoad100": "투입률 100% 초과",
+  "@salFeasLoad100": {
+    "description": "HRQ 투입 규칙 R-LOAD-100"
+  },
+  "salFeasCapacity": "등급별 여력 부족",
+  "@salFeasCapacity": {
+    "description": "HRQ 투입 규칙 R-CAPACITY"
+  },
+  "salFeasGrade": "HRQ 등급이 제안 등급보다 낮음",
+  "@salFeasGrade": {
+    "description": "HRQ 투입 규칙 R-GRADE"
+  },
+  "salFeasInput": "입력 오류",
+  "@salFeasInput": {
+    "description": "HRQ 투입 규칙 R-INPUT"
+  },
+  "salFeasConc": "동시 수행 한도({code})",
+  "@salFeasConc": {
+    "description": "HRQ 투입 규칙 R-CONC… (code = 규칙 코드)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "salSignBlockHard": "서명 차단 — 기술자 투입 불가(HARD 위반)",
+  "@salSignBlockHard": {
+    "description": "서명 409 SAL-409-003 대화상자 제목"
+  },
+  "salSignBlockCapacity": "서명 차단 — 등급별 투입 여력 부족",
+  "@salSignBlockCapacity": {
+    "description": "서명 409 SAL-409-020 대화상자 제목"
+  },
+  "salSignBlock": "서명 차단",
+  "@salSignBlock": {
+    "description": "서명 409 그 밖 코드 대화상자 제목"
+  },
+  "salPeContractPeriod": "계약 기간",
+  "@salPeContractPeriod": {
+    "description": "제안 기술자 기간 칸 — 날짜가 없을 때"
+  },
+  "salViolNone": "위반 없음",
+  "@salViolNone": {
+    "description": "위반 표 빈 상태"
+  },
+  "salViolBlockReasons": "차단 사유",
+  "@salViolBlockReasons": {
+    "description": "서명 409 대화상자 — 차단 사유 소제목"
+  },
+  "salViolSoftWarnings": "경고(SOFT — 서명은 막지 않음)",
+  "@salViolSoftWarnings": {
+    "description": "서명 409 대화상자 — 경고 소제목"
+  },
+  "salViolHint": "제안 기술자 · 기간을 고치거나 HRQ 투입 계획을 조정한 뒤 다시 서명하세요. 계약 · 프로젝트는 만들어지지 않았습니다.",
+  "@salViolHint": {
+    "description": "서명 409 대화상자 — 안내"
+  },
+  "salPeNoCandidates": "지명 후보가 없습니다(HRQ 재직 · 등급 있는 기술자)",
+  "@salPeNoCandidates": {
+    "description": "제안 기술자 추가 — 후보 없음 알림"
+  },
+  "salPeAddTitle": "제안 기술자 추가",
+  "@salPeAddTitle": {
+    "description": "제안 기술자 추가 대화상자 제목"
+  },
+  "salPeEngineer": "기술자",
+  "@salPeEngineer": {
+    "description": "제안 기술자 — 기술자 칸"
+  },
+  "salPeRole": "역할",
+  "@salPeRole": {
+    "description": "제안 기술자 — 역할 칸"
+  },
+  "salPeProposedGrade": "제안 등급",
+  "@salPeProposedGrade": {
+    "description": "제안 기술자 — 제안 등급 칸"
+  },
+  "salPeGradeSameAsHrq": "(HRQ 등급과 같게)",
+  "@salPeGradeSameAsHrq": {
+    "description": "제안 등급 선택 — HRQ 등급 그대로"
+  },
+  "salPeRatioPct": "투입률(%)",
+  "@salPeRatioPct": {
+    "description": "제안 기술자 — 투입률 입력 칸"
+  },
+  "salPeRatioHint": "0 초과 150 이하",
+  "@salPeRatioHint": {
+    "description": "투입률 입력 안내"
+  },
+  "salPeFromDate": "투입 시작(비우면 계약 기간)",
+  "@salPeFromDate": {
+    "description": "제안 기술자 — 투입 시작 칸"
+  },
+  "salPeToDate": "투입 끝",
+  "@salPeToDate": {
+    "description": "제안 기술자 — 투입 끝 칸"
+  },
+  "salPeAddNote": "서명 때 HRQ 가 퇴사 · 동시 수행 한도 · 투입률(100% 경고 · 150% 차단)을 검사합니다.",
+  "@salPeAddNote": {
+    "description": "제안 기술자 추가 대화상자 안내"
+  },
+  "salPeSaved": "제안 기술자 {count}명 저장",
+  "@salPeSaved": {
+    "description": "제안 기술자 저장 알림",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salPeRemoved": "{name} 제외",
+  "@salPeRemoved": {
+    "description": "제안 기술자 삭제 알림",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "salPeCheckTitle": "충돌 미리보기 — 계약 기간",
+  "@salPeCheckTitle": {
+    "description": "충돌 미리보기 대화상자 제목"
+  },
+  "salPeCheckFrom": "시작",
+  "@salPeCheckFrom": {
+    "description": "충돌 미리보기 — 시작일 칸"
+  },
+  "salPeCheckTo": "끝",
+  "@salPeCheckTo": {
+    "description": "충돌 미리보기 — 끝 날짜 칸"
+  },
+  "salPeCheckSubmit": "검사",
+  "@salPeCheckSubmit": {
+    "description": "충돌 미리보기 대화상자 버튼"
+  },
+  "salPeCheckNote": "저장하지 않습니다. 견적 인건비(등급별 인·일)와 제안 기술자로 HRQ 판정을 미리 봅니다.",
+  "@salPeCheckNote": {
+    "description": "충돌 미리보기 대화상자 안내"
+  },
+  "salPeWouldBlock": "지금 서명하면 막힙니다({code})",
+  "@salPeWouldBlock": {
+    "description": "충돌 미리보기 결과 알림 — 차단",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "salPeSignable": "서명 가능",
+  "@salPeSignable": {
+    "description": "충돌 미리보기 결과 알림 — 가능"
+  },
+  "salPeSectionTitle": "제안 기술자 (BR-SAL-011)",
+  "@salPeSectionTitle": {
+    "description": "제안 기술자 칸 제목"
+  },
+  "salPeLocked": "잠김(계약 완료 · 실주 · 중단)",
+  "@salPeLocked": {
+    "description": "제안 기술자 잠김 배지"
+  },
+  "salPeCheckButton": "충돌 미리보기",
+  "@salPeCheckButton": {
+    "description": "충돌 미리보기 버튼"
+  },
+  "salPeAddButton": "기술자 추가",
+  "@salPeAddButton": {
+    "description": "기술자 추가 버튼"
+  },
+  "salPeEmpty": "제안 기술자 없음 — 서명 때 등급별 여력만 검사합니다",
+  "@salPeEmpty": {
+    "description": "제안 기술자 표 빈 상태"
+  },
+  "salPeRatio": "투입률",
+  "@salPeRatio": {
+    "description": "제안 기술자 표 칸 — 투입률"
+  },
+  "salPePreviewBlocked": "지금 서명하면 막힙니다 — {code} ({from} ~ {to})",
+  "@salPePreviewBlocked": {
+    "description": "충돌 미리보기 결과 띠 — 차단",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salPePreviewOk": "서명 가능 — HARD 0건, 경고 {warnings}건 ({from} ~ {to})",
+  "@salPePreviewOk": {
+    "description": "충돌 미리보기 결과 띠 — 가능",
+    "placeholders": {
+      "warnings": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "salCtCreateTitle": "계약 등록 — 견적 {estimateNo} v{versionNo}",
+  "@salCtCreateTitle": {
+    "description": "계약 등록 대화상자 제목",
+    "placeholders": {
+      "estimateNo": {
+        "type": "String"
+      },
+      "versionNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salCtTitle": "계약명",
+  "@salCtTitle": {
+    "description": "계약 등록 — 계약명 칸"
+  },
+  "salCtMethod": "계약 방법",
+  "@salCtMethod": {
+    "description": "계약 등록 — 계약 방법 칸"
+  },
+  "salCtMethodPrivate": "민간 계약",
+  "@salCtMethodPrivate": {
+    "description": "계약 방법 PRIVATE_SECTOR"
+  },
+  "salCtMethodCompetitive": "경쟁 입찰",
+  "@salCtMethodCompetitive": {
+    "description": "계약 방법 COMPETITIVE"
+  },
+  "salCtMethodNegotiated": "수의계약",
+  "@salCtMethodNegotiated": {
+    "description": "계약 방법 PRIVATE_NEGOTIATED"
+  },
+  "salCtMethodOverseas": "해외",
+  "@salCtMethodOverseas": {
+    "description": "계약 방법 OVERSEAS"
+  },
+  "salCtNegotiatedReason": "수의계약 사유 코드",
+  "@salCtNegotiatedReason": {
+    "description": "계약 등록 — 수의계약 사유 코드 칸"
+  },
+  "salCtAmountWon": "계약 금액(원)",
+  "@salCtAmountWon": {
+    "description": "계약 등록 — 계약 금액 칸"
+  },
+  "salCtSignDate": "계약일",
+  "@salCtSignDate": {
+    "description": "계약 등록 — 계약일 칸"
+  },
+  "salCtStartDate": "시작일",
+  "@salCtStartDate": {
+    "description": "계약 등록 — 시작일 칸"
+  },
+  "salCtEndDate": "종료일",
+  "@salCtEndDate": {
+    "description": "계약 등록 · 실적증명서 표 — 종료일"
+  },
+  "salCtCreated": "계약 {contractNo} 등록",
+  "@salCtCreated": {
+    "description": "계약 등록 알림",
+    "placeholders": {
+      "contractNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salCtSigned": "서명 기록 — 프로젝트 {projectNo}",
+  "@salCtSigned": {
+    "description": "계약 서명 알림",
+    "placeholders": {
+      "projectNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salCtSignedWarn": "서명 기록 — 프로젝트 {projectNo} · HRQ 경고 {count}건",
+  "@salCtSignedWarn": {
+    "description": "계약 서명 알림 — HRQ 경고 있음",
+    "placeholders": {
+      "projectNo": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salCtSection": "계약",
+  "@salCtSection": {
+    "description": "계약 칸 제목"
+  },
+  "salCtCreateButton": "계약 등록",
+  "@salCtCreateButton": {
+    "description": "계약 등록 버튼"
+  },
+  "salCtEmpty": "계약 없음",
+  "@salCtEmpty": {
+    "description": "계약 표 빈 상태(WON)"
+  },
+  "salCtEmptyNotWon": "수주(WON) 뒤 계약을 등록합니다",
+  "@salCtEmptyNotWon": {
+    "description": "계약 표 빈 상태(WON 전)"
+  },
+  "salCtApproved": "사내 결재 — 고객 서명 대기",
+  "@salCtApproved": {
+    "description": "사내 결재 알림"
+  },
+  "salCtApproveButton": "사내 결재",
+  "@salCtApproveButton": {
+    "description": "사내 결재 버튼"
+  },
+  "salCtSignButton": "서명 기록",
+  "@salCtSignButton": {
+    "description": "서명 기록 버튼"
+  },
+  "salCtNo": "계약번호",
+  "@salCtNo": {
+    "description": "계약 표 칸 — 계약번호"
+  },
+  "salCtAmountKrw": "금액(KRW)",
+  "@salCtAmountKrw": {
+    "description": "계약 표 칸 — 금액"
+  },
+  "salCtProject": "프로젝트",
+  "@salCtProject": {
+    "description": "계약 표 칸 — 프로젝트"
+  },
+  "salLostReason": "실주 사유",
+  "@salLostReason": {
+    "description": "단계 이동 — 실주 사유 칸"
+  },
+  "salBoardAutoOnly": "점검 도래 자동 등록만 ({count})",
+  "@salBoardAutoOnly": {
+    "description": "파이프라인 보드 필터 칩",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salBoardCardAmount": "{amount}원 · {probability}%",
+  "@salBoardCardAmount": {
+    "description": "파이프라인 보드 카드 — 예상 금액 · 확률",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "probability": {
+        "type": "String"
+      }
+    }
+  },
+  "salBoardCriteriaChanged": "기준 변경",
+  "@salBoardCriteriaChanged": {
+    "description": "파이프라인 보드 카드 배지"
+  },
+  "salNoticeSearch": "서버 검색(제목 · 기관)",
+  "@salNoticeSearch": {
+    "description": "공고 수집 — 검색 칸"
+  },
+  "salCollectDone": "수집 {from}~{to}: {fetched}건 · 신규 {inserted}",
+  "@salCollectDone": {
+    "description": "지금 수집 결과 알림 — 성공",
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "fetched": {
+        "type": "String"
+      },
+      "inserted": {
+        "type": "String"
+      }
+    }
+  },
+  "salCollectFailed": "수집 실패: {error}",
+  "@salCollectFailed": {
+    "description": "지금 수집 결과 알림 — 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "salCollectNow": "지금 수집",
+  "@salCollectNow": {
+    "description": "지금 수집 버튼"
+  },
+  "salNoticesTitle": "수집된 공고",
+  "@salNoticesTitle": {
+    "description": "공고 표 제목"
+  },
+  "salNoticeNo": "공고번호",
+  "@salNoticeNo": {
+    "description": "공고 표 칸 — 공고번호"
+  },
+  "salNoticeOrgs": "공고 · 수요기관",
+  "@salNoticeOrgs": {
+    "description": "공고 표 칸 — 공고 · 수요기관"
+  },
+  "salEstPrice": "추정가격",
+  "@salEstPrice": {
+    "description": "공고 표 칸 — 추정가격"
+  },
+  "salNoticeCloseAt": "마감",
+  "@salNoticeCloseAt": {
+    "description": "공고 표 칸 — 마감"
+  },
+  "salNoticeFit": "적합",
+  "@salNoticeFit": {
+    "description": "공고 표 칸 — 적합 점수"
+  },
+  "salOppCreatedLead": "영업기회 {oppNo} 생성(리드)",
+  "@salOppCreatedLead": {
+    "description": "공고 → 기회 만들기 알림",
+    "placeholders": {
+      "oppNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salOppCreateButton": "기회 만들기",
+  "@salOppCreateButton": {
+    "description": "공고 표 동작 — 기회 만들기"
+  },
+  "salCollectLogTitle": "수집 이력(나라장터)",
+  "@salCollectLogTitle": {
+    "description": "수집 이력 표 제목"
+  },
+  "salOpp": "영업기회",
+  "@salOpp": {
+    "description": "시뮬레이션 — 영업기회 선택"
+  },
+  "salSimTitle": "적격심사 시뮬레이션",
+  "@salSimTitle": {
+    "description": "적격심사 시뮬레이션 탭 · 대화상자 제목"
+  },
+  "salSimNoticeDate": "공고일",
+  "@salSimNoticeDate": {
+    "description": "시뮬레이션 — 공고일 칸"
+  },
+  "salSimEstPrice": "추정가격(원, 비우면 공고값)",
+  "@salSimEstPrice": {
+    "description": "시뮬레이션 — 추정가격 칸"
+  },
+  "salSimBidRates": "투찰률 목록(%, 쉼표)",
+  "@salSimBidRates": {
+    "description": "시뮬레이션 — 투찰률 목록 칸"
+  },
+  "salSimEngQualified": "보유 기술자(명)",
+  "@salSimEngQualified": {
+    "description": "시뮬레이션 — 보유 기술자 칸"
+  },
+  "salSimEngRequired": "요구 기술자(명)",
+  "@salSimEngRequired": {
+    "description": "시뮬레이션 — 요구 기술자 칸"
+  },
+  "salSimCreditGrade": "신용 등급",
+  "@salSimCreditGrade": {
+    "description": "시뮬레이션 — 신용 등급 칸"
+  },
+  "salSimDisabledWorkplace": "장애인 표준사업장",
+  "@salSimDisabledWorkplace": {
+    "description": "시뮬레이션 — 장애인 표준사업장 칸"
+  },
+  "salSimDone": "계산 — 추천 투찰률 {rate}",
+  "@salSimDone": {
+    "description": "시뮬레이션 계산 알림",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "salSimCriteria": "기준",
+  "@salSimCriteria": {
+    "description": "시뮬레이션 KPI — 기준"
+  },
+  "salSimPassScore": "통과 점수",
+  "@salSimPassScore": {
+    "description": "시뮬레이션 KPI — 통과 점수"
+  },
+  "salSimLowerLimit": "하한율",
+  "@salSimLowerLimit": {
+    "description": "시뮬레이션 KPI — 하한율"
+  },
+  "salSimCapabilityTotal": "수행능력 합계",
+  "@salSimCapabilityTotal": {
+    "description": "시뮬레이션 KPI — 수행능력 합계"
+  },
+  "salSimRecommendedRate": "추천 투찰률",
+  "@salSimRecommendedRate": {
+    "description": "시뮬레이션 KPI — 추천 투찰률"
+  },
+  "salSimCapabilityItems": "수행능력 항목",
+  "@salSimCapabilityItems": {
+    "description": "시뮬레이션 표 제목 — 수행능력 항목"
+  },
+  "salSimItem": "항목",
+  "@salSimItem": {
+    "description": "수행능력 표 칸 — 항목"
+  },
+  "salSimInput": "입력값",
+  "@salSimInput": {
+    "description": "수행능력 표 칸 — 입력값"
+  },
+  "salSimRatio": "비율",
+  "@salSimRatio": {
+    "description": "수행능력 표 칸 — 비율"
+  },
+  "salSimScoreMax": "점수 / 배점",
+  "@salSimScoreMax": {
+    "description": "수행능력 표 칸 — 점수 / 배점"
+  },
+  "salSimScenarios": "투찰률 시나리오",
+  "@salSimScenarios": {
+    "description": "시뮬레이션 표 제목 — 투찰률 시나리오"
+  },
+  "salSimBidRate": "투찰률",
+  "@salSimBidRate": {
+    "description": "시나리오 표 칸 — 투찰률"
+  },
+  "salSimPriceScore": "가격 점수",
+  "@salSimPriceScore": {
+    "description": "시나리오 표 칸 — 가격 점수"
+  },
+  "salSimTotal": "총점",
+  "@salSimTotal": {
+    "description": "시나리오 표 칸 — 총점"
+  },
+  "salSimVerdict": "판정",
+  "@salSimVerdict": {
+    "description": "시나리오 · 자동 등록 표 칸 — 판정"
+  },
+  "salSimBelowLower": "하한 미달",
+  "@salSimBelowLower": {
+    "description": "시나리오 판정 — 하한 미달"
+  },
+  "salSimPass": "통과",
+  "@salSimPass": {
+    "description": "시나리오 판정 — 통과"
+  },
+  "salSimFail": "미달",
+  "@salSimFail": {
+    "description": "시나리오 판정 — 미달"
+  },
+  "salSimPerfRecords": "실적증명서(performance_record)",
+  "@salSimPerfRecords": {
+    "description": "시뮬레이션 표 제목 — 실적증명서"
+  },
+  "salSimCert": "증명서",
+  "@salSimCert": {
+    "description": "실적증명서 표 칸 — 증명서"
+  },
+  "salSimJointShare": "지분",
+  "@salSimJointShare": {
+    "description": "실적증명서 표 칸 — 지분"
+  },
+  "salSimCredited": "인정 금액",
+  "@salSimCredited": {
+    "description": "실적증명서 표 칸 — 인정 금액"
+  },
+  "salPipelineTitle": "영업 파이프라인 · 공고",
+  "@salPipelineTitle": {
+    "description": "영업 파이프라인 화면 제목"
+  },
+  "salTabBoard": "파이프라인 보드",
+  "@salTabBoard": {
+    "description": "영업 파이프라인 탭 — 보드"
+  },
+  "salTabNotices": "공고 수집",
+  "@salTabNotices": {
+    "description": "영업 파이프라인 탭 — 공고 수집"
+  },
+  "salFeeGrossArea": "연면적(m2)",
+  "@salFeeGrossArea": {
+    "description": "대가 산정 — 연면적 칸"
+  },
+  "salFeeStructure": "구조",
+  "@salFeeStructure": {
+    "description": "대가 산정 — 구조 칸"
+  },
+  "salFeeFloors": "지상 층수",
+  "@salFeeFloors": {
+    "description": "대가 산정 — 지상 층수 칸"
+  },
+  "salFeeBasementFloors": "지하 층수",
+  "@salFeeBasementFloors": {
+    "description": "대가 산정 — 지하 층수 칸"
+  },
+  "salFeeCompletionYear": "준공 연도",
+  "@salFeeCompletionYear": {
+    "description": "대가 산정 — 준공 연도 칸"
+  },
+  "salFeeInUse": "사용 중",
+  "@salFeeInUse": {
+    "description": "대가 산정 — 사용 중 칸"
+  },
+  "salFeeTravelQty": "출장(회)",
+  "@salFeeTravelQty": {
+    "description": "대가 산정 — 출장 횟수 칸"
+  },
+  "salFeeDiscountPct": "할인율(%)",
+  "@salFeeDiscountPct": {
+    "description": "대가 산정 — 할인율 칸"
+  },
+  "salFeeOverheadRate": "제경비율",
+  "@salFeeOverheadRate": {
+    "description": "대가 산정 — 제경비율 칸"
+  },
+  "salFeeTechFeeRate": "기술료율",
+  "@salFeeTechFeeRate": {
+    "description": "대가 산정 — 기술료율 칸"
+  },
+  "salFeeWork": "작업",
+  "@salFeeWork": {
+    "description": "산출내역 표 칸 — 작업"
+  },
+  "salFeeManDays": "인·일",
+  "@salFeeManDays": {
+    "description": "산출내역 표 칸 — 인·일"
+  },
+  "salFeeUnitPrice": "단가",
+  "@salFeeUnitPrice": {
+    "description": "산출내역 표 칸 — 단가"
+  },
+  "salFeeQuantity": "수량",
+  "@salFeeQuantity": {
+    "description": "산출내역 표 칸 — 수량"
+  },
+  "salOppCreateTitle": "영업기회 등록",
+  "@salOppCreateTitle": {
+    "description": "영업기회 등록 대화상자 제목 · 버튼"
+  },
+  "salClient": "고객",
+  "@salClient": {
+    "description": "영업기회 등록 — 고객 칸"
+  },
+  "salUndecided": "(미정)",
+  "@salUndecided": {
+    "description": "영업기회 등록 — 고객 미정"
+  },
+  "salExpectedAmount": "예상 금액",
+  "@salExpectedAmount": {
+    "description": "영업기회 — 예상 금액"
+  },
+  "salOppCreated": "영업기회 {oppNo} 등록",
+  "@salOppCreated": {
+    "description": "영업기회 등록 알림",
+    "placeholders": {
+      "oppNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salEstCreateVersion": "견적 버전 만들기",
+  "@salEstCreateVersion": {
+    "description": "견적 버전 만들기 대화상자 제목 · 버튼"
+  },
+  "salFeePreview": "대가 산정 미리보기",
+  "@salFeePreview": {
+    "description": "대가 산정 미리보기 대화상자 제목 · 버튼"
+  },
+  "salEstCreate": "견적 만들기",
+  "@salEstCreate": {
+    "description": "견적 버전 만들기 대화상자 버튼"
+  },
+  "salEstCreated": "견적 {estimateNo} v{versionNo} — {status}",
+  "@salEstCreated": {
+    "description": "견적 버전 생성 알림",
+    "placeholders": {
+      "estimateNo": {
+        "type": "String"
+      },
+      "versionNo": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "salFeeResult": "용역비 {amount}원 ({ruleVersion})",
+  "@salFeeResult": {
+    "description": "대가 산정 미리보기 알림",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "ruleVersion": {
+        "type": "String"
+      }
+    }
+  },
+  "salEstPageTitle": "영업기회 · 견적",
+  "@salEstPageTitle": {
+    "description": "영업기회 · 견적 화면 제목"
+  },
+  "salOppSection": "영업기회 (SAL opportunities)",
+  "@salOppSection": {
+    "description": "영업기회 표 제목"
+  },
+  "salSource": "출처",
+  "@salSource": {
+    "description": "영업기회 표 칸 — 출처"
+  },
+  "salProbability": "확률",
+  "@salProbability": {
+    "description": "영업기회 표 칸 — 확률"
+  },
+  "salDue": "도래",
+  "@salDue": {
+    "description": "영업기회 표 칸 — 도래일"
+  },
+  "salFeeSectionTitle": "대가 산정 — {ruleVersion} ({legalBasis})",
+  "@salFeeSectionTitle": {
+    "description": "대가 산정 결과 칸 제목",
+    "placeholders": {
+      "ruleVersion": {
+        "type": "String"
+      },
+      "legalBasis": {
+        "type": "String"
+      }
+    }
+  },
+  "salFeeDirectLabor": "직접인건비",
+  "@salFeeDirectLabor": {
+    "description": "대가 산정 KPI — 직접인건비"
+  },
+  "salFeeDirectExpense": "직접경비",
+  "@salFeeDirectExpense": {
+    "description": "대가 산정 KPI — 직접경비"
+  },
+  "salFeeOverhead": "제경비",
+  "@salFeeOverhead": {
+    "description": "대가 산정 KPI — 제경비"
+  },
+  "salFeeTechFee": "기술료",
+  "@salFeeTechFee": {
+    "description": "대가 산정 KPI — 기술료"
+  },
+  "salFeeSubtotal": "용역비(할인 전)",
+  "@salFeeSubtotal": {
+    "description": "대가 산정 KPI · 견적 표 — 할인 전 용역비"
+  },
+  "salEstVersions": "견적 버전",
+  "@salEstVersions": {
+    "description": "견적 버전 표 제목"
+  },
+  "salVersion": "버전",
+  "@salVersion": {
+    "description": "견적 버전 표 칸 — 버전"
+  },
+  "salDiscountRate": "할인율",
+  "@salDiscountRate": {
+    "description": "견적 — 할인율"
+  },
+  "salOfferAmount": "제시 금액",
+  "@salOfferAmount": {
+    "description": "견적 — 제시 금액"
+  },
+  "salEstTitle": "견적 {estimateNo} v{versionNo}",
+  "@salEstTitle": {
+    "description": "견적 상세 칸 제목",
+    "placeholders": {
+      "estimateNo": {
+        "type": "String"
+      },
+      "versionNo": {
+        "type": "String"
+      }
+    }
+  },
+  "salFee": "용역비",
+  "@salFee": {
+    "description": "견적 상세 KPI — 용역비"
+  },
+  "salAuthorDiscountLimit": "작성자 할인 한도",
+  "@salAuthorDiscountLimit": {
+    "description": "견적 상세 KPI — 작성자 할인 한도"
+  },
+  "salValidUntil": "유효기한",
+  "@salValidUntil": {
+    "description": "견적 상세 KPI — 유효기한"
+  },
+  "salEstIssue": "발행",
+  "@salEstIssue": {
+    "description": "견적 발행 버튼"
+  },
+  "salEstIssued": "발행 → {status}",
+  "@salEstIssued": {
+    "description": "견적 발행 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "salEstApproveDiscount": "할인 승인",
+  "@salEstApproveDiscount": {
+    "description": "할인 승인 버튼"
+  },
+  "salEstDiscountApproved": "할인 승인 → {status}",
+  "@salEstDiscountApproved": {
+    "description": "할인 승인 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "salEstRejectDiscount": "할인 반려",
+  "@salEstRejectDiscount": {
+    "description": "할인 반려 대화상자 제목"
+  },
+  "salEstRejected": "반려 → {status}",
+  "@salEstRejected": {
+    "description": "할인 반려 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "salEstSend": "고객 송부",
+  "@salEstSend": {
+    "description": "고객 송부 버튼 · 알림"
+  },
+  "salEstAccept": "수락 기록",
+  "@salEstAccept": {
+    "description": "수락 기록 버튼 · 알림"
+  },
+  "salEstDecline": "거절 기록",
+  "@salEstDecline": {
+    "description": "거절 기록 버튼 · 알림"
+  },
+  "salDueDecCreate": "등록",
+  "@salDueDecCreate": {
+    "description": "자동 등록 판정 CREATE · KPI · 표 칸"
+  },
+  "salDueDecEnrich": "근거 보강",
+  "@salDueDecEnrich": {
+    "description": "자동 등록 판정 ENRICH · KPI"
+  },
+  "salDueDecSkipType": "대상 종류 아님",
+  "@salDueDecSkipType": {
+    "description": "자동 등록 판정 SKIP_TYPE"
+  },
+  "salDueDecSkipDuplicate": "이미 등록됨",
+  "@salDueDecSkipDuplicate": {
+    "description": "자동 등록 판정 SKIP_DUPLICATE"
+  },
+  "salDueDecSkipContracted": "수주 진행 중",
+  "@salDueDecSkipContracted": {
+    "description": "자동 등록 판정 SKIP_CONTRACTED · KPI"
+  },
+  "salDueDecSkipOpen": "진행 중 기회 있음",
+  "@salDueDecSkipOpen": {
+    "description": "자동 등록 판정 SKIP_OPEN"
+  },
+  "salDueRelRepeat": "재영업(자사 실적 있음)",
+  "@salDueRelRepeat": {
+    "description": "자동 등록 구분 REPEAT"
+  },
+  "salDueRelNew": "신규",
+  "@salDueRelNew": {
+    "description": "자동 등록 구분 NEW"
+  },
+  "salDueAutoLead": "점검 도래 자동 등록",
+  "@salDueAutoLead": {
+    "description": "출처 배지 · 영업 파이프라인 탭"
+  },
+  "salDueEvidenceLoaded": "근거를 불러왔습니다",
+  "@salDueEvidenceLoaded": {
+    "description": "근거 보기 알림"
+  },
+  "salDueEvidenceTitle": "점검 도래 자동 등록 근거",
+  "@salDueEvidenceTitle": {
+    "description": "근거 대화상자 제목"
+  },
+  "salDueInspectionType": "점검 종류",
+  "@salDueInspectionType": {
+    "description": "근거 — 점검 종류"
+  },
+  "salDueDate": "도래일",
+  "@salDueDate": {
+    "description": "근거 · 표 칸 — 도래일"
+  },
+  "salDueDaysLeftAtReg": "등록 때 남은 날",
+  "@salDueDaysLeftAtReg": {
+    "description": "근거 — 등록 때 남은 날"
+  },
+  "salDueLastInspectedOn": "마지막 점검일",
+  "@salDueLastInspectedOn": {
+    "description": "근거 — 마지막 점검일"
+  },
+  "salDueLastInspectionType": "마지막 점검 종류",
+  "@salDueLastInspectionType": {
+    "description": "근거 — 마지막 점검 종류"
+  },
+  "salDueBaseDate": "주기 기준일",
+  "@salDueBaseDate": {
+    "description": "근거 — 주기 기준일"
+  },
+  "salDueBasisFrom": "기준일 출처",
+  "@salDueBasisFrom": {
+    "description": "근거 — 기준일 출처"
+  },
+  "salDueBasisApproval": "사용승인일(최초 점검)",
+  "@salDueBasisApproval": {
+    "description": "근거 — 기준일 출처 APPROVAL_DATE"
+  },
+  "salDueSafetyGrade": "안전등급",
+  "@salDueSafetyGrade": {
+    "description": "근거 — 안전등급"
+  },
+  "salDueGradeOn": "{grade} ({date})",
+  "@salDueGradeOn": {
+    "description": "근거 — 안전등급 값(등급 · 판정일)",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueGradeUndecided": "미정",
+  "@salDueGradeUndecided": {
+    "description": "근거 — 안전등급 없음"
+  },
+  "salDueCycle": "주기",
+  "@salDueCycle": {
+    "description": "근거 — 주기"
+  },
+  "salDueLegalRef": "법령 근거",
+  "@salDueLegalRef": {
+    "description": "근거 — 법령 근거"
+  },
+  "salDueAtomPerformed": "자사 수행 실적",
+  "@salDueAtomPerformed": {
+    "description": "근거 — 자사 수행 실적"
+  },
+  "salDueAtomPerformedValue": "{count}건 (마지막 {date})",
+  "@salDueAtomPerformedValue": {
+    "description": "근거 — 자사 수행 실적 값",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "salDuePastContracts": "과거 계약",
+  "@salDuePastContracts": {
+    "description": "근거 — 과거 계약"
+  },
+  "salDueLookahead": "미리보기 기간",
+  "@salDueLookahead": {
+    "description": "근거 · 설정 KPI — 미리보기 기간"
+  },
+  "salDueOrigin": "등록 방식",
+  "@salDueOrigin": {
+    "description": "근거 — 등록 방식"
+  },
+  "salDueOriginEnriched": "기존 D-180 리드에 근거 보강",
+  "@salDueOriginEnriched": {
+    "description": "근거 — 등록 방식 ENRICHED"
+  },
+  "salDueOriginAuto": "자동 등록",
+  "@salDueOriginAuto": {
+    "description": "근거 — 등록 방식 · 설정 KPI"
+  },
+  "salDueIdempotencyKey": "멱등 키",
+  "@salDueIdempotencyKey": {
+    "description": "근거 — 멱등 키"
+  },
+  "salDueSettingsTitle": "점검 도래 자동 등록 설정",
+  "@salDueSettingsTitle": {
+    "description": "설정 대화상자 제목"
+  },
+  "salDueEnable": "자동 등록 켜기",
+  "@salDueEnable": {
+    "description": "설정 — 켜기 칸"
+  },
+  "salDueLookaheadMonths": "미리보기 기간(개월)",
+  "@salDueLookaheadMonths": {
+    "description": "설정 — 미리보기 기간 칸"
+  },
+  "salDueTarget": "대상: {type}",
+  "@salDueTarget": {
+    "description": "설정 — 대상 점검 종류 체크",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueSettingsNote": "매일 02:30 (KST) 실행. 도래일이 오늘부터 기간 안인 시설물을 리드로 등록합니다.",
+  "@salDueSettingsNote": {
+    "description": "설정 대화상자 안내"
+  },
+  "salDueSettingsSaved": "설정 저장 — {state} · {months}개월",
+  "@salDueSettingsSaved": {
+    "description": "설정 저장 알림",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueSettings": "설정",
+  "@salDueSettings": {
+    "description": "설정 칸 제목"
+  },
+  "salDueSettingsEdit": "설정 변경",
+  "@salDueSettingsEdit": {
+    "description": "설정 변경 버튼"
+  },
+  "salDueTargetInspections": "대상 점검",
+  "@salDueTargetInspections": {
+    "description": "설정 KPI — 대상 점검"
+  },
+  "salDuePreviewDone": "미리보기 — 후보 {candidates}건 · 등록 예정 {created}건",
+  "@salDuePreviewDone": {
+    "description": "미리보기 알림",
+    "placeholders": {
+      "candidates": {
+        "type": "String"
+      },
+      "created": {
+        "type": "String"
+      }
+    }
+  },
+  "salDuePreview": "미리보기",
+  "@salDuePreview": {
+    "description": "미리보기 버튼 · 결과 제목"
+  },
+  "salDueRunDone": "실행 — 등록 {created} · 보강 {enriched} · 진행 중 {open} · 수주 {contracted} · 중복 {duplicate}",
+  "@salDueRunDone": {
+    "description": "지금 실행 알림",
+    "placeholders": {
+      "created": {
+        "type": "String"
+      },
+      "enriched": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      },
+      "contracted": {
+        "type": "String"
+      },
+      "duplicate": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueRunNow": "지금 실행",
+  "@salDueRunNow": {
+    "description": "지금 실행 버튼"
+  },
+  "salDueRunResult": "실행 결과",
+  "@salDueRunResult": {
+    "description": "결과 칸 제목 — 실행"
+  },
+  "salDueItemsTitle": "{kind} — {from} ~ {to} ({months}개월)",
+  "@salDueItemsTitle": {
+    "description": "미리보기 · 실행 결과 칸 제목",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueDisabledBanner": "자동 등록이 꺼져 있습니다. 미리보기만 할 수 있습니다.",
+  "@salDueDisabledBanner": {
+    "description": "결과 칸 — 꺼짐 안내"
+  },
+  "salDueCandidates": "후보",
+  "@salDueCandidates": {
+    "description": "결과 KPI · 실행 기록 표 칸 — 후보"
+  },
+  "salDueOpenOpps": "진행 중 기회",
+  "@salDueOpenOpps": {
+    "description": "결과 KPI — 진행 중 기회"
+  },
+  "salDueAlready": "이미 등록",
+  "@salDueAlready": {
+    "description": "결과 KPI — 이미 등록"
+  },
+  "salDueFacility": "시설물",
+  "@salDueFacility": {
+    "description": "결과 표 칸 — 시설물"
+  },
+  "salDueInspection": "점검",
+  "@salDueInspection": {
+    "description": "결과 · 자동 등록 표 칸 — 점검"
+  },
+  "salDueDaysLeft": "남은 날",
+  "@salDueDaysLeft": {
+    "description": "결과 표 칸 — 남은 날"
+  },
+  "salDueOpp": "기회",
+  "@salDueOpp": {
+    "description": "결과 표 칸 — 기회"
+  },
+  "salDueReasonEvidence": "사유 · 근거",
+  "@salDueReasonEvidence": {
+    "description": "결과 표 칸 — 사유 · 근거"
+  },
+  "salDueLeadsTitle": "자동 등록된 영업기회 ({count})",
+  "@salDueLeadsTitle": {
+    "description": "자동 등록 기회 표 제목",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "salDueAllStages": "단계 전체",
+  "@salDueAllStages": {
+    "description": "자동 등록 기회 — 단계 필터 전체"
+  },
+  "salDueLeadsEmpty": "자동 등록된 영업기회가 없습니다",
+  "@salDueLeadsEmpty": {
+    "description": "자동 등록 기회 표 빈 상태"
+  },
+  "salDueClientOrg": "고객사",
+  "@salDueClientOrg": {
+    "description": "자동 등록 기회 표 칸 — 고객사"
+  },
+  "salDueUnlinked": "미연결",
+  "@salDueUnlinked": {
+    "description": "자동 등록 기회 — 고객사 없음"
+  },
+  "salDueEvidence": "근거",
+  "@salDueEvidence": {
+    "description": "자동 등록 기회 표 동작 — 근거 보기"
+  },
+  "salDueRuns": "실행 기록",
+  "@salDueRuns": {
+    "description": "실행 기록 표 제목"
+  },
+  "salDueRunsEmpty": "실행 기록이 없습니다",
+  "@salDueRunsEmpty": {
+    "description": "실행 기록 표 빈 상태"
+  },
+  "salDueTrigger": "방식",
+  "@salDueTrigger": {
+    "description": "실행 기록 표 칸 — 방식"
+  },
+  "salDueTriggerSchedule": "정기",
+  "@salDueTriggerSchedule": {
+    "description": "실행 기록 방식 SCHEDULE"
+  },
+  "salDueTriggerManual": "수동",
+  "@salDueTriggerManual": {
+    "description": "실행 기록 방식 수동"
+  },
+  "salDueColEnriched": "보강",
+  "@salDueColEnriched": {
+    "description": "실행 기록 표 칸 — 보강"
+  },
+  "salDueColOpen": "진행 중",
+  "@salDueColOpen": {
+    "description": "실행 기록 표 칸 — 진행 중"
+  },
+  "salDueColContracted": "수주",
+  "@salDueColContracted": {
+    "description": "실행 기록 표 칸 — 수주"
+  },
+  "salDueColDuplicate": "중복",
+  "@salDueColDuplicate": {
+    "description": "실행 기록 표 칸 — 중복"
+  },
+  "salDueAutoSalesTitle": "점검 도래 자동 영업",
+  "@salDueAutoSalesTitle": {
+    "description": "/sal/due-leads 화면 제목"
+  },
+  "facClass1": "1종",
+  "@facClass1": {
+    "description": "fac 시특법 종별 CLASS1"
+  },
+  "facClass2": "2종",
+  "@facClass2": {
+    "description": "fac 시특법 종별 CLASS2"
+  },
+  "facClass3": "3종",
+  "@facClass3": {
+    "description": "fac 시특법 종별 CLASS3"
+  },
+  "facClassNone": "해당 없음",
+  "@facClassNone": {
+    "description": "fac 시특법 종별 NONE"
+  },
+  "facRegister": "시설물 등록",
+  "@facRegister": {
+    "description": "fac 시설물 목록 등록 버튼 · 대화상자 제목"
+  },
+  "facRegisterLookupOption": "주소 조회(건축물대장 자동 입력)",
+  "@facRegisterLookupOption": {
+    "description": "fac 등록 방식 선택 — 주소 조회"
+  },
+  "facRegisterManualOption": "수기 입력",
+  "@facRegisterManualOption": {
+    "description": "fac 등록 방식 선택 — 수기 입력"
+  },
+  "facLookupTitle": "주소 조회",
+  "@facLookupTitle": {
+    "description": "fac 주소 조회 대화상자 제목"
+  },
+  "facAddress": "주소",
+  "@facAddress": {
+    "description": "fac 주소 입력 칸 · 점검 도래 표 칸"
+  },
+  "facRoadAddress": "도로명 주소",
+  "@facRoadAddress": {
+    "description": "fac 도로명 주소 칸 이름 · 힌트"
+  },
+  "facLookupSubmit": "조회",
+  "@facLookupSubmit": {
+    "description": "fac 주소 조회 버튼"
+  },
+  "facLookupDone": "조회 완료",
+  "@facLookupDone": {
+    "description": "fac 주소 조회 성공 알림"
+  },
+  "facNoTitleSection": "대장 표제부 없음 — {reason} · 수기 입력으로 계속하세요",
+  "@facNoTitleSection": {
+    "description": "fac 건축물대장 표제부가 없을 때 알림. reason = 실패 사유 라벨",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "facPickTitleSection": "표제부 선택",
+  "@facPickTitleSection": {
+    "description": "fac 표제부 선택 대화상자 제목"
+  },
+  "facDong": "동",
+  "@facDong": {
+    "description": "fac 동(건물 동) 칸 이름"
+  },
+  "facRegisterSubmit": "등록",
+  "@facRegisterSubmit": {
+    "description": "fac 등록 버튼"
+  },
+  "facRegisteredLookup": "등록 {name} {dong}",
+  "@facRegisteredLookup": {
+    "description": "fac 주소 조회 등록 완료 알림",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dong": {
+        "type": "String"
+      }
+    }
+  },
+  "facRegisterManualTitle": "시설물 등록 (수기 입력)",
+  "@facRegisterManualTitle": {
+    "description": "fac 수기 등록 대화상자 제목"
+  },
+  "facBuildingName": "건물 이름",
+  "@facBuildingName": {
+    "description": "fac 수기 등록 칸"
+  },
+  "facMainPurpose": "주용도",
+  "@facMainPurpose": {
+    "description": "fac 주용도 칸"
+  },
+  "facStructure": "구조",
+  "@facStructure": {
+    "description": "fac 구조 칸"
+  },
+  "facGrossFloorAreaM2": "연면적(m2)",
+  "@facGrossFloorAreaM2": {
+    "description": "fac 연면적 입력 칸 · 기본 정보"
+  },
+  "facFloorsAbove": "지상 층수",
+  "@facFloorsAbove": {
+    "description": "fac 수기 등록 칸"
+  },
+  "facFloorsBelow": "지하 층수",
+  "@facFloorsBelow": {
+    "description": "fac 수기 등록 칸"
+  },
+  "facApprovalDate": "사용승인일",
+  "@facApprovalDate": {
+    "description": "fac 사용승인일 칸"
+  },
+  "facRegisteredManual": "등록 {name} ({status})",
+  "@facRegisteredManual": {
+    "description": "fac 수기 등록 완료 알림",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "facBuildingsTitle": "시설물",
+  "@facBuildingsTitle": {
+    "description": "fac 시설물 목록 화면 제목"
+  },
+  "facServerSearch": "서버 검색(이름 · 주소)",
+  "@facServerSearch": {
+    "description": "fac 검색 칸"
+  },
+  "facSearch": "검색",
+  "@facSearch": {
+    "description": "fac 검색 버튼"
+  },
+  "facBuildingList": "시설물 목록",
+  "@facBuildingList": {
+    "description": "fac 목록 절 제목"
+  },
+  "facColName": "이름",
+  "@facColName": {
+    "description": "fac 표 칸"
+  },
+  "facGrossFloorArea": "연면적",
+  "@facGrossFloorArea": {
+    "description": "fac 표 칸"
+  },
+  "facFloor": "층",
+  "@facFloor": {
+    "description": "fac 표 칸(층)"
+  },
+  "facStatus": "상태",
+  "@facStatus": {
+    "description": "fac 표 칸"
+  },
+  "facSource": "출처",
+  "@facSource": {
+    "description": "fac 표 칸 · 기본 정보"
+  },
+  "facClassifyTitle": "법적 분류(시특법) 확정",
+  "@facClassifyTitle": {
+    "description": "fac 법적 분류 대화상자 제목"
+  },
+  "facClassKind": "종별",
+  "@facClassKind": {
+    "description": "fac 종별 칸"
+  },
+  "facClassifyNote": "근거 메모",
+  "@facClassifyNote": {
+    "description": "fac 분류 근거 메모 칸"
+  },
+  "facClassifyHint": "확정하면 점검 도래일을 계산합니다",
+  "@facClassifyHint": {
+    "description": "fac 분류 대화상자 안내"
+  },
+  "facClassifySubmit": "확정",
+  "@facClassifySubmit": {
+    "description": "fac 분류 확정 버튼"
+  },
+  "facClassified": "분류 확정 → {status}",
+  "@facClassified": {
+    "description": "fac 분류 확정 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "facMergeTitle": "중복 시설물 병합 — 이 시설물을 대상에 합칩니다",
+  "@facMergeTitle": {
+    "description": "fac 병합 대화상자 제목"
+  },
+  "facMergeTarget": "대상(남길 시설물)",
+  "@facMergeTarget": {
+    "description": "fac 병합 대상 칸"
+  },
+  "facReason": "사유",
+  "@facReason": {
+    "description": "fac 사유 칸"
+  },
+  "facMergeSubmit": "병합",
+  "@facMergeSubmit": {
+    "description": "fac 병합 버튼"
+  },
+  "facMerged": "병합 — 노드 {nodes} · 도면 {drawings} · 등급 {grades} · 도래 취소 {dues}",
+  "@facMerged": {
+    "description": "fac 병합 완료 알림",
+    "placeholders": {
+      "nodes": {
+        "type": "String"
+      },
+      "drawings": {
+        "type": "String"
+      },
+      "grades": {
+        "type": "String"
+      },
+      "dues": {
+        "type": "String"
+      }
+    }
+  },
+  "facClassifyButton": "법적 분류 확정",
+  "@facClassifyButton": {
+    "description": "fac 상세 버튼"
+  },
+  "facMergeButton": "중복 병합…",
+  "@facMergeButton": {
+    "description": "fac 상세 버튼"
+  },
+  "facBasicInfo": "기본 정보",
+  "@facBasicInfo": {
+    "description": "fac 상세 절 제목"
+  },
+  "facFloors": "층수",
+  "@facFloors": {
+    "description": "fac 기본 정보 칸"
+  },
+  "facUseRestriction": "사용 제한",
+  "@facUseRestriction": {
+    "description": "fac 기본 정보 칸"
+  },
+  "facYes": "예",
+  "@facYes": {
+    "description": "fac 예"
+  },
+  "facNo": "아니오",
+  "@facNo": {
+    "description": "fac 아니오"
+  },
+  "facTabTree": "위치 트리",
+  "@facTabTree": {
+    "description": "fac 상세 탭"
+  },
+  "facColNode": "위치 노드",
+  "@facColNode": {
+    "description": "fac 위치 트리 표 칸"
+  },
+  "facColKind": "종류",
+  "@facColKind": {
+    "description": "fac 위치 트리 표 칸"
+  },
+  "facColLtreePath": "ltree 경로",
+  "@facColLtreePath": {
+    "description": "fac 위치 트리 표 칸"
+  },
+  "facTabGrades": "등급 이력",
+  "@facTabGrades": {
+    "description": "fac 상세 탭"
+  },
+  "facColGrade": "등급",
+  "@facColGrade": {
+    "description": "fac 등급 표 칸"
+  },
+  "facColInspectionType": "점검 종류",
+  "@facColInspectionType": {
+    "description": "fac 표 칸"
+  },
+  "facColPerformedOn": "수행일",
+  "@facColPerformedOn": {
+    "description": "fac 등급 표 칸"
+  },
+  "facColPerformer": "수행자",
+  "@facColPerformer": {
+    "description": "fac 등급 표 칸"
+  },
+  "facColCorrection": "정정",
+  "@facColCorrection": {
+    "description": "fac 등급 표 칸"
+  },
+  "facCorrectionOf": "정정 {id}",
+  "@facCorrectionOf": {
+    "description": "fac 정정 대상 id",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "facDuesTitle": "점검 도래",
+  "@facDuesTitle": {
+    "description": "fac 점검 도래 화면 제목 · 상세 탭"
+  },
+  "facColBaseDate": "기준일",
+  "@facColBaseDate": {
+    "description": "fac 도래 표 칸"
+  },
+  "facColDueDate": "도래일",
+  "@facColDueDate": {
+    "description": "fac 도래 표 칸"
+  },
+  "facColRule": "근거 규칙",
+  "@facColRule": {
+    "description": "fac 도래 표 칸"
+  },
+  "facWithinDays": "{days}일 이내",
+  "@facWithinDays": {
+    "description": "fac 도래 기간 칩",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "facDueList": "법정 점검 도래 목록",
+  "@facDueList": {
+    "description": "fac 도래 목록 절 제목"
+  },
+  "facColBuilding": "건물",
+  "@facColBuilding": {
+    "description": "fac 도래 표 칸"
+  },
+  "eqpLabelIssued": "QR 라벨 발급 {code}",
+  "@eqpLabelIssued": {
+    "description": "eqp QR 라벨 발급 알림",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpLabelDialogTitle": "QR 라벨 — {code}",
+  "@eqpLabelDialogTitle": {
+    "description": "eqp QR 라벨 대화상자 제목",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpSignedToken": "서명된 토큰(위조 라벨은 거부):",
+  "@eqpSignedToken": {
+    "description": "eqp QR 라벨 대화상자 안내"
+  },
+  "eqpCopy": "복사",
+  "@eqpCopy": {
+    "description": "eqp 복사 버튼"
+  },
+  "eqpClose": "닫기",
+  "@eqpClose": {
+    "description": "eqp 닫기 버튼"
+  },
+  "eqpEquipmentTitle": "장비",
+  "@eqpEquipmentTitle": {
+    "description": "eqp 장비 화면 제목"
+  },
+  "eqpTabList": "장비 목록",
+  "@eqpTabList": {
+    "description": "eqp 장비 탭"
+  },
+  "eqpColEquipment": "장비",
+  "@eqpColEquipment": {
+    "description": "eqp 표 칸 · 입력 칸 · 스캔 결과"
+  },
+  "eqpColType": "종류",
+  "@eqpColType": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColModel": "모델",
+  "@eqpColModel": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColEquipmentStatus": "장비 상태",
+  "@eqpColEquipmentStatus": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColCalStatus": "교정 상태",
+  "@eqpColCalStatus": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColNextCal": "차기 교정일",
+  "@eqpColNextCal": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColDailyRate": "일 손료",
+  "@eqpColDailyRate": {
+    "description": "eqp 표 칸"
+  },
+  "eqpQrLabel": "QR 라벨",
+  "@eqpQrLabel": {
+    "description": "eqp 행 동작 버튼"
+  },
+  "eqpTabCalDue": "교정 만료 임박",
+  "@eqpTabCalDue": {
+    "description": "eqp 장비 탭"
+  },
+  "eqpWithinDays": "{days}일 이내",
+  "@eqpWithinDays": {
+    "description": "eqp 기간 칩",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpColDaysLeft": "남은 일",
+  "@eqpColDaysLeft": {
+    "description": "eqp 표 칸"
+  },
+  "eqpReserve": "장비 예약",
+  "@eqpReserve": {
+    "description": "eqp 예약 버튼 · 대화상자 제목"
+  },
+  "eqpColProject": "프로젝트",
+  "@eqpColProject": {
+    "description": "eqp 표 칸 · 입력 칸"
+  },
+  "eqpFrom": "시작일",
+  "@eqpFrom": {
+    "description": "eqp 예약 입력 칸"
+  },
+  "eqpTo": "종료일",
+  "@eqpTo": {
+    "description": "eqp 예약 입력 칸"
+  },
+  "eqpReserveSubmit": "예약",
+  "@eqpReserveSubmit": {
+    "description": "eqp 예약 제출 버튼"
+  },
+  "eqpReserved": "예약 {status}",
+  "@eqpReserved": {
+    "description": "eqp 예약 결과 알림",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpReservedConditional": "예약 {status} (조건부)",
+  "@eqpReservedConditional": {
+    "description": "eqp 예약 결과 알림 — 조건부",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpNoAlternatives": "대체 장비 없음",
+  "@eqpNoAlternatives": {
+    "description": "eqp 예약 충돌 대화상자"
+  },
+  "eqpAlternatives": "대체 장비:",
+  "@eqpAlternatives": {
+    "description": "eqp 예약 충돌 대화상자"
+  },
+  "eqpAlternativeItem": "· {code} (교정 유효 {validUntil}, 점수 {score})",
+  "@eqpAlternativeItem": {
+    "description": "eqp 대체 장비 한 줄",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "validUntil": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpReservationsTitle": "장비 예약 · 반출",
+  "@eqpReservationsTitle": {
+    "description": "eqp 예약 화면 제목"
+  },
+  "eqpReservationList": "예약 목록",
+  "@eqpReservationList": {
+    "description": "eqp 예약 절 제목"
+  },
+  "eqpColPeriod": "기간",
+  "@eqpColPeriod": {
+    "description": "eqp 표 칸"
+  },
+  "eqpColStatus": "상태",
+  "@eqpColStatus": {
+    "description": "eqp 표 칸 · 스캔 결과"
+  },
+  "eqpStatusConditional": "{status} · 조건부",
+  "@eqpStatusConditional": {
+    "description": "eqp 예약 상태 — 조건부",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpColRequestedBy": "요청",
+  "@eqpColRequestedBy": {
+    "description": "eqp 표 칸"
+  },
+  "eqpConfirmed": "확정",
+  "@eqpConfirmed": {
+    "description": "eqp 승인 완료 알림"
+  },
+  "eqpApprove": "승인",
+  "@eqpApprove": {
+    "description": "eqp 승인 버튼"
+  },
+  "eqpCancel": "취소",
+  "@eqpCancel": {
+    "description": "eqp 취소 버튼 · 완료 알림"
+  },
+  "eqpQrSection": "QR 반출 · 반납",
+  "@eqpQrSection": {
+    "description": "eqp QR 절 제목"
+  },
+  "eqpQrInput": "QR 내용(URL 또는 토큰)",
+  "@eqpQrInput": {
+    "description": "eqp QR 입력 칸"
+  },
+  "eqpScan": "스캔",
+  "@eqpScan": {
+    "description": "eqp 스캔 버튼"
+  },
+  "eqpAllowedActions": "가능 동작",
+  "@eqpAllowedActions": {
+    "description": "eqp 스캔 결과 칸"
+  },
+  "eqpCheckedOut": "반출 중",
+  "@eqpCheckedOut": {
+    "description": "eqp 스캔 결과 칸"
+  },
+  "eqpCheckoutTitle": "반출 — 사전 점검",
+  "@eqpCheckoutTitle": {
+    "description": "eqp 반출 대화상자 제목"
+  },
+  "eqpAnvilValue": "앤빌 검정값",
+  "@eqpAnvilValue": {
+    "description": "eqp 반출 입력 칸(NDT-RH)"
+  },
+  "eqpCheckout": "반출",
+  "@eqpCheckout": {
+    "description": "eqp 반출 버튼"
+  },
+  "eqpCheckedOutMsg": "반출 {result} — {status}",
+  "@eqpCheckedOutMsg": {
+    "description": "eqp 반출 결과 알림",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "eqpReturnTitle": "반납 — 사후 점검",
+  "@eqpReturnTitle": {
+    "description": "eqp 반납 대화상자 제목"
+  },
+  "eqpAbnormal": "이상 있음",
+  "@eqpAbnormal": {
+    "description": "eqp 반납 입력 칸"
+  },
+  "eqpSymptom": "증상",
+  "@eqpSymptom": {
+    "description": "eqp 반납 입력 칸"
+  },
+  "eqpReturn": "반납",
+  "@eqpReturn": {
+    "description": "eqp 반납 버튼"
+  },
+  "eqpReturnedMsg": "반납 — 사용 {days}일 · {status}",
+  "@eqpReturnedMsg": {
+    "description": "eqp 반납 결과 알림",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "demSupervisorGapSuffix": " · 감리자 공백",
+  "@demSupervisorGapSuffix": {
+    "description": "dem 작업 패키지 칩 뒤 — 감리자 공백"
+  },
+  "demNoProjects": "해체 · 감리 프로젝트가 없습니다",
+  "@demNoProjects": {
+    "description": "dem 작업 패키지 없음"
+  },
+  "demTitle": "해체 · 감리",
+  "@demTitle": {
+    "description": "dem 화면 제목"
+  },
+  "demWorkPackage": "작업 패키지",
+  "@demWorkPackage": {
+    "description": "dem 절 제목"
+  },
+  "demTabSupervisors": "감리자",
+  "@demTabSupervisors": {
+    "description": "dem 탭"
+  },
+  "demDailyLog": "감리일지",
+  "@demDailyLog": {
+    "description": "dem 탭 · 절 제목"
+  },
+  "demTabDocs": "도서 · 트랜스미털 · 검토의견",
+  "@demTabDocs": {
+    "description": "dem 탭"
+  },
+  "demSupervisorAlert": "{kind} — {name} · 대체 감리자를 정할 때까지 일지 작성이 막힙니다",
+  "@demSupervisorAlert": {
+    "description": "dem 감리자 경보 띠. kind = 자격 만료 · 퇴사",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "demCredentialExpired": "자격 만료",
+  "@demCredentialExpired": {
+    "description": "dem 경보 종류"
+  },
+  "demResigned": "퇴사",
+  "@demResigned": {
+    "description": "dem 경보 종류"
+  },
+  "demSupervisor": "감리원",
+  "@demSupervisor": {
+    "description": "dem 절 제목 · 표 칸 · 입력 칸"
+  },
+  "demAssignTitle": "감리원 지정 (HRQ 자격 확인)",
+  "@demAssignTitle": {
+    "description": "dem 지정 대화상자 제목"
+  },
+  "demRole": "구분",
+  "@demRole": {
+    "description": "dem 감리원 구분"
+  },
+  "demRoleAssistant": "보조",
+  "@demRoleAssistant": {
+    "description": "dem 감리원 구분 ASSISTANT"
+  },
+  "demRoleChief": "책임",
+  "@demRoleChief": {
+    "description": "dem 감리원 구분 CHIEF"
+  },
+  "demValidFrom": "시작일",
+  "@demValidFrom": {
+    "description": "dem 지정 입력 칸"
+  },
+  "demReason": "사유",
+  "@demReason": {
+    "description": "dem 사유 칸"
+  },
+  "demAssign": "지정",
+  "@demAssign": {
+    "description": "dem 지정 버튼"
+  },
+  "demAssigned": "{name} {role} 감리원 지정",
+  "@demAssigned": {
+    "description": "dem 지정 완료 알림",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "demPeriod": "기간",
+  "@demPeriod": {
+    "description": "dem 표 칸"
+  },
+  "demStatus": "상태",
+  "@demStatus": {
+    "description": "dem 표 칸"
+  },
+  "demQualificationAtAssign": "자격(배정 시 확인)",
+  "@demQualificationAtAssign": {
+    "description": "dem 표 칸"
+  },
+  "demQualified": "적격",
+  "@demQualified": {
+    "description": "dem 자격 적격"
+  },
+  "demNotQualified": "부적격",
+  "@demNotQualified": {
+    "description": "dem 자격 부적격"
+  },
+  "demRelease": "해제",
+  "@demRelease": {
+    "description": "dem 해제 버튼 · 알림"
+  },
+  "demGoToLogs": "일지 작성 · 정정 →",
+  "@demGoToLogs": {
+    "description": "dem 감리일지 화면 이동"
+  },
+  "demLogDialogTitle": "감리일지 {date}",
+  "@demLogDialogTitle": {
+    "description": "dem 일지 JSON 대화상자 제목",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "demColDate": "일자",
+  "@demColDate": {
+    "description": "dem 표 칸 · 입력 칸"
+  },
+  "demColPhase": "공정",
+  "@demColPhase": {
+    "description": "dem 표 칸 · 입력 칸"
+  },
+  "demColProgress": "진척",
+  "@demColProgress": {
+    "description": "dem 표 칸"
+  },
+  "demColWorkers": "인원",
+  "@demColWorkers": {
+    "description": "dem 표 칸"
+  },
+  "demColAuthor": "작성자",
+  "@demColAuthor": {
+    "description": "dem 표 칸"
+  },
+  "demLateSyncSuffix": " · 늦은 동기화",
+  "@demLateSyncSuffix": {
+    "description": "dem 상태 뒤 — 늦은 동기화"
+  },
+  "demColLockedAt": "잠금 시각",
+  "@demColLockedAt": {
+    "description": "dem 표 칸"
+  },
+  "demColContentHash": "내용 해시",
+  "@demColContentHash": {
+    "description": "dem 표 칸"
+  },
+  "demColAmendments": "정정",
+  "@demColAmendments": {
+    "description": "dem 표 칸"
+  },
+  "demAmendmentCount": "{total} (대기 {pending})",
+  "@demAmendmentCount": {
+    "description": "dem 정정 수 (대기 수)",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      }
+    }
+  },
+  "demDocsRevisions": "도서 · 리비전",
+  "@demDocsRevisions": {
+    "description": "dem 절 제목"
+  },
+  "demIssueTransmittal": "트랜스미털 발행",
+  "@demIssueTransmittal": {
+    "description": "dem 버튼 · 대화상자 제목"
+  },
+  "demColDoc": "도서",
+  "@demColDoc": {
+    "description": "dem 표 칸"
+  },
+  "demColDiscipline": "분야",
+  "@demColDiscipline": {
+    "description": "dem 표 칸"
+  },
+  "demColRevision": "리비전",
+  "@demColRevision": {
+    "description": "dem 표 칸"
+  },
+  "demRevIssued": "{rev} (발행 {issued})",
+  "@demRevIssued": {
+    "description": "dem 리비전 칸 — 발행 리비전",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      },
+      "issued": {
+        "type": "String"
+      }
+    }
+  },
+  "demColOpenComments": "미결 의견",
+  "@demColOpenComments": {
+    "description": "dem 표 칸"
+  },
+  "demColIssued": "발행",
+  "@demColIssued": {
+    "description": "dem 표 칸"
+  },
+  "demReviewRequested": "내부 검토 요청",
+  "@demReviewRequested": {
+    "description": "dem 검토 요청 알림"
+  },
+  "demRequestReview": "검토 요청",
+  "@demRequestReview": {
+    "description": "dem 행 버튼"
+  },
+  "demApprove": "승인",
+  "@demApprove": {
+    "description": "dem 승인 버튼 · 알림"
+  },
+  "demReject": "반려",
+  "@demReject": {
+    "description": "dem 반려 버튼 · 알림"
+  },
+  "demComments": "검토의견",
+  "@demComments": {
+    "description": "dem 행 버튼"
+  },
+  "demTransmittalHistory": "트랜스미털 이력",
+  "@demTransmittalHistory": {
+    "description": "dem 절 제목"
+  },
+  "demColTransmittalNo": "발행 번호",
+  "@demColTransmittalNo": {
+    "description": "dem 표 칸"
+  },
+  "demColPurpose": "목적",
+  "@demColPurpose": {
+    "description": "dem 표 칸 · 입력 칸"
+  },
+  "demColRecipient": "수신",
+  "@demColRecipient": {
+    "description": "dem 표 칸"
+  },
+  "demNoApprovedRevisions": "승인된 리비전이 없습니다",
+  "@demNoApprovedRevisions": {
+    "description": "dem 발행 불가 알림"
+  },
+  "demIssueRevOption": "{docNo} Rev.{rev} (미결 의견 {open})",
+  "@demIssueRevOption": {
+    "description": "dem 발행 대상 리비전 체크 칸",
+    "placeholders": {
+      "docNo": {
+        "type": "String"
+      },
+      "rev": {
+        "type": "String"
+      },
+      "open": {
+        "type": "String"
+      }
+    }
+  },
+  "demIssueNote": "시공용(FOR_CONSTRUCTION)은 미결 검토의견이 하나라도 있으면 발행되지 않습니다.",
+  "@demIssueNote": {
+    "description": "dem 발행 대화상자 안내"
+  },
+  "demIssue": "발행",
+  "@demIssue": {
+    "description": "dem 발행 버튼"
+  },
+  "demIssued": "발행 {no}",
+  "@demIssued": {
+    "description": "dem 발행 완료 알림",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "demCommentsTitle": "검토의견 — {docNo} Rev.{rev}",
+  "@demCommentsTitle": {
+    "description": "dem 검토의견 대화상자 제목",
+    "placeholders": {
+      "docNo": {
+        "type": "String"
+      },
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "demNoComments": "의견 없음",
+  "@demNoComments": {
+    "description": "dem 빈 표"
+  },
+  "demColNo": "번호",
+  "@demColNo": {
+    "description": "dem 표 칸"
+  },
+  "demColSourceSeverity": "출처 · 중요도",
+  "@demColSourceSeverity": {
+    "description": "dem 표 칸"
+  },
+  "demColBody": "내용",
+  "@demColBody": {
+    "description": "dem 표 칸 · 입력 칸"
+  },
+  "demColReplies": "회신",
+  "@demColReplies": {
+    "description": "dem 표 칸"
+  },
+  "demReplyTitle": "회신 → {status}",
+  "@demReplyTitle": {
+    "description": "dem 회신 대화상자 제목",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "demReply": "회신",
+  "@demReply": {
+    "description": "dem 회신 버튼 · 알림"
+  },
+  "demAddComment": "의견 등록",
+  "@demAddComment": {
+    "description": "dem 의견 등록 버튼 · 제목 · 알림"
+  },
+  "demSeverity": "중요도",
+  "@demSeverity": {
+    "description": "dem 의견 입력 칸"
+  },
+  "demRegister": "등록",
+  "@demRegister": {
+    "description": "dem 의견 등록 제출 버튼"
+  },
+  "demClose": "닫기",
+  "@demClose": {
+    "description": "dem 닫기 버튼"
+  },
+  "demSendReplayedSuffix": " (재전송 — 같은 응답)",
+  "@demSendReplayedSuffix": {
+    "description": "dem 일지 전송 결과 뒤 — 재전송"
+  },
+  "demSendCorrectiveSuffix": " · 시정지시 {orders}",
+  "@demSendCorrectiveSuffix": {
+    "description": "dem 일지 전송 결과 뒤 — 시정지시 번호",
+    "placeholders": {
+      "orders": {
+        "type": "String"
+      }
+    }
+  },
+  "demSendAmendmentSuffix": " · 잠긴 일지 — 정정 대기로 저장",
+  "@demSendAmendmentSuffix": {
+    "description": "dem 일지 전송 결과 뒤 — 정정 대기"
+  },
+  "demSendOffline": "오프라인 — 전송 대기로 남김",
+  "@demSendOffline": {
+    "description": "dem 일지 전송 실패(오프라인)"
+  },
+  "demSendPendingDone": "전송 대기분 처리 — 성공 {ok}건",
+  "@demSendPendingDone": {
+    "description": "dem 전송 대기분 처리 결과",
+    "placeholders": {
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "demLogPageTitle": "감리일지 작성 · 정정",
+  "@demLogPageTitle": {
+    "description": "dem 일지 화면 제목"
+  },
+  "demSendPendingNow": "전송 대기분 지금 보내기",
+  "@demSendPendingNow": {
+    "description": "dem 버튼"
+  },
+  "demSupervisionWorkPackage": "감리 작업 패키지",
+  "@demSupervisionWorkPackage": {
+    "description": "dem 절 제목"
+  },
+  "demWriteLog": "일지 작성",
+  "@demWriteLog": {
+    "description": "dem 절 제목"
+  },
+  "demProgressPct": "공정률(%)",
+  "@demProgressPct": {
+    "description": "dem 입력 칸"
+  },
+  "demWorkers": "작업 인원",
+  "@demWorkers": {
+    "description": "dem 입력 칸"
+  },
+  "demRemarks": "특기 사항",
+  "@demRemarks": {
+    "description": "dem 입력 칸"
+  },
+  "demChecklistHeader": "점검표 {phase} v{version} ({from} 시행)",
+  "@demChecklistHeader": {
+    "description": "dem 점검표 머리줄",
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "from": {
+        "type": "String"
+      }
+    }
+  },
+  "demChecklistExampleSuffix": " — ⚠️ 예시 항목",
+  "@demChecklistExampleSuffix": {
+    "description": "dem 점검표 머리줄 뒤 — 예시"
+  },
+  "demColItem": "항목",
+  "@demColItem": {
+    "description": "dem 표 칸 · 입력 칸"
+  },
+  "demPhotoRequiredSuffix": " (사진 필수)",
+  "@demPhotoRequiredSuffix": {
+    "description": "dem 점검 항목 뒤 — 사진 필수"
+  },
+  "demColResult": "결과",
+  "@demColResult": {
+    "description": "dem 표 칸"
+  },
+  "demResultPass": "적합",
+  "@demResultPass": {
+    "description": "dem 점검 결과 PASS"
+  },
+  "demResultFail": "부적합",
+  "@demResultFail": {
+    "description": "dem 점검 결과 FAIL"
+  },
+  "demResultNa": "해당 없음",
+  "@demResultNa": {
+    "description": "dem 점검 결과 NA"
+  },
+  "demColSeverity": "부적합 심각도",
+  "@demColSeverity": {
+    "description": "dem 표 칸"
+  },
+  "demSavedLocally": "이 기기에 임시 저장 — 작업 ID {id}",
+  "@demSavedLocally": {
+    "description": "dem 임시 저장 알림",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "demSaveLocally": "이 기기에 임시 저장",
+  "@demSaveLocally": {
+    "description": "dem 버튼"
+  },
+  "demSubmitToServer": "제출(서버 전송)",
+  "@demSubmitToServer": {
+    "description": "dem 버튼"
+  },
+  "demDraftsTitle": "이 기기의 초안 · 전송 대기 ({count})",
+  "@demDraftsTitle": {
+    "description": "dem 절 제목",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "demNone": "없음",
+  "@demNone": {
+    "description": "dem 빈 표"
+  },
+  "demPendingSend": "전송 대기",
+  "@demPendingSend": {
+    "description": "dem 초안 상태"
+  },
+  "demDraftSaved": "임시 저장됨",
+  "@demDraftSaved": {
+    "description": "dem 초안 상태"
+  },
+  "demColClientOpId": "작업 ID(clientOpId)",
+  "@demColClientOpId": {
+    "description": "dem 표 칸"
+  },
+  "demColAttempts": "시도",
+  "@demColAttempts": {
+    "description": "dem 표 칸"
+  },
+  "demColLastError": "마지막 오류",
+  "@demColLastError": {
+    "description": "dem 표 칸"
+  },
+  "demSend": "보내기",
+  "@demSend": {
+    "description": "dem 행 버튼"
+  },
+  "demDelete": "지우기",
+  "@demDelete": {
+    "description": "dem 행 버튼"
+  },
+  "demLogList": "일지 목록",
+  "@demLogList": {
+    "description": "dem 절 제목"
+  },
+  "demCorrectionTitle": "정정 — {date} ({status})",
+  "@demCorrectionTitle": {
+    "description": "dem 정정 절 제목",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "demRequestCorrection": "정정 요청",
+  "@demRequestCorrection": {
+    "description": "dem 버튼 · 대화상자 제목"
+  },
+  "demNewValue": "새 값",
+  "@demNewValue": {
+    "description": "dem 입력 칸 · 표 칸"
+  },
+  "demCorrectionNote": "잠긴 일지는 원문을 바꾸지 않고 정정 대기로 남습니다. 요청자 본인은 승인할 수 없습니다.",
+  "@demCorrectionNote": {
+    "description": "dem 정정 대화상자 안내"
+  },
+  "demCorrectionRequested": "정정 요청 등록",
+  "@demCorrectionRequested": {
+    "description": "dem 정정 요청 알림"
+  },
+  "demNoCorrections": "정정 없음",
+  "@demNoCorrections": {
+    "description": "dem 빈 표"
+  },
+  "demColRequester": "요청자",
+  "@demColRequester": {
+    "description": "dem 표 칸"
+  },
+  "demColTime": "시각",
+  "@demColTime": {
+    "description": "dem 표 칸"
+  },
+  "demCorrectionApproved": "정정 승인",
+  "@demCorrectionApproved": {
+    "description": "dem 알림"
+  },
+  "demCorrectionRejected": "정정 반려",
+  "@demCorrectionRejected": {
+    "description": "dem 알림"
+  },
+  "hrqEmpNo": "사번",
+  "@hrqEmpNo": {
+    "description": "hrq 표 칸 — 사번"
+  },
+  "hrqName": "이름",
+  "@hrqName": {
+    "description": "hrq 표 칸 — 이름"
+  },
+  "hrqMaskedName": "이름(가림)",
+  "@hrqMaskedName": {
+    "description": "hrq 표 칸 — 가린 이름"
+  },
+  "hrqStatus": "상태",
+  "@hrqStatus": {
+    "description": "hrq 표 칸 — 상태"
+  },
+  "hrqReason": "사유",
+  "@hrqReason": {
+    "description": "hrq 표 칸 · 입력 칸 — 사유"
+  },
+  "hrqSource": "출처",
+  "@hrqSource": {
+    "description": "hrq 표 칸 — 입력 출처"
+  },
+  "hrqRecordedAt": "기록 시각",
+  "@hrqRecordedAt": {
+    "description": "hrq 표 칸 — 이력 기록 시각"
+  },
+  "hrqApprove": "승인",
+  "@hrqApprove": {
+    "description": "hrq 버튼 · 알림 — 승인"
+  },
+  "hrqReject": "반려",
+  "@hrqReject": {
+    "description": "hrq 버튼 · 알림 — 반려"
+  },
+  "hrqCorrect": "정정",
+  "@hrqCorrect": {
+    "description": "hrq 버튼 · 동작 이름 — 정정"
+  },
+  "hrqHistory": "이력",
+  "@hrqHistory": {
+    "description": "hrq 버튼 — 이력 보기"
+  },
+  "hrqRegister": "등록",
+  "@hrqRegister": {
+    "description": "hrq 버튼 · 동작 이름 — 등록"
+  },
+  "hrqEdit": "수정",
+  "@hrqEdit": {
+    "description": "hrq 버튼 · 동작 이름 — 수정"
+  },
+  "hrqEnd": "종료",
+  "@hrqEnd": {
+    "description": "hrq 버튼 · 동작 이름 — 종료"
+  },
+  "hrqOpen": "열기",
+  "@hrqOpen": {
+    "description": "hrq 확인 대화상자 버튼 — 열기(감사 기록 남는 화면)"
+  },
+  "hrqNewRegister": "새로 등록",
+  "@hrqNewRegister": {
+    "description": "hrq 버튼 · CSV 동작 이름 — 새로 등록"
+  },
+  "hrqError": "오류",
+  "@hrqError": {
+    "description": "hrq CSV 동작 이름 · 표 칸 — 오류"
+  },
+  "hrqCsvUpload": "CSV 일괄 업로드",
+  "@hrqCsvUpload": {
+    "description": "hrq 화면 제목 · 버튼 — CSV 일괄 업로드"
+  },
+  "hrqGoStandardWorkplace": "표준사업장 지표로",
+  "@hrqGoStandardWorkplace": {
+    "description": "hrq 입력 화면 버튼 — 표준사업장 지표 화면으로"
+  },
+  "hrqDisabilityInfo": "장애 정보",
+  "@hrqDisabilityInfo": {
+    "description": "hrq 권한 안내 · CSV 종류 — 장애 정보"
+  },
+  "hrqMonthlyWage": "월 임금",
+  "@hrqMonthlyWage": {
+    "description": "hrq 권한 안내 · CSV 종류 — 월 임금"
+  },
+  "hrqDisabilityInput": "장애 정보 입력",
+  "@hrqDisabilityInput": {
+    "description": "hrq 화면 제목 · 버튼 — 장애 정보 입력"
+  },
+  "hrqWageInput": "월 임금 입력",
+  "@hrqWageInput": {
+    "description": "hrq 화면 제목 · 버튼 — 월 임금 입력"
+  },
+  "hrqEvidenceDoc": "근거 문서",
+  "@hrqEvidenceDoc": {
+    "description": "hrq 장애 정보 — 근거 문서(칸 · 제목)"
+  },
+  "hrqHas": "있음",
+  "@hrqHas": {
+    "description": "hrq 표 값 — 있음"
+  },
+  "hrqNone": "없음",
+  "@hrqNone": {
+    "description": "hrq 표 값 — 없음"
+  },
+  "hrqPersons": "{count}명",
+  "@hrqPersons": {
+    "description": "hrq 인원 수 표시",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqPersonsPct": "{count}명 · {pct}",
+  "@hrqPersonsPct": {
+    "description": "hrq KPI — 인원 · 비율",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSevere": "중증",
+  "@hrqSevere": {
+    "description": "장애 정도 SEVERE · 표 칸 중증"
+  },
+  "hrqMild": "경증",
+  "@hrqMild": {
+    "description": "장애 정도 MILD"
+  },
+  "hrqPass": "충족",
+  "@hrqPass": {
+    "description": "판정 — 충족(PASS)"
+  },
+  "hrqFail": "미달",
+  "@hrqFail": {
+    "description": "판정 — 미달(FAIL)"
+  },
+  "hrqYearMonth": "연월",
+  "@hrqYearMonth": {
+    "description": "hrq 표 칸 — 연월"
+  },
+  "hrqRecognizedFrom": "인정 시작",
+  "@hrqRecognizedFrom": {
+    "description": "hrq 표 칸 — 장애 인정 시작"
+  },
+  "hrqPaidAmount": "지급액(원)",
+  "@hrqPaidAmount": {
+    "description": "hrq 월 임금 — 지급액 칸"
+  },
+  "hrqPaidHours": "근로시간",
+  "@hrqPaidHours": {
+    "description": "hrq 월 임금 — 근로시간 칸"
+  },
+  "hrqHourlyWage": "시간급(원)",
+  "@hrqHourlyWage": {
+    "description": "hrq 시간급 칸"
+  },
+  "hrqEmployee": "직원",
+  "@hrqEmployee": {
+    "description": "hrq 입력 칸 · 표 칸 — 직원"
+  },
+  "hrqRegisteredRev": "등록(revision {rev})",
+  "@hrqRegisteredRev": {
+    "description": "hrq 알림 — 등록 완료",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqEditedRev": "수정(revision {rev})",
+  "@hrqEditedRev": {
+    "description": "hrq 알림 — 수정 완료",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqEndedRev": "종료(revision {rev})",
+  "@hrqEndedRev": {
+    "description": "hrq 알림 — 종료 완료",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqCorrectedRev": "정정(revision {rev})",
+  "@hrqCorrectedRev": {
+    "description": "hrq 알림 — 정정 완료",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqEvtBaseline": "기존 값(이력 시작)",
+  "@hrqEvtBaseline": {
+    "description": "장애 정보 이력 구분 BASELINE"
+  },
+  "hrqSrcManual": "화면 입력",
+  "@hrqSrcManual": {
+    "description": "입력 출처 MANUAL"
+  },
+  "hrqSrcCsv": "CSV 업로드",
+  "@hrqSrcCsv": {
+    "description": "입력 출처 CSV"
+  },
+  "hrqSrcSystem": "시스템",
+  "@hrqSrcSystem": {
+    "description": "입력 출처 SYSTEM"
+  },
+  "hrqSrcBaseline": "기존 값",
+  "@hrqSrcBaseline": {
+    "description": "입력 출처 BASELINE"
+  },
+  "hrqActNoChange": "변경 없음",
+  "@hrqActNoChange": {
+    "description": "CSV 동작 NOCHANGE"
+  },
+  "hrqWageErrAmount": "지급액은 0 이상 정수(원)입니다",
+  "@hrqWageErrAmount": {
+    "description": "월 임금 입력 검사 — 지급액"
+  },
+  "hrqWageErrHours": "근로시간은 0 초과 744 이하입니다",
+  "@hrqWageErrHours": {
+    "description": "월 임금 입력 검사 — 근로시간 범위"
+  },
+  "hrqWageErrHoursDecimal": "근로시간은 소수 1자리까지입니다",
+  "@hrqWageErrHoursDecimal": {
+    "description": "월 임금 입력 검사 — 근로시간 소수"
+  },
+  "hrqWageErrExemptBasis": "최저임금 적용 제외 인가면 인가 근거(번호 · 일자)를 적어 주세요",
+  "@hrqWageErrExemptBasis": {
+    "description": "월 임금 입력 검사 — 인가 근거"
+  },
+  "hrqNoEndDate": "종료일 없음",
+  "@hrqNoEndDate": {
+    "description": "장애 인정 기간 — 끝 날짜 없음"
+  },
+  "hrqEmpActive": "재직",
+  "@hrqEmpActive": {
+    "description": "직원 상태 ACTIVE"
+  },
+  "hrqEmpLeave": "휴직",
+  "@hrqEmpLeave": {
+    "description": "직원 상태 LEAVE"
+  },
+  "hrqEmpResignPlanned": "퇴사 예정",
+  "@hrqEmpResignPlanned": {
+    "description": "직원 상태 RESIGN_PLANNED"
+  },
+  "hrqEmpResigned": "퇴사",
+  "@hrqEmpResigned": {
+    "description": "직원 상태 RESIGNED"
+  },
+  "hrqCredExpired": "만료",
+  "@hrqCredExpired": {
+    "description": "자격 상태 표시 — 만료됨"
+  },
+  "hrqCredPending": "승인 대기",
+  "@hrqCredPending": {
+    "description": "자격 상태 표시 — 승인 대기"
+  },
+  "hrqCredExpiresIn": "만료 D-{days}",
+  "@hrqCredExpiresIn": {
+    "description": "자격 상태 표시 — 90일 안 만료",
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqPeopleTitle": "인력 · 자격",
+  "@hrqPeopleTitle": {
+    "description": "인력 · 자격 화면 제목"
+  },
+  "hrqTabRoster": "직원 대장",
+  "@hrqTabRoster": {
+    "description": "인력 화면 탭 — 직원 대장"
+  },
+  "hrqCredential": "자격",
+  "@hrqCredential": {
+    "description": "인력 화면 탭 · 표 칸 — 자격"
+  },
+  "hrqField": "분야",
+  "@hrqField": {
+    "description": "hrq 표 칸 — 분야"
+  },
+  "hrqEmployment": "고용",
+  "@hrqEmployment": {
+    "description": "직원 대장 칸 — 고용 형태"
+  },
+  "hrqRegisteredField": "등록 분야",
+  "@hrqRegisteredField": {
+    "description": "직원 대장 칸 — 등록 분야"
+  },
+  "hrqYes": "예",
+  "@hrqYes": {
+    "description": "직원 대장 값 — 예"
+  },
+  "hrqHiredOn": "입사",
+  "@hrqHiredOn": {
+    "description": "직원 대장 칸 — 입사일"
+  },
+  "hrqResignedOn": "퇴사(예정)",
+  "@hrqResignedOn": {
+    "description": "직원 대장 칸 — 퇴사(예정)일"
+  },
+  "hrqAll": "전체",
+  "@hrqAll": {
+    "description": "자격 상태 거르개 — 전체"
+  },
+  "hrqCertNo": "번호",
+  "@hrqCertNo": {
+    "description": "자격 표 칸 — 자격 번호"
+  },
+  "hrqAcquired": "취득",
+  "@hrqAcquired": {
+    "description": "자격 표 칸 — 취득일"
+  },
+  "hrqExpiresOn": "만료",
+  "@hrqExpiresOn": {
+    "description": "자격 표 칸 — 만료일"
+  },
+  "hrqRejectReason": "반려 사유",
+  "@hrqRejectReason": {
+    "description": "자격 표 칸 — 반려 사유"
+  },
+  "hrqCredRejectTitle": "자격 반려",
+  "@hrqCredRejectTitle": {
+    "description": "자격 반려 대화상자 제목"
+  },
+  "hrqComplianceTitle": "등록요건 (안전진단전문기관)",
+  "@hrqComplianceTitle": {
+    "description": "등록요건 화면 제목"
+  },
+  "hrqBaseDate": "기준일",
+  "@hrqBaseDate": {
+    "description": "등록요건 화면 — 기준일 입력"
+  },
+  "hrqComplianceBanner": "⚠️ 예시 기준 — 분야 · 등급별 최소 인원. 퇴사 예정 · 자격 만료를 반영해 1년 앞을 예측합니다.",
+  "@hrqComplianceBanner": {
+    "description": "등록요건 화면 안내 띠"
+  },
+  "hrqComplianceToday": "오늘 충족 현황 (분야 · 등급별) — {date}",
+  "@hrqComplianceToday": {
+    "description": "등록요건 화면 절 제목",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqAllMet": "모두 충족",
+  "@hrqAllMet": {
+    "description": "등록요건 — 모두 충족"
+  },
+  "hrqShortBy": "미달 {count}명",
+  "@hrqShortBy": {
+    "description": "등록요건 — 미달 인원",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqMinGrade": "최소 등급",
+  "@hrqMinGrade": {
+    "description": "등록요건 표 칸 — 최소 등급"
+  },
+  "hrqRequired": "필요",
+  "@hrqRequired": {
+    "description": "등록요건 표 칸 — 필요 인원"
+  },
+  "hrqAssignedEmpNos": "배정 사번",
+  "@hrqAssignedEmpNos": {
+    "description": "등록요건 표 칸 — 배정 사번"
+  },
+  "hrqShortage": "부족",
+  "@hrqShortage": {
+    "description": "등록요건 표 칸 — 부족 인원"
+  },
+  "hrqVerdict": "판정",
+  "@hrqVerdict": {
+    "description": "등록요건 표 칸 — 판정"
+  },
+  "hrqBasis": "근거",
+  "@hrqBasis": {
+    "description": "등록요건 표 칸 — 법령 근거"
+  },
+  "hrqForecastTitle": "1년 예측 (변화점: 퇴사 예정일 · 자격 만료 · 등급 변경 · 규칙 시행일)",
+  "@hrqForecastTitle": {
+    "description": "등록요건 화면 — 1년 예측 절 제목"
+  },
+  "hrqNoShortfall": "기간 내 미달 없음",
+  "@hrqNoShortfall": {
+    "description": "등록요건 — 예측 기간 안 미달 없음"
+  },
+  "hrqFirstShortfall": "첫 미달 {date}",
+  "@hrqFirstShortfall": {
+    "description": "등록요건 — 첫 미달 날짜",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqUnitPersons": "명",
+  "@hrqUnitPersons": {
+    "description": "차트 세로 축 단위 — 명"
+  },
+  "hrqSeriesRequired": "필요 인원(명)",
+  "@hrqSeriesRequired": {
+    "description": "예측 차트 계열 — 필요 인원"
+  },
+  "hrqSeriesShort": "미달 인원(명)",
+  "@hrqSeriesShort": {
+    "description": "예측 차트 계열 — 미달 인원"
+  },
+  "hrqChangePoint": "변화점",
+  "@hrqChangePoint": {
+    "description": "예측 표 칸 — 변화점 날짜"
+  },
+  "hrqMonthCloseTitle": "HRQ 월 마감 (타임시트 인·일)",
+  "@hrqMonthCloseTitle": {
+    "description": "월 마감 화면 제목"
+  },
+  "hrqMonthCloseRunTitle": "월 마감 실행 (ADMIN)",
+  "@hrqMonthCloseRunTitle": {
+    "description": "월 마감 대화상자 제목"
+  },
+  "hrqMonthYm": "월(yyyy-MM)",
+  "@hrqMonthYm": {
+    "description": "월 마감 대화상자 — 월 입력 칸"
+  },
+  "hrqCloseSubmit": "마감",
+  "@hrqCloseSubmit": {
+    "description": "월 마감 대화상자 버튼 — 마감"
+  },
+  "hrqMonthClosedMsg": "{ym} 마감 — {mandays} 인·일 · 잠금 {locked}건",
+  "@hrqMonthClosedMsg": {
+    "description": "월 마감 완료 알림",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      },
+      "mandays": {
+        "type": "String"
+      },
+      "locked": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqMonthCloseRun": "월 마감 실행",
+  "@hrqMonthCloseRun": {
+    "description": "월 마감 버튼"
+  },
+  "hrqMonthCloseBanner": "마감한 달의 타임시트는 잠기고(LOCKED), 고치면 다음 열린 달에 조정으로 들어갑니다. 마감 소식은 CST 가 받아 인·일 대사만 합니다(원장에 다시 적지 않음).",
+  "@hrqMonthCloseBanner": {
+    "description": "월 마감 화면 안내 띠"
+  },
+  "hrqMonthCloseHistory": "월 마감 이력",
+  "@hrqMonthCloseHistory": {
+    "description": "월 마감 화면 절 제목"
+  },
+  "hrqMonth": "월",
+  "@hrqMonth": {
+    "description": "월 마감 표 칸 — 월"
+  },
+  "hrqStOpen": "열림",
+  "@hrqStOpen": {
+    "description": "월 마감 상태 OPEN"
+  },
+  "hrqStClosed": "마감",
+  "@hrqStClosed": {
+    "description": "월 마감 상태 CLOSED"
+  },
+  "hrqStReopened": "재오픈",
+  "@hrqStReopened": {
+    "description": "월 마감 상태 REOPENED"
+  },
+  "hrqMandays": "인·일",
+  "@hrqMandays": {
+    "description": "월 마감 표 칸 — 인·일"
+  },
+  "hrqClosedAt": "마감",
+  "@hrqClosedAt": {
+    "description": "월 마감 표 칸 — 마감 시각"
+  },
+  "hrqReopenedAt": "재오픈",
+  "@hrqReopenedAt": {
+    "description": "월 마감 표 칸 — 재오픈 시각"
+  },
+  "hrqReopenTitle": "재오픈 — {ym}",
+  "@hrqReopenTitle": {
+    "description": "월 재오픈 대화상자 제목",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqReopen": "재오픈",
+  "@hrqReopen": {
+    "description": "월 재오픈 버튼 · 알림"
+  },
+  "hrqTsAddRow": "행 추가",
+  "@hrqTsAddRow": {
+    "description": "타임시트 — 행 추가 버튼 · 대화상자 제목"
+  },
+  "hrqProject": "프로젝트",
+  "@hrqProject": {
+    "description": "타임시트 칸 — 프로젝트"
+  },
+  "hrqDate": "일자",
+  "@hrqDate": {
+    "description": "타임시트 칸 — 일자"
+  },
+  "hrqWork": "작업",
+  "@hrqWork": {
+    "description": "타임시트 칸 — 작업 종류"
+  },
+  "hrqHours": "시간",
+  "@hrqHours": {
+    "description": "타임시트 칸 — 시간"
+  },
+  "hrqAdd": "추가",
+  "@hrqAdd": {
+    "description": "타임시트 행 추가 대화상자 버튼"
+  },
+  "hrqTsTitle": "타임시트 {week}",
+  "@hrqTsTitle": {
+    "description": "타임시트 화면 제목(ISO 주)",
+    "placeholders": {
+      "week": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqPrevWeek": "이전 주",
+  "@hrqPrevWeek": {
+    "description": "타임시트 — 이전 주"
+  },
+  "hrqThisWeek": "이번 주",
+  "@hrqThisWeek": {
+    "description": "타임시트 — 이번 주"
+  },
+  "hrqNextWeek": "다음 주",
+  "@hrqNextWeek": {
+    "description": "타임시트 — 다음 주"
+  },
+  "hrqTsWeekInput": "주간 입력 (열린 항목 = 임시저장 · 제출) — 합계 {total}시간",
+  "@hrqTsWeekInput": {
+    "description": "타임시트 — 주간 입력 절 제목",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsDraftSaved": "임시저장 {count}건",
+  "@hrqTsDraftSaved": {
+    "description": "타임시트 — 임시저장 알림",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsDraft": "임시저장",
+  "@hrqTsDraft": {
+    "description": "타임시트 — 임시저장 버튼"
+  },
+  "hrqTsSubmitted": "제출 {count}건 → PM 승인 대기",
+  "@hrqTsSubmitted": {
+    "description": "타임시트 — 제출 알림",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsSubmit": "제출",
+  "@hrqTsSubmit": {
+    "description": "타임시트 — 제출 버튼"
+  },
+  "hrqTsNoRows": "입력한 행이 없습니다",
+  "@hrqTsNoRows": {
+    "description": "타임시트 — 빈 표"
+  },
+  "hrqTsDeleteRow": "행 삭제",
+  "@hrqTsDeleteRow": {
+    "description": "타임시트 — 행 삭제 도움말"
+  },
+  "hrqTsApproveSection": "승인 · 정정 (PM · ADMIN) — 선택 {count}",
+  "@hrqTsApproveSection": {
+    "description": "타임시트 — 승인 절 제목",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsSelectAll": "제출분 전체 선택",
+  "@hrqTsSelectAll": {
+    "description": "타임시트 — 제출분 전체 선택"
+  },
+  "hrqTsApproved": "승인 {count}건",
+  "@hrqTsApproved": {
+    "description": "타임시트 — 승인 알림",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsClosedSection": "승인 · 마감 · 정정된 항목",
+  "@hrqTsClosedSection": {
+    "description": "타임시트 — 닫힌 항목 절 제목"
+  },
+  "hrqTsCorrectTitle": "정정 — {date} {project}",
+  "@hrqTsCorrectTitle": {
+    "description": "타임시트 정정 대화상자 제목",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqTsNewHours": "새 시간",
+  "@hrqTsNewHours": {
+    "description": "타임시트 정정 — 새 시간"
+  },
+  "hrqTsAdjustment": "마감 월 조정(다음 열린 달에 반영)",
+  "@hrqTsAdjustment": {
+    "description": "타임시트 정정 — 마감 월 조정"
+  },
+  "hrqTsCorrected": "정정 Rev.{rev} — {status}",
+  "@hrqTsCorrected": {
+    "description": "타임시트 정정 알림",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqRevisionHistory": "리비전 이력",
+  "@hrqRevisionHistory": {
+    "description": "타임시트 — 리비전 이력 대화상자"
+  },
+  "hrqDisBanner": "장애 정보는 민감정보입니다. 장애 정도는 암호화해 저장하고, 목록에는 보이지 않습니다. 목록 · 상세 · 근거 문서를 열 때마다 조회 기록(감사 로그)이 남습니다.",
+  "@hrqDisBanner": {
+    "description": "장애 정보 화면 안내 띠"
+  },
+  "hrqDisRegisteredPeople": "등록된 사람",
+  "@hrqDisRegisteredPeople": {
+    "description": "장애 정보 — 목록 절 제목(열기 전)"
+  },
+  "hrqDisOpenConfirm": "장애 정보 목록을 엽니다. 조회 기록이 남습니다. 열까요?",
+  "@hrqDisOpenConfirm": {
+    "description": "장애 정보 — 목록 열기 확인"
+  },
+  "hrqDisOpenList": "목록 열기(조회 기록 남음)",
+  "@hrqDisOpenList": {
+    "description": "장애 정보 — 목록 열기 버튼"
+  },
+  "hrqDisRegisteredCount": "등록된 사람 {count}명",
+  "@hrqDisRegisteredCount": {
+    "description": "장애 정보 — 목록 절 제목",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqDisEmpty": "등록된 장애 정보가 없습니다",
+  "@hrqDisEmpty": {
+    "description": "장애 정보 — 빈 목록"
+  },
+  "hrqDisEmptySentence": "등록된 장애 정보가 없습니다.",
+  "@hrqDisEmptySentence": {
+    "description": "장애 정보 상세 — 등록 안 됨"
+  },
+  "hrqRecognizedTo": "인정 끝",
+  "@hrqRecognizedTo": {
+    "description": "장애 정보 표 칸 — 인정 끝"
+  },
+  "hrqDisValid": "유효",
+  "@hrqDisValid": {
+    "description": "장애 정보 상태 — 유효"
+  },
+  "hrqDisInactive": "종료 · 시작 전",
+  "@hrqDisInactive": {
+    "description": "장애 정보 상태 — 종료 · 시작 전"
+  },
+  "hrqDetail": "상세",
+  "@hrqDetail": {
+    "description": "장애 정보 — 상세 버튼"
+  },
+  "hrqDisDetailTitle": "{empNo} {name} 장애 정보(조회 기록됨)",
+  "@hrqDisDetailTitle": {
+    "description": "장애 정보 상세 절 제목",
+    "placeholders": {
+      "empNo": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSeverity": "장애 정도",
+  "@hrqSeverity": {
+    "description": "장애 정보 — 장애 정도"
+  },
+  "hrqRecognizedPeriod": "인정 기간",
+  "@hrqRecognizedPeriod": {
+    "description": "장애 정보 — 인정 기간"
+  },
+  "hrqDisHistoryTitle": "이력(덮어쓰지 않고 쌓임)",
+  "@hrqDisHistoryTitle": {
+    "description": "장애 정보 상세 — 이력 제목"
+  },
+  "hrqNoHistory": "이력 없음",
+  "@hrqNoHistory": {
+    "description": "장애 정보 상세 — 빈 이력"
+  },
+  "hrqKind": "구분",
+  "@hrqKind": {
+    "description": "장애 정보 이력 칸 — 구분"
+  },
+  "hrqDisNoEvidence": "올린 근거 문서가 없습니다",
+  "@hrqDisNoEvidence": {
+    "description": "장애 정보 상세 — 빈 근거 문서"
+  },
+  "hrqFile": "파일",
+  "@hrqFile": {
+    "description": "근거 문서 칸 — 파일"
+  },
+  "hrqFormat": "형식",
+  "@hrqFormat": {
+    "description": "근거 문서 칸 — 형식"
+  },
+  "hrqSizeBytes": "크기(byte)",
+  "@hrqSizeBytes": {
+    "description": "근거 문서 칸 — 크기"
+  },
+  "hrqUploadedAt": "올린 시각",
+  "@hrqUploadedAt": {
+    "description": "근거 문서 칸 — 올린 시각"
+  },
+  "hrqDownload": "받기",
+  "@hrqDownload": {
+    "description": "근거 문서 — 받기 버튼"
+  },
+  "hrqRecognizedOn": "인정 시작일",
+  "@hrqRecognizedOn": {
+    "description": "장애 정보 입력 칸 — 인정 시작일"
+  },
+  "hrqValidToField": "인정 끝(없으면 빈칸)",
+  "@hrqValidToField": {
+    "description": "장애 정보 입력 칸 — 인정 끝"
+  },
+  "hrqAttachEvidence": "근거 문서 파일도 올리기(PDF · PNG · JPEG, 5 MB 이하)",
+  "@hrqAttachEvidence": {
+    "description": "장애 정보 입력 칸 — 근거 문서 올리기"
+  },
+  "hrqEditReason": "수정 사유",
+  "@hrqEditReason": {
+    "description": "장애 정보 수정 — 사유 칸"
+  },
+  "hrqEvidenceSaved": "근거 문서 저장(암호화)",
+  "@hrqEvidenceSaved": {
+    "description": "근거 문서 올림 알림"
+  },
+  "hrqDisRegisterTitle": "장애 정보 등록",
+  "@hrqDisRegisterTitle": {
+    "description": "장애 정보 등록 대화상자 제목"
+  },
+  "hrqDisRegisterNote": "장애 정도는 암호화해 저장합니다. 등록 뒤 고치면 이력이 남습니다.",
+  "@hrqDisRegisterNote": {
+    "description": "장애 정보 등록 대화상자 안내"
+  },
+  "hrqDisEditTitle": "장애 정보 수정",
+  "@hrqDisEditTitle": {
+    "description": "장애 정보 수정 대화상자 제목"
+  },
+  "hrqDisEditNote": "지금 값은 이력에 남고 새 revision 이 생깁니다.",
+  "@hrqDisEditNote": {
+    "description": "장애 정보 수정 대화상자 안내"
+  },
+  "hrqDisEndTitle": "장애 인정 종료",
+  "@hrqDisEndTitle": {
+    "description": "장애 인정 종료 대화상자 제목"
+  },
+  "hrqDisEndOn": "종료일(이날까지 장애인으로 셈)",
+  "@hrqDisEndOn": {
+    "description": "장애 인정 종료 — 종료일 칸"
+  },
+  "hrqEndReason": "종료 사유",
+  "@hrqEndReason": {
+    "description": "장애 인정 종료 — 사유 칸"
+  },
+  "hrqImpGoInput": "입력 화면으로",
+  "@hrqImpGoInput": {
+    "description": "CSV 업로드 — 입력 화면으로"
+  },
+  "hrqImpStep1": "1. 종류 · 파일",
+  "@hrqImpStep1": {
+    "description": "CSV 업로드 — 1단계 절 제목"
+  },
+  "hrqImpWageHelp": "칸: {columns}. 이미 있는 달은 정정이라 correction_reason 필수. 적용 제외 인가(true)면 exempt_basis 필수.",
+  "@hrqImpWageHelp": {
+    "description": "CSV 업로드 — 월 임금 칸 안내",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpDisHelp": "칸: {columns}. severity = SEVERE(중증) · MILD(경증). 이미 등록된 사람은 수정이라 reason 필수. 근거 문서는 CSV 로 못 올립니다 — 장애 정보 입력 화면에서 올리세요.",
+  "@hrqImpDisHelp": {
+    "description": "CSV 업로드 — 장애 정보 칸 안내",
+    "placeholders": {
+      "columns": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpTemplate": "양식 받기",
+  "@hrqImpTemplate": {
+    "description": "CSV 업로드 — 양식 받기"
+  },
+  "hrqImpPick": "파일 고르기",
+  "@hrqImpPick": {
+    "description": "CSV 업로드 — 파일 고르기"
+  },
+  "hrqImpTextLabel": "CSV 내용(파일을 고르거나 붙여 넣기)",
+  "@hrqImpTextLabel": {
+    "description": "CSV 업로드 — 내용 입력 칸"
+  },
+  "hrqImpFormulaWarn": "⚠️ 수식처럼 보이는 칸이 있는 줄: {lines} — 서버가 이 줄을 오류로 돌려줍니다",
+  "@hrqImpFormulaWarn": {
+    "description": "CSV 업로드 — 수식 경고",
+    "placeholders": {
+      "lines": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpPreview": "미리보기",
+  "@hrqImpPreview": {
+    "description": "CSV 업로드 — 미리보기 버튼"
+  },
+  "hrqImpStep2": "2. 미리보기 — {kind} {rows}행 · 정상 {ok} · 오류 {errors}",
+  "@hrqImpStep2": {
+    "description": "CSV 업로드 — 2단계 절 제목",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpConfirm": "확정",
+  "@hrqImpConfirm": {
+    "description": "CSV 업로드 — 확정 버튼"
+  },
+  "hrqImpDiscard": "폐기",
+  "@hrqImpDiscard": {
+    "description": "CSV 업로드 — 폐기 버튼 · 알림"
+  },
+  "hrqImpErrBanner": "오류 행 {count}개 — 파일을 고친 뒤 다시 미리보기 하세요. 오류가 있으면 확정할 수 없습니다.",
+  "@hrqImpErrBanner": {
+    "description": "CSV 업로드 — 오류 안내 띠",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpRows": "{count}행",
+  "@hrqImpRows": {
+    "description": "CSV 업로드 — 행 수",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpLine": "줄",
+  "@hrqImpLine": {
+    "description": "CSV 미리보기 칸 — 줄 번호"
+  },
+  "hrqImpAction": "동작",
+  "@hrqImpAction": {
+    "description": "CSV 미리보기 칸 — 동작"
+  },
+  "hrqImpSummary": "요약",
+  "@hrqImpSummary": {
+    "description": "CSV 미리보기 칸 — 요약"
+  },
+  "hrqImpFileRead": "{file} 읽음 — 미리보기를 누르세요",
+  "@hrqImpFileRead": {
+    "description": "CSV 업로드 — 파일 읽음 알림",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpPreviewMsg": "미리보기 {rows}행 · 오류 {errors}",
+  "@hrqImpPreviewMsg": {
+    "description": "CSV 업로드 — 미리보기 알림",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpPreviewDone": "미리보기 완료 — 오류 {errors}행",
+  "@hrqImpPreviewDone": {
+    "description": "CSV 업로드 — 미리보기 완료 메시지",
+    "placeholders": {
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpConfirmAsk": "{count}행을 저장합니다. 이력이 남고 되돌리려면 다시 정정해야 합니다. 확정할까요?",
+  "@hrqImpConfirmAsk": {
+    "description": "CSV 업로드 — 확정 확인",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpConfirmed": "확정 {applied}",
+  "@hrqImpConfirmed": {
+    "description": "CSV 업로드 — 확정 알림",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpConfirmedMsg": "확정 — {applied}",
+  "@hrqImpConfirmedMsg": {
+    "description": "CSV 업로드 — 확정 메시지",
+    "placeholders": {
+      "applied": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqImpDiscarded": "미리보기를 폐기했습니다(서버에 남은 사본도 지움)",
+  "@hrqImpDiscarded": {
+    "description": "CSV 업로드 — 폐기 메시지"
+  },
+  "hrqImpAppliedItem": "{action} {count}행",
+  "@hrqImpAppliedItem": {
+    "description": "CSV 업로드 — 적용 결과 한 항목",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqPrevMonth": "앞 달",
+  "@hrqPrevMonth": {
+    "description": "월 임금 — 앞 달"
+  },
+  "hrqNextMonth": "다음 달",
+  "@hrqNextMonth": {
+    "description": "월 임금 — 다음 달"
+  },
+  "hrqWageYmFor": "{ym} 귀속",
+  "@hrqWageYmFor": {
+    "description": "월 임금 — 귀속 연월 표시",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqWageSection": "{ym} 재직자 {count}명 · 임금 없음 {missing}명",
+  "@hrqWageSection": {
+    "description": "월 임금 — 절 제목",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqWageExempt": "적용 제외 인가",
+  "@hrqWageExempt": {
+    "description": "월 임금 칸 — 최저임금 적용 제외 인가"
+  },
+  "hrqExemptShort": "인가",
+  "@hrqExemptShort": {
+    "description": "월 임금 값 · 칸 — 인가"
+  },
+  "hrqUpdatedAt": "변경 시각",
+  "@hrqUpdatedAt": {
+    "description": "월 임금 칸 — 변경 시각"
+  },
+  "hrqPaidHoursField": "근로시간(소정 + 유급, 시간)",
+  "@hrqPaidHoursField": {
+    "description": "월 임금 입력 칸 — 근로시간"
+  },
+  "hrqMinWageExemptField": "최저임금 적용 제외 인가(최저임금법 제7조)",
+  "@hrqMinWageExemptField": {
+    "description": "월 임금 입력 칸 — 적용 제외 인가"
+  },
+  "hrqExemptBasisField": "인가 근거(인가 번호 · 일자 — 인가면 필수)",
+  "@hrqExemptBasisField": {
+    "description": "월 임금 입력 칸 — 인가 근거"
+  },
+  "hrqBasisNoteField": "근거(급여대장 등)",
+  "@hrqBasisNoteField": {
+    "description": "월 임금 입력 칸 — 근거 메모"
+  },
+  "hrqCorrectReason": "정정 사유",
+  "@hrqCorrectReason": {
+    "description": "월 임금 정정 — 사유 칸"
+  },
+  "hrqWageRegisterTitle": "{empNo} {ym} 임금 등록",
+  "@hrqWageRegisterTitle": {
+    "description": "월 임금 등록 대화상자 제목",
+    "placeholders": {
+      "empNo": {
+        "type": "String"
+      },
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqWageCorrectTitle": "{empNo} {ym} 임금 정정",
+  "@hrqWageCorrectTitle": {
+    "description": "월 임금 정정 대화상자 제목",
+    "placeholders": {
+      "empNo": {
+        "type": "String"
+      },
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqWageCorrectNote": "지금 값은 이력에 남고 revision {rev} 이 생깁니다.",
+  "@hrqWageCorrectNote": {
+    "description": "월 임금 정정 대화상자 안내",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqWageHistoryTitle": "{empNo} {ym} 임금 이력",
+  "@hrqWageHistoryTitle": {
+    "description": "월 임금 이력 대화상자 제목",
+    "placeholders": {
+      "empNo": {
+        "type": "String"
+      },
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwChkDisabledCount": "장애인 근로자 수",
+  "@hrqSwChkDisabledCount": {
+    "description": "표준사업장 요건 MIN_DISABLED_COUNT"
+  },
+  "hrqSwChkDisabledRatio": "장애인 비율(상시근로자 중)",
+  "@hrqSwChkDisabledRatio": {
+    "description": "표준사업장 요건 MIN_DISABLED_RATIO"
+  },
+  "hrqSwChkSevereShare": "중증 비율(장애인 중)",
+  "@hrqSwChkSevereShare": {
+    "description": "표준사업장 요건 MIN_SEVERE_SHARE"
+  },
+  "hrqSwChkSevereCountRatio": "중증장애인 수(상시근로자 대비)",
+  "@hrqSwChkSevereCountRatio": {
+    "description": "표준사업장 요건 MIN_SEVERE_COUNT_RATIO"
+  },
+  "hrqSwChkMinWage": "최저임금 미만 지급 인원",
+  "@hrqSwChkMinWage": {
+    "description": "표준사업장 요건 MIN_WAGE_HOURLY"
+  },
+  "hrqSwUnknown": "판단 불가",
+  "@hrqSwUnknown": {
+    "description": "표준사업장 판정 UNKNOWN"
+  },
+  "hrqSwExempt": "적용 제외",
+  "@hrqSwExempt": {
+    "description": "표준사업장 판정 EXEMPT"
+  },
+  "hrqSwValRatioReq": "{actual} · 필요 {required}명 (기준 {threshold}, 소수점 버림)",
+  "@hrqSwValRatioReq": {
+    "description": "표준사업장 요건 값 — 장애인 비율(필요 인원 있음)",
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwValSevereCount": "{actual}명 (필요 {required}명 · 상시근로자 × {threshold} + 구간 가산)",
+  "@hrqSwValSevereCount": {
+    "description": "표준사업장 요건 값 — 중증장애인 수",
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "required": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwValRatio": "{actual} (기준 {threshold} 이상)",
+  "@hrqSwValRatio": {
+    "description": "표준사업장 요건 값 — 비율",
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwValWage": "{actual}명 (시간급 기준 {threshold}원)",
+  "@hrqSwValWage": {
+    "description": "표준사업장 요건 값 — 최저임금 미만 인원",
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwValCount": "{actual}명 (기준 {threshold}명 이상)",
+  "@hrqSwValCount": {
+    "description": "표준사업장 요건 값 — 인원",
+    "placeholders": {
+      "actual": {
+        "type": "String"
+      },
+      "threshold": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwBandMin": "{min}명 이상",
+  "@hrqSwBandMin": {
+    "description": "표준사업장 상시근로자 구간 — 이상",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwBandRange": "{min}~{max}명",
+  "@hrqSwBandRange": {
+    "description": "표준사업장 상시근로자 구간 — 범위",
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwTitle": "표준사업장 고용 지표",
+  "@hrqSwTitle": {
+    "description": "표준사업장 화면 제목"
+  },
+  "hrqSwNoMonths": "계산할 달이 없습니다.",
+  "@hrqSwNoMonths": {
+    "description": "표준사업장 — 자료 없음"
+  },
+  "hrqSwUnverifiedBanner": "⚠️ 확인 필요 — 요건 수치(인원 · 비율 · 최저임금)는 법령 · 고시 원문과 대조하기 전 값입니다. 판정은 참고용입니다. 재직자는 월말 재직 인원으로 셉니다(법령의 상시근로자 산정과 다를 수 있음).",
+  "@hrqSwUnverifiedBanner": {
+    "description": "표준사업장 — 기준값 미확인 안내 띠"
+  },
+  "hrqSwMonthStatus": "{ym} 현황",
+  "@hrqSwMonthStatus": {
+    "description": "표준사업장 — 최근 달 절 제목",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwOverallBadge": "종합 {status}",
+  "@hrqSwOverallBadge": {
+    "description": "표준사업장 — 종합 판정 배지",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwOverall": "종합",
+  "@hrqSwOverall": {
+    "description": "표준사업장 월별 표 칸 — 종합"
+  },
+  "hrqSwHeadcount": "상시근로자",
+  "@hrqSwHeadcount": {
+    "description": "표준사업장 KPI — 상시근로자"
+  },
+  "hrqSwDisabledWorkers": "장애인 근로자",
+  "@hrqSwDisabledWorkers": {
+    "description": "표준사업장 KPI — 장애인 근로자"
+  },
+  "hrqSwBelowMin": "최저임금 미만",
+  "@hrqSwBelowMin": {
+    "description": "표준사업장 KPI · 칸 — 최저임금 미만"
+  },
+  "hrqSwWageMissing": "임금 자료 없음",
+  "@hrqSwWageMissing": {
+    "description": "표준사업장 KPI — 임금 자료 없음"
+  },
+  "hrqSwChecksTitle": "요건별 판정",
+  "@hrqSwChecksTitle": {
+    "description": "표준사업장 — 요건별 판정 절 제목"
+  },
+  "hrqSwCheckSemantics": "{label}: {value}, {status}",
+  "@hrqSwCheckSemantics": {
+    "description": "표준사업장 요건 한 줄 — 화면 낭독기 문장",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwCheckSemanticsUnverified": "{label}: {value}, {status}, 기준값 확인 필요",
+  "@hrqSwCheckSemanticsUnverified": {
+    "description": "표준사업장 요건 한 줄 — 화면 낭독기 문장(기준값 미확인)",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwNeedsCheck": "⚠️ 확인 필요",
+  "@hrqSwNeedsCheck": {
+    "description": "표준사업장 — 기준값 확인 필요 배지"
+  },
+  "hrqSwTrend": "월별 추이",
+  "@hrqSwTrend": {
+    "description": "표준사업장 — 추이 절 제목"
+  },
+  "hrqSwRatioPct": "비율(%)",
+  "@hrqSwRatioPct": {
+    "description": "표준사업장 차트 세로 축"
+  },
+  "hrqSwDisabledRatioPct": "장애인 비율(%)",
+  "@hrqSwDisabledRatioPct": {
+    "description": "표준사업장 차트 계열 — 장애인 비율"
+  },
+  "hrqSwSevereSharePct": "중증 비율(%)",
+  "@hrqSwSevereSharePct": {
+    "description": "표준사업장 차트 계열 — 중증 비율"
+  },
+  "hrqSwMonthlyTable": "월별 표",
+  "@hrqSwMonthlyTable": {
+    "description": "표준사업장 — 월별 표 절 제목"
+  },
+  "hrqSwEmployed": "재직",
+  "@hrqSwEmployed": {
+    "description": "표준사업장 월별 표 칸 — 재직"
+  },
+  "hrqSwDisabled": "장애인",
+  "@hrqSwDisabled": {
+    "description": "표준사업장 월별 표 칸 — 장애인"
+  },
+  "hrqSwDisabledRatio": "장애인 비율",
+  "@hrqSwDisabledRatio": {
+    "description": "표준사업장 월별 표 칸 — 장애인 비율"
+  },
+  "hrqSwSevereShare": "중증 비율",
+  "@hrqSwSevereShare": {
+    "description": "표준사업장 월별 표 칸 — 중증 비율"
+  },
+  "hrqSwRoster": "명단",
+  "@hrqSwRoster": {
+    "description": "표준사업장 — 개인별 명단 버튼"
+  },
+  "hrqSwRulesTitle": "요건 기준값(시행일별)",
+  "@hrqSwRulesTitle": {
+    "description": "표준사업장 — 기준값 절 제목"
+  },
+  "hrqSwItem": "항목",
+  "@hrqSwItem": {
+    "description": "표준사업장 기준값 칸 — 항목"
+  },
+  "hrqSwEffectiveFrom": "시행일",
+  "@hrqSwEffectiveFrom": {
+    "description": "표준사업장 기준값 칸 — 시행일"
+  },
+  "hrqSwBand": "상시 구간",
+  "@hrqSwBand": {
+    "description": "표준사업장 기준값 칸 — 상시근로자 구간"
+  },
+  "hrqSwValue": "값",
+  "@hrqSwValue": {
+    "description": "표준사업장 기준값 칸 — 값"
+  },
+  "hrqSwPlus": "가산",
+  "@hrqSwPlus": {
+    "description": "표준사업장 기준값 칸 — 가산 인원"
+  },
+  "hrqSwPlusPersons": "+{count}명",
+  "@hrqSwPlusPersons": {
+    "description": "표준사업장 기준값 — 가산 인원 값",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwUnit": "단위",
+  "@hrqSwUnit": {
+    "description": "표준사업장 기준값 칸 — 단위"
+  },
+  "hrqSwVerified": "확인",
+  "@hrqSwVerified": {
+    "description": "표준사업장 기준값 칸 — 확인"
+  },
+  "hrqSwVerifiedOn": "확인됨 {date}",
+  "@hrqSwVerifiedOn": {
+    "description": "표준사업장 기준값 — 확인한 날",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwArticle": "조문",
+  "@hrqSwArticle": {
+    "description": "표준사업장 기준값 칸 — 조문"
+  },
+  "hrqSwSourceNote": "근거 메모",
+  "@hrqSwSourceNote": {
+    "description": "표준사업장 기준값 칸 — 근거 메모"
+  },
+  "hrqSwRosterTitle": "{ym} 개인별 명단(이름 가림 · 조회 기록됨)",
+  "@hrqSwRosterTitle": {
+    "description": "표준사업장 — 개인별 명단 절 제목",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "hrqSwDisability": "장애",
+  "@hrqSwDisability": {
+    "description": "표준사업장 명단 칸 — 장애"
+  },
+  "hrqSwMinWage": "최저임금",
+  "@hrqSwMinWage": {
+    "description": "표준사업장 명단 칸 — 최저임금"
+  },
+  "hrqSwRosterConfirm": "개인별 명단에는 장애 정보가 있습니다. 열면 조회 기록(감사 로그)이 남습니다. 열까요?",
+  "@hrqSwRosterConfirm": {
+    "description": "표준사업장 — 명단 열기 확인"
+  },
+  "aipPageTitle": "AI Job · 모델",
+  "@aipPageTitle": {
+    "description": "aip_page 화면 제목"
+  },
+  "aipAll": "전체",
+  "@aipAll": {
+    "description": "aip_page Job 상태 거르기 칩(전체)"
+  },
+  "aipJobEvents": "Job {id} 이벤트",
+  "@aipJobEvents": {
+    "description": "aip_page Job 이벤트 JSON 대화상자 제목",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "aipColService": "서비스",
+  "@aipColService": {
+    "description": "aip_page 표 칸(서비스)"
+  },
+  "aipColStatus": "상태",
+  "@aipColStatus": {
+    "description": "aip_page 표 칸(상태)"
+  },
+  "aipColAttempts": "시도",
+  "@aipColAttempts": {
+    "description": "aip_page Job 표 칸(시도 횟수)"
+  },
+  "aipColProgress": "진행",
+  "@aipColProgress": {
+    "description": "aip_page Job 표 칸(진행률)"
+  },
+  "aipColQueuedAt": "대기 시각",
+  "@aipColQueuedAt": {
+    "description": "aip_page Job 표 칸(대기 시각)"
+  },
+  "aipColError": "오류",
+  "@aipColError": {
+    "description": "aip_page Job 표 칸(오류 코드)"
+  },
+  "aipCancelRequested": "취소 요청",
+  "@aipCancelRequested": {
+    "description": "aip_page Job 취소 완료 알림"
+  },
+  "aipCancel": "취소",
+  "@aipCancel": {
+    "description": "aip_page Job 취소 버튼"
+  },
+  "aipModelRegistry": "모델 레지스트리",
+  "@aipModelRegistry": {
+    "description": "aip_page 모델 레지스트리 탭 · 절 제목"
+  },
+  "aipColModel": "모델",
+  "@aipColModel": {
+    "description": "aip_page 표 칸(모델)"
+  },
+  "aipColBase": "기반",
+  "@aipColBase": {
+    "description": "aip_page 모델 표 칸(기반 모델)"
+  },
+  "aipColStage": "단계",
+  "@aipColStage": {
+    "description": "aip_page 모델 표 칸(단계)"
+  },
+  "aipColQaApproval": "QA 승인",
+  "@aipColQaApproval": {
+    "description": "aip_page 모델 표 칸(QA 승인)"
+  },
+  "aipColExecApproval": "EXEC 승인",
+  "@aipColExecApproval": {
+    "description": "aip_page 모델 표 칸(EXEC 승인)"
+  },
+  "aipColAliases": "별칭(서비스 · 트래픽)",
+  "@aipColAliases": {
+    "description": "aip_page 모델 표 칸(배포 별칭)"
+  },
+  "aipColNext": "다음",
+  "@aipColNext": {
+    "description": "aip_page 모델 표 칸(다음 단계 목록)"
+  },
+  "aipApprovedMsg": "{approver} 승인 ({to})",
+  "@aipApprovedMsg": {
+    "description": "aip_page 모델 승인 완료 알림. approver = 역할 코드, to = 단계 코드",
+    "placeholders": {
+      "approver": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "aipApproveButton": "{approver} 승인",
+  "@aipApproveButton": {
+    "description": "aip_page 모델 승인 버튼. approver = 역할 코드(QA · EXEC)",
+    "placeholders": {
+      "approver": {
+        "type": "String"
+      }
+    }
+  },
+  "aipPromoteTitle": "단계 전이 — {model}",
+  "@aipPromoteTitle": {
+    "description": "aip_page 단계 전이 대화상자 제목. model = 모델 이름 버전",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "aipNextStage": "다음 단계",
+  "@aipNextStage": {
+    "description": "aip_page 단계 전이 입력 칸"
+  },
+  "aipCanaryTraffic": "canary 트래픽(%)",
+  "@aipCanaryTraffic": {
+    "description": "aip_page 단계 전이 입력 칸(canary 비율)"
+  },
+  "aipPromoteSubmit": "전이",
+  "@aipPromoteSubmit": {
+    "description": "aip_page 단계 전이 대화상자 버튼"
+  },
+  "aipPromoteButton": "단계 전이…",
+  "@aipPromoteButton": {
+    "description": "aip_page 모델 행 단계 전이 버튼"
+  },
+  "aipSuggestions": "AI 제안",
+  "@aipSuggestions": {
+    "description": "aip_page AI 제안 탭 · 절 제목"
+  },
+  "aipPendingCount": "결정 대기 ({n})",
+  "@aipPendingCount": {
+    "description": "aip_page AI 제안 칩(결정 대기 건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aipDecidedCount": "결정됨 ({n})",
+  "@aipDecidedCount": {
+    "description": "aip_page AI 제안 칩(결정된 건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "aipSuggBanner": "AI 결과는 언제나 \"제안\" — 기술자가 수락 · 거절해야 반영됩니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\".",
+  "@aipSuggBanner": {
+    "description": "aip_page AI 제안 안내 띠"
+  },
+  "aipColType": "유형",
+  "@aipColType": {
+    "description": "aip_page 제안 표 칸(결함 유형)"
+  },
+  "aipColPattern": "패턴",
+  "@aipColPattern": {
+    "description": "aip_page 제안 표 칸(균열 패턴)"
+  },
+  "aipColWidthMax": "최대폭(mm)",
+  "@aipColWidthMax": {
+    "description": "aip_page 제안 표 칸(최대 균열폭)"
+  },
+  "aipColLength": "길이(m)",
+  "@aipColLength": {
+    "description": "aip_page 제안 표 칸(길이)"
+  },
+  "aipColConfidence": "신뢰도",
+  "@aipColConfidence": {
+    "description": "aip_page 제안 표 칸(신뢰도)"
+  },
+  "aipColReason": "사유",
+  "@aipColReason": {
+    "description": "aip_page 제안 표 칸 · 거절 입력 칸(사유)"
+  },
+  "aipAccept": "수락",
+  "@aipAccept": {
+    "description": "aip_page 제안 수락 버튼 · 알림"
+  },
+  "aipRejectTitle": "AI 제안 거절",
+  "@aipRejectTitle": {
+    "description": "aip_page 제안 거절 대화상자 제목"
+  },
+  "aipReject": "거절",
+  "@aipReject": {
+    "description": "aip_page 제안 거절 버튼 · 알림"
+  },
+  "aipAuditTitle": "추론 감사 (해시 · 메타만 표시)",
+  "@aipAuditTitle": {
+    "description": "aip_page 추론 감사 절 제목"
+  },
+  "aipAuditTab": "추론 감사",
+  "@aipAuditTab": {
+    "description": "aip_page 추론 감사 탭 이름"
+  },
+  "aipColTime": "시각",
+  "@aipColTime": {
+    "description": "aip_page 추론 감사 표 칸(시각)"
+  },
+  "droneStatusDraft": "작성",
+  "@droneStatusDraft": {
+    "description": "drone 비행계획 상태 DRAFT · 진행 단계(작성)"
+  },
+  "droneStatusSubmitted": "제출(승인 대기)",
+  "@droneStatusSubmitted": {
+    "description": "drone 비행계획 상태 SUBMITTED"
+  },
+  "droneStatusApproved": "승인",
+  "@droneStatusApproved": {
+    "description": "drone 비행계획 상태 APPROVED · 진행 단계(승인)"
+  },
+  "droneStatusRejected": "반려",
+  "@droneStatusRejected": {
+    "description": "drone 비행계획 상태 REJECTED"
+  },
+  "droneStatusCompleted": "비행 완료",
+  "@droneStatusCompleted": {
+    "description": "drone 비행계획 상태 COMPLETED"
+  },
+  "droneStatusCancelled": "취소",
+  "@droneStatusCancelled": {
+    "description": "drone 비행계획 상태 CANCELLED · 취소 완료 알림"
+  },
+  "droneStepSubmitted": "제출",
+  "@droneStepSubmitted": {
+    "description": "drone 비행계획 진행 단계(제출)"
+  },
+  "droneCheckPilot": "조종자 자격",
+  "@droneCheckPilot": {
+    "description": "drone 사전 검사 PILOT_QUALIFICATION"
+  },
+  "droneCheckInsurance": "기체 보험",
+  "@droneCheckInsurance": {
+    "description": "drone 사전 검사 DRONE_INSURANCE"
+  },
+  "droneCheckCalibration": "기체 검교정 · 상태",
+  "@droneCheckCalibration": {
+    "description": "drone 사전 검사 DRONE_CALIBRATION"
+  },
+  "droneCheckAuthority": "관할 기관 비행승인",
+  "@droneCheckAuthority": {
+    "description": "drone 사전 검사 AUTHORITY_APPROVAL"
+  },
+  "droneCheckAltitude": "고도 상한",
+  "@droneCheckAltitude": {
+    "description": "drone 사전 검사 ALTITUDE_LIMIT"
+  },
+  "droneCheckReservation": "장비 예약",
+  "@droneCheckReservation": {
+    "description": "drone 사전 검사 RESERVATION"
+  },
+  "droneCheckCheckout": "장비 반출",
+  "@droneCheckCheckout": {
+    "description": "drone 사전 검사 CHECKOUT"
+  },
+  "droneVideoUploading": "업로드 대기",
+  "@droneVideoUploading": {
+    "description": "drone 영상 상태 UPLOADING"
+  },
+  "droneVideoStored": "보관(WORM)",
+  "@droneVideoStored": {
+    "description": "drone 영상 상태 STORED"
+  },
+  "droneVideoRejected": "거부",
+  "@droneVideoRejected": {
+    "description": "drone 영상 상태 REJECTED"
+  },
+  "droneGeoTelemetry": "영상 텔레메트리",
+  "@droneGeoTelemetry": {
+    "description": "drone 프레임 위치 출처 TELEMETRY"
+  },
+  "droneGeoInterpolated": "비행 기록 보간",
+  "@droneGeoInterpolated": {
+    "description": "drone 프레임 위치 출처 TRACK_INTERPOLATED"
+  },
+  "droneGeoNone": "위치 없음",
+  "@droneGeoNone": {
+    "description": "drone 프레임 위치 출처 NONE · 위치 없는 프레임"
+  },
+  "droneCrackText": "균열 검출 {status} · 제안 {n}(검토 대기 {pending}) · 결함 연결 {linked}",
+  "@droneCrackText": {
+    "description": "drone 프레임 카드 균열 Job · 제안 한 줄. status = Job 상태 코드",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      },
+      "pending": {
+        "type": "String"
+      },
+      "linked": {
+        "type": "String"
+      }
+    }
+  },
+  "droneFlowNote": "비행계획 → 관할 기관 비행승인 입력(승인번호 · 기간, 외부 기관 API 는 부르지 않음) → 사전 검사(조종자 자격 · 보험 · 검교정 · 예약) → 제출 → 승인(작성자 · 조종자가 아닌 PM) → 비행 기록(실제 시간 · 경로 · 로그 파일) → 영상 업로드 → 프레임 추출 → AI 균열 검토 → 결함 초안. 3D 재구성은 다음 단계입니다.",
+  "@droneFlowNote": {
+    "description": "drone 비행계획 목록 위 흐름 안내 띠"
+  },
+  "droneNoDrones": "드론(UAV) 장비가 없습니다 — 장비 · 교정 화면에서 등록하세요",
+  "@droneNoDrones": {
+    "description": "drone 비행계획 등록 때 드론 장비 없음 알림"
+  },
+  "droneCreatePlan": "비행계획 등록",
+  "@droneCreatePlan": {
+    "description": "drone 비행계획 등록 버튼 · 대화상자 제목 · 완료 알림"
+  },
+  "droneAircraft": "기체",
+  "@droneAircraft": {
+    "description": "drone 입력 칸 · 표 칸(기체)"
+  },
+  "droneSite": "현장",
+  "@droneSite": {
+    "description": "drone 입력 칸 · 표 칸 · 상세(현장)"
+  },
+  "droneFacility": "시설물",
+  "@droneFacility": {
+    "description": "drone 입력 칸 · 표 칸 · 상세(시설물)"
+  },
+  "dronePurpose": "목적",
+  "@dronePurpose": {
+    "description": "drone 입력 칸 · 상세(목적)"
+  },
+  "droneFlightDate": "비행일(KST)",
+  "@droneFlightDate": {
+    "description": "drone 입력 칸(비행일)"
+  },
+  "droneStartHhmm": "시작 (HH:mm)",
+  "@droneStartHhmm": {
+    "description": "drone 비행계획 등록 입력 칸(시작 시각)"
+  },
+  "droneEndHhmm": "종료 (HH:mm)",
+  "@droneEndHhmm": {
+    "description": "drone 비행계획 등록 입력 칸(종료 시각)"
+  },
+  "droneMaxAltM": "최대 고도(m)",
+  "@droneMaxAltM": {
+    "description": "drone 비행계획 등록 입력 칸(최대 고도)"
+  },
+  "droneArea": "비행 구역 (경도,위도; … 3점 이상)",
+  "@droneArea": {
+    "description": "drone 비행계획 등록 입력 칸(비행 구역 좌표)"
+  },
+  "droneReservationLink": "장비 예약 연결",
+  "@droneReservationLink": {
+    "description": "drone 비행계획 등록 입력 칸(예약 연결)"
+  },
+  "droneNotLinked": "연결 안 함",
+  "@droneNotLinked": {
+    "description": "drone 예약 연결 없음(선택지 · 상세)"
+  },
+  "droneRegister": "등록",
+  "@droneRegister": {
+    "description": "drone 비행계획 등록 대화상자 버튼"
+  },
+  "droneCreateNote": "조종자는 등록하는 사람(본인)입니다. 검사 결과는 등록 뒤 상세 화면에서 봅니다.",
+  "@droneCreateNote": {
+    "description": "drone 비행계획 등록 대화상자 안내"
+  },
+  "droneCheckFormat": "날짜 · 시각 · 구역 형식을 확인하세요",
+  "@droneCheckFormat": {
+    "description": "drone 비행계획 등록 형식 오류 알림"
+  },
+  "dronePlansTitle": "드론 점검 · 비행계획",
+  "@dronePlansTitle": {
+    "description": "drone 비행계획 목록 화면 제목"
+  },
+  "dronePlansCount": "비행계획 ({n})",
+  "@dronePlansCount": {
+    "description": "drone 비행계획 목록 절 제목(건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "droneRefresh": "새로고침",
+  "@droneRefresh": {
+    "description": "drone 새로고침 버튼 · tooltip"
+  },
+  "droneNoPlans": "비행계획이 없습니다",
+  "@droneNoPlans": {
+    "description": "drone 비행계획 표 빈 상태"
+  },
+  "droneColPlannedFrom": "계획 시작(KST)",
+  "@droneColPlannedFrom": {
+    "description": "drone 비행계획 표 칸(계획 시작)"
+  },
+  "droneColAltM": "고도(m)",
+  "@droneColAltM": {
+    "description": "drone 비행계획 표 칸(고도)"
+  },
+  "droneColAuthorityNo": "관할 승인번호",
+  "@droneColAuthorityNo": {
+    "description": "drone 비행계획 표 칸(관할 승인번호)"
+  },
+  "droneColStatus": "상태",
+  "@droneColStatus": {
+    "description": "drone 표 칸 · 상세(상태)"
+  },
+  "droneAuthorityTitle": "관할 기관 비행승인 입력",
+  "@droneAuthorityTitle": {
+    "description": "drone 관할 기관 승인 대화상자 제목"
+  },
+  "droneAuthorityName": "관할 기관",
+  "@droneAuthorityName": {
+    "description": "drone 관할 기관 승인 입력 칸(기관 이름)"
+  },
+  "droneApprovalNo": "승인번호",
+  "@droneApprovalNo": {
+    "description": "drone 관할 기관 승인 입력 칸(승인번호)"
+  },
+  "droneApprovalFrom": "승인 시작일(KST)",
+  "@droneApprovalFrom": {
+    "description": "drone 관할 기관 승인 입력 칸(시작일)"
+  },
+  "droneApprovalTo": "승인 종료일(KST, 그날 끝까지)",
+  "@droneApprovalTo": {
+    "description": "drone 관할 기관 승인 입력 칸(종료일)"
+  },
+  "dronePhotoPermitNo": "항공촬영 허가번호",
+  "@dronePhotoPermitNo": {
+    "description": "drone 관할 기관 승인 입력 칸(항공촬영 허가번호)"
+  },
+  "droneEnter": "입력",
+  "@droneEnter": {
+    "description": "drone 관할 기관 승인 대화상자 버튼"
+  },
+  "droneAuthorityNote": "외부 기관 시스템은 부르지 않습니다. 받은 승인서의 번호 · 기간을 그대로 적습니다.",
+  "@droneAuthorityNote": {
+    "description": "drone 관할 기관 승인 대화상자 안내"
+  },
+  "droneAuthorityEntered": "관할 기관 승인 입력",
+  "@droneAuthorityEntered": {
+    "description": "drone 관할 기관 승인 입력 완료 알림"
+  },
+  "droneRejectTitle": "비행계획 반려",
+  "@droneRejectTitle": {
+    "description": "drone 반려 대화상자 제목"
+  },
+  "droneReason": "사유",
+  "@droneReason": {
+    "description": "drone 반려 입력 칸(사유)"
+  },
+  "droneReject": "반려",
+  "@droneReject": {
+    "description": "drone 반려 대화상자 버튼 · 완료 알림"
+  },
+  "droneCancelConfirm": "이 비행계획을 취소할까요?",
+  "@droneCancelConfirm": {
+    "description": "drone 계획 취소 확인 문구"
+  },
+  "droneCancelOk": "취소하기",
+  "@droneCancelOk": {
+    "description": "drone 계획 취소 확인 버튼"
+  },
+  "droneFlightRecord": "비행 기록",
+  "@droneFlightRecord": {
+    "description": "drone 비행 기록 대화상자 제목 · 완료 알림 · 절 제목 · 진행 단계"
+  },
+  "droneTakeoffHhmm": "이륙 (HH:mm)",
+  "@droneTakeoffHhmm": {
+    "description": "drone 비행 기록 입력 칸(이륙 시각)"
+  },
+  "droneLandingHhmm": "착륙 (HH:mm)",
+  "@droneLandingHhmm": {
+    "description": "drone 비행 기록 입력 칸(착륙 시각)"
+  },
+  "droneTrack": "비행 경로 (경도,위도,고도; …)",
+  "@droneTrack": {
+    "description": "drone 비행 기록 입력 칸(경로 좌표)"
+  },
+  "droneMaxAltOptional": "최대 고도(m, 비우면 경로 최댓값)",
+  "@droneMaxAltOptional": {
+    "description": "drone 비행 기록 입력 칸(최대 고도)"
+  },
+  "droneAttachLog": "로그 파일(PDF · 이미지 · CSV · DAT) 첨부",
+  "@droneAttachLog": {
+    "description": "drone 비행 기록 입력 칸(로그 파일 첨부 여부)"
+  },
+  "droneRecordSubmit": "기록",
+  "@droneRecordSubmit": {
+    "description": "drone 비행 기록 대화상자 버튼"
+  },
+  "droneRecordNote": "조종자 본인만 기록할 수 있습니다. 구역 밖 · 승인 기간 밖 비행은 경고로 남습니다.",
+  "@droneRecordNote": {
+    "description": "drone 비행 기록 대화상자 안내"
+  },
+  "droneCheckTrackFormat": "시각 · 경로 형식을 확인하세요",
+  "@droneCheckTrackFormat": {
+    "description": "drone 비행 기록 형식 오류 알림"
+  },
+  "droneRecordedWarn": "비행 기록 (경고: {warnings})",
+  "@droneRecordedWarn": {
+    "description": "drone 비행 기록 완료 알림(경고 코드 목록)",
+    "placeholders": {
+      "warnings": {
+        "type": "String"
+      }
+    }
+  },
+  "droneVideoStoredMsg": "영상 보관 · 프레임 추출 요청 — {file}",
+  "@droneVideoStoredMsg": {
+    "description": "drone 영상 업로드 완료 알림",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "dronePlanTitle": "비행계획 — {site}",
+  "@dronePlanTitle": {
+    "description": "drone 비행계획 상세 화면 제목",
+    "placeholders": {
+      "site": {
+        "type": "String"
+      }
+    }
+  },
+  "dronePlanKst": "계획(KST)",
+  "@dronePlanKst": {
+    "description": "drone 상세 항목(계획 기간)"
+  },
+  "droneMaxAlt": "최대 고도",
+  "@droneMaxAlt": {
+    "description": "drone 상세 항목(최대 고도)"
+  },
+  "dronePilot": "조종자",
+  "@dronePilot": {
+    "description": "drone 상세 항목(조종자)"
+  },
+  "droneReservation": "예약",
+  "@droneReservation": {
+    "description": "drone 상세 항목(장비 예약)"
+  },
+  "droneAuthority": "관할 승인",
+  "@droneAuthority": {
+    "description": "drone 상세 항목(관할 승인)"
+  },
+  "droneNotEntered": "미입력",
+  "@droneNotEntered": {
+    "description": "drone 상세 관할 승인 없음"
+  },
+  "droneRejectReason": "반려 사유",
+  "@droneRejectReason": {
+    "description": "drone 상세 항목(반려 사유)"
+  },
+  "dronePreChecks": "사전 검사",
+  "@dronePreChecks": {
+    "description": "drone 상세 사전 검사 절 제목"
+  },
+  "droneBlockingItems": "제출 · 승인을 막는 항목: {items}",
+  "@droneBlockingItems": {
+    "description": "drone 사전 검사 막는 항목 띠",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "droneCheckWarnTitle": "{check} (참고)",
+  "@droneCheckWarnTitle": {
+    "description": "drone 사전 검사 WARN 항목 제목",
+    "placeholders": {
+      "check": {
+        "type": "String"
+      }
+    }
+  },
+  "droneAuthorityButton": "관할 기관 승인 입력…",
+  "@droneAuthorityButton": {
+    "description": "drone 상세 관할 기관 승인 버튼"
+  },
+  "droneSubmit": "제출",
+  "@droneSubmit": {
+    "description": "drone 상세 제출 버튼 · 완료 알림"
+  },
+  "droneApprove": "승인",
+  "@droneApprove": {
+    "description": "drone 상세 승인 버튼 · 완료 알림"
+  },
+  "droneRejectButton": "반려…",
+  "@droneRejectButton": {
+    "description": "drone 상세 반려 버튼"
+  },
+  "droneRecordButton": "비행 기록…",
+  "@droneRecordButton": {
+    "description": "drone 상세 비행 기록 버튼"
+  },
+  "droneCancelPlan": "계획 취소",
+  "@droneCancelPlan": {
+    "description": "drone 상세 계획 취소 버튼"
+  },
+  "droneFourEyes": "작성자 · 조종자는 승인할 수 없습니다(4-eyes) — 다른 PM 이 승인합니다.",
+  "@droneFourEyes": {
+    "description": "drone 상세 4-eyes 안내"
+  },
+  "droneTakeoffLanding": "이륙 ~ 착륙(KST)",
+  "@droneTakeoffLanding": {
+    "description": "drone 비행 기록 항목(이륙 ~ 착륙)"
+  },
+  "droneActualTime": "실제 비행 시간",
+  "@droneActualTime": {
+    "description": "drone 비행 기록 항목(실제 비행 시간)"
+  },
+  "droneMinutes": "{n} 분",
+  "@droneMinutes": {
+    "description": "drone 비행 기록 실제 시간(분)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "droneOutOfArea": "구역 이탈",
+  "@droneOutOfArea": {
+    "description": "drone 비행 기록 항목(구역 이탈)"
+  },
+  "droneExists": "있음",
+  "@droneExists": {
+    "description": "drone 비행 기록 구역 이탈 있음"
+  },
+  "droneNone": "없음",
+  "@droneNone": {
+    "description": "drone 비행 기록 구역 이탈 없음 · 로그 파일 없음"
+  },
+  "droneOutsidePeriod": "승인 기간 밖",
+  "@droneOutsidePeriod": {
+    "description": "drone 비행 기록 항목(승인 기간 밖)"
+  },
+  "droneYes": "예",
+  "@droneYes": {
+    "description": "drone 비행 기록 승인 기간 밖 예"
+  },
+  "droneNo": "아니오",
+  "@droneNo": {
+    "description": "drone 비행 기록 승인 기간 밖 아니오"
+  },
+  "droneLogFile": "로그 파일",
+  "@droneLogFile": {
+    "description": "drone 비행 기록 항목(로그 파일)"
+  },
+  "droneVideosCount": "드론 영상 ({n})",
+  "@droneVideosCount": {
+    "description": "drone 상세 영상 절 제목(건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "droneUploadVideo": "영상 업로드 · 프레임 추출",
+  "@droneUploadVideo": {
+    "description": "drone 영상 업로드 버튼"
+  },
+  "droneNoVideos": "올린 영상이 없습니다",
+  "@droneNoVideos": {
+    "description": "drone 영상 표 빈 상태(비행 완료)"
+  },
+  "droneVideosAfterRecord": "비행 기록을 남긴 뒤 영상을 올립니다",
+  "@droneVideosAfterRecord": {
+    "description": "drone 영상 표 빈 상태(승인 · 비행 전)"
+  },
+  "droneColFile": "파일",
+  "@droneColFile": {
+    "description": "drone 영상 표 칸(파일)"
+  },
+  "droneColSizeB": "크기(B)",
+  "@droneColSizeB": {
+    "description": "drone 영상 표 칸(크기)"
+  },
+  "droneColExtract": "추출",
+  "@droneColExtract": {
+    "description": "drone 영상 표 칸(프레임 추출 상태)"
+  },
+  "droneFrame": "프레임",
+  "@droneFrame": {
+    "description": "drone 영상 표 칸(프레임 수) · 썸네일 자리 글자"
+  },
+  "droneHistory": "이력",
+  "@droneHistory": {
+    "description": "drone 상세 이력 절 제목"
+  },
+  "droneColTimeKst": "시각(KST)",
+  "@droneColTimeKst": {
+    "description": "drone 이력 표 칸(시각)"
+  },
+  "droneColAction": "동작",
+  "@droneColAction": {
+    "description": "drone 이력 표 칸(동작)"
+  },
+  "droneColActor": "처리자",
+  "@droneColActor": {
+    "description": "drone 이력 표 칸(처리자)"
+  },
+  "droneVideoTitle": "드론 영상 — {file}",
+  "@droneVideoTitle": {
+    "description": "drone 영상 화면 제목",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "droneSize": "크기",
+  "@droneSize": {
+    "description": "drone 영상 항목(크기)"
+  },
+  "droneRecordedAt": "촬영 시작(KST)",
+  "@droneRecordedAt": {
+    "description": "drone 영상 항목(촬영 시작)"
+  },
+  "droneFlight": "비행",
+  "@droneFlight": {
+    "description": "drone 영상 항목(연결된 비행)"
+  },
+  "droneNoFlightLink": "비행 기록 연결 없음(위치 = 텔레메트리만)",
+  "@droneNoFlightLink": {
+    "description": "drone 영상 비행 기록 연결 없음"
+  },
+  "droneExtract": "프레임 추출",
+  "@droneExtract": {
+    "description": "drone 영상 항목 · 버튼(프레임 추출)"
+  },
+  "droneNotRequested": "요청 전",
+  "@droneNotRequested": {
+    "description": "drone 영상 프레임 추출 요청 전"
+  },
+  "droneExtractInfo": "{job} (간격 {ms} ms · 최대 {max}장)",
+  "@droneExtractInfo": {
+    "description": "drone 영상 프레임 추출 상태 · 간격 · 최대 장수. job = 상태 코드",
+    "placeholders": {
+      "job": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "droneRejectedReason": "거부 사유",
+  "@droneRejectedReason": {
+    "description": "drone 영상 항목(거부 사유)"
+  },
+  "droneExtractRequested": "프레임 추출 요청",
+  "@droneExtractRequested": {
+    "description": "drone 프레임 추출 요청 완료 알림"
+  },
+  "droneExtracting": "프레임 추출 중 — 워커(ffmpeg)가 꺼져 있으면 \"대기\" 로 남습니다. 새로고침으로 확인하세요.",
+  "@droneExtracting": {
+    "description": "drone 영상 프레임 추출 중 안내 띠"
+  },
+  "droneFramesCount": "프레임 ({n})",
+  "@droneFramesCount": {
+    "description": "drone 영상 프레임 절 제목(건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "droneNoFrames": "추출된 프레임이 없습니다",
+  "@droneNoFrames": {
+    "description": "drone 프레임 빈 상태"
+  },
+  "droneAiReview": "AI 검토 →",
+  "@droneAiReview": {
+    "description": "drone 프레임 카드 AI 검토 이동 버튼"
+  },
+  "droneFrameReviewTitle": "드론 프레임 AI 검토 — #{index}",
+  "@droneFrameReviewTitle": {
+    "description": "drone 프레임 AI 검토 화면 제목",
+    "placeholders": {
+      "index": {
+        "type": "String"
+      }
+    }
+  },
+  "droneMemoBanner": "결함 초안 메모에 남길 위치: {memo}",
+  "@droneMemoBanner": {
+    "description": "drone 프레임 AI 검토 메모 띠. memo = 서버가 준 위치 문장",
+    "placeholders": {
+      "memo": {
+        "type": "String"
+      }
+    }
+  },
+  "droneNoRounds": "이 프로젝트에 현장조사 회차가 없습니다 — 결함 초안을 넣을 회차를 먼저 만드세요(조사 회차 · 구역 설정)",
+  "@droneNoRounds": {
+    "description": "drone 프레임 AI 검토 회차 없음 안내"
+  },
+  "droneRoundLabel": "결함 초안을 넣을 조사 회차",
+  "@droneRoundLabel": {
+    "description": "drone 프레임 AI 검토 회차 고르기 칸"
+  },
+  "droneRoundText": "{no}회차 · {type} · {status}",
+  "@droneRoundText": {
+    "description": "drone 회차 고르기 항목. type · status = 서버 코드",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "crackStageUndecided": "결정 전",
+  "@crackStageUndecided": {
+    "description": "crack_review 학습 데이터 경로 단계 UNDECIDED"
+  },
+  "crackStageNotQueued": "라벨 큐 미등록",
+  "@crackStageNotQueued": {
+    "description": "crack_review 학습 데이터 경로 단계 NOT_QUEUED"
+  },
+  "crackStageLabelQueue": "라벨 큐(검수 대기)",
+  "@crackStageLabelQueue": {
+    "description": "crack_review 학습 데이터 경로 단계 LABEL_QUEUE"
+  },
+  "crackStageAdjudicated": "검수 승인(커밋 대기)",
+  "@crackStageAdjudicated": {
+    "description": "crack_review 학습 데이터 경로 단계 ADJUDICATED"
+  },
+  "crackStageDiscarded": "검수 반려",
+  "@crackStageDiscarded": {
+    "description": "crack_review 학습 데이터 경로 단계 DISCARDED"
+  },
+  "crackStageCommitted": "데이터셋 커밋(학습 가능)",
+  "@crackStageCommitted": {
+    "description": "crack_review 학습 데이터 경로 단계 COMMITTED"
+  },
+  "crackBlockerNoConsent": "프로젝트 학습 동의 없음",
+  "@crackBlockerNoConsent": {
+    "description": "crack_review 학습 막힘 NO_PROJECT_CONSENT"
+  },
+  "crackBlockerBlur": "얼굴 · 번호판 가림 미완료",
+  "@crackBlockerBlur": {
+    "description": "crack_review 학습 막힘 BLUR_NOT_DONE"
+  },
+  "crackBlockerSample": "수락은 표본(20%)만 라벨 큐",
+  "@crackBlockerSample": {
+    "description": "crack_review 학습 막힘 ACCEPT_NOT_SAMPLED"
+  },
+  "crackTitle": "AI 균열 검토",
+  "@crackTitle": {
+    "description": "crack_review 화면 제목"
+  },
+  "crackBanner": "AI 결과는 \"제안\" 입니다. 기술자가 수락 · 수정 · 거절해야 결함 초안 · 보고서에 들어갑니다. 마커 없는 사진은 폭 숫자 없이 \"현장 측정 필요\" 로 표시됩니다.",
+  "@crackBanner": {
+    "description": "crack_review 화면 위 안내 띠"
+  },
+  "crackRound": "조사 회차",
+  "@crackRound": {
+    "description": "crack_review 조사 회차 고르기 칸"
+  },
+  "crackRoundText": "{no}회차 · {type} · {status}",
+  "@crackRoundText": {
+    "description": "crack_review 회차 고르기 항목. type = 조사 유형 이름, status = 서버 코드",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "crackVerifiedPhotos": "검증된 현장 사진 ({n})",
+  "@crackVerifiedPhotos": {
+    "description": "crack_review 사진 절 제목(건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crackNoPhotos": "해시 검증(VERIFIED)이 끝난 사진이 없습니다 — 현장 앱에서 사진을 올린 뒤 다시 보세요",
+  "@crackNoPhotos": {
+    "description": "crack_review 사진 표 빈 상태"
+  },
+  "crackColDefect": "결함",
+  "@crackColDefect": {
+    "description": "crack_review 사진 표 칸(결함 코드)"
+  },
+  "crackColKind": "종류",
+  "@crackColKind": {
+    "description": "crack_review 사진 표 칸(사진 종류)"
+  },
+  "crackColTaken": "촬영",
+  "@crackColTaken": {
+    "description": "crack_review 사진 표 칸(촬영 시각)"
+  },
+  "crackColSizeB": "크기(B)",
+  "@crackColSizeB": {
+    "description": "crack_review 사진 표 칸(크기)"
+  },
+  "crackReviewing": "검토 중",
+  "@crackReviewing": {
+    "description": "crack_review 사진 행 버튼(지금 검토 중)"
+  },
+  "crackReview": "검토",
+  "@crackReview": {
+    "description": "crack_review 사진 행 버튼(검토 시작)"
+  },
+  "crackDetectRequested": "균열 검출 요청 — {status}",
+  "@crackDetectRequested": {
+    "description": "crack_review 검출 요청 완료 알림. status = Job 상태 이름",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "crackDetectRequestedQueue": "균열 검출 요청 — {status} (대기 순번 {position})",
+  "@crackDetectRequestedQueue": {
+    "description": "crack_review 검출 요청 완료 알림(대기 순번 있음)",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "position": {
+        "type": "String"
+      }
+    }
+  },
+  "crackJobs": "균열 검출 Job",
+  "@crackJobs": {
+    "description": "crack_review Job 절 제목"
+  },
+  "crackRequest": "균열 검출 요청",
+  "@crackRequest": {
+    "description": "crack_review 검출 요청 버튼"
+  },
+  "crackRefresh": "새로고침",
+  "@crackRefresh": {
+    "description": "crack_review 새로고침 버튼"
+  },
+  "crackPendingJobs": "처리 중인 Job {n}건 — AI 워커가 꺼져 있으면 \"대기\" 로 남습니다(ERP 다른 기능은 그대로). 새로고침으로 결과를 확인하세요.",
+  "@crackPendingJobs": {
+    "description": "crack_review 처리 중 Job 안내 띠",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crackNoJobs": "아직 검출 요청이 없습니다",
+  "@crackNoJobs": {
+    "description": "crack_review Job 표 빈 상태"
+  },
+  "crackColService": "서비스",
+  "@crackColService": {
+    "description": "crack_review Job 표 칸(서비스)"
+  },
+  "crackColStatus": "상태",
+  "@crackColStatus": {
+    "description": "crack_review 표 칸(상태)"
+  },
+  "crackColAttempts": "시도",
+  "@crackColAttempts": {
+    "description": "crack_review Job 표 칸(시도 횟수)"
+  },
+  "crackColRequested": "요청",
+  "@crackColRequested": {
+    "description": "crack_review Job 표 칸(요청 시각)"
+  },
+  "crackColError": "오류",
+  "@crackColError": {
+    "description": "crack_review Job 표 칸(오류 코드)"
+  },
+  "crackSuggestionsCount": "AI 제안 ({n})",
+  "@crackSuggestionsCount": {
+    "description": "crack_review 제안 절 제목(건수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "crackNoSuggestions": "제안이 없습니다 — 검출이 끝나면 박스 · 유형 · 균열폭이 사진 위에 표시됩니다.",
+  "@crackNoSuggestions": {
+    "description": "crack_review 제안 없음 안내"
+  },
+  "crackColType": "유형",
+  "@crackColType": {
+    "description": "crack_review 제안 표 칸 · 항목(결함 유형)"
+  },
+  "crackColWidthMax": "최대폭(mm)",
+  "@crackColWidthMax": {
+    "description": "crack_review 제안 표 칸(최대폭)"
+  },
+  "crackColConfidence": "신뢰도",
+  "@crackColConfidence": {
+    "description": "crack_review 제안 표 칸 · 항목(신뢰도)"
+  },
+  "crackColDraft": "결함 초안",
+  "@crackColDraft": {
+    "description": "crack_review 제안 표 칸(결함 초안 연결)"
+  },
+  "crackLinked": "✓ 연결",
+  "@crackLinked": {
+    "description": "crack_review 제안 표 결함 초안 연결됨"
+  },
+  "crackMeasureOnSite": "현장 측정 필요",
+  "@crackMeasureOnSite": {
+    "description": "crack_review 폭 값 없음(마커 없는 사진)"
+  },
+  "crackImageFailed": "사진 원본을 불러오지 못했습니다(박스 위치만 표시)",
+  "@crackImageFailed": {
+    "description": "crack_review 사진 불러오기 실패 자리 글자"
+  },
+  "crackImageLoading": "사진 불러오는 중…",
+  "@crackImageLoading": {
+    "description": "crack_review 사진 불러오는 중 자리 글자"
+  },
+  "crackImageSemantic": "균열 사진 원본(AI 제안 박스 아래)",
+  "@crackImageSemantic": {
+    "description": "crack_review 사진 화면 낭독기 이름"
+  },
+  "crackBoxSemantic": "AI 제안 박스 {label}",
+  "@crackBoxSemantic": {
+    "description": "crack_review 제안 박스 화면 낭독기 이름. label = 유형 · 폭",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "crackModifyTitle": "AI 제안 수정 후 수락",
+  "@crackModifyTitle": {
+    "description": "crack_review 수정 대화상자 제목"
+  },
+  "crackDefectType": "결함 유형",
+  "@crackDefectType": {
+    "description": "crack_review 수정 입력 칸(결함 유형)"
+  },
+  "crackTypeCrack": "균열",
+  "@crackTypeCrack": {
+    "description": "crack_review 결함 유형 CRACK"
+  },
+  "crackTypeSpall": "박락",
+  "@crackTypeSpall": {
+    "description": "crack_review 결함 유형 SPALL"
+  },
+  "crackTypeScaling": "박리",
+  "@crackTypeScaling": {
+    "description": "crack_review 결함 유형 SCALING"
+  },
+  "crackTypeEfflorescence": "백태",
+  "@crackTypeEfflorescence": {
+    "description": "crack_review 결함 유형 EFFLORESCENCE"
+  },
+  "crackTypeRebar": "철근 노출",
+  "@crackTypeRebar": {
+    "description": "crack_review 결함 유형 REBAR"
+  },
+  "crackTypeLeak": "누수",
+  "@crackTypeLeak": {
+    "description": "crack_review 결함 유형 LEAK"
+  },
+  "crackWidthMaxField": "최대 균열폭(mm)",
+  "@crackWidthMaxField": {
+    "description": "crack_review 수정 입력 칸(최대 균열폭)"
+  },
+  "crackLengthM": "길이(m)",
+  "@crackLengthM": {
+    "description": "crack_review 수정 입력 칸(길이)"
+  },
+  "crackPatternField": "균열 패턴",
+  "@crackPatternField": {
+    "description": "crack_review 수정 입력 칸(균열 패턴)"
+  },
+  "crackBboxField": "박스 px (위 행,왼쪽 열,아래 행,오른쪽 열)",
+  "@crackBboxField": {
+    "description": "crack_review 수정 입력 칸(박스 좌표)"
+  },
+  "crackDescription": "설명",
+  "@crackDescription": {
+    "description": "crack_review 수정 입력 칸 · 항목(설명)"
+  },
+  "crackModifyReason": "수정 사유",
+  "@crackModifyReason": {
+    "description": "crack_review 수정 입력 칸(수정 사유)"
+  },
+  "crackModifySubmit": "수정 수락",
+  "@crackModifySubmit": {
+    "description": "crack_review 수정 대화상자 버튼"
+  },
+  "crackModifyNote": "바뀐 항목만 서버에 보냅니다(전 · 후가 피드백 diff 로 남고, 동의 · 가림이 끝난 사진은 라벨 큐로 갑니다).",
+  "@crackModifyNote": {
+    "description": "crack_review 수정 대화상자 안내"
+  },
+  "crackNoChange": "바뀐 값이 없습니다 — 그대로면 \"수락\" 을 누르세요",
+  "@crackNoChange": {
+    "description": "crack_review 수정 값 없음 알림"
+  },
+  "crackModifiedMsg": "수정 수락 ({fields})",
+  "@crackModifiedMsg": {
+    "description": "crack_review 수정 수락 완료 알림. fields = 바뀐 칸 이름(서버 키)",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "crackRejectTitle": "AI 제안 거절",
+  "@crackRejectTitle": {
+    "description": "crack_review 거절 대화상자 제목"
+  },
+  "crackReason": "사유",
+  "@crackReason": {
+    "description": "crack_review 거절 입력 칸(사유)"
+  },
+  "crackReject": "거절",
+  "@crackReject": {
+    "description": "crack_review 거절 대화상자 버튼 · 완료 알림"
+  },
+  "crackNoZones": "결함을 넣을 열린 구역이 없습니다",
+  "@crackNoZones": {
+    "description": "crack_review 결함 초안 구역 없음 알림"
+  },
+  "crackDraftTitle": "결함 초안 만들기",
+  "@crackDraftTitle": {
+    "description": "crack_review 결함 초안 대화상자 제목"
+  },
+  "crackZone": "구역",
+  "@crackZone": {
+    "description": "crack_review 결함 초안 입력 칸(구역)"
+  },
+  "crackDraftSubmit": "초안 만들기",
+  "@crackDraftSubmit": {
+    "description": "crack_review 결함 초안 대화상자 버튼"
+  },
+  "crackDraftNote": "수락한 값(측정 방법 AI)으로 FLD 결함을 만들고 이 제안에 연결합니다. 도면 위치는 현장 앱에서 보정하세요.",
+  "@crackDraftNote": {
+    "description": "crack_review 결함 초안 대화상자 안내"
+  },
+  "crackDraftOpRejected": "결함 초안 op 거부",
+  "@crackDraftOpRejected": {
+    "description": "crack_review 결함 초안 push 거부(서버 메시지가 없을 때)"
+  },
+  "crackDraftLinked": "결함 초안 연결 — {id}",
+  "@crackDraftLinked": {
+    "description": "crack_review 결함 초안 연결 완료 알림",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "crackSuggestionId": "제안 {id}",
+  "@crackSuggestionId": {
+    "description": "crack_review 제안 패널 제목",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "crackPattern": "패턴",
+  "@crackPattern": {
+    "description": "crack_review 제안 항목(균열 패턴)"
+  },
+  "crackWidthMax": "최대폭",
+  "@crackWidthMax": {
+    "description": "crack_review 제안 항목(최대폭)"
+  },
+  "crackLength": "길이",
+  "@crackLength": {
+    "description": "crack_review 제안 항목(길이)"
+  },
+  "crackScale": "스케일",
+  "@crackScale": {
+    "description": "crack_review 제안 항목(스케일)"
+  },
+  "crackAccept": "수락",
+  "@crackAccept": {
+    "description": "crack_review 수락 버튼 · 완료 알림"
+  },
+  "crackModifyButton": "수정…",
+  "@crackModifyButton": {
+    "description": "crack_review 수정 버튼"
+  },
+  "crackRejectButton": "거절…",
+  "@crackRejectButton": {
+    "description": "crack_review 거절 버튼"
+  },
+  "crackDecision": "결정: {decision} · {at}",
+  "@crackDecision": {
+    "description": "crack_review 결정 한 줄(사유 없음). at = 결정 시각",
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "crackDecisionReason": "결정: {decision} · {reason} · {at}",
+  "@crackDecisionReason": {
+    "description": "crack_review 결정 한 줄(사유 있음)",
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "crackDraftButton": "결함 초안 만들기…",
+  "@crackDraftButton": {
+    "description": "crack_review 결함 초안 버튼"
+  },
+  "crackDraftNone": "결함 초안: 아직 없음",
+  "@crackDraftNone": {
+    "description": "crack_review 결함 초안 없음"
+  },
+  "crackDraftLinkedInfo": "결함 초안: {id} (FLD 결함 — 현장조사 화면에서 위치 · 사진 보정)",
+  "@crackDraftLinkedInfo": {
+    "description": "crack_review 결함 초안 연결됨",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "crackTrainingPath": "학습 데이터 경로",
+  "@crackTrainingPath": {
+    "description": "crack_review 학습 데이터 경로 제목"
+  },
+  "crackLabelTask": "라벨 과제 {id} · {status} · 우선순위 {score}",
+  "@crackLabelTask": {
+    "description": "crack_review 라벨 과제 한 줄. status = 서버 코드",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "crackEligibleYes": "학습 가능(training_eligible): 예 — 데이터셋 커밋됨",
+  "@crackEligibleYes": {
+    "description": "crack_review 학습 가능 예"
+  },
+  "crackEligibleNo": "학습 가능(training_eligible): 아니오 — 검수 승인 뒤 데이터셋 커밋 때만 예",
+  "@crackEligibleNo": {
+    "description": "crack_review 학습 가능 아니오"
+  },
+  "labelingCrackNone": "균열 없음",
+  "@labelingCrackNone": {
+    "description": "균열 유형 NONE · 균열 없음 버튼"
+  },
+  "labelingCrackHorizontal": "가로 균열",
+  "@labelingCrackHorizontal": {
+    "description": "균열 유형 HORIZONTAL"
+  },
+  "labelingCrackVertical": "세로 균열",
+  "@labelingCrackVertical": {
+    "description": "균열 유형 VERTICAL"
+  },
+  "labelingCrackDiagonal": "대각선 균열",
+  "@labelingCrackDiagonal": {
+    "description": "균열 유형 DIAGONAL"
+  },
+  "labelingCrackMap": "망상(그물) 균열",
+  "@labelingCrackMap": {
+    "description": "균열 유형 MAP"
+  },
+  "labelingCrackOther": "기타",
+  "@labelingCrackOther": {
+    "description": "균열 유형 OTHER"
+  },
+  "labelingConfLow": "낮음",
+  "@labelingConfLow": {
+    "description": "확신도 LOW"
+  },
+  "labelingConfMedium": "보통",
+  "@labelingConfMedium": {
+    "description": "확신도 MEDIUM"
+  },
+  "labelingConfHigh": "높음",
+  "@labelingConfHigh": {
+    "description": "확신도 HIGH"
+  },
+  "labelingStatusOpen": "대기",
+  "@labelingStatusOpen": {
+    "description": "라벨 과제 상태 OPEN"
+  },
+  "labelingStatusInProgress": "작업 중",
+  "@labelingStatusInProgress": {
+    "description": "라벨 과제 상태 IN_PROGRESS"
+  },
+  "labelingStatusSubmitted": "제출(검수 대기)",
+  "@labelingStatusSubmitted": {
+    "description": "라벨 과제 상태 SUBMITTED"
+  },
+  "labelingStatusAgreed": "이중 라벨 합의",
+  "@labelingStatusAgreed": {
+    "description": "라벨 과제 상태 AGREED"
+  },
+  "labelingStatusAdjudication": "불일치(검수 필요)",
+  "@labelingStatusAdjudication": {
+    "description": "라벨 과제 상태 ADJUDICATION"
+  },
+  "labelingStatusDone": "승인",
+  "@labelingStatusDone": {
+    "description": "라벨 과제 상태 DONE"
+  },
+  "labelingStatusDiscarded": "반려",
+  "@labelingStatusDiscarded": {
+    "description": "라벨 과제 상태 DISCARDED"
+  },
+  "labelingStepLocate": "1. 균열 위치 표시",
+  "@labelingStepLocate": {
+    "description": "라벨링 단계 1"
+  },
+  "labelingStepType": "2. 균열 유형 고르기",
+  "@labelingStepType": {
+    "description": "라벨링 단계 2"
+  },
+  "labelingStepConfidence": "3. 확신도 고르기",
+  "@labelingStepConfidence": {
+    "description": "라벨링 단계 3"
+  },
+  "labelingStepConfirm": "4. 확인 · 제출",
+  "@labelingStepConfirm": {
+    "description": "라벨링 단계 4"
+  },
+  "labelingBoxDescribe": "박스 {n}: 가로 {x0} ~ {x1}, 세로 {y0} ~ {y1}",
+  "@labelingBoxDescribe": {
+    "description": "박스 설명(스크린리더 · 목록)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "x0": {
+        "type": "String"
+      },
+      "x1": {
+        "type": "String"
+      },
+      "y0": {
+        "type": "String"
+      },
+      "y1": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingProblemType": "균열 유형을 고르세요.",
+  "@labelingProblemType": {
+    "description": "제출 전 확인 — 유형 없음"
+  },
+  "labelingProblemConfidence": "확신도를 고르세요.",
+  "@labelingProblemConfidence": {
+    "description": "제출 전 확인 — 확신도 없음"
+  },
+  "labelingProblemNoneWithBox": "균열 없음에는 박스를 넣지 않습니다. 박스를 지우세요.",
+  "@labelingProblemNoneWithBox": {
+    "description": "제출 전 확인 — 균열 없음인데 박스 있음"
+  },
+  "labelingProblemNoBox": "균열 위치를 박스로 1개 이상 표시하세요.",
+  "@labelingProblemNoBox": {
+    "description": "제출 전 확인 — 균열인데 박스 없음"
+  },
+  "labelingWorkload": "오늘 제출 {n}건 · 작업 {minutes}분",
+  "@labelingWorkload": {
+    "description": "오늘 작업량 한 줄",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingAgreementNone": "제출이 2건이 아니라 비교하지 않습니다.",
+  "@labelingAgreementNone": {
+    "description": "검수 — 합의 비교 없음"
+  },
+  "labelingSameType": "유형 같음",
+  "@labelingSameType": {
+    "description": "검수 — 합의 요약"
+  },
+  "labelingDiffType": "유형 다름",
+  "@labelingDiffType": {
+    "description": "검수 — 합의 요약"
+  },
+  "labelingAgreement": "{same} · {iou} (기준 {minIou}) → {result}",
+  "@labelingAgreement": {
+    "description": "검수 — 합의 요약 줄(유형 비교 · IoU · 결과)",
+    "placeholders": {
+      "same": {
+        "type": "String"
+      },
+      "iou": {
+        "type": "String"
+      },
+      "minIou": {
+        "type": "String"
+      },
+      "result": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingAgreed": "합의",
+  "@labelingAgreed": {
+    "description": "검수 — 합의 결과"
+  },
+  "labelingDisagreed": "불일치",
+  "@labelingDisagreed": {
+    "description": "검수 — 합의 결과"
+  },
+  "labelingOpened": "과제를 열었습니다. {step}.",
+  "@labelingOpened": {
+    "description": "라벨링 안내 — 과제 열림",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingNoTask": "지금 받을 과제가 없습니다. 잠시 뒤 다시 누르세요.",
+  "@labelingNoTask": {
+    "description": "라벨링 안내 — 과제 없음"
+  },
+  "labelingSubmittedOk": "제출했습니다",
+  "@labelingSubmittedOk": {
+    "description": "제출 성공 알림"
+  },
+  "labelingSubmittedNext": "제출했습니다. 다음 과제를 받으려면 \"다음 과제 받기\" 를 누르세요.",
+  "@labelingSubmittedNext": {
+    "description": "라벨링 안내 — 제출 뒤"
+  },
+  "labelingReleaseConfirm": "이 과제를 반납할까요? 다른 사람이 이어서 합니다.",
+  "@labelingReleaseConfirm": {
+    "description": "과제 반납 확인"
+  },
+  "labelingRelease": "반납",
+  "@labelingRelease": {
+    "description": "과제 반납 버튼"
+  },
+  "labelingReleasedOk": "반납했습니다",
+  "@labelingReleasedOk": {
+    "description": "반납 성공 알림"
+  },
+  "labelingReleasedSay": "반납했습니다.",
+  "@labelingReleasedSay": {
+    "description": "라벨링 안내 — 반납 뒤"
+  },
+  "labelingSayType": "균열 유형: {type}.",
+  "@labelingSayType": {
+    "description": "라벨링 안내 — 유형 고름",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingSayConfidence": "확신도: {confidence}.",
+  "@labelingSayConfidence": {
+    "description": "라벨링 안내 — 확신도 고름",
+    "placeholders": {
+      "confidence": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingBoxRemoved": "박스 {n} 을 지웠습니다. 남은 박스 {left}개.",
+  "@labelingBoxRemoved": {
+    "description": "라벨링 안내 — 박스 지움",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingFirstCorner": "첫 꼭짓점을 찍었습니다. 맞은편 꼭짓점을 누르세요.",
+  "@labelingFirstCorner": {
+    "description": "라벨링 안내 — 첫 꼭짓점"
+  },
+  "labelingBoxTooSmallRetry": "박스가 너무 작아 넣지 않았습니다. 다시 두 점을 누르세요.",
+  "@labelingBoxTooSmallRetry": {
+    "description": "라벨링 안내 — 박스 너무 작음(누르기)"
+  },
+  "labelingBoxAdded": "{box} 을 넣었습니다.",
+  "@labelingBoxAdded": {
+    "description": "라벨링 안내 — 박스 넣음",
+    "placeholders": {
+      "box": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingAddByNumbersTitle": "좌표로 박스 넣기(%)",
+  "@labelingAddByNumbersTitle": {
+    "description": "좌표 입력 대화상자 제목"
+  },
+  "labelingLeftX": "왼쪽 가로 위치 %",
+  "@labelingLeftX": {
+    "description": "좌표 입력 칸"
+  },
+  "labelingTopY": "위쪽 세로 위치 %",
+  "@labelingTopY": {
+    "description": "좌표 입력 칸"
+  },
+  "labelingRightX": "오른쪽 가로 위치 %",
+  "@labelingRightX": {
+    "description": "좌표 입력 칸"
+  },
+  "labelingBottomY": "아래쪽 세로 위치 %",
+  "@labelingBottomY": {
+    "description": "좌표 입력 칸"
+  },
+  "labelingInsert": "넣기",
+  "@labelingInsert": {
+    "description": "좌표 입력 대화상자 버튼"
+  },
+  "labelingBoxTooSmall": "박스가 너무 작습니다. 한 변이 1 % 이상이어야 합니다.",
+  "@labelingBoxTooSmall": {
+    "description": "라벨링 안내 — 박스 너무 작음(좌표)"
+  },
+  "labelingTodayWorkload": "오늘 작업량",
+  "@labelingTodayWorkload": {
+    "description": "라벨링 구역 제목"
+  },
+  "labelingBreakBanner": "{every}분 넘게 일했습니다. 10분 쉬고 오세요. 쉬는 동안 과제는 그대로 남습니다.",
+  "@labelingBreakBanner": {
+    "description": "휴식 알림 띠",
+    "placeholders": {
+      "every": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingRested": "쉬었습니다",
+  "@labelingRested": {
+    "description": "휴식 기록 버튼"
+  },
+  "labelingBreakRecorded": "휴식 시간을 기록했습니다.",
+  "@labelingBreakRecorded": {
+    "description": "라벨링 안내 — 휴식 기록"
+  },
+  "labelingStatusSemantics": "안내: {status}",
+  "@labelingStatusSemantics": {
+    "description": "안내 줄 스크린리더 라벨",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingClaimSection": "과제 받기",
+  "@labelingClaimSection": {
+    "description": "과제 받기 구역 제목"
+  },
+  "labelingClaimInfo": "과제는 한 번에 1건씩 받습니다. 사진은 얼굴 · 번호판을 가린 뒤에만 보입니다.",
+  "@labelingClaimInfo": {
+    "description": "과제 받기 안내"
+  },
+  "labelingClaimNext": "다음 과제 받기 (N)",
+  "@labelingClaimNext": {
+    "description": "다음 과제 받기 버튼"
+  },
+  "labelingTaskTitle": "과제 {id} · {mode}",
+  "@labelingTaskTitle": {
+    "description": "작업 중 과제 구역 제목",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingDual": "이중 라벨(2명)",
+  "@labelingDual": {
+    "description": "과제 방식 — 이중 라벨"
+  },
+  "labelingSingle": "단일 라벨",
+  "@labelingSingle": {
+    "description": "과제 방식 — 단일 라벨"
+  },
+  "labelingPrevKey": "이전 (Esc)",
+  "@labelingPrevKey": {
+    "description": "이전 단계 버튼"
+  },
+  "labelingSubmitKey": "제출 (Ctrl+Enter)",
+  "@labelingSubmitKey": {
+    "description": "제출 버튼"
+  },
+  "labelingNextKey": "다음 (Ctrl+Enter)",
+  "@labelingNextKey": {
+    "description": "다음 단계 버튼"
+  },
+  "labelingLocateInfo": "균열 양 끝을 감싸도록 사진 위를 두 번 누르세요(왼쪽 위 → 오른쪽 아래, 순서는 상관없음). 균열이 없으면 \"균열 없음\" 을 누릅니다.",
+  "@labelingLocateInfo": {
+    "description": "위치 표시 단계 안내"
+  },
+  "labelingImageSemantics": "과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 {n}개.",
+  "@labelingImageSemantics": {
+    "description": "사진 스크린리더 라벨",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingImageSemanticsPending": "과제 사진. 두 번 눌러 박스를 만듭니다. 지금 박스 {n}개. 첫 꼭짓점이 찍혀 있습니다.",
+  "@labelingImageSemanticsPending": {
+    "description": "사진 스크린리더 라벨(첫 꼭짓점 찍힘)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingImageFailed": "사진을 불러오지 못했습니다. 좌표 입력이나 \"균열 없음\" 을 쓸 수 있습니다.",
+  "@labelingImageFailed": {
+    "description": "사진 못 불러옴 안내"
+  },
+  "labelingAddByNumbers": "좌표로 박스 넣기",
+  "@labelingAddByNumbers": {
+    "description": "좌표 입력 버튼"
+  },
+  "labelingRemoveBox": "박스 {n} 지우기",
+  "@labelingRemoveBox": {
+    "description": "박스 지우기 버튼 tooltip",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingCrackType": "균열 유형",
+  "@labelingCrackType": {
+    "description": "확인 단계 · 검수 표 칸"
+  },
+  "labelingConfidence": "확신도",
+  "@labelingConfidence": {
+    "description": "확인 단계 · 검수 표 칸"
+  },
+  "labelingBoxes": "박스",
+  "@labelingBoxes": {
+    "description": "확인 단계 · 검수 표 칸"
+  },
+  "labelingNotChosen": "아직 고르지 않음",
+  "@labelingNotChosen": {
+    "description": "확인 단계 — 아직 고르지 않음"
+  },
+  "labelingBoxCount": "{n}개",
+  "@labelingBoxCount": {
+    "description": "확인 단계 — 박스 수",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingCanSubmit": "제출할 수 있습니다.",
+  "@labelingCanSubmit": {
+    "description": "확인 단계 — 제출 가능"
+  },
+  "labelingShortcuts": "키보드 단축키",
+  "@labelingShortcuts": {
+    "description": "단축키 구역 제목"
+  },
+  "labelingShortcutHelp": "N 다음 과제 · 1~6 균열 유형 · Q 낮음 · W 보통 · E 높음 · Delete 마지막 박스 지우기 · Ctrl+Enter 다음 단계 · 제출 · Esc 이전 단계. Tab 으로 버튼을 옮겨 다니고 Enter · Space 로 누릅니다.",
+  "@labelingShortcutHelp": {
+    "description": "단축키 설명"
+  },
+  "labelingLetterKeys": "한 글자 단축키 쓰기(N · 1~6 · Q W E)",
+  "@labelingLetterKeys": {
+    "description": "한 글자 단축키 스위치"
+  },
+  "labelingLetterKeysHint": "음성 입력 · 스위치 기기를 쓰면 끄세요.",
+  "@labelingLetterKeysHint": {
+    "description": "한 글자 단축키 스위치 설명"
+  },
+  "labelingAllBeforeDecision": "판정 전 전부",
+  "@labelingAllBeforeDecision": {
+    "description": "검수 큐 상태 필터 — 전체"
+  },
+  "labelingQueue": "라벨 큐",
+  "@labelingQueue": {
+    "description": "검수 큐 구역 제목"
+  },
+  "labelingTask": "과제",
+  "@labelingTask": {
+    "description": "검수 큐 표 칸"
+  },
+  "labelingStatus": "상태",
+  "@labelingStatus": {
+    "description": "검수 큐 표 칸"
+  },
+  "labelingPriority": "우선순위",
+  "@labelingPriority": {
+    "description": "검수 큐 표 칸"
+  },
+  "labelingLabeler": "라벨러",
+  "@labelingLabeler": {
+    "description": "검수 표 칸"
+  },
+  "labelingSubmitted": "제출",
+  "@labelingSubmitted": {
+    "description": "검수 큐 표 칸 — 제출 수"
+  },
+  "labelingBlur": "블러",
+  "@labelingBlur": {
+    "description": "검수 큐 표 칸 — 블러 처리"
+  },
+  "labelingBlurDone": "완료",
+  "@labelingBlurDone": {
+    "description": "블러 완료"
+  },
+  "labelingBlurNotDone": "미완료",
+  "@labelingBlurNotDone": {
+    "description": "블러 미완료"
+  },
+  "labelingSource": "출처",
+  "@labelingSource": {
+    "description": "검수 큐 표 칸"
+  },
+  "labelingOpen": "열기",
+  "@labelingOpen": {
+    "description": "검수 큐 행 버튼"
+  },
+  "labelingTaskId": "과제 {id}",
+  "@labelingTaskId": {
+    "description": "검수 상세 구역 제목",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingDualLabel": "이중 라벨",
+  "@labelingDualLabel": {
+    "description": "검수 상세 항목"
+  },
+  "labelingYesTwo": "예(2명)",
+  "@labelingYesTwo": {
+    "description": "검수 상세 — 이중 라벨 예"
+  },
+  "labelingNoOne": "아니오(1명)",
+  "@labelingNoOne": {
+    "description": "검수 상세 — 이중 라벨 아니오"
+  },
+  "labelingGuideline": "지침",
+  "@labelingGuideline": {
+    "description": "검수 상세 항목 — 지침 판"
+  },
+  "labelingFirstSubmitter": "첫 제출자",
+  "@labelingFirstSubmitter": {
+    "description": "검수 상세 항목"
+  },
+  "labelingAssign": "라벨러 할당",
+  "@labelingAssign": {
+    "description": "라벨러 할당 버튼 · 대화상자 제목"
+  },
+  "labelingLabelerIdField": "라벨러 직원 ID(UUID)",
+  "@labelingLabelerIdField": {
+    "description": "라벨러 할당 입력 칸"
+  },
+  "labelingMakeDual": "이중 라벨(2명)로 바꾸기",
+  "@labelingMakeDual": {
+    "description": "라벨러 할당 입력 칸"
+  },
+  "labelingAssignSubmit": "할당",
+  "@labelingAssignSubmit": {
+    "description": "라벨러 할당 대화상자 버튼"
+  },
+  "labelingAssigned": "할당했습니다",
+  "@labelingAssigned": {
+    "description": "라벨러 할당 성공 알림"
+  },
+  "labelingCompare": "제출 비교: {text}",
+  "@labelingCompare": {
+    "description": "검수 상세 — 제출 비교 줄",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingSlot": "자리",
+  "@labelingSlot": {
+    "description": "검수 제출 표 칸"
+  },
+  "labelingPolygons": "다각형",
+  "@labelingPolygons": {
+    "description": "검수 제출 표 칸"
+  },
+  "labelingDurationSec": "걸린 시간(초)",
+  "@labelingDurationSec": {
+    "description": "검수 제출 표 칸"
+  },
+  "labelingApprovedWith": "이 제출로 승인했습니다",
+  "@labelingApprovedWith": {
+    "description": "제출 선택 승인 알림"
+  },
+  "labelingApproveSlot": "이 라벨로 승인(자리 {slot})",
+  "@labelingApproveSlot": {
+    "description": "제출 선택 승인 버튼",
+    "placeholders": {
+      "slot": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingApproved": "승인했습니다",
+  "@labelingApproved": {
+    "description": "승인 성공 알림"
+  },
+  "labelingApprove": "승인",
+  "@labelingApprove": {
+    "description": "검수 승인 버튼"
+  },
+  "labelingReject": "반려",
+  "@labelingReject": {
+    "description": "검수 반려 버튼 · 대화상자 제목 · 대화상자 버튼"
+  },
+  "labelingRejectReason": "반려 사유(라벨러에게 전할 말)",
+  "@labelingRejectReason": {
+    "description": "반려 입력 칸"
+  },
+  "labelingRejected": "반려했습니다",
+  "@labelingRejected": {
+    "description": "반려 성공 알림"
+  },
+  "labelingDecided": "판정 완료: {result} · {at}",
+  "@labelingDecided": {
+    "description": "검수 판정 완료 띠",
+    "placeholders": {
+      "result": {
+        "type": "String"
+      },
+      "at": {
+        "type": "String"
+      }
+    }
+  },
+  "labelingDecisionApproved": "승인",
+  "@labelingDecisionApproved": {
+    "description": "판정 완료 결과 — 승인"
+  },
+  "labelingDecisionRejected": "반려",
+  "@labelingDecisionRejected": {
+    "description": "판정 완료 결과 — 반려"
   }
 }

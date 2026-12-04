@@ -58,8 +58,13 @@ class _FldFieldPageState extends State<FldFieldPage> {
   Future<void> _autoSync() async {
     if (!mounted) return;
     final q = context.read<FldOfflineQueue>();
-    if (q.syncing || (q.pendingCount == 0 && q.photoWaitingCount == 0 && q.rounds.isEmpty)) return;
-    await q.syncAll(context.api.fld);
+    if (q.syncing) return;
+    if (q.pendingCount == 0 && q.photoWaitingCount == 0 && q.rounds.isEmpty) {
+      // 보낼 것은 없지만 "1. 회차를 기기에 저장" 목록을 못 읽었다면 다시 읽어 본다(연결이 돌아왔을 수 있다)
+      _retryRounds();
+      return;
+    }
+    _afterSync(await q.syncAll(context.api.fld));
   }
 
   Future<void> _sync() async {
@@ -67,6 +72,33 @@ class _FldFieldPageState extends State<FldFieldPage> {
     final m = ScaffoldMessenger.of(context);
     final r = await q.syncAll(context.api.fld);
     m.showSnackBar(SnackBar(content: Text(r.toString())));
+    _afterSync(r);
+  }
+
+  /// 서버 회차 목록(1단계)을 읽다 실패했는지 — 실패한 채 연결이 돌아오면 다시 읽는다(Android 점검 2026-12-04 결함 E:
+  /// 동기화가 성공해도 "Cannot reach the server" 상자가 남아 "다시 시도" 를 눌러야 했다)
+  bool _roundsFailed = false;
+  int _roundsEpoch = 0;
+
+  void _afterSync(SyncOutcome r) {
+    if (r.offline || r.error != null) return;
+    _retryRounds();
+  }
+
+  void _retryRounds() {
+    if (!mounted || !_roundsFailed || _pid == null) return;
+    setState(() => _roundsEpoch++);
+  }
+
+  Future<List<Json>> _loadRounds(String projectId) async {
+    try {
+      final r = await context.api.fld.rounds(projectId);
+      _roundsFailed = false;
+      return r;
+    } catch (_) {
+      _roundsFailed = true;
+      rethrow;
+    }
   }
 
   Json? _zone(FldOfflineQueue q) =>
@@ -210,8 +242,8 @@ class _FldFieldPageState extends State<FldFieldPage> {
           ProjectPicker(value: _pid, onChanged: (v) => setState(() => _pid = v)),
           if (_pid != null)
             Loader<List<Json>>(
-              deps: [_pid],
-              load: () => context.api.fld.rounds(_pid!),
+              deps: [_pid, _roundsEpoch],
+              load: () => _loadRounds(_pid!),
               builder: (context, rounds, _) => Wrap(spacing: 8, children: [
                 for (final r in rounds)
                   ActionChip(

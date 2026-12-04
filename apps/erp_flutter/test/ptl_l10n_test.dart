@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:erp_flutter/app/app.dart';
+import 'package:erp_flutter/app/breakpoints.dart';
 import 'package:erp_flutter/app/locale_state.dart';
 import 'package:erp_flutter/app/storage.dart';
 import 'package:erp_flutter/auth/auth_state.dart';
@@ -101,7 +102,7 @@ void main() {
             expect(find.text(lang.toUpperCase()), findsOneWidget, reason: '현재 언어 표시');
             expect(find.byType(PortalShell), findsOneWidget);
             expect(find.text(portalNavLabel(tr, r)), findsWidgets, reason: '$lang $r 화면 제목 · 탭 이름');
-            expect(find.text(w >= 900 ? tr.ptlTitleWithName('(고객A) 한빛 담당') : tr.ptlTitle), findsOneWidget);
+            expect(find.text(isWideWidth(w) ? tr.ptlTitleWithName('(고객A) 한빛 담당') : tr.ptlTitle), findsOneWidget);
           }
         });
       }

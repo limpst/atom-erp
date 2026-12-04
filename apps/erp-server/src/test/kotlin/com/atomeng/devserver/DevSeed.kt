@@ -210,6 +210,16 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
             "discountRate", discount)
     }
 
+    /**
+     * 시드 요청 1건. OIDC 모드 dev 서버([DevServer], ATOM_DEV_AUTH=oidc)면 프로세스마다 새로 만든 시드 키
+     * (X-Dev-Seed-Key)를 붙인다 — 그 키가 맞는 요청만 헤더 인증([DevSeedAuth])으로 들어가고, 나머지는 Keycloak 토큰.
+     */
+    private fun newRequest(path: String): HttpRequest.Builder {
+        val b = HttpRequest.newBuilder(URI.create(base + path))
+        DevSeedAuth.key()?.let { b.header(DevSeedAuth.HEADER, it) }
+        return b
+    }
+
     fun call(method: String, path: String, body: Any?, actor: UUID, roles: String, ifMatch: String?): JsonNode {
         return parse(method, path, send(method, path, body, actor, roles, ifMatch, java.util.Map.of()))
     }
@@ -219,7 +229,7 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
         method: String, path: String, body: Any?, actor: UUID, roles: String, ifMatch: String?,
         extra: Map<String, String>,
     ): HttpResponse<String> {
-        val b = HttpRequest.newBuilder(URI.create(base + path)).header("X-Actor-Id", actor.toString())
+        val b = newRequest(path).header("X-Actor-Id", actor.toString())
             .header("X-Roles", roles).header("Accept", "application/json")
         if (ifMatch != null) {
             b.header("If-Match", ifMatch)
@@ -241,7 +251,7 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
     fun sendRaw(
         method: String, path: String, body: String, contentType: String, actor: UUID, roles: String,
     ): HttpResponse<String> {
-        val b = HttpRequest.newBuilder(URI.create(base + path)).header("X-Actor-Id", actor.toString())
+        val b = newRequest(path).header("X-Actor-Id", actor.toString())
             .header("X-Roles", roles).header("Accept", "application/json").header("Content-Type", contentType)
             .header("Idempotency-Key", UUID.randomUUID().toString())
         return http.send(b.method(method, HttpRequest.BodyPublishers.ofString(body, StandardCharsets.UTF_8)).build(),
@@ -251,7 +261,7 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
     /** 원시 바이트 PATCH(FLD tus 업로드) */
     fun patchBytes(path: String, bytes: ByteArray, headers: Map<String, String>, actor: UUID,
                    roles: String): HttpResponse<String> {
-        val b = HttpRequest.newBuilder(URI.create(base + path)).header("X-Actor-Id", actor.toString())
+        val b = newRequest(path).header("X-Actor-Id", actor.toString())
             .header("X-Roles", roles).header("Accept", "application/json")
             .header("Content-Type", "application/offset+octet-stream")
         headers.forEach { (k, value) -> b.header(k, value) }
@@ -279,7 +289,7 @@ class DevSeed(private val base: String, private val evidenceRoot: java.nio.file.
             "\"\r\nContent-Type: text/csv\r\n\r\n").toByteArray(StandardCharsets.UTF_8))
         out.write(content)
         out.write(("\r\n--$boundary--\r\n").toByteArray(StandardCharsets.UTF_8))
-        val req = HttpRequest.newBuilder(URI.create(base + path)).header("X-Actor-Id", actor.toString())
+        val req = newRequest(path).header("X-Actor-Id", actor.toString())
             .header("X-Roles", roles).header("Content-Type", "multipart/form-data; boundary=$boundary")
             .POST(HttpRequest.BodyPublishers.ofByteArray(out.toByteArray())).build()
         return parse("POST", path, http.send(req, HttpResponse.BodyHandlers.ofString()))

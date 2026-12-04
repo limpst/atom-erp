@@ -42,8 +42,8 @@ Map<String, dynamic> _review({String status = 'SUGGESTED', Map<String, dynamic>?
       'training': {'stage': feedback == null ? 'UNDECIDED' : 'NOT_QUEUED', 'consent': false, 'blurDone': false, 'blockers': ['NO_PROJECT_CONSENT', 'BLUR_NOT_DONE'], 'trainingEligible': false},
     };
 
-Future<FakeServer> _pump(WidgetTester t, Map<String, dynamic> review) async {
-  t.view.physicalSize = const Size(1400, 1000);
+Future<FakeServer> _pump(WidgetTester t, Map<String, dynamic> review, {Size size = const Size(1400, 1000)}) async {
+  t.view.physicalSize = size;
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
   final s = FakeServer();
@@ -75,6 +75,8 @@ Future<FakeServer> _pump(WidgetTester t, Map<String, dynamic> review) async {
   final deps = AppDeps.create(store: store, client: s.api(), mode: AuthMode.dev);
   await deps.init();
   await t.pumpWidget(ErpApp(deps: deps, initialRoute: '/aip/crack-review?project=p1&round=r1'));
+  await t.pumpAndSettle();
+  await t.ensureVisible(find.byKey(const ValueKey('crack-pick-ph1')));
   await t.pumpAndSettle();
   await t.tap(find.byKey(const ValueKey('crack-pick-ph1')));
   await t.pumpAndSettle();
@@ -205,5 +207,40 @@ void main() {
     expect(ops[1]['payload']['value'], 0.25, reason: '수정 diff 의 바뀐 뒤 값');
     final link = jsonDecode(s.calls('POST', '/api/v1/aip/suggestions/s1/defect-link').single.body) as Map<String, dynamic>;
     expect(link['defectId'], ops.first['defectId']);
+  });
+
+  // Android 점검(2026-12-04) 결함 F: 수락 같은 동작 뒤 다시 읽는 동안 내용이 진행 표시 하나로 짧아져
+  // 바깥 목록의 스크롤이 맨 위로 잘렸다(휴대폰에서 다시 내려야 결과가 보임). 이전 결과를 남긴 채 다시 읽는다.
+  testWidgets('균열 검토(휴대폰 폭): 수락 뒤 다시 읽어도 스크롤 위치 · 제안 패널이 그대로', (t) async {
+    final s = await _pump(t, _review(), size: const Size(411, 800));
+    var decided = false;
+    s.on('POST', '/api/v1/aip/suggestions/s1/decision', (_) {
+      decided = true;
+      return {'id': 's1', 'status': 'ACCEPTED'};
+    });
+    s.on('GET', '/api/v1/aip/suggestions/s1/review', (_) => decided
+        ? _review(status: 'ACCEPTED', feedback: {'id': 'f1', 'decision': 'ACCEPTED', 'decided_at': '2026-12-04T01:00:00Z'})
+        : _review());
+    final page = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
+    final accept = find.byKey(const ValueKey('crack-accept'));
+    await t.ensureVisible(accept);
+    await t.pumpAndSettle();
+    final before = t.state<ScrollableState>(page).position.pixels;
+    expect(before, greaterThan(200), reason: '제안 패널은 사진 · 목록 아래(휴대폰 한 줄 쌓기)');
+
+    await t.tap(accept);
+    // 다시 읽는 동안: 이전 내용이 남고 4px 막대만 보인다
+    await t.pump();
+    expect(find.byKey(const ValueKey('crack-panel')), findsOneWidget);
+    await t.pumpAndSettle();
+
+    expect(s.calls('GET', '/api/v1/aip/suggestions/s1/review').length, greaterThanOrEqualTo(2), reason: '수락 뒤 다시 읽음');
+    expect(find.byKey(const ValueKey('crack-accept')), findsNothing, reason: '수락된 제안은 결정 버튼이 없다');
+    expect(find.byKey(const ValueKey('crack-reloading')), findsNothing);
+    final after = t.state<ScrollableState>(page).position.pixels;
+    expect(after, closeTo(before, 1), reason: '맨 위로 튀지 않는다');
+    final panel = t.getRect(find.byKey(const ValueKey('crack-panel')));
+    expect(panel.top, lessThan(800), reason: '제안 패널이 화면 안에 보인다');
+    expect(panel.bottom, greaterThan(0));
   });
 }

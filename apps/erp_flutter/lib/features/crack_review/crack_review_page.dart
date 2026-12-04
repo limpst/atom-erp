@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../api/fld_api.dart';
 import '../../api/http_client.dart' show newIdempotencyKey;
 import '../../api/labels.dart';
+import '../../app/breakpoints.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/a11y.dart';
 import '../../widgets/common.dart';
@@ -128,12 +129,48 @@ class _Loaded {
 }
 
 class _PhotoCrackReviewState extends State<PhotoCrackReview> {
-  int _v = 0;
   String? _selected;
   late final Future<Uint8List> _image = widget.api.image(_att).catchError((_) => Uint8List(0));
 
+  /// 마지막으로 받은 결과. 다시 읽는 동안에도 그대로 보여 준다 — 내용이 잠깐 짧아지면 바깥 ListView 의
+  /// 스크롤 위치가 맨 위로 잘려 화면이 튀었다(Android 점검 2026-12-04 결함 F)
+  _Loaded? _data;
+  Object? _error;
+
+  /// 지금 읽는 중인 요청(늦게 끝난 옛 요청은 버린다)
+  Future<_Loaded>? _inflight;
+
   String get _att => '${widget.photo['attachmentId']}';
-  void _bump() => setState(() => _v++);
+
+  @override
+  void initState() {
+    super.initState();
+    _start();
+  }
+
+  /// 다시 읽기(요청 · 수락 · 수정 · 거절 · 새로 고침 뒤). 이전 결과는 새 결과가 올 때까지 남긴다.
+  void _reload() => setState(_start);
+
+  void _start() {
+    final f = _load();
+    _inflight = f;
+    f.then((d) {
+      if (!mounted || !identical(_inflight, f)) return;
+      setState(() {
+        _data = d;
+        _error = null;
+        _inflight = null;
+      });
+    }, onError: (Object e) {
+      if (!mounted || !identical(_inflight, f)) return;
+      setState(() {
+        _error = e;
+        _inflight = null;
+      });
+    });
+  }
+
+  void _bump() => _reload();
 
   Future<_Loaded> _load() async {
     final jobs = await widget.api.photoJobs(_att);
@@ -153,84 +190,98 @@ class _PhotoCrackReviewState extends State<PhotoCrackReview> {
   }
 
   @override
-  Widget build(BuildContext context) => Loader<_Loaded>(
-        deps: [_v],
-        load: _load,
-        builder: (context, d, reload) {
-          final pending = d.jobs.where((j) => !jobFinished(j['status'])).toList();
-          final sel = d.reviews.where((r) => asJson(r['suggestion'])['id'] == _selected).firstOrNull ?? d.reviews.firstOrNull;
-          final t = context.l10n;
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Section(
-              title: t.crackJobs,
-              actions: [
-                FilledButton.icon(
-                  key: const ValueKey('crack-request'),
-                  onPressed: pending.isEmpty ? _request : null,
-                  icon: const Icon(Icons.auto_awesome, size: 18),
-                  label: Text(t.crackRequest),
-                ),
-                TextButton.icon(key: const ValueKey('crack-refresh'), onPressed: _bump, icon: const Icon(Icons.refresh, size: 18), label: Text(t.crackRefresh)),
-              ],
-              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                if (pending.isNotEmpty)
-                  Banner2(t.crackPendingJobs('${pending.length}')),
-                DataTableView<Json>(rows: d.jobs, searchable: false, empty: t.crackNoJobs, columns: [
-                  jc('Job', 'id', fmt: short),
-                  jc(t.crackColService, 'serviceCode', fmt: (v) => lbl(aipServiceLabel, v)),
-                  Col(t.crackColStatus, (j) => j['status'], cell: (j) => StatusBadge(lbl(aipJobStatus, j['status']), tone: j['status'] == 'SUCCEEDED' ? Tone.ok : (j['status'] == 'DEAD' ? Tone.danger : Tone.info))),
-                  Col(t.crackColAttempts, (j) => j['attempts'], text: (j) => '${j['attempts']}/${j['maxAttempts']}'),
-                  jc(t.crackColRequested, 'queuedAt', fmt: fmtDateTime),
-                  Col(t.crackColError, (j) => asJson(j['error'])['code'] ?? ''),
-                ]),
-              ]),
-            ),
-            Section(
-              title: t.crackSuggestionsCount('${d.reviews.length}'),
-              child: d.reviews.isEmpty
-                  ? Text(t.crackNoSuggestions)
-                  : LayoutBuilder(builder: (context, c) {
-                      final wide = c.maxWidth >= 900;
-                      final overlay = CrackOverlay(
-                        image: _image,
-                        reviews: d.reviews,
-                        selected: asJson(sel?['suggestion'])['id'] as String?,
-                        onSelect: (id) => setState(() => _selected = id),
+  Widget build(BuildContext context) {
+    final d = _data;
+    if (d == null) {
+      // 처음 읽기: 결과가 아직 없으니 진행 표시 · 오류(다시 시도)
+      if (_error != null && _inflight == null) return ProblemBox(_error!, onRetry: _reload);
+      return const Padding(padding: EdgeInsets.all(16), child: Center(child: CircularProgressIndicator()));
+    }
+    return Column(key: const ValueKey('crack-review-body'), crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      // 다시 읽는 중 표시는 높이가 늘 같은 막대(4px)로 — 내용 길이가 바뀌지 않게
+      SizedBox(
+        height: 4,
+        child: _inflight == null ? null : const LinearProgressIndicator(key: ValueKey('crack-reloading')),
+      ),
+      if (_error != null) ProblemBox(_error!, onRetry: _reload),
+      _body(context, d),
+    ]);
+  }
+
+  Widget _body(BuildContext context, _Loaded d) {
+    final pending = d.jobs.where((j) => !jobFinished(j['status'])).toList();
+    final sel = d.reviews.where((r) => asJson(r['suggestion'])['id'] == _selected).firstOrNull ?? d.reviews.firstOrNull;
+    final t = context.l10n;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Section(
+        title: t.crackJobs,
+        actions: [
+          FilledButton.icon(
+            key: const ValueKey('crack-request'),
+            onPressed: pending.isEmpty ? _request : null,
+            icon: const Icon(Icons.auto_awesome, size: 18),
+            label: Text(t.crackRequest),
+          ),
+          TextButton.icon(key: const ValueKey('crack-refresh'), onPressed: _bump, icon: const Icon(Icons.refresh, size: 18), label: Text(t.crackRefresh)),
+        ],
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (pending.isNotEmpty)
+            Banner2(t.crackPendingJobs('${pending.length}')),
+          DataTableView<Json>(rows: d.jobs, searchable: false, empty: t.crackNoJobs, columns: [
+            jc('Job', 'id', fmt: short),
+            jc(t.crackColService, 'serviceCode', fmt: (v) => lbl(aipServiceLabel, v)),
+            Col(t.crackColStatus, (j) => j['status'], cell: (j) => StatusBadge(lbl(aipJobStatus, j['status']), tone: j['status'] == 'SUCCEEDED' ? Tone.ok : (j['status'] == 'DEAD' ? Tone.danger : Tone.info))),
+            Col(t.crackColAttempts, (j) => j['attempts'], text: (j) => '${j['attempts']}/${j['maxAttempts']}'),
+            jc(t.crackColRequested, 'queuedAt', fmt: fmtDateTime),
+            Col(t.crackColError, (j) => asJson(j['error'])['code'] ?? ''),
+          ]),
+        ]),
+      ),
+      Section(
+        title: t.crackSuggestionsCount('${d.reviews.length}'),
+        child: d.reviews.isEmpty
+            ? Text(t.crackNoSuggestions)
+            : LayoutBuilder(builder: (context, c) {
+                final wide = isWideWidth(c.maxWidth); // 폭 기준 한 곳(lib/app/breakpoints.dart, 840dp)
+                final overlay = CrackOverlay(
+                  image: _image,
+                  reviews: d.reviews,
+                  selected: asJson(sel?['suggestion'])['id'] as String?,
+                  onSelect: (id) => setState(() => _selected = id),
+                );
+                final panel = sel == null
+                    ? const SizedBox.shrink()
+                    : SuggestionPanel(
+                        key: ValueKey('panel-${asJson(sel['suggestion'])['id']}'),
+                        api: widget.api,
+                        roundId: widget.roundId,
+                        review: sel,
+                        onChanged: _bump,
+                        draftMemo: widget.draftMemo,
                       );
-                      final panel = sel == null
-                          ? const SizedBox.shrink()
-                          : SuggestionPanel(
-                              key: ValueKey('panel-${asJson(sel['suggestion'])['id']}'),
-                              api: widget.api,
-                              roundId: widget.roundId,
-                              review: sel,
-                              onChanged: _bump,
-                              draftMemo: widget.draftMemo,
-                            );
-                      final list = DataTableView<Json>(
-                        rows: d.reviews,
-                        searchable: false,
-                        onTap: (r) => setState(() => _selected = asJson(r['suggestion'])['id'] as String?),
-                        columns: [
-                          Col(t.crackColType, (r) => asJson(r['suggestion'])['defect_type']),
-                          Col(t.crackColWidthMax, (r) => asJson(r['suggestion'])['width_max_mm'], text: (r) => fmtNum(asJson(r['suggestion'])['width_max_mm'], 3), numeric: true),
-                          Col(t.crackColConfidence, (r) => asJson(r['suggestion'])['confidence'], text: (r) => fmtNum(asJson(r['suggestion'])['confidence'], 2), numeric: true),
-                          Col(t.crackColStatus, (r) => asJson(r['suggestion'])['status'], text: (r) => lbl(aipSuggStatus, asJson(r['suggestion'])['status'])),
-                          Col(t.crackColDraft, (r) => asJson(r['suggestion'])['confirmed_defect_id'], text: (r) => asJson(r['suggestion'])['confirmed_defect_id'] == null ? '—' : t.crackLinked),
-                        ],
-                      );
-                      return wide
-                          ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Expanded(flex: 3, child: Column(children: [overlay, const SizedBox(height: 8), list])),
-                              const SizedBox(width: 16),
-                              Expanded(flex: 2, child: panel),
-                            ])
-                          : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [overlay, const SizedBox(height: 8), list, const SizedBox(height: 8), panel]);
-                    }),
-            ),
-          ]);
-        },
-      );
+                final list = DataTableView<Json>(
+                  rows: d.reviews,
+                  searchable: false,
+                  onTap: (r) => setState(() => _selected = asJson(r['suggestion'])['id'] as String?),
+                  columns: [
+                    Col(t.crackColType, (r) => asJson(r['suggestion'])['defect_type']),
+                    Col(t.crackColWidthMax, (r) => asJson(r['suggestion'])['width_max_mm'], text: (r) => fmtNum(asJson(r['suggestion'])['width_max_mm'], 3), numeric: true),
+                    Col(t.crackColConfidence, (r) => asJson(r['suggestion'])['confidence'], text: (r) => fmtNum(asJson(r['suggestion'])['confidence'], 2), numeric: true),
+                    Col(t.crackColStatus, (r) => asJson(r['suggestion'])['status'], text: (r) => lbl(aipSuggStatus, asJson(r['suggestion'])['status'])),
+                    Col(t.crackColDraft, (r) => asJson(r['suggestion'])['confirmed_defect_id'], text: (r) => asJson(r['suggestion'])['confirmed_defect_id'] == null ? '—' : t.crackLinked),
+                  ],
+                );
+                return wide
+                    ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Expanded(flex: 3, child: Column(children: [overlay, const SizedBox(height: 8), list])),
+                        const SizedBox(width: 16),
+                        Expanded(flex: 2, child: panel),
+                      ])
+                    : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [overlay, const SizedBox(height: 8), list, const SizedBox(height: 8), panel]);
+              }),
+      ),
+    ]);
+  }
 }
 
 Color suggestionColor(Object? status) => switch ('$status') {

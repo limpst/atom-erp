@@ -51,3 +51,82 @@ ERP 포털은 이 `cid` 하나로 고객사 데이터(RLS)를 나눕니다. 따�
 - 토큰은 기기의 `flutter_secure_storage`(Android Keystore 암호화)에 둔다. 만료 30초 전에 refresh token 으로 갱신한다. 로그아웃은 기기 토큰 삭제 + `/protocol/openid-connect/logout`(refresh token).
 - `field-app` 은 `atom.idempotency.required-clients` 에 있어 POST 에 Idempotency-Key 가 필수다. Flutter `ApiClient` 는 모든 POST 에 키를 붙인다.
 - **운영 Keycloak 반영은 사람 결정이다.** 이 저장소 export 만 바꿨다. 운영 realm 에 넣을 때 관리 콘솔 › Clients › field-app › Valid redirect URIs 에 같은 값을 더한다.
+
+## 5. dev Keycloak 으로 Android OIDC 점검 — dev 전용 (2026-12-04)
+
+운영 절차가 아니다. 로컬 PC 에서 Android 앱(`field-app`) 로그인 · API · refresh · 로그아웃을 실제로 돌려 보는 절차다.
+결과는 `docs/ANDROID_E2E_CHECK_20261204.md` "OIDC 점검" 절.
+
+### 5-1. 내려받기 · 검증
+
+- 출처: Keycloak 공식 GitHub releases 만 쓴다. 다른 미러 · docker 이미지는 쓰지 않는다.
+- 판: 26.x 최신 안정판 **26.8.2** (2026-11-05 게시) `keycloak-26.8.2.tar.gz` (173,550,645 B).
+- 검증: releases 의 `keycloak-26.8.2.tar.gz.sha1` 과 GitHub asset digest(sha256) 두 값이 모두 맞아야 푼다.
+
+| 값 | 기대값 |
+|---|---|
+| sha1 | `7918de2786c7db466152128bea350becbd40a58f` |
+| sha256 | `dd124787283918bc597628887168333465ee2a811a389e0003569e52be7e487f` |
+
+- 위치: `~/dev_sdk/keycloak/keycloak-26.8.2` (저장소 밖, 3TB 디스크). JDK 21 로 돈다. docker 불필요.
+
+### 5-2. dev 전용 값 — 저장소에 넣지 않는다
+
+- `~/dev_sdk/keycloak/DEV_USER.txt` (권한 600) 한 파일에만 둔다. 관리자 계정 · 합성 사용자 비밀번호 · realm export 의
+  `${ERP_SERVER_SECRET}` · `${AI_SERVICE_SECRET}` 자리표시자 값. 모두 이 PC 에서 임의로 만든 **dev 전용** 값이다.
+- 합성 사용자 1명: `dev-eng` = "합성 정참여", realm 역할 `ENG` · `EMPLOYEE`, 속성 `employee_id = 00000000-0000-7000-8000-000000000005`
+  (dev 시드 직원 5번과 같은 ID — 프로젝트 범위 권한이 그대로 맞는다). 실존 인물 아님.
+- `employee_id` 는 User Profile 에 **관리자만 보기 · 고치기** 속성으로 넣었다(§2 규칙과 같음).
+- 보조 스크립트: `~/dev_sdk/keycloak/scripts/` (`kc_prepare.sh` 값 만들기 · `kc_start.sh` 기동 · `kc_setup_user.sh` 사용자 ·
+  `kc_add_builtin_scopes.sh` 아래 보정 · `kc_events.sh` 이벤트 보기 · `stop_ae.sh` 포트로 끄기).
+
+### 5-3. 띄우기
+
+```bash
+# Keycloak (realm import: data/import/atom-internal-realm.json)
+cd ~/dev_sdk/keycloak/keycloak-26.8.2
+set -a; . ../DEV_USER.txt; set +a
+bin/kc.sh start-dev --http-port 8180 --http-host 127.0.0.1 --import-realm
+
+# ERP dev 서버 — OIDC 리소스 서버 모드(local-noauth 아님). issuer = http://localhost:8180/realms/atom-internal
+cd apps/erp-server   # devServerArgs 로 build/dev-server.args 를 먼저 만든다
+ATOM_DEV_AUTH=oidc ATOM_DEV_PORT=8097 java @build/dev-server.args
+
+# 에뮬레이터: Keycloak 만 adb reverse(앱 · 서버가 같은 issuer 주소를 보게)
+adb -s emulator-5554 reverse tcp:8180 tcp:8180
+flutter build apk --debug --dart-define=ERP_AUTH_MODE=oidc \
+  --dart-define=ERP_API_BASE=http://10.0.2.2:8097 \
+  --dart-define=ERP_OIDC_AUTHORITY=http://localhost:8180/realms/atom-internal
+```
+
+- **Keycloak 주소를 `10.0.2.2` 가 아니라 `localhost`(adb reverse)로 쓰는 이유**
+  1. 토큰의 `iss` 는 앱이 연 주소로 정해진다. 앱이 `10.0.2.2:8180` 으로 열면 `iss = http://10.0.2.2:8180/...` 이다.
+     ERP 서버(호스트)는 `iss` 주소에서 공개키를 받아 서명을 검사하는데, 호스트에서는 `10.0.2.2` 에 닿지 않는다. 그래서 401.
+  2. Keycloak 로그인 쿠키는 `Secure` 다. Chrome 은 `http://localhost` 만 안전한 곳으로 보고, `http://10.0.2.2` 에서는
+     쿠키를 버려 "cookie not found" 가 된다.
+- ERP API 는 그대로 `http://10.0.2.2:8097` 이다(issuer 와 무관).
+- `ATOM_DEV_AUTH=oidc` 일 때 dev 서버는 `atom.security.enabled=true` 로 뜬다. 토큰 없는 요청 · `X-Actor-Id` 헤더 요청은 401.
+  합성 시드만 기동마다 새로 만든 임의 키(`X-Dev-Seed-Key`, 이 JVM 안에만 있음)로 헤더 인증을 쓴다(`DevSeedAuth`, 시험 소스셋).
+  FCD 카드 토큰 HMAC 키도 기동마다 임의 값(OIDC 모드에서는 개발용 기본 키를 거부하기 때문).
+
+### 5-4. 이 dev Keycloak 에만 한 보정 — 저장소 export 는 그대로
+
+| 보정 | 이유 |
+|---|---|
+| client scope `profile` · `basic` 만들고 `field-app` 기본 scope 로 붙임 | export 의 `clientScopes` 에 `atom-claims` 만 있어 import 때 Keycloak 기본 scope 가 생기지 않는다. 앱이 요청하는 `openid profile offline_access` 가 **`invalid_scope`** 로 거절되고, access token 에 `sub` 가 없다(Keycloak 25+ 는 `basic` scope 가 `sub` 를 넣는다) |
+| `field-app` access token 수명 120초 | refresh(만료 30초 전)를 몇 분 안에 보려고. 저장소 값(realm 600초)은 그대로 |
+| 사용자 이벤트 켬(LOGIN · CODE_TO_TOKEN · REFRESH_TOKEN · LOGOUT) | 로그인 · refresh · 로그아웃을 서버 쪽에서 확인하려고 |
+
+- `profile` · `basic` 누락은 **realm export 결함**이다. 운영 realm 은 기본 scope 가 있는 상태에서 import 했을 수 있으나,
+  빈 Keycloak 에 이 export 만 올리면 Android 로그인이 바로 실패한다. export 에 넣을지는 사람 결정(§5-6).
+
+### 5-5. 끄기
+
+- Keycloak(8180) · dev 서버(8097)는 포트로 찾아 스크립트로 끈다: `~/dev_sdk/keycloak/scripts/stop_ae.sh 8097 8180`.
+- `adb -s emulator-5554 reverse --remove tcp:8180`. 다른 세션 에뮬레이터는 끄지 않는다.
+
+### 5-6. 사람 결정
+
+1. realm export 에 Keycloak 기본 client scope(`profile` · `basic` · `email` · `roles` · `web-origins` · `acr`)를 넣을지.
+2. Android `MainActivity` 의 `android:taskAffinity=""` 를 뺄지 — 있으면 로그인 성공 뒤 앱이 응답을 받지 못한다
+   (AppAuth "No stored state"). 자세한 내용은 점검 문서 결함 K.

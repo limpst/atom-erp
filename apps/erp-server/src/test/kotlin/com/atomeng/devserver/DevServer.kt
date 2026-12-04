@@ -5,6 +5,7 @@ import com.atomeng.erp.ErpServerApplication
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.HashMap
+import java.util.UUID
 import org.springframework.boot.SpringApplication
 
 /**
@@ -15,6 +16,11 @@ import org.springframework.boot.SpringApplication
  *
  * 환경변수: ATOM_DEV_PORT(기본 8081) · ATOM_DEV_SEED(기본 true) · ATOM_DEV_WIREMOCK(기본 true — 공공 API 대역
  * [DevPublicApiStub]. false 면 공공 API 미설정 → 등록 마법사는 수기 입력 모드).
+ *
+ * ATOM_DEV_AUTH=oidc (2026-12-04 Android OIDC 실기 점검): local-noauth 대신 Keycloak 을 issuer 로 쓰는 OIDC 리소스 서버
+ * (`atom.security.enabled=true`, JWT 서명 · 만료 · iss · aud 검사)로 띄운다. issuer 는 ATOM_DEV_OIDC_ISSUERS(쉼표, 기본
+ * `http://localhost:8180/realms/atom-internal,http://localhost:8180/realms/atom-portal`). 합성 시드는 [DevSeedAuth] 의
+ * 기동마다 새 키로만 헤더 인증을 쓴다. 절차: deploy/keycloak/README.md "dev Keycloak 으로 Android OIDC 점검".
  */
 class DevServer private constructor() {
 
@@ -28,8 +34,18 @@ class DevServer private constructor() {
             val evidence = Path.of("build", "dev-evidence").toAbsolutePath()
             Files.createDirectories(evidence)
 
+            val oidc = "oidc".equals(System.getenv().getOrDefault("ATOM_DEV_AUTH", "noauth"), ignoreCase = true)
             val props: MutableMap<String, Any> = HashMap()
-            props["spring.profiles.active"] = "local-noauth"
+            if (oidc) {
+                props["atom.security.enabled"] = "true"
+                props["atom.security.issuers"] = System.getenv().getOrDefault("ATOM_DEV_OIDC_ISSUERS",
+                    "http://localhost:8180/realms/atom-internal,http://localhost:8180/realms/atom-portal")
+                // FCD 카드 토큰 HMAC: OIDC(운영 모드)에서는 개발용 기본 키를 거부한다(CardService) — 기동마다 새 임의 키(dev 전용, 저장 안 함)
+                props["atom.fcd.token-hmac.v1"] = UUID.randomUUID().toString() + UUID.randomUUID()
+                DevSeedAuth.enable()
+            } else {
+                props["spring.profiles.active"] = "local-noauth"
+            }
             props["server.address"] = "127.0.0.1"
             props["server.port"] = port
             props["spring.datasource.url"] = dbUrl
@@ -55,7 +71,11 @@ class DevServer private constructor() {
             // 시스템 속성은 application.yml 보다 우선한다(기본 속성은 yml 에 덮인다)
             props.forEach { (k, value) -> System.setProperty(k, value.toString()) }
             // AIP 워커 대역(평소 DISABLED, 시드 동안만 켬 — DevAipWorker)
-            val app = SpringApplication(ErpServerApplication::class.java, DevAipWorker.Config::class.java)
+            val app = if (oidc) {
+                SpringApplication(ErpServerApplication::class.java, DevAipWorker.Config::class.java, DevSeedAuth.Config::class.java)
+            } else {
+                SpringApplication(ErpServerApplication::class.java, DevAipWorker.Config::class.java)
+            }
             val ctx = app.run(*args)
 
             if (seed) {
@@ -81,7 +101,9 @@ class DevServer private constructor() {
             if ("true".equals(System.getenv().getOrDefault("ATOM_DEV_AIP_ONLINE", "false"), ignoreCase = true)) {
                 DevAipWorker.online = true
             }
-            println("[dev-server] READY http://127.0.0.1:$port (local-noauth, embedded PostgreSQL)")
+            println("[dev-server] READY http://127.0.0.1:$port (" +
+                (if (oidc) "OIDC issuers=" + System.getProperty("atom.security.issuers") else "local-noauth") +
+                ", embedded PostgreSQL)")
         }
     }
 }

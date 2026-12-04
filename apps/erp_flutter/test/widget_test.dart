@@ -37,7 +37,7 @@ Future<(AppDeps, FakeServer)> pumpApp(WidgetTester t, {String route = '/', Size 
 }
 
 void main() {
-  testWidgets('넓은 화면(≥900): 사이드 메뉴 · 대시보드', (t) async {
+  testWidgets('넓은 화면(≥840): 사이드 메뉴 · 대시보드', (t) async {
     await pumpApp(t);
     expect(find.text('대시보드'), findsWidgets);
     expect(find.byKey(const ValueKey('side-nav')), findsOneWidget);
@@ -45,7 +45,7 @@ void main() {
     expect(find.byKey(const ValueKey('dev-user-picker')), findsOneWidget);
   });
 
-  testWidgets('좁은 화면(<900): drawer 로 메뉴', (t) async {
+  testWidgets('좁은 화면(<840): drawer 로 메뉴', (t) async {
     await pumpApp(t, size: const Size(600, 1000));
     expect(find.byKey(const ValueKey('side-nav')), findsNothing);
     // 메뉴 버튼 tooltip 은 화면 언어를 따른다(ko "탐색 메뉴 열기") — 언어와 무관하게 DrawerButton 으로 찾는다(묶음 N)

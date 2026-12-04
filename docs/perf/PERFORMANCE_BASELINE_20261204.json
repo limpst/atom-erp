@@ -1,0 +1,571 @@
+{
+  "measuredAt" : "2026-12-04T19:20:45.823619405+09:00",
+  "config" : {
+    "users" : 50,
+    "warmupSec" : 20,
+    "durationSec" : 150,
+    "thinkMinMs" : 100,
+    "thinkMaxMs" : 500,
+    "invoices" : 60
+  },
+  "workersFinishedInTime" : true,
+  "seedSec" : 14.1,
+  "measuredSec" : 150.4,
+  "throughputRps" : 327.1,
+  "overall" : {
+    "label" : "(전체)",
+    "count" : 49195,
+    "errors" : 0,
+    "p50Ms" : 1.037,
+    "p95Ms" : 5.397,
+    "p99Ms" : 9.923,
+    "maxMs" : 136.155,
+    "meanMs" : 1.7973634922248196,
+    "statuses" : {
+      "200" : 49195
+    },
+    "errorRate" : 0.0
+  },
+  "functionalErrors" : { },
+  "apis" : [ {
+    "label" : "GET /fld/sync/pull (처음부터)",
+    "count" : 495,
+    "errors" : 0,
+    "p50Ms" : 7.535,
+    "p95Ms" : 12.565,
+    "p99Ms" : 23.335,
+    "maxMs" : 76.823,
+    "meanMs" : 8.439379797979798,
+    "statuses" : {
+      "200" : 495
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /fld/sync/pull (이어서)",
+    "count" : 2037,
+    "errors" : 0,
+    "p50Ms" : 5.877,
+    "p95Ms" : 11.107,
+    "p99Ms" : 20.299,
+    "maxMs" : 93.792,
+    "meanMs" : 5.97194059891998,
+    "statuses" : {
+      "200" : 2037
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "POST /fld/sync/push",
+    "count" : 2485,
+    "errors" : 0,
+    "p50Ms" : 3.714,
+    "p95Ms" : 6.071,
+    "p99Ms" : 10.45,
+    "maxMs" : 53.606,
+    "meanMs" : 4.113218511066399,
+    "statuses" : {
+      "200" : 2485
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /cst/projects/{id}/evm",
+    "count" : 3611,
+    "errors" : 0,
+    "p50Ms" : 3.243,
+    "p95Ms" : 5.88,
+    "p99Ms" : 14.321,
+    "maxMs" : 136.155,
+    "meanMs" : 3.8427319302132372,
+    "statuses" : {
+      "200" : 3611
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /cst/projects/{id}/profitability",
+    "count" : 3611,
+    "errors" : 0,
+    "p50Ms" : 2.144,
+    "p95Ms" : 4.806,
+    "p99Ms" : 13.538,
+    "maxMs" : 98.879,
+    "meanMs" : 2.710600664635835,
+    "statuses" : {
+      "200" : 3611
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /core/projects (PM 투입분)",
+    "count" : 1823,
+    "errors" : 0,
+    "p50Ms" : 1.209,
+    "p95Ms" : 2.144,
+    "p99Ms" : 4.43,
+    "maxMs" : 15.235,
+    "meanMs" : 1.3792122874382886,
+    "statuses" : {
+      "200" : 1823
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /core/projects (EXEC 전체)",
+    "count" : 1896,
+    "errors" : 0,
+    "p50Ms" : 1.025,
+    "p95Ms" : 1.879,
+    "p99Ms" : 5.738,
+    "maxMs" : 19.912,
+    "meanMs" : 1.2009715189873418,
+    "statuses" : {
+      "200" : 1896
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /rpt/reports/{id}",
+    "count" : 2506,
+    "errors" : 0,
+    "p50Ms" : 1.154,
+    "p95Ms" : 1.847,
+    "p99Ms" : 4.494,
+    "maxMs" : 42.39,
+    "meanMs" : 1.319231843575419,
+    "statuses" : {
+      "200" : 2506
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /core/projects/{id}",
+    "count" : 3611,
+    "errors" : 0,
+    "p50Ms" : 0.985,
+    "p95Ms" : 1.823,
+    "p99Ms" : 4.883,
+    "maxMs" : 23.964,
+    "meanMs" : 1.15773553032401,
+    "statuses" : {
+      "200" : 3611
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /rpt/reports?projectId",
+    "count" : 2506,
+    "errors" : 0,
+    "p50Ms" : 1.09,
+    "p95Ms" : 1.791,
+    "p99Ms" : 5.387,
+    "maxMs" : 21.277,
+    "meanMs" : 1.2704329608938547,
+    "statuses" : {
+      "200" : 2506
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /fac/buildings",
+    "count" : 2499,
+    "errors" : 0,
+    "p50Ms" : 0.952,
+    "p95Ms" : 1.596,
+    "p99Ms" : 4.22,
+    "maxMs" : 12.829,
+    "meanMs" : 1.079611844737895,
+    "statuses" : {
+      "200" : 2499
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /cst/receivables/aging",
+    "count" : 2547,
+    "errors" : 0,
+    "p50Ms" : 0.812,
+    "p95Ms" : 1.583,
+    "p99Ms" : 4.466,
+    "maxMs" : 40.418,
+    "meanMs" : 0.9966207302709069,
+    "statuses" : {
+      "200" : 2547
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /hrq/inbox/timesheet-approvals",
+    "count" : 860,
+    "errors" : 0,
+    "p50Ms" : 0.771,
+    "p95Ms" : 1.545,
+    "p99Ms" : 5.665,
+    "maxMs" : 38.584,
+    "meanMs" : 1.0247,
+    "statuses" : {
+      "200" : 860
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /ptl/buildings",
+    "count" : 2435,
+    "errors" : 0,
+    "p50Ms" : 0.907,
+    "p95Ms" : 1.517,
+    "p99Ms" : 4.563,
+    "maxMs" : 24.53,
+    "meanMs" : 1.045606981519507,
+    "statuses" : {
+      "200" : 2435
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /ptl/reports",
+    "count" : 2435,
+    "errors" : 0,
+    "p50Ms" : 1.02,
+    "p95Ms" : 1.501,
+    "p99Ms" : 4.222,
+    "maxMs" : 21.996,
+    "meanMs" : 1.1410086242299795,
+    "statuses" : {
+      "200" : 2435
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /fac/buildings/{id}",
+    "count" : 2499,
+    "errors" : 0,
+    "p50Ms" : 0.895,
+    "p95Ms" : 1.429,
+    "p99Ms" : 3.068,
+    "maxMs" : 15.612,
+    "meanMs" : 0.9912272909163665,
+    "statuses" : {
+      "200" : 2499
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /fac/buildings/{id}/nodes",
+    "count" : 2499,
+    "errors" : 0,
+    "p50Ms" : 0.923,
+    "p95Ms" : 1.397,
+    "p99Ms" : 4.193,
+    "maxMs" : 18.57,
+    "meanMs" : 1.030546618647459,
+    "statuses" : {
+      "200" : 2499
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /ptl/notifications",
+    "count" : 2435,
+    "errors" : 0,
+    "p50Ms" : 0.864,
+    "p95Ms" : 1.296,
+    "p99Ms" : 4.568,
+    "maxMs" : 25.658,
+    "meanMs" : 1.0126439425051335,
+    "statuses" : {
+      "200" : 2435
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /cst/inbox/budget-approvals",
+    "count" : 758,
+    "errors" : 0,
+    "p50Ms" : 0.592,
+    "p95Ms" : 1.169,
+    "p99Ms" : 3.972,
+    "maxMs" : 12.458,
+    "meanMs" : 0.7160013192612137,
+    "statuses" : {
+      "200" : 758
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /qar/inbox/assignments",
+    "count" : 2454,
+    "errors" : 0,
+    "p50Ms" : 0.481,
+    "p95Ms" : 0.903,
+    "p99Ms" : 2.831,
+    "maxMs" : 11.006,
+    "meanMs" : 0.5724180929095354,
+    "statuses" : {
+      "200" : 2454
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /ptl/me",
+    "count" : 2435,
+    "errors" : 0,
+    "p50Ms" : 0.4,
+    "p95Ms" : 0.899,
+    "p99Ms" : 3.73,
+    "maxMs" : 21.017,
+    "meanMs" : 0.5567141683778234,
+    "statuses" : {
+      "200" : 2435
+    },
+    "errorRate" : 0.0
+  }, {
+    "label" : "GET /sal/inbox/discount-approvals",
+    "count" : 758,
+    "errors" : 0,
+    "p50Ms" : 0.53,
+    "p95Ms" : 0.872,
+    "p99Ms" : 2.617,
+    "maxMs" : 17.315,
+    "meanMs" : 0.6182889182058048,
+    "statuses" : {
+      "200" : 758
+    },
+    "errorRate" : 0.0
+  } ],
+  "slowApisTop10" : [ "GET /fld/sync/pull (처음부터)", "GET /fld/sync/pull (이어서)", "POST /fld/sync/push", "GET /cst/projects/{id}/evm", "GET /cst/projects/{id}/profitability", "GET /core/projects (PM 투입분)", "GET /core/projects (EXEC 전체)", "GET /rpt/reports/{id}", "GET /core/projects/{id}", "GET /rpt/reports?projectId" ],
+  "pool" : {
+    "poolMax" : 30,
+    "samples" : 1504,
+    "activeMean" : 0.4,
+    "activeMax" : 7,
+    "waitingMean" : 0.0,
+    "waitingMax" : 0,
+    "waitingSamplePct" : 0.0,
+    "acquireCount" : 55447,
+    "acquireMeanMs" : 0.001,
+    "acquireMaxMsRecentWindow" : 9.6,
+    "acquireTimeouts" : 0.0
+  },
+  "machine" : {
+    "cpus" : 16,
+    "loadavgAtStart" : "12.18 15.80 14.53 9/5007 1350881",
+    "loadavgAtMeasureStart" : "10.42 15.00 14.31 10/4970 1351976",
+    "loadavgAtEnd" : "12.02 12.75 13.49 8/4889 1359726",
+    "loadavg1mMaxDuringMeasure" : 12.02,
+    "processCpuMeanPct" : 4.0,
+    "jvmMaxHeapMb" : 2048
+  },
+  "pgStatStatements" : {
+    "available" : true,
+    "reason" : null,
+    "top20ByTotalTime" : [ {
+      "calls" : 2532,
+      "totalMs" : 3864.1731159999936,
+      "meanMs" : 1.5261347219589279,
+      "maxMs" : 26.087943999999997,
+      "rows" : 922031,
+      "sharedHit" : 395467,
+      "sharedRead" : 0,
+      "query" : "SELECT * FROM fld.defect_event WHERE round_id = $1 AND seq > $2 AND ($3::uuid IS NULL OR device_id <> $4::uuid) AND received_at <= $5 ORDER BY seq LIMIT $6"
+    }, {
+      "calls" : 2532,
+      "totalMs" : 1427.2327139999995,
+      "meanMs" : 0.5636780071090047,
+      "maxMs" : 12.20389,
+      "rows" : 2532,
+      "sharedHit" : 1328121,
+      "sharedRead" : 0,
+      "query" : "SELECT EXISTS (SELECT 1 FROM fld.defect_event WHERE round_id = $1 AND seq > $2 AND received_at > $3)"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 582.0720060000003,
+      "meanMs" : 0.16119413071171412,
+      "maxMs" : 2.937112,
+      "rows" : 0,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT wbs_id, coalesce(sum(amount_krw), 0) AS a, coalesce(sum(amount_std_krw), 0) AS s FROM cst.cost_ledger_entry WHERE project_id = $1 AND posting_date <= $2 AND wbs_id IS NOT NULL AND cost_element::text <> 'FX_REVAL' GROUP BY wbs_id"
+    }, {
+      "calls" : 4970,
+      "totalMs" : 580.4773239999987,
+      "meanMs" : 0.11679624225352118,
+      "maxMs" : 0.983886,
+      "rows" : 4970,
+      "sharedHit" : 90424,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO fld.defect_event(op_id, defect_id, round_id, zone_id, event_type, payload, hlc, device_id, actor_id, after_lock, received_at) VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8, $9, $10, $11) RETURNING seq"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 502.41482199999984,
+      "meanMs" : 0.139134539462753,
+      "maxMs" : 3.236263,
+      "rows" : 3611,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT cost_element::text AS k, sum(amount_krw) AS v FROM cst.cost_ledger_entry WHERE project_id = $1 AND cost_element::text <> 'FX_REVAL' GROUP BY 1 ORDER BY 1"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 472.9202909999993,
+      "meanMs" : 0.13096657186374996,
+      "maxMs" : 2.208253,
+      "rows" : 3611,
+      "sharedHit" : 447791,
+      "sharedRead" : 0,
+      "query" : "SELECT coalesce(sum(amount_krw), 0) AS a, coalesce(sum(amount_std_krw), 0) AS s FROM cst.cost_ledger_entry WHERE project_id = $1 AND posting_date <= $2 AND cost_element::text <> 'FX_REVAL'"
+    }, {
+      "calls" : 2547,
+      "totalMs" : 405.4302070000005,
+      "meanMs" : 0.1591795080486849,
+      "maxMs" : 15.657481,
+      "rows" : 12735,
+      "sharedHit" : 313281,
+      "sharedRead" : 0,
+      "query" : "SELECT bucket, invoice_count, open_krw FROM cst.receivable_aging($1)"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 394.3731050000011,
+      "meanMs" : 0.10921437413458879,
+      "maxMs" : 1.578231,
+      "rows" : 7222,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT source_type AS k, sum(amount_krw) AS v FROM cst.cost_ledger_entry WHERE project_id = $1 AND cost_element::text <> 'FX_REVAL' GROUP BY 1 ORDER BY 1"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 374.8119840000005,
+      "meanMs" : 0.10379728163943519,
+      "maxMs" : 3.4021939999999997,
+      "rows" : 3611,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT coalesce(-sum(amount_krw), 0) FROM cst.cost_ledger_entry WHERE project_id = $1 AND cost_element::text = 'FX_REVAL' AND ($2::date IS NULL OR posting_date <= $3)"
+    }, {
+      "calls" : 4970,
+      "totalMs" : 368.4130320000006,
+      "meanMs" : 0.07412737062374239,
+      "maxMs" : 0.482185,
+      "rows" : 4970,
+      "sharedHit" : 70461,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO fld.sync_op(op_id, batch_id, round_id, defect_id, device_id, actor_id, event_type, hlc, status, seq, conflict_id, reason, result, received_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13::jsonb, $14)"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 344.735992000001,
+      "meanMs" : 0.09546828911658815,
+      "maxMs" : 5.544885,
+      "rows" : 3611,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT coalesce(sum(amount_krw), 0) AS ac, coalesce(sum(qty) FILTER (WHERE cost_element = 'LABOR'), 0) AS mandays FROM cst.cost_ledger_entry WHERE project_id = $1 AND cost_element::text <> 'FX_REVAL'"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 294.553146,
+      "meanMs" : 0.08157107338687355,
+      "maxMs" : 4.612675,
+      "rows" : 3611,
+      "sharedHit" : 447764,
+      "sharedRead" : 0,
+      "query" : "SELECT coalesce(-sum(amount_krw), 0) FROM cst.cost_ledger_entry WHERE project_id = $1 AND cost_element::text = 'FX_REVAL'"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 285.3264690000004,
+      "meanMs" : 0.0790159149819995,
+      "maxMs" : 7.642561,
+      "rows" : 3611,
+      "sharedHit" : 18270,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO cst.evm_snapshot(project_id, as_of, bac, pv, ev, ac, ac_std, cv, sv, cpi, spi, eac, etc, vac, tcpi, alert_level, alerts, computed_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17::jsonb, now()) ON CONFLICT (project_id, as_of) DO UPDATE SET bac = EXCLUDED.bac, pv = EXCLUDED.pv, ev = EXCLUDED.ev, ac = EXCLUDED.ac, ac_std = EXCLUDED.ac_std, cv = EXCLUDED.cv, sv = EXCLUDED.sv, cpi = EXCLUDED.cpi, spi = EXCLUDED.spi, eac = EXCLUDED.eac, etc = EXCLUDED.etc, vac = EXCLUDED.vac, tcpi = EXCLUDED.tcpi, alert_level = EXCLUDED.alert_level, alerts = EXCLUDED.alerts, computed_at = now()"
+    }, {
+      "calls" : 2485,
+      "totalMs" : 238.61693699999975,
+      "meanMs" : 0.09602291227364187,
+      "maxMs" : 0.343986,
+      "rows" : 2485,
+      "sharedHit" : 44439,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO fld.defect_current(id, round_id, zone_id, code, location_node_id, sheet_id, sheet_version, type_code, subtype_code, geom_norm, attrs, measure_meta, field_hlc, version_vector, photos, voice_memos, ai_pending, status, removed_reason, version, last_seq, created_by, created_device, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11::jsonb, $12::jsonb, $13::jsonb, $14::jsonb, $15::jsonb, $16::jsonb, $17, $18, $19, $20, $21, $22, $23, $24) ON CONFLICT (id) DO UPDATE SET zone_id = EXCLUDED.zone_id, location_node_id = EXCLUDED.location_node_id, sheet_id = EXCLUDED.sheet_id, sheet_version = EXCLUDED.sheet_version, type_code = EXCLUDED.type_code, subtype_code = EXCLUDED.subtype_code, geom_norm = EXCLUDED.geom_norm, attrs = EXCLUDED.attrs, measure_meta = EXCLUDED.measure_meta, field_hlc = EXCLUDED.field_hlc, version_vector = EXCLUDED.version_vector, photos = EXCLUDED.photos, voice_memos = EXCLUDED.voice_memos, ai_pending = EXCLUDED.ai_pending, status = EXCLUDED.status, removed_reason = EXCLUDED.removed_reason, version = EXCLUDED.version, last_seq = EXCLUDED.last_seq, updated_at = EXCLUDED.updated_at"
+    }, {
+      "calls" : 2485,
+      "totalMs" : 218.266225,
+      "meanMs" : 0.0878334909456741,
+      "maxMs" : 17.564441,
+      "rows" : 2485,
+      "sharedHit" : 0,
+      "sharedRead" : 0,
+      "query" : "SELECT pg_advisory_xact_lock(hashtextextended($1, 0))"
+    }, {
+      "calls" : 2485,
+      "totalMs" : 210.66022900000033,
+      "meanMs" : 0.08477272796780697,
+      "maxMs" : 2.049346,
+      "rows" : 2485,
+      "sharedHit" : 28150,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO fld.measurement(id, op_id, seq, defect_id, round_id, item, value, unit, method, equipment_id, measured_at, calibration_status, calibration_basis, calibration_reason, trace_id, provisional, recorded_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17)"
+    }, {
+      "calls" : 2435,
+      "totalMs" : 156.66423200000048,
+      "meanMs" : 0.06433849363449698,
+      "maxMs" : 0.292248,
+      "rows" : 7305,
+      "sharedHit" : 24365,
+      "sharedRead" : 0,
+      "query" : "SELECT b.id, s.owner_client_id, b.name, b.dong_name, b.road_address, b.structure_nm, b.gross_floor_area, b.floors_above, b.floors_below, b.approval_date, b.status, b.merged_into_id, g.grade, g.performed_on FROM fac.building b JOIN fac.site s ON s.id = b.site_id LEFT JOIN LATERAL (SELECT gh.grade, gh.performed_on FROM fac.grade_history gh WHERE gh.building_id = b.id ORDER BY gh.performed_on DESC, gh.recorded_at DESC LIMIT 1) g ON true WHERE s.owner_client_id = $1 AND b.deleted_at IS NULL AND s.deleted_at IS NULL AND b.status <> 'MERGED' ORDER BY b.name, b.dong_name, b.id"
+    }, {
+      "calls" : 21666,
+      "totalMs" : 139.70594499999945,
+      "meanMs" : 0.00644816509738758,
+      "maxMs" : 0.379262,
+      "rows" : 3611,
+      "sharedHit" : 25295,
+      "sharedRead" : 0,
+      "query" : "SELECT pct_complete FROM cst.progress_record WHERE wbs_id = $1 AND as_of <= $2 ORDER BY as_of DESC, created_at DESC, id DESC LIMIT 1"
+    }, {
+      "calls" : 3611,
+      "totalMs" : 129.92912699999988,
+      "meanMs" : 0.03598148075325392,
+      "maxMs" : 0.28802,
+      "rows" : 75831,
+      "sharedHit" : 7225,
+      "sharedRead" : 0,
+      "query" : "SELECT wbs_id, amount_krw, planned_start, planned_end, pv_curve FROM cst.budget_line WHERE revision_id = $1 ORDER BY id"
+    }, {
+      "calls" : 2485,
+      "totalMs" : 124.8402160000001,
+      "meanMs" : 0.05023751146881287,
+      "maxMs" : 1.903131,
+      "rows" : 2485,
+      "sharedHit" : 20077,
+      "sharedRead" : 0,
+      "query" : "INSERT INTO core.idempotency_key(key, actor_id, request_hash, created_at) VALUES ($1, $2, $3, $4) ON CONFLICT (actor_id, key) DO NOTHING"
+    } ]
+  },
+  "dataVolumeTopTables" : [ {
+    "t" : "fld.defect_event",
+    "n" : 5549
+  }, {
+    "t" : "fld.sync_op",
+    "n" : 5548
+  }, {
+    "t" : "core.idempotency_key",
+    "n" : 3079
+  }, {
+    "t" : "core.outbox_event",
+    "n" : 2968
+  }, {
+    "t" : "fld.measurement",
+    "n" : 2780
+  }, {
+    "t" : "fld.sync_batch",
+    "n" : 2775
+  }, {
+    "t" : "fld.defect_current",
+    "n" : 2769
+  }, {
+    "t" : "core.role_permission",
+    "n" : 655
+  }, {
+    "t" : "hrq.wage_month",
+    "n" : 552
+  }, {
+    "t" : "core.audit_log_202612",
+    "n" : 270
+  }, {
+    "t" : "sal.estimate_line",
+    "n" : 105
+  }, {
+    "t" : "fac.inspection_cycle_rule",
+    "n" : 84
+  }, {
+    "t" : "core.flyway_schema_history",
+    "n" : 73
+  }, {
+    "t" : "cst.budget_line",
+    "n" : 63
+  }, {
+    "t" : "cst.accounting_period",
+    "n" : 61
+  } ]
+}

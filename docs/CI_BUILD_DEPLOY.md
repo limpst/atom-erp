@@ -194,3 +194,60 @@ push 마다 서버 · Flutter · erp-web 시험과 데모 이미지 빌드를 �
 
 ## 한 줄 요약
 fac 부하 실패는 시험의 250 ms 타이머가 원인이라 시험만 고쳤고, ArchUnit 그래프는 한 번만 읽어 힙을 줄였으며, CI 는 큰 runner 에서 모듈 병렬만 켜고, 12개 모듈을 잇는 교차 시나리오 시험을 더했다.
+
+---
+
+# 묶음 Y1 — Docker 빌드 Gradle 의존성 층 · Maven Central 429 재시도 (2026-12-04)
+
+## 배경
+- CI run 47304813676 1차 시도에서 docker job 이 실패했다. 코드 문제가 아니다.
+- 실패 줄: Docker 안 Gradle 이 `kotlin-gradle-plugins-bom:2.4.21` POM 을 받다가 Maven Central 이 `429 Too Many Requests` 를 돌려줬다(빌드 시작 19.6 s).
+- 원인: Dockerfile 이 `COPY . ./` 바로 뒤에 Gradle 을 돌렸다. 소스가 한 줄만 바뀌어도 그 층이 다시 돌고 의존성 전부를 다시 받았다. gha 층 캐시는 있었지만 이 층에는 소용이 없었다.
+
+## 현황
+| 항목 | 상태 |
+|---|---|
+| Dockerfile · Dockerfile.prod 층 나누기 | 끝. 로컬 docker 없음 → 다음 CI 실행에서 처음 빌드된다 |
+| Gradle 재시도 속성(Dockerfile · CI gradle job) | 끝. Gradle 9.7.1 바이트코드로 동작 확인 |
+| CI docker job 재시도 step | 끝. YAML · bash 문법 검사 통과 |
+| `Dockerfile.backup` | 없음(render.prod.yaml 주석에만 있음) → 고칠 것 없음 |
+
+## 용어 정리
+| 용어 | 쉬운 뜻 | 어떻게 읽나 |
+|---|---|---|
+| 429 Too Many Requests | 서버가 "요청이 너무 많다" 며 잠시 거절하는 HTTP 상태 | 사이구 |
+| layer cache | Dockerfile 한 줄의 결과를 저장해 두고, 입력이 같으면 다시 쓰는 것 | 레이어 캐시 |
+| cache mount | `RUN --mount=type=cache` — 빌드 사이에 남기는 폴더. 이미지 층에는 안 들어간다 | 캐시 마운트 |
+| gha cache | GitHub Actions 캐시 저장소. `cache-to: type=gha,mode=max` 로 모든 단계 층을 저장 | 지에이치에이 캐시 |
+| tentatives | Gradle 내부 속성 이름. 한 파일을 받는 최대 시도 횟수 | 텐터티브 |
+
+## 결론
+1. **층을 셋으로 나눴다**(데모 · 운영 Dockerfile 같은 방식):
+   - 2a `gradle-files`: build context 를 bind mount 로 읽어 `*.gradle.kts` · `gradle.properties` · `gradle/` · `gradlew` 만 복사(29개 파일).
+   - 2b `gradle-deps`: 빌드 파일만 있는 트리에서 `deploy/render/resolve-deps.init.gradle.kts` 의 `resolveDependencies` 로 외부 의존성을 받는다. 빌드 파일이 같으면 이 층은 gha · Render 층 캐시에서 나오고 Maven Central 을 부르지 않는다.
+   - 2c `server`: 소스를 복사하고 기존 명령(demoDist · installDist)을 그대로 돌린다.
+2. **재시도 세 겹**:
+   - Gradle: `-Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000` (기본 3번 · 1 s → 6번 · 5 s, 대기 5+10+20+40+80 = 최대 155 s/파일).
+   - Dockerfile 2b 의 RUN 안 루프: 실패하면 60 s · 120 s 뒤 다시(최대 3번). 받기만 하므로 다시 돌려도 안전하다.
+   - CI docker job: 1차 빌드 step 이 `continue-on-error` 로 실패하면 120 s 뒤 같은 빌드를 한 번 더. 외부 재시도 액션은 쓰지 않았다.
+3. **cache mount**: 2b 에서 `/gradle-cache` 를 받는 동안의 GRADLE_USER_HOME 으로 쓴다. 층에는 `caches/modules-2` · `wrapper/dists` 만 복사한다. mount 가 비어 있어도 그대로 동작한다(전부 새로 받음).
+4. CI gradle job 에도 같은 재시도 속성을 넣었다(setup-gradle 캐시가 비는 첫 실행 대비).
+
+## 근거
+- **Gradle 9.7.1 이 429 를 다시 받는지**: 배포판 jar 를 `javap -c` 로 읽었다.
+  - `NetworkingIssueVerifier.isLikelyTransientNetworkingIssue`: `SocketException` · `SocketTimeoutException` · `NoHttpResponseException` · `ConnectionClosedException` · HTTP 5xx · **408 · 429** 를 일시 오류로 본다(`isTransientClientError`).
+  - `ErrorHandlingModuleComponentRepository$ErrorHandlingModuleComponentRepositoryAccess`: `Integer.getInteger("org.gradle.internal.repository.max.tentatives", 3)` · `("…initial.backoff", 1000)`, 대기는 매번 2배. 다 실패하면 그 저장소를 빌드 끝까지 끈다(`tryDisableRepository`).
+  - 지시서의 `max.retries` 는 9.7.1 에 없다. 실제 이름은 `max.tentatives`. 내부 속성이라 Gradle 판이 바뀌면 다시 확인한다.
+- **명령줄 `-D` 가 빌드 JVM 에 닿는지**: `--no-daemon` + `-Dorg.gradle.jvmargs` 로 single-use daemon 이 뜨는 같은 조건에서 init script 로 `System.getProperty` 를 찍었다 → `max.tentatives=6 initial.backoff=5000`.
+- **의존성 층이 모자라지 않는지**: 빈 GRADLE_USER_HOME(wrapper 만)에서 빌드 파일 29개만으로 `resolveDependencies` → 2분 31초 · modules-2 파일 679개 · wrapper 포함 577 MB. 그 홈을 층과 같게 줄인 것(modules-2 · wrapper, `*.lock` 삭제)으로 `--offline` 에서 `:apps:erp-server:compileTestKotlin` · `demoDist` 성공, 원래 홈으로 `--offline` `demoDist` · `installDist` 성공.
+- **Render**: Render 문서(render.com/docs/docker, docker-secrets, 2026-12-04 확인)는 "BuildKit 으로 빌드", "모든 중간 층을 캐시", `RUN --mount=type=secret` 예시(syntax 줄 불필요)를 적고 있다. cache mount 를 빌드 사이에 남기는지는 문서에 없다 → mount 가 없어도 깨지지 않게 했다.
+- **gha 캐시**: cache mount 는 저장하지 않는다(BuildKit 이 mount 내용을 내보내지 않음). CI 에서 효과는 2b 층 캐시에서 나온다.
+- 문법 검사: `python3 yaml.safe_load` · workflow `run:` 14개 `bash -n` · Dockerfile `RUN` 22개 `dash -n` 통과. 재시도 루프는 가짜 gradlew 로 dash 에서 돌려 2번째 성공 → 계속, 3번 실패 → exit 1 을 확인했다. 빌드 파일 추리기 명령은 worktree 에서 같은 29개 파일을 냈다.
+
+## 남은 일 · 사람 결정
+- 다음 CI 실행에서 docker job 의 2b 층이 두 번째 실행부터 `CACHED` 로 나오는지 확인한다.
+- 429 가 계속되면 Google Maven Central 미러(`maven-central.storage-download.googleapis.com/maven2`)를 Docker 안 init script 로만 앞에 두는 방안 — 공급망 정책이라 사람 결정.
+- `docker/*` · `actions/*` 액션이 Node 20 경고를 낸다(run 47304813676 annotation). 판 올리기는 별도 묶음.
+
+## 한 줄 요약
+Docker 안 Gradle 이 소스가 바뀔 때마다 의존성 577 MB 를 다시 받다가 Maven Central 429 에 걸렸으므로, 빌드 파일만으로 받는 의존성 층을 따로 캐시하고 Gradle · RUN · CI step 세 겹으로 다시 받게 했다.

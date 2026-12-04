@@ -50,8 +50,11 @@ jobs:
             extra=""; gradle_heap="-Xmx3g"
           fi
           echo "runner ${cores} cores · ${mem_gb} GB → 옵션 [${extra:-순차}] · Gradle ${gradle_heap}"
+          # 묶음 Y1(2026-12-04): Maven Central 429 대비 — Gradle 9.7.1 은 408 · 429 · 5xx 를 일시 오류로 다시 받는다(기본 3번 · 1 s).
+          #  6번 · 첫 대기 5 s 로 늘린다(근거 = deploy/render/Dockerfile 2b 주석). 성능 시험(@Tag perf)은 기본 제외(루트 build.gradle.kts).
           ./gradlew test --continue --console=plain \
             -Dorg.gradle.jvmargs="${gradle_heap}" \
+            -Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000 \
             -Pkotlin.compiler.execution.strategy=in-process $extra
       - name: 시험 수 · 모듈별 시간 · 시험 JVM 힙 peak 요약
         if: always()
@@ -135,7 +138,31 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-buildx-action@v3
+      # 묶음 Y1(2026-12-04): run 47304813676 1차가 Docker 안 Gradle 의 Maven Central 429 로 실패(코드 문제 아님).
+      #  1) Dockerfile 을 빌드 파일 층 → 의존성 층 → 소스 층으로 나눴다. gha 캐시(mode=max)가 의존성 층을 저장하므로
+      #     빌드 파일(*.gradle.kts · libs.versions.toml)이 그대로면 다음 실행은 Maven Central 을 부르지 않는다.
+      #     gha 캐시는 BuildKit cache mount 를 저장하지 않는다 — CI 에서 효과를 내는 것은 층 캐시다.
+      #  2) Dockerfile 안에서 Gradle 재시도(6번) + RUN 재시도(3번). 그래도 실패하면 아래에서 빌드 step 을 한 번 더(외부 재시도 액션 없이).
+      #     두 번째 빌드는 같은 builder 를 쓰므로 이미 끝난 단계(Flutter web 등)는 다시 하지 않는다.
       - name: 이미지 빌드(load, push 없음)
+        id: build1
+        continue-on-error: true
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/render/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: 이미지 빌드 재시도 전 대기(1차 실패 때만)
+        if: steps.build1.outcome == 'failure'
+        run: |
+          echo "::warning::이미지 빌드 1차 실패 — 120 s 뒤 한 번 더(Maven Central 429 등 일시 오류 가정, 실패 원인은 1차 step 로그)"
+          sleep 120
+      - name: 이미지 빌드 재시도(1차 실패 때만)
+        if: steps.build1.outcome == 'failure'
         uses: docker/build-push-action@v6
         with:
           context: .

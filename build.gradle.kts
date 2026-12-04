@@ -24,6 +24,13 @@ subprojects {
         }
         tasks.withType<Test>().configureEach {
             useJUnitPlatform()
+            // 성능 · 부하 시험(@Tag("perf"), 묶음 Y1 2026-12-04): 기본 시험 묶음에서 뺀다. -PincludePerf 면 같이 돌고 매번 다시 돈다.
+            //   예: kgradle.sh :apps:erp-server:test -PincludePerf --tests 'com.atomeng.perf.*'  (docs/PERFORMANCE_BASELINE_20261204.md)
+            if (providers.gradleProperty("includePerf").isPresent) {
+                outputs.upToDateWhen { false }
+            } else {
+                useJUnitPlatform { excludeTags("perf") }
+            }
             systemProperty("file.encoding", "UTF-8")
             systemProperty("user.timezone", "UTC")
             systemProperty("java.awt.headless", "true")

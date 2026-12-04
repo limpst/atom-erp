@@ -30,12 +30,37 @@ RUN test -n "${ERP_OIDC_AUTHORITY}" || { echo "ERP_OIDC_AUTHORITY 빌드 인자�
  && flutter pub get --enforce-lockfile \
  && flutter build web --release --dart-define=ERP_AUTH_MODE=oidc --dart-define=ERP_OIDC_AUTHORITY="${ERP_OIDC_AUTHORITY}"
 
-# 2) Kotlin 서버 — installDist, Flutter web 을 jar static/ 에(-PflutterWeb, docs/CI_BUILD_DEPLOY.md)
-FROM eclipse-temurin:21-jdk-noble AS server
+# 2a) Gradle 빌드 파일만 추린다 · 2b) 외부 의존성 층 — 데모 Dockerfile 과 같은 방식(묶음 Y1, 2026-12-04 CI 429 대응).
+#  설명(재시도 속성 근거 · cache mount 가 없어도 동작) = deploy/render/Dockerfile 의 2a · 2b 주석. cache mount id 도 같다(같은 의존성).
+FROM eclipse-temurin:21-jdk-noble AS gradle-files
+RUN --mount=type=bind,target=/ctx \
+    mkdir -p /out && cd /ctx \
+ && cp --parents gradlew /out/ && cp -r --parents gradle /out/ \
+ && find . \( -path ./apps/erp_flutter -o -path ./apps/erp-web -o -name build -o -name node_modules -o -name .gradle \) -prune \
+         -o \( -name '*.gradle.kts' -o -name gradle.properties \) -print | xargs -I{} cp --parents {} /out/
+
+FROM eclipse-temurin:21-jdk-noble AS gradle-deps
 WORKDIR /src
+COPY --from=gradle-files /out/ ./
+ENV GRADLE_USER_HOME=/gradle-home \
+    GRADLE_RETRY_OPTS="-Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000"
+RUN --mount=type=cache,id=atom-erp-gradle-home,target=/gradle-cache,sharing=locked \
+    ok=0; for n in 1 2 3; do \
+      if GRADLE_USER_HOME=/gradle-cache ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2g" $GRADLE_RETRY_OPTS \
+           --init-script deploy/render/resolve-deps.init.gradle.kts resolveDependencies --console=plain; then ok=1; break; fi; \
+      [ "$n" = 3 ] || { echo "[gradle-deps] 의존성 받기 실패 $n/3 — $((n * 60)) s 뒤 다시(Maven Central 429 등)" >&2; sleep $((n * 60)); }; \
+    done; [ "$ok" = 1 ] \
+ && mkdir -p "$GRADLE_USER_HOME/caches" "$GRADLE_USER_HOME/wrapper" \
+ && cp -a /gradle-cache/caches/modules-2 "$GRADLE_USER_HOME/caches/" \
+ && cp -a /gradle-cache/wrapper/dists "$GRADLE_USER_HOME/wrapper/" \
+ && find "$GRADLE_USER_HOME/caches" -name '*.lock' -type f -delete \
+ && find "$GRADLE_USER_HOME/wrapper" -name '*.zip' -type f -delete
+
+# 2c) Kotlin 서버 — installDist, Flutter web 을 jar static/ 에(-PflutterWeb, docs/CI_BUILD_DEPLOY.md). 의존성은 2b 층에 있다.
+FROM gradle-deps AS server
 COPY . ./
 COPY --from=web /src/apps/erp_flutter/build/web/ /web/
-RUN ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2g" \
+RUN ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2g" $GRADLE_RETRY_OPTS \
       -Pkotlin.compiler.execution.strategy=in-process \
       -PflutterWeb=/web :apps:erp-server:installDist --console=plain
 

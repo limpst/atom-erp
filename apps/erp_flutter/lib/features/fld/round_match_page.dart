@@ -11,7 +11,8 @@ import '../defect_trend/defect_trend_logic.dart';
 const kLineageLinkRoles = ['PM', 'ENG'];
 
 /// 회차 매칭 — 이번 회차 결함 ↔ 직전 회차 결함 1:1 제안(Hungarian, TC-FLD-010) 확인 · 연결,
-/// 짝이 없는 이전 결함마다 승계 상태 지정(보수 REPAIRED · 소멸 DISAPPEARED · 접근 불가 INACCESSIBLE) · 정정 · 지우기.
+/// 짝이 없는 이전 결함마다 승계 상태 지정(보수 REPAIRED · 미발견 DISAPPEARED · 접근 불가 INACCESSIBLE) · 정정 · 지우기.
+/// "오래된 미해결" 절: 직전보다 오래된 회차에서 접근 불가로 남은 결함(서버 staleOpen, 사용자 결정 2026-12-04)도 같은 버튼으로 다시 지정한다.
 /// 회차 마지막 구역 잠금은 지정이 모두 끝나야 된다(BR-FLD-005 · TC-FLD-011, 서버 FLD-422-005).
 /// [prevRoundId] 가 없으면 서버가 알려 준 직전 회차(previousRoundId)로 다시 읽는다.
 class RoundMatchPage extends StatefulWidget {
@@ -104,6 +105,43 @@ class _RoundMatchPageState extends State<RoundMatchPage> {
     await act(context, () => _api.clearCarry(widget.roundId, '${p['defectId']}', reason), ok: (_) => t.trendCarryCleared, then: _bump);
   }
 
+  /// 승계 상태 버튼(지정 대기면 보수 · 미발견 · 접근 불가, 지정됐으면 정정 · 지우기). [keyPrefix] 로 두 절의 위젯 키를 나눈다
+  List<Widget> _carryActions(BuildContext context, Json p, bool canLink, String keyPrefix) {
+    final t = context.l10n;
+    if (!canLink) return const [];
+    if (p['carryStatus'] != null) {
+      return [
+        TextButton(key: ValueKey('$keyPrefix-edit-${p['defectId']}'), onPressed: () => _edit(context, p), child: Text(t.fldMatchBtnEdit)),
+        TextButton(key: ValueKey('$keyPrefix-clear-${p['defectId']}'), onPressed: () => _clear(context, p), child: Text(t.trendClearAction)),
+      ];
+    }
+    return [
+      Tooltip(
+          message: t.fldMatchTipRepaired,
+          child: TextButton(
+              key: ValueKey('$keyPrefix-REPAIRED-${p['defectId']}'), onPressed: () => _carry(context, p, 'REPAIRED'), child: Text(t.fldMatchBtnRepaired))),
+      Tooltip(
+          message: t.fldMatchTipDisappeared,
+          child: TextButton(
+              key: ValueKey('$keyPrefix-DISAPPEARED-${p['defectId']}'),
+              onPressed: () => _carry(context, p, 'DISAPPEARED'),
+              child: Text(t.fldMatchBtnDisappeared))),
+      Tooltip(
+          message: t.fldMatchTipInaccessible,
+          child: TextButton(
+              key: ValueKey('$keyPrefix-INACCESSIBLE-${p['defectId']}'),
+              onPressed: () => _carry(context, p, 'INACCESSIBLE'),
+              child: Text(t.fldMatchBtnInaccessible))),
+    ];
+  }
+
+  Widget _statusCell(BuildContext context, Json p) {
+    final t = context.l10n;
+    return p['carryStatus'] == null
+        ? StatusBadge(t.fldMatchPending, tone: Tone.warn)
+        : StatusBadge(carryStatusLabel['${p['carryStatus']}'] ?? successionText(p['carryStatus']), tone: Tone.ok);
+  }
+
   @override
   Widget build(BuildContext context) => Loader<Json>(
         deps: [widget.roundId, widget.prevRoundId, _v],
@@ -115,6 +153,8 @@ class _RoundMatchPageState extends State<RoundMatchPage> {
           final unfound = asList(m['unmatchedPrev']);
           final fresh = asList(m['unmatchedNext']);
           final linked = asList(m['alreadyLinked']);
+          final stale = asList(m['staleOpen']);
+          final stalePending = (m['stalePending'] as num?)?.toInt() ?? stale.where((p) => p['carryStatus'] == null).length;
           final prevId = (m['prevRoundId'] ?? m['previousRoundId']) as String?;
           final lockPending = (m['lockPending'] as num?)?.toInt() ?? (m['carryPending'] as num?)?.toInt() ?? 0;
           final prevPoint = [...proposals.map((p) => asJson(p['prev'])), ...unfound].where((p) => p['roundId'] == prevId).firstOrNull;
@@ -135,6 +175,7 @@ class _RoundMatchPageState extends State<RoundMatchPage> {
               Kpi(t.fldMatchKpiNew, '${fresh.length}'),
               Kpi(t.fldMatchKpiUnfound, '${unfound.length}'),
               Kpi(t.fldMatchKpiLockPending, '$lockPending', tone: lockPending > 0 ? Tone.warn : Tone.ok),
+              if (stale.isNotEmpty) Kpi(t.fldMatchKpiStale, '$stalePending', tone: stalePending > 0 ? Tone.warn : Tone.ok),
             ]),
             Section(
               title: t.fldMatchProposalsTitle(proposals.length),
@@ -161,36 +202,29 @@ class _RoundMatchPageState extends State<RoundMatchPage> {
                 jc(t.trendColObserved, 'observedOn', fmt: fmtDate),
                 Col(t.trendColMember, (p) => p['memberCode'] ?? p['floorCode']),
                 jc(t.trendColWidthMm, 'widthMm', fmt: (v) => fmtNum(v, 2), numeric: true),
-                Col(t.trendColStatus, (p) => p['carryStatus'],
-                    cell: (p) => p['carryStatus'] == null
-                        ? StatusBadge(t.fldMatchPending, tone: Tone.warn)
-                        : StatusBadge(carryStatusLabel['${p['carryStatus']}'] ?? successionText(p['carryStatus']), tone: Tone.ok)),
+                Col(t.trendColStatus, (p) => p['carryStatus'], cell: (p) => _statusCell(context, p)),
                 jc(t.trendColReason, 'carryReason'),
-              ], actions: (p) => [
-                if (canLink && p['carryStatus'] == null) ...[
-                  Tooltip(
-                      message: t.fldMatchTipRepaired,
-                      child: TextButton(
-                          key: ValueKey('match-carry-REPAIRED-${p['defectId']}'), onPressed: () => _carry(context, p, 'REPAIRED'), child: Text(t.fldMatchBtnRepaired))),
-                  Tooltip(
-                      message: t.fldMatchTipDisappeared,
-                      child: TextButton(
-                          key: ValueKey('match-carry-DISAPPEARED-${p['defectId']}'),
-                          onPressed: () => _carry(context, p, 'DISAPPEARED'),
-                          child: Text(t.fldMatchBtnDisappeared))),
-                  Tooltip(
-                      message: t.fldMatchTipInaccessible,
-                      child: TextButton(
-                          key: ValueKey('match-carry-INACCESSIBLE-${p['defectId']}'),
-                          onPressed: () => _carry(context, p, 'INACCESSIBLE'),
-                          child: Text(t.fldMatchBtnInaccessible))),
-                ],
-                if (canLink && p['carryStatus'] != null) ...[
-                  TextButton(key: ValueKey('match-carry-edit-${p['defectId']}'), onPressed: () => _edit(context, p), child: Text(t.fldMatchBtnEdit)),
-                  TextButton(key: ValueKey('match-carry-clear-${p['defectId']}'), onPressed: () => _clear(context, p), child: Text(t.trendClearAction)),
-                ],
-              ]),
+              ], actions: (p) => _carryActions(context, p, canLink, 'match-carry')),
             ),
+            // 오래된 미해결(사용자 결정 2026-12-04): 직전보다 오래된 회차에서 접근 불가로 남은 결함 — 없으면 절을 숨긴다
+            if (stale.isNotEmpty)
+              Section(
+                key: const ValueKey('match-stale-section'),
+                title: t.fldMatchStaleTitle(stale.length),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  Banner2(t.fldMatchStaleIntro, tone: Tone.warn),
+                  DataTableView<Json>(rows: stale, searchable: false, empty: t.fldMatchStaleEmpty, columns: [
+                    Col(t.fldMatchColPrev, (p) => _code(p)),
+                    jc(t.trendColRound, 'roundNo', numeric: true),
+                    jc(t.trendColObserved, 'observedOn', fmt: fmtDate),
+                    Col(t.trendColMember, (p) => p['memberCode'] ?? p['floorCode']),
+                    jc(t.fldMatchColLastCarryRound, 'lastCarryRoundNo', numeric: true),
+                    jc(t.fldMatchColLastCarryReason, 'lastCarryReason'),
+                    Col(t.trendColStatus, (p) => p['carryStatus'], cell: (p) => _statusCell(context, p)),
+                    jc(t.trendColReason, 'carryReason'),
+                  ], actions: (p) => _carryActions(context, p, canLink, 'stale-carry')),
+                ]),
+              ),
             Section(
               title: t.fldMatchNewTitle(fresh.length),
               child: DataTableView<Json>(rows: fresh, searchable: false, empty: t.fldMatchNewEmpty, columns: [

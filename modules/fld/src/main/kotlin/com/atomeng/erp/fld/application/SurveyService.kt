@@ -1,5 +1,6 @@
 package com.atomeng.erp.fld.application
 
+import com.atomeng.common.audit.AuditLog
 import com.atomeng.common.core.UuidV7
 import com.atomeng.common.core.actor.CurrentActor
 import com.atomeng.common.core.error.DomainException
@@ -44,6 +45,8 @@ class SurveyService(
     private val actor: CurrentActor,
     private val clock: Clock,
     private val lineage: DefectLineageService,
+    private val lineagePolicy: FldLineageLockPolicy,
+    private val audit: AuditLog,
 ) {
 
     @JvmRecord
@@ -236,7 +239,8 @@ class SurveyService(
 
     /**
      * 잠금 검증 사유(모두 모아 한 번에): 필수값 누락(DRAFT) · 미해결 충돌 · 미결 AI 제안 · 사진 미검증(REJECTED) ·
-     * 승계 미지정 이전 결함(LINEAGE_CARRY_PENDING, 회차 마지막 구역일 때만 — [carryIssues])
+     * 승계 미지정 이전 결함(LINEAGE_CARRY_PENDING, 회차 마지막 구역일 때만 — [carryIssues]).
+     * 승계 미지정은 `atom.fld.lineage.lock-requires-carry=false` 면 사유가 아니라 경고([lockWarnings])로 옮긴다.
      */
     fun lockIssues(zoneId: UUID?): List<Map<String, Any?>> {
         val issues = mutableListOf<Map<String, Any?>>()
@@ -280,10 +284,21 @@ class SurveyService(
             i["photoId"] = p["id"]
             issues.add(i)
         }
-        if (zoneId != null) {
+        if (zoneId != null && lineagePolicy.lockRequiresCarry()) {
             issues.addAll(carryIssues(fld.zone(zoneId)))
         }
         return issues
+    }
+
+    /**
+     * 잠금을 막지 않는 경고 — `atom.fld.lineage.lock-requires-carry=false` 일 때의 승계 미지정 항목(아니면 빈 목록).
+     * lock-check 응답 `warnings` 에 쓴다(회차 프로젝트 범위 확인 후).
+     */
+    @Transactional(readOnly = true)
+    fun lockWarnings(zoneId: UUID): List<Map<String, Any?>> {
+        val z = fld.zone(zoneId)
+        access.requireProject("fld:zone:lock", fld.round(z.roundId).projectId)
+        return if (lineagePolicy.lockRequiresCarry()) listOf() else carryIssues(z)
     }
 
     /**
@@ -291,7 +306,9 @@ class SurveyService(
      * 회차를 닫는다. carry 는 회차 단위이고 이전 결함은 이번 회차 구역에 속하지 않으므로(지난 회차 구역에 있다) 구역마다 막지 않고
      * **회차를 완료시키는 잠금(이 구역 말고 잠기지 않은 구역이 없을 때)** 에서만 본다 — 앞 구역들은 조사가 끝나는 대로 잠글 수 있고,
      * "미발견(DISAPPEARED)" 판단은 회차 전체 결함이 다 기록된 뒤에야 할 수 있기 때문이다. 동시 잠금은 lock() 의 회차 advisory
-     * lock 으로 직렬화되어 마지막 잠금이 반드시 이 검사를 거친다. 끄는 설정은 두지 않는다(설계 "반드시", docs/DEFECT_LINEAGE_RULES.md).
+     * lock 으로 직렬화되어 마지막 잠금이 반드시 이 검사를 거친다.
+     * 오래된 미해결(사용자 결정 2026-12-04): 직전보다 오래된 회차에서 접근 불가(INACCESSIBLE)로 남은 결함도 이번 회차에서 다시
+     * 지정해야 한다 — 같은 kind 에 `stale = true` 로 싣는다. 끄는 설정 `atom.fld.lineage.lock-requires-carry`([FldLineageLockPolicy]).
      */
     private fun carryIssues(z: Zone): List<Map<String, Any?>> {
         val roundId = z.roundId ?: return listOf()
@@ -302,17 +319,30 @@ class SurveyService(
             return listOf()
         }
         val p = lineage.pendingCarry(roundId)
-        return p.defects.map { d ->
-            val i = issue("LINEAGE_CARRY_PENDING", d["defectId"], d["code"] as String?,
-                "직전 회차 결함의 승계 상태 미지정(BR-FLD-005) — 회차 매칭에서 연결하거나 보수 · 미발견 · 접근 불가를 지정")
-            i["roundId"] = roundId
-            i["previousRoundId"] = p.previousRoundId
-            i["typeCode"] = d["typeCode"]
-            i["observedOn"] = d["observedOn"]
-            i["memberCode"] = d["memberCode"]
-            i["widthMm"] = d["widthMm"]
+        val out = p.defects.map { d -> carryIssue(roundId, p.previousRoundId, d,
+            "직전 회차 결함의 승계 상태 미지정(BR-FLD-005) — 회차 매칭에서 연결하거나 보수 · 미발견 · 접근 불가를 지정") }
+        val stale = p.stalePending.map { d ->
+            val i = carryIssue(roundId, p.previousRoundId, d,
+                "오래된 미해결 결함(" + d["lastCarryRoundNo"] + "회차 접근 불가)의 승계 상태 재지정 필요(BR-FLD-005) — " +
+                    "회차 매칭 '오래된 미해결' 에서 연결하거나 보수 · 미발견 · 접근 불가를 다시 지정")
+            i["stale"] = true
+            i["lastCarryRoundId"] = d["lastCarryRoundId"]
+            i["lastCarryStatus"] = d["lastCarryStatus"]
             i
         }
+        return out + stale
+    }
+
+    private fun carryIssue(roundId: UUID, previousRoundId: UUID?, d: Map<String, Any?>, message: String): MutableMap<String, Any?> {
+        val i = issue("LINEAGE_CARRY_PENDING", d["defectId"], d["code"] as String?, message)
+        i["roundId"] = roundId
+        i["previousRoundId"] = previousRoundId
+        i["typeCode"] = d["typeCode"]
+        i["observedOn"] = d["observedOn"]
+        i["memberCode"] = d["memberCode"]
+        i["widthMm"] = d["widthMm"]
+        i["stale"] = false
+        return i
     }
 
     @Transactional
@@ -321,7 +351,7 @@ class SurveyService(
         val r = fld.round(z.roundId)
         access.requireProject("fld:zone:lock", r.projectId)
         if (z.locked()) {
-            return zoneView(z)   // 멱등
+            return withWarnings(zoneView(z), listOf())   // 멱등
         }
         fld.jdbc().queryForObject("SELECT pg_advisory_xact_lock(hashtextextended(?, 0))", Any::class.java,
             "fld.round:" + r.id)
@@ -340,10 +370,12 @@ class SurveyService(
             e.with("issues", issues)
             if (pending.isNotEmpty()) {
                 e.with("roundId", r.id).with("previousRoundId", pending.first()["previousRoundId"])
-                    .with("carryPending", pending.size)
+                    .with("carryPending", pending.size).with("staleOpen", pending.count { it["stale"] == true })
             }
             throw e
         }
+        // 설정으로 승계 검사를 끈 경우: 미지정 목록은 경고로 돌려주고 감사 로그에 남긴다(BR-FLD-005 예외 기록)
+        val warnings = if (lineagePolicy.lockRequiresCarry()) listOf() else carryIssues(z)
         val now = clock.instant()
         val me: UUID = actor.actorIdOrSystem()
         fld.jdbc().update("UPDATE fld.zone_assignment SET status = 'LOCKED', locked_at = ?, locked_by = ?, " +
@@ -353,7 +385,18 @@ class SurveyService(
         val verified = systemEvents(r, z, "DefectVerified", null, me, now)
         outbox.publish(FldEvents.ZoneLocked(zoneId, r.id, r.projectId, z.name, verified))
         completeIfAllLocked(r, now)
-        return zoneView(fld.zone(zoneId))
+        if (warnings.isNotEmpty()) {
+            audit.append("FLD", AuditLog.Action.UPDATE, "ZoneLockLineageCarryBypass", zoneId, null,
+                mapOf("roundId" to r.id, "previousRoundId" to warnings.first()["previousRoundId"],
+                    "setting" to FldLineageLockPolicy.PROPERTY + "=false", "carryPending" to warnings.size,
+                    "staleOpen" to warnings.count { it["stale"] == true }, "defectIds" to warnings.map { it["defectId"] }))
+        }
+        return withWarnings(zoneView(fld.zone(zoneId)), warnings)
+    }
+
+    private fun withWarnings(view: MutableMap<String, Any?>, warnings: List<Map<String, Any?>>): Map<String, Any?> {
+        view["warnings"] = warnings
+        return view
     }
 
     @Transactional

@@ -1,7 +1,7 @@
 # 결함 계보 기준값 · 승계 상태 5종 — 설계 원문 대조표
 # Defect Lineage Thresholds · Five Succession States — Design Source Check
 
-작성 2026-12-03 · 마이그레이션 V0077 · 확인일 2026-12-03
+작성 2026-12-03 · 마이그레이션 V0077 · 확인일 2026-12-03 · 사용자 결정 반영 2026-12-04(묶음 Z1, 마이그레이션 없음)
 
 ## 배경 설명
 
@@ -24,6 +24,9 @@
 | 점수 가중치 | ⚠️ 설계와 다름. 설계 4항의 입력이 없어 지금 3항 유지 — 사람 결정 |
 | 연 단위 진행성 기준(0.050mm/년 · 100mm/년) | ⚠️ 미확인. 설계 · 세부지침 원문에서 값을 찾지 못함 |
 | golden(`tools/fld_golden_gen.py --check`) | 값이 바뀌지 않아 다시 만들지 않음. `--check` 통과 |
+| DISAPPEARED 화면 이름 | **"미발견" 하나로 통일(2026-12-04)**. 회차 매칭 버튼의 "소멸" 을 바꿈. en "Not found" · vi "Không tìm thấy" |
+| 오래된 미해결 결함 다시 묻기 | **끝남(2026-12-04, 사용자 결정)** — 아래 절 |
+| 잠금 검사 끄는 설정 | **끝남(2026-12-04, 사용자 결정)** — `atom.fld.lineage.lock-requires-carry`(기본 true) |
 
 ## 용어 정리
 
@@ -36,12 +39,14 @@
 | PROGRESSED | 폭 또는 길이가 늘었다 | 진전 |
 | UNCHANGED | 변화가 없다 | 동일 |
 | REPAIRED | 보수를 확인했다 | 보수. 이어서 다시 관측되면 link, 결함이 없으면 carry |
-| DISAPPEARED | 이번 회차에 찾지 못했다 | 미발견 |
+| DISAPPEARED | 이번 회차에 찾지 못했다 | 미발견. 화면 · 서버 문구 · 문서 모두 이 이름(A6.2 원문) |
 | INACCESSIBLE | 이번 회차에 접근할 수 없었다 | 접근 불가. 사유 5자 이상 필수 |
 | RECURRED | V0061 의 옛 값(보수 후 재발) | 설계 5종 밖. 읽기만 한다 |
 | append-only | 행을 고치거나 지우지 않고 새 행만 더한다 | 정정은 새 이벤트 |
 | NOT VALID CHECK | 기존 행은 검사하지 않고 새 행만 검사하는 PostgreSQL 제약 | 옛 RECURRED 행은 남기고 새 행만 막는다 |
 | Hungarian | 두 묶음 사이 1:1 짝의 점수 합을 가장 크게 고르는 계산법 | 회차 매칭 제안 |
+| 오래된 미해결 (stale open) | 직전 회차보다 오래된 회차의 결함 중 마지막 carry 가 INACCESSIBLE 이고 그 뒤 연결 · 해소가 없는 것 | 이번 회차에서 다시 지정한다 |
+| lock-requires-carry | 구역 잠금 승계 검사를 켜고 끄는 설정 | 기본 true(검사함) |
 
 ## 결론
 
@@ -113,7 +118,7 @@
 | 연 단위 진행성 기준 | 폭 0.050mm/년 · 길이 100mm/년, "⚠️ 미확인" 표시 | 세부지침 원문 값 · 사내 기준 확정, 또는 자동 판단을 끄고 책임기술자 판단만 |
 | RECURRED 옛 기록 처리 | 읽기만, 표시 "보수 후 재발(이전 값)" | (가) 그대로 (나) 사람이 다시 판정해 새 link 이벤트로 정정 |
 | carry 지정 화면 | **Flutter 회차 매칭 화면 끝남(묶음 X, 2026-12-04)** — `/fld/rounds/{roundId}/matching`. 웹(erp-web)은 아직 없음 | 웹에도 같은 화면을 만들지 |
-| 구역 잠금 검증(TC-FLD-011 "미지정 승계 0") | **끝남(묶음 X)** — 회차 마지막 구역 잠금 때만 검사, 끄는 설정 없음(아래 절) | (가) 지금대로 (나) 구역마다 검사(이전 결함 → 구역 대응 규칙을 먼저 정한다) (다) 직전 회차 말고 더 오래된 회차의 열린 결함(접근 불가 등)도 다시 묻기 |
+| 구역 잠금 검증(TC-FLD-011 "미지정 승계 0") | **결정됨(2026-12-04)** — (다) 오래된 미해결(접근 불가)도 다시 묻기 + 끄는 설정. 회차 마지막 구역 잠금 때만 검사(아래 두 절) | — |
 
 ## 구역 잠금 검증 TC-FLD-011 (묶음 X, 2026-12-04)
 
@@ -127,14 +132,14 @@
 | 오류 | 승계 미지정만 남음 → **422 `FLD-422-005`** (reason `FLD_LINEAGE_CARRY_PENDING`). 다른 잠금 사유와 섞임 → 기존 **422 `FLD-422-002`** 에 함께. 두 경우 모두 `issues[]` 에 `kind = LINEAGE_CARRY_PENDING` 항목(결함 id · 코드 · 관측일 · 부재 · 폭 · `previousRoundId`)과 본문 `roundId` · `previousRoundId` · `carryPending` |
 | 매칭 응답 추가 필드 | `previousRoundId`(위 직전 회차) · `lockPending`(잠금이 보는 미지정 수) · `lockPendingDefectIds`. 기존 `carryPending` 은 제안 짝을 지정된 것으로 보므로 `lockPending` 보다 작을 수 있다(제안은 저장 전이라 잠금은 센다) |
 | 동시 잠금 | 잠금은 회차 advisory lock 으로 직렬화된다. 마지막 두 구역을 동시에 잠가도 나중 잠금이 반드시 검사를 거친다 |
-| 끄는 설정 | **두지 않았다** |
+| 끄는 설정 | 묶음 X 때는 두지 않았다. **2026-12-04 사용자 결정으로 `atom.fld.lineage.lock-requires-carry` 를 더했다(기본 true)** — 아래 절 |
 
 왜 마지막 구역에서만 보나:
 - carry 는 회차 단위다. 이전 결함은 지난 회차 구역에 있다. 이번 회차의 어느 구역에 속하는지 정하는 규칙이 설계에 없다.
 - "미발견(DISAPPEARED)" 은 회차 전체 결함이 다 기록된 뒤에야 판단할 수 있다. 구역마다 막으면 앞 구역을 끝내는 대로 잠글 수 없다.
 - 회차 완료(`fld.survey.completed`)와 보고서 스냅샷은 마지막 잠금에서 생긴다. 그 앞에서 막으면 미지정 승계가 보고서로 가지 않는다.
 
-왜 끄는 설정을 두지 않았나:
+왜 묶음 X 에서 끄는 설정을 두지 않았나(2026-12-04 사용자 결정으로 바뀜 — 아래 절):
 - 05 FSD BR-FLD-005 는 이전 결함이 5종 중 하나를 "반드시" 가진다고 쓴다. TC-FLD-011 은 "미지정 승계 0" 을 잠금 조건으로 둔다.
 - 끄면 승계 미지정 결함이 보고서 스냅샷으로 넘어간다. 진행성 판단 근거가 빈다.
 - 운영 자료가 아직 없다(dev 합성 자료만). 옛 회차 때문에 막힐 운영 회차가 없다.
@@ -144,8 +149,77 @@ dev 시드: `DevSeedLineage` 의 1F X1Y1 지난 회차 결함은 일부러 지�
 `DevSeedRound2` 가 잠그는 계단실 구역은 마지막 구역이 아니고, 그때는 지난 회차도 아직 없다. 그래서 시드 자체는 바뀌지 않는다.
 
 Flutter: 현장조사 (관리) 화면의 "잠금" 이 422 를 받으면 사유 목록 대화상자를 연다. 승계 미지정 항목이 있으면 "회차 매칭으로" 버튼이 직전 회차를 넘겨 매칭 화면을 연다.
-회차 매칭 화면은 제안 짝 연결(기존 link API) · 못 찾은 이전 결함마다 보수 · 소멸 · 접근 불가(사유 5자 이상) · 정정 · 지우기를 한다. 버튼은 `fld:lineage:link` 역할(PM · ENG)에게만 보인다.
+회차 매칭 화면은 제안 짝 연결(기존 link API) · 못 찾은 이전 결함마다 보수 · 미발견 · 접근 불가(사유 5자 이상) · 정정 · 지우기를 한다. 버튼은 `fld:lineage:link` 역할(PM · ENG)에게만 보인다.
+
+## 사용자 결정 2026-12-04 (묶음 Z1)
+
+결론:
+1. DISAPPEARED 의 화면 이름은 **"미발견"** 하나다. 설계 원문(05 FSD A6.2 상태도 "미발견")을 따른다.
+2. 직전 회차보다 오래된 회차에서 **접근 불가로 남은 결함**도 이번 회차 잠금 전에 승계 상태를 다시 지정한다.
+3. 잠금 검사는 설정 `atom.fld.lineage.lock-requires-carry`(기본 true)로 끌 수 있다. 끄면 잠금은 통과하고 경고와 감사 로그가 남는다.
+
+### 1. 이름 통일 — DISAPPEARED = 미발견
+
+| 자리 | 전 | 후 |
+|---|---|---|
+| 회차 매칭 버튼(`fldMatchBtnDisappeared`) | ko 소멸 · en Disappeared · vi Biến mất | ko 미발견 · en Not found · vi Không tìm thấy |
+| 회차 매칭 안내(`fldMatchIntro`) · 잠금 422 설명(`fldAdmCarryBlockedNote`) | 보수 · 소멸 · 접근 불가 | 보수 · 미발견 · 접근 불가 |
+| 승계 상태 라벨(`trendSuccDisappeared`) · 서버 잠금 사유 문구 · V0077 주석 | 미발견 | 그대로 |
+
+- 코드 값 `DISAPPEARED` 는 바뀌지 않는다. 화면 이름만 바뀌었다.
+- 설계 원문에는 "소멸" 이 없다. 그래서 원문 용어 "미발견" 으로 맞췄다.
+
+### 2. 오래된 미해결 결함 다시 묻기
+
+설계 근거: 05 FSD BR-FLD-005 는 "이전 회차 결함은 이번 회차에서 5종 중 하나를 반드시 가진다" 고 쓴다. "이전 회차" 가 직전 회차 하나인지는 쓰지 않았다.
+접근 불가 결함을 다음 회차에 다시 묻는 규칙은 설계에 없다. 그래서 아래 규칙은 **사용자 결정 2026-12-04** 이다.
+
+| 항목 | 규칙 |
+|---|---|
+| 대상 회차 | 같은 시설물에서 이번 회차 기준일보다 이른 회차 중 **직전 회차가 아닌 것**(직전 회차 결함은 기존 검사가 본다) |
+| 대상 결함 | 그 회차의 결함(삭제 제외) 중 아래를 모두 만족하는 것 |
+| ① 마지막 상태 | 이번 회차 **전** 회차들에서 받은 carry 중 가장 늦은 회차의 것(같은 회차면 늦은 이벤트)이 INACCESSIBLE |
+| ② 연결 없음 | 다음 결함으로 이어진 link 가 없다 |
+| ③ 해소 없음 | ① 뒤에 REPAIRED · DISAPPEARED carry 가 없다(①이 가장 늦은 것이므로 같은 뜻) |
+| ④ 관측일 | 이번 회차 기준일 전에 관측됐다(carry 규칙과 같다) |
+| 이번 회차 carry | 해소 판단에 쓰지 않는다. 있으면 "다시 지정함", 없으면 "지정 대기" 다. 대기만 잠금을 막는다 |
+| 이후 회차 carry | 이번 회차보다 늦은 회차의 carry 는 보지 않는다 |
+| 회차 순서 | 기준일(시작일 → 없으면 생성일 KST) · 생성 시각 · id. 직전 회차 고르기와 같다 |
+| 다시 지정 방법 | 기존 API 그대로. `POST …/rounds/{이번 회차}/lineage/carry`(보수 · 미발견 · 접근 불가) 또는 이번 회차 결함에 link |
+
+예: 1회차 결함 S 가 2회차에 접근 불가였다. 3회차가 직전 회차(2회차) 결함만 보면 S 는 다시 묻지 않는다. 이제는 3회차 잠금 전에 S 도 지정해야 한다.
+3회차에서 다시 접근 불가로 지정하면 4회차에서 또 묻는다. 접근 불가가 이어지는 동안 회차마다 사유를 남긴다.
+
+응답에 더한 것:
+
+| 자리 | 필드 | 뜻 |
+|---|---|---|
+| 매칭 `GET /api/v1/fld/rounds/{roundId}/lineage/matches` | `staleOpen[]` | 오래된 미해결 결함(점 정보 + `stale` · `lastCarryRoundId` · `lastCarryRoundNo` · `lastCarryStatus` · `lastCarryReason` · `lastCarrySetAt` · 이번 회차 `carryStatus` · `carryReason` · `carrySetAt`). 이번 회차에서 다시 지정한 것도 상태와 함께 남는다 |
+| 같은 응답 | `stalePending` | `staleOpen` 중 이번 회차 지정 대기 수 |
+| 같은 응답 | `lockPending` · `lockPendingDefectIds` | 직전 회차 미지정 + 오래된 미해결 대기(전에는 직전 회차만) |
+| 잠금 422 `FLD-422-005` · `FLD-422-002` | `issues[]` 의 `stale` | 오래된 미해결이면 true, 직전 회차 결함이면 false. kind 는 같은 `LINEAGE_CARRY_PENDING`. 오래된 항목은 `lastCarryRoundId` · `lastCarryStatus` 도 싣는다 |
+| 같은 응답 | `staleOpen` | 오래된 미해결 항목 수(`carryPending` 에 포함) |
+
+Flutter: 회차 매칭 화면에 "오래된 미해결" 절과 KPI 가 생긴다(없으면 숨김). 절의 버튼은 못 찾은 이전 결함 절과 같다(보수 · 미발견 · 접근 불가 · 정정 · 지우기).
+관리 화면 잠금 422 대화상자는 종류 칸에 "오래된 미해결" 로 보이고 설명 줄이 하나 더 나온다.
+
+### 3. 잠금 검사 끄는 설정 `atom.fld.lineage.lock-requires-carry`
+
+| 값 | 잠금 | 응답 | 기록 |
+|---|---|---|---|
+| true (기본) | 승계 미지정(직전 회차 · 오래된 미해결 대기)이 있으면 422 `FLD-422-005` | lock · lock-check 의 `warnings` 는 빈 목록 | — |
+| false | 통과(다른 잠금 사유는 그대로 막는다) | `POST /zones/{id}/lock` 응답 `warnings[]`(422 의 `issues` 와 같은 항목), `GET /zones/{id}/lock-check` 는 `ready` 에 넣지 않고 `warnings[]` 로 | `core.audit_log` 1행: module FLD · action UPDATE · target_type `ZoneLockLineageCarryBypass` · target_id 구역 · after = 회차 · 직전 회차 · 설정 · 미지정 수 · 오래된 수 · 결함 id 목록. 미지정이 없으면 남기지 않는다 |
+
+BR-FLD-005 와의 관계:
+- BR-FLD-005 는 승계 상태를 "반드시" 가진다고 쓴다. true 가 그 규칙을 잠금에서 강제한다.
+- false 는 규칙을 바꾸는 것이 아니다. 잠금 시점의 강제만 끈다. 미지정 결함은 그대로 남고 회차 매칭에서 나중에 지정할 수 있다.
+- false 로 닫힌 회차는 보고서 스냅샷에 승계 미지정 결함이 들어갈 수 있다. 그래서 감사 로그에 목록을 남긴다.
+- 운영 프로필(prod · production)에서 false 면 기동 때 WARN 로그를 남긴다. 기동을 거부하지는 않는다(사용자 결정).
+- 설정 위치: `apps/erp-server/src/main/resources/application.yml` `atom.fld.lineage.lock-requires-carry`. 코드 `FldLineageLockPolicy`.
+
+시험: fld 단위 `DefectLineageTest.staleOpen` · `FldLineageLockPolicyTest`, erp-server 통합 `FldDefectLineageIntegrationTest.lockAsksStaleInaccessible`(켜짐 · 직전 · 오래된 회차) ·
+`FldLineageLockCarryOffIntegrationTest`(꺼짐 · 경고 · 감사 로그), Flutter `test/fld_l10n_test.dart`(이름 통일 · 오래된 미해결 절 · 422 stale · 잠금 경고).
 
 ## 한 줄 요약
 
-승계 상태를 설계 원문 5종으로 맞추고(link 3종 · carry 3종), 임계값 · 진전 기준은 원문과 같아 그대로 두었으며, 점수 가중치와 연 단위 기준은 근거가 없어 사람 결정으로 남겼다.
+승계 상태를 설계 원문 5종으로 맞추고(link 3종 · carry 3종, DISAPPEARED 화면 이름 "미발견"), 오래된 접근 불가 결함도 잠금 전에 다시 묻게 했으며(끄는 설정 · 감사 로그), 점수 가중치와 연 단위 기준은 근거가 없어 사람 결정으로 남겼다.

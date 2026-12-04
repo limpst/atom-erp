@@ -15,6 +15,10 @@ String shortHash(Object? h) => h == null ? '—' : ('$h'.length > 10 ? '${'$h'.s
 String lockIssueKindText(AppLocalizations t, Object? kind) =>
     kind == 'LINEAGE_CARRY_PENDING' ? t.fldAdmIssueCarryPending : lbl(fldLockIssueLabel, kind);
 
+/// 잠금 사유 1건의 종류 — 승계 미지정 중 stale=true 는 "오래된 미해결"(직전보다 오래된 회차의 접근 불가, 사용자 결정 2026-12-04)
+String lockIssueText(AppLocalizations t, Json issue) =>
+    issue['kind'] == 'LINEAGE_CARRY_PENDING' && issue['stale'] == true ? t.fldAdmIssueStaleOpen : lockIssueKindText(t, issue['kind']);
+
 /// 현장조사 (관리) — 회차 · 구역 잠금 · 동기화 충돌 해결 · 사진 검증 · 회차 매칭(승계 상태) 진입
 class FldAdminPage extends StatefulWidget {
   const FldAdminPage({super.key});
@@ -45,6 +49,8 @@ class _FldAdminPageState extends State<FldAdminPage> {
   Future<void> _showIssues(List<Json> issues, String roundId) async {
     final t = context.l10n;
     final carry = issues.where((i) => i['kind'] == 'LINEAGE_CARRY_PENDING').toList();
+    final staleCount = carry.where((i) => i['stale'] == true).length;
+    final prevCount = carry.length - staleCount;
     final prev = carry.map((i) => i['previousRoundId']).whereType<String>().firstOrNull;
     final go = await showDialog<bool>(
       context: context,
@@ -54,9 +60,10 @@ class _FldAdminPageState extends State<FldAdminPage> {
           width: 560,
           child: SingleChildScrollView(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
-              if (carry.isNotEmpty) Banner2(t.fldAdmCarryBlockedNote(carry.length), tone: Tone.warn),
+              if (prevCount > 0) Banner2(t.fldAdmCarryBlockedNote(prevCount), tone: Tone.warn),
+              if (staleCount > 0) Banner2(t.fldAdmCarryStaleNote(staleCount), tone: Tone.warn),
               DataTableView<Json>(searchable: false, rows: issues, columns: [
-                jc(t.fldAdmColKind, 'kind', fmt: (v) => lockIssueKindText(t, v)),
+                Col(t.fldAdmColKind, (i) => i['kind'], text: (i) => lockIssueText(t, i)),
                 jc(t.fldAdmColDefect, 'defectCode'),
                 jc(t.trendColObserved, 'observedOn', fmt: fmtDate),
                 jc(t.fldAdmColReason, 'message'),
@@ -80,8 +87,10 @@ class _FldAdminPageState extends State<FldAdminPage> {
     final m = ScaffoldMessenger.maybeOf(context);
     final scheme = Theme.of(context).colorScheme;
     try {
-      await context.api.fld.lock('${z['id']}');
-      m?.showSnackBar(SnackBar(content: Text(t.fldAdmLocked)));
+      final r = await context.api.fld.lock('${z['id']}');
+      // atom.fld.lineage.lock-requires-carry=false 면 승계 미지정이 있어도 잠기고 warnings 로 온다(감사 로그에 남음)
+      final warnings = asList(r['warnings']);
+      m?.showSnackBar(SnackBar(content: Text(warnings.isEmpty ? t.fldAdmLocked : t.fldAdmLockedWithWarnings(warnings.length))));
       _bump();
     } catch (e) {
       final issues = e is ProblemError && e.status == 422 ? asList(e.problem['issues']) : const <Json>[];

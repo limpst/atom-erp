@@ -182,8 +182,11 @@ class DefectLineageService(
         // 구역 잠금 검증(TC-FLD-011)이 보는 수: 직전 회차 결함 중 확정 연결도 carry 도 없는 것(제안 짝은 아직 지정 전이라 센다)
         val pending = pendingCarry(roundId)
         out["previousRoundId"] = pending.previousRoundId
-        out["lockPending"] = pending.defects.size
-        out["lockPendingDefectIds"] = pending.defects.map { it["defectId"] }
+        out["lockPending"] = pending.total
+        out["lockPendingDefectIds"] = (pending.defects + pending.stalePending).map { it["defectId"] }
+        // 오래된 미해결(사용자 결정 2026-12-04): 직전보다 오래된 회차에서 접근 불가로 남은 결함 — 이번 회차에서 다시 지정한다
+        out["staleOpen"] = pending.stale
+        out["stalePending"] = pending.stalePending.size
         out["alreadyLinked"] = inRound.mapNotNull { r ->
             linkedNext[r.point.defectId]?.let { l ->
                 mapOf("nextDefectId" to l.nextDefectId, "prevDefectId" to l.prevDefectId, "succession" to l.succession)
@@ -192,24 +195,60 @@ class DefectLineageService(
         return out
     }
 
-    /** 구역 잠금 검증 결과 — 이번 회차 · 직전 회차(없으면 null) · 승계 미지정 이전 결함(화면용 점 정보) */
-    class PendingCarry(val roundId: UUID, val previousRoundId: UUID?, val defects: List<Map<String, Any?>>)
+    /**
+     * 구역 잠금 검증 결과 — 이번 회차 · 직전 회차(없으면 null) · 승계 미지정 직전 회차 결함(화면용 점 정보) ·
+     * 오래된 미해결 결함([stale], 이번 회차에서 다시 지정한 것 포함 — `carryStatus` null 이 대기) · 잠금이 세는 오래된 미해결([stalePending])
+     */
+    class PendingCarry(
+        val roundId: UUID,
+        val previousRoundId: UUID?,
+        val defects: List<Map<String, Any?>>,
+        val stale: List<Map<String, Any?>> = listOf(),
+    ) {
+        /** 오래된 미해결 중 이번 회차에서 아직 다시 지정하지 않은 것 */
+        val stalePending: List<Map<String, Any?>> get() = stale.filter { it["carryStatus"] == null }
+
+        /** 잠금이 막는(또는 설정이 꺼졌으면 경고하는) 전체 미지정 수 = 직전 회차 미지정 + 오래된 미해결 대기 */
+        val total: Int get() = defects.size + stalePending.size
+    }
 
     /**
      * 구역 잠금 검증 TC-FLD-011 "미지정 승계 0"(05 FSD B7.4 5) · BR-FLD-005) — 직전 회차([DefectLineage.previousRound])의 결함(삭제 제외)
-     * 가운데 다음 결함으로 이어지지도 않고 이번 회차 carry 도 없는 것. 권한 검사를 하지 않는다: 호출자(SurveyService 잠금 ·
-     * lock-check)가 회차 프로젝트 범위 fld:zone:lock 을 이미 확인한다. 직전 회차가 다른 프로젝트여도 같은 시설물의 지난 점검
-     * 이력으로 본다(회차 매칭과 같은 규칙).
+     * 가운데 다음 결함으로 이어지지도 않고 이번 회차 carry 도 없는 것 + 오래된 미해결([DefectLineage.staleOpen], 사용자 결정
+     * 2026-12-04: 직전보다 오래된 회차에서 접근 불가로 남은 결함도 이번 회차에서 다시 묻는다). 권한 검사를 하지 않는다: 호출자
+     * (SurveyService 잠금 · lock-check)가 회차 프로젝트 범위 fld:zone:lock 을 이미 확인한다. 직전 회차가 다른 프로젝트여도 같은 시설물의
+     * 지난 점검 이력으로 본다(회차 매칭과 같은 규칙).
      */
     fun pendingCarry(roundId: UUID): PendingCarry {
         val building = roundInfo(roundId).first
-        val prevRound = previousRoundOf(roundId, building) ?: return PendingCarry(roundId, null, listOf())
-        val rows = rowsWhere("d.round_id = ?", prevRound).filter { "REMOVED" != it.status }
+        val refs = roundRefs(building)
+        val me = refs.firstOrNull { it.roundId == roundId } ?: return PendingCarry(roundId, null, listOf())
+        val prevRound = DefectLineage.previousRound(me, refs) ?: return PendingCarry(roundId, null, listOf())
+        val all = buildingRows(building).filter { "REMOVED" != it.status }
+        val rows = all.filter { it.point.roundId == prevRound }
         val linked = links(building).map { it.prevDefectId }.toSet()
-        val carried = carries(building).values.filter { it.roundId == roundId }.map { it.prevDefectId }.toSet()
+        val allCarries = carries(building).values
+        val carried = allCarries.filter { it.roundId == roundId }.map { it.prevDefectId }.toSet()
         val ids = DefectLineage.pendingCarry(rows.map { it.point }, roundDate(roundId), linked, carried)
-        val byId = rows.associateBy { it.point.defectId }
-        return PendingCarry(roundId, prevRound, ids.map { pointView(byId.getValue(it)) })
+        val byId = all.associateBy { it.point.defectId }
+        val stale = DefectLineage.staleOpen(me, prevRound, refs, all.map { it.point }, linked, allCarries)
+        return PendingCarry(roundId, prevRound, ids.map { pointView(byId.getValue(it)) },
+            stale.map { staleView(byId.getValue(it.defectId), it) })
+    }
+
+    /** 오래된 미해결 1건 — 점 정보 + 마지막 접근 불가 carry(회차 · 사유 · 시각) + 이번 회차 carry(없으면 null) */
+    private fun staleView(r: Row, s: DefectLineage.StaleOpen): Map<String, Any?> {
+        val v = LinkedHashMap<String, Any?>(pointView(r))
+        v["stale"] = true
+        v["lastCarryRoundId"] = s.lastCarry.roundId
+        v["lastCarryRoundNo"] = roundNoOf(s.lastCarry.roundId)
+        v["lastCarryStatus"] = s.lastCarry.status
+        v["lastCarryReason"] = s.lastCarry.reason
+        v["lastCarrySetAt"] = s.lastCarry.setAt
+        v["carryStatus"] = s.currentCarry?.status
+        v["carryReason"] = s.currentCarry?.reason
+        v["carrySetAt"] = s.currentCarry?.setAt
+        return v
     }
 
     /** 시설물의 계보 목록(사슬마다 최신 결함 · 관측 수 · 속도 · 판단). PROJECT 범위 역할은 최신 결함 프로젝트 투입분만 */
@@ -683,19 +722,19 @@ class DefectLineageService(
         m
     }
 
-    /** 같은 시설물 회차들의 기준일로 고른 직전 회차(없으면 null) */
-    private fun previousRoundOf(roundId: UUID, buildingId: UUID): UUID? {
-        val refs = fld.jdbc().query(
-            "SELECT id, started_on, created_at FROM fld.survey_round WHERE building_id = ?",
-            { rs, _ ->
-                val created = rs.getTimestamp("created_at").toInstant()
-                DefectLineage.RoundRef(rs.getObject("id", UUID::class.java),
-                    rs.getDate("started_on")?.toLocalDate() ?: created.atZone(SEOUL).toLocalDate(), created)
-            }, buildingId,
-        )
-        val me = refs.firstOrNull { it.roundId == roundId } ?: return null
-        return DefectLineage.previousRound(me, refs)
-    }
+    /** 같은 시설물 회차들의 기준일(시작일 → 없으면 생성일 KST) · 생성 시각 */
+    private fun roundRefs(buildingId: UUID): List<DefectLineage.RoundRef> = fld.jdbc().query(
+        "SELECT id, started_on, created_at FROM fld.survey_round WHERE building_id = ?",
+        { rs, _ ->
+            val created = rs.getTimestamp("created_at").toInstant()
+            DefectLineage.RoundRef(rs.getObject("id", UUID::class.java),
+                rs.getDate("started_on")?.toLocalDate() ?: created.atZone(SEOUL).toLocalDate(), created)
+        }, buildingId,
+    )
+
+    private fun roundNoOf(roundId: UUID): Int? = fld.jdbc().queryForList(
+        "SELECT round_no FROM fld.survey_round WHERE id = ?", Int::class.javaObjectType, roundId,
+    ).firstOrNull()
 
     /** 회차 → (시설물 id, 프로젝트 id). 없으면 NOT_FOUND */
     private fun roundInfo(roundId: UUID): Pair<UUID, UUID?> = fld.jdbc().query(

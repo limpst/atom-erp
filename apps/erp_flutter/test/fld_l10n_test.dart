@@ -170,10 +170,10 @@ void main() {
   tearDown(() => AppLocale.set(const Locale('ko'), rebuild: false));
 
   group('ARB: fld… · trend… 키', () {
-    test('키 310개가 ko · en · vi 에 모두 있고 en · vi 는 NEEDS_REVIEW · 한글 없음 · placeholder 같음', () {
+    test('키 319개(묶음 X 310 + Z1 오래된 미해결 · 잠금 경고 9)가 ko · en · vi 에 모두 있고 en · vi 는 NEEDS_REVIEW · 한글 없음 · placeholder 같음', () {
       final ko = _arb('ko'), en = _arb('en'), vi = _arb('vi');
       final keys = ko.keys.where((k) => k.startsWith('fld') || k.startsWith('trend')).toList();
-      expect(keys.length, 310);
+      expect(keys.length, 319);
       Set<String> ph(String v) => RegExp(r'\{(\w+)\}').allMatches(v).map((m) => m.group(1)!).toSet();
       for (final k in keys) {
         expect((ko['@$k'] as Map)['description'], isNotEmpty, reason: k);
@@ -212,6 +212,25 @@ void main() {
         }
       }
       expect(left, isEmpty);
+    });
+  });
+
+  group('DISAPPEARED 이름 통일(05 FSD A6.2 "미발견", 사용자 결정 2026-12-04)', () {
+    test('회차 매칭 버튼 · 승계 상태 라벨 · 안내 문구가 같은 이름(ko 미발견 · en Not found · vi Không tìm thấy), ko 에 "소멸" 없음', () {
+      for (final (lang, name) in [('ko', '미발견'), ('en', 'Not found'), ('vi', 'Không tìm thấy')]) {
+        final t = _t(lang);
+        expect(t.fldMatchBtnDisappeared, name, reason: lang);
+        expect(t.trendSuccDisappeared, name, reason: lang);
+        expect(t.fldMatchIntro.toLowerCase(), contains(name.toLowerCase()), reason: '$lang intro');
+        expect(t.fldAdmCarryBlockedNote(2).toLowerCase(), contains(name.toLowerCase()), reason: '$lang note');
+      }
+      final ko = _arb('ko'), en = _arb('en'), vi = _arb('vi');
+      for (final k in ko.keys.where((k) => (k.startsWith('fld') || k.startsWith('trend')) && !k.startsWith('@'))) {
+        expect(ko[k] as String, isNot(contains('소멸')), reason: 'ko $k');
+        // 코드 값 DISAPPEARED 는 그대로 둔다(기술 용어) — 화면 이름만 본다
+        expect((en[k] as String).replaceAll('DISAPPEARED', '').toLowerCase(), isNot(contains('disappeared')), reason: 'en $k');
+        expect((vi[k] as String).toLowerCase(), isNot(contains('biến mất')), reason: 'vi $k');
+      }
     });
   });
 
@@ -265,7 +284,7 @@ void main() {
 
   testWidgets('en: 현장 · 매칭 · 진행 추적 문구가 영어(기술 용어 유지)', (t) async {
     await _pump(t, '/fld/rounds/r2/matching', lang: 'en');
-    for (final s in ['Proposed pairs (1)', 'Previous defects not found (2) — set succession state', 'Not set', 'Repaired', 'Disappeared', 'Inaccessible…',
+    for (final s in ['Proposed pairs (1)', 'Previous defects not found (2) — set succession state', 'Not set', 'Repaired', 'Not found', 'Inaccessible…',
         'Correct…', 'New candidates — no previous defect (1)', 'Round 1 · Dec 1, 2025']) {
       expect(find.text(s), findsWidgets, reason: s);
     }
@@ -279,7 +298,7 @@ void main() {
   });
 
   group('회차 매칭 화면 (ko)', () {
-    testWidgets('직전 회차로 다시 읽기 · KPI · 제안 짝 연결 · 보수/소멸 지정 · 접근 불가 사유 5자 · 정정 · 지우기', (t) async {
+    testWidgets('직전 회차로 다시 읽기 · KPI · 제안 짝 연결 · 보수/미발견 지정 · 접근 불가 사유 5자 · 정정 · 지우기', (t) async {
       final (_, s) = await _pump(t, '/fld/rounds/r2/matching');
       final gets = s.calls('GET', '/api/v1/fld/rounds/r2/lineage/matches');
       expect(gets.map((r) => r.url.queryParameters['prevRoundId']), [null, 'r1'], reason: '서버가 알려 준 직전 회차로 다시 읽음');
@@ -293,7 +312,7 @@ void main() {
       await _tap(t, find.byKey(const ValueKey('form-submit')));
       expect(jsonDecode(s.calls('POST', '/api/v1/fld/defects/n1/lineage').single.body), {'prevDefectId': 'a1', 'succession': 'PROGRESSED', 'matchScore': 0.912});
 
-      // 소멸 → carry(사유 없음)
+      // 미발견 → carry(사유 없음)
       await _tap(t, find.byKey(const ValueKey('match-carry-DISAPPEARED-b1d')));
       expect(jsonDecode(s.calls('POST', '/api/v1/fld/rounds/r2/lineage/carry').last.body), {'prevDefectId': 'b1d', 'status': 'DISAPPEARED'});
       await _tap(t, find.byKey(const ValueKey('match-carry-REPAIRED-b1d')));
@@ -314,7 +333,7 @@ void main() {
       expect(jsonDecode(s.calls('POST', '/api/v1/fld/rounds/r2/lineage/carry').last.body),
           {'prevDefectId': 'b1d', 'status': 'INACCESSIBLE', 'reason': '(합성) 천장 마감재 미철거'});
 
-      // 이미 지정된 결함: 정정(소멸로) · 지우기(사유)
+      // 이미 지정된 결함: 정정(미발견으로) · 지우기(사유)
       await _tap(t, find.byKey(const ValueKey('match-carry-edit-c1d')));
       await _tap(t, find.byKey(const ValueKey('f-status')));
       await _tap(t, find.text('미발견').last);
@@ -342,6 +361,48 @@ void main() {
       await _pump(t, '/fld/rounds/r2/matching', server: s);
       expect(s.calls('GET', '/api/v1/fld/rounds/r2/lineage/matches'), hasLength(1));
       expect(find.textContaining('먼저 점검한 같은 시설물의 회차가 없습니다'), findsOneWidget);
+    });
+
+    testWidgets('오래된 미해결 절(사용자 결정 2026-12-04): 직전보다 오래된 회차의 접근 불가 결함 · KPI · 다시 지정 버튼 · 지정된 것은 정정', (t) async {
+      final s = _server()
+        ..on('GET', '/api/v1/fld/rounds/r2/lineage/matches', (_) => {
+              ..._matches(),
+              'staleOpen': [
+                {
+                  ..._pt('s0', 'CRK-0090', 'r0', 1, '2024-12-01', 0.12),
+                  'stale': true, 'lastCarryRoundId': 'r1', 'lastCarryRoundNo': 2, 'lastCarryStatus': 'INACCESSIBLE',
+                  'lastCarryReason': '(합성) 가설 비계 미설치', 'carryStatus': null,
+                },
+                {
+                  ..._pt('s9', 'CRK-0091', 'r0', 1, '2024-12-01', 0.08),
+                  'stale': true, 'lastCarryRoundId': 'r1', 'lastCarryRoundNo': 2, 'lastCarryStatus': 'INACCESSIBLE',
+                  'lastCarryReason': '(합성) 천장 마감재', 'carryStatus': 'REPAIRED',
+                },
+              ],
+              'stalePending': 1,
+              'lockPending': 3,
+            });
+      await _pump(t, '/fld/rounds/r2/matching?prev=r1', server: s);
+      expect(find.byKey(const ValueKey('match-stale-section')), findsOneWidget);
+      expect(find.text('오래된 미해결 (2) — 직전보다 오래된 회차에서 접근 불가로 남은 결함'), findsOneWidget);
+      expect(find.textContaining('마지막 승계 상태가 접근 불가'), findsOneWidget);
+      expect(find.text('(합성) 가설 비계 미설치'), findsOneWidget);
+      expect(find.text('오래된 미해결'), findsOneWidget, reason: 'KPI');
+      expect(find.byKey(const ValueKey('stale-carry-edit-s9')), findsOneWidget);
+      expect(find.byKey(const ValueKey('stale-carry-REPAIRED-s9')), findsNothing);
+
+      await _tap(t, find.byKey(const ValueKey('stale-carry-DISAPPEARED-s0')));
+      expect(jsonDecode(s.calls('POST', '/api/v1/fld/rounds/r2/lineage/carry').last.body), {'prevDefectId': 's0', 'status': 'DISAPPEARED'});
+      await _tap(t, find.byKey(const ValueKey('stale-carry-INACCESSIBLE-s0')));
+      await t.enterText(find.byKey(const ValueKey('f-reason')), '(합성) 비계 여전히 미설치');
+      await _tap(t, find.byKey(const ValueKey('form-submit')));
+      expect(jsonDecode(s.calls('POST', '/api/v1/fld/rounds/r2/lineage/carry').last.body),
+          {'prevDefectId': 's0', 'status': 'INACCESSIBLE', 'reason': '(합성) 비계 여전히 미설치'});
+    });
+
+    testWidgets('오래된 미해결이 없으면 절을 숨긴다', (t) async {
+      await _pump(t, '/fld/rounds/r2/matching?prev=r1');
+      expect(find.byKey(const ValueKey('match-stale-section')), findsNothing);
     });
   });
 
@@ -399,10 +460,39 @@ void main() {
       expect(find.byKey(const ValueKey('fld-go-matching')), findsNothing);
     });
 
+    testWidgets('FLD-422-005 에 오래된 미해결(stale) 항목: 종류 "오래된 미해결" · 두 설명(직전 1건 · 오래된 1건)', (t) async {
+      final s = _server()
+        ..on('POST', '/api/v1/fld/zones/z1/lock', (_) => lock422('FLD-422-005', [
+              carryIssue('a1', 'CRK-0001'),
+              {...carryIssue('s0', 'CRK-0090'), 'stale': true, 'lastCarryRoundId': 'r1', 'lastCarryStatus': 'INACCESSIBLE'},
+            ]));
+      await _pump(t, '/fld', server: s);
+      await _tap(t, find.byKey(const ValueKey('fld-lock-z1')));
+      expect(find.textContaining('직전 회차 결함 1건의 승계 상태가 없습니다'), findsOneWidget);
+      expect(find.textContaining('접근 불가로 남은 결함 1건도'), findsOneWidget);
+      expect(find.text('오래된 미해결'), findsOneWidget);
+      expect(find.text('승계 상태 미지정'), findsOneWidget);
+      expect(find.byKey(const ValueKey('fld-go-matching')), findsOneWidget);
+    });
+
+    testWidgets('설정 off(lock-requires-carry=false): 잠금 200 + warnings → 경고 알림(감사 로그 안내)', (t) async {
+      final s = _server()
+        ..json('POST', '/api/v1/fld/zones/z1/lock', {
+          'id': 'z1', 'status': 'LOCKED',
+          'warnings': [carryIssue('a1', 'CRK-0001'), carryIssue('b1d', 'CRK-0002')],
+        });
+      await _pump(t, '/fld', server: s);
+      await _tap(t, find.byKey(const ValueKey('fld-lock-z1')));
+      expect(find.textContaining('승계 미지정 2건은 설정(lock-requires-carry=false)으로 통과'), findsOneWidget);
+    });
+
     test('잠금 사유 종류 표시: 승계 미지정은 ARB, 나머지는 코드 라벨', () {
       expect(lockIssueKindText(_t('ko'), 'LINEAGE_CARRY_PENDING'), '승계 상태 미지정');
       expect(lockIssueKindText(_t('en'), 'LINEAGE_CARRY_PENDING'), 'Succession state not set');
       expect(lockIssueKindText(_t('ko'), 'OPEN_CONFLICT'), '미해결 충돌');
+      expect(lockIssueText(_t('ko'), {'kind': 'LINEAGE_CARRY_PENDING', 'stale': true}), '오래된 미해결');
+      expect(lockIssueText(_t('en'), {'kind': 'LINEAGE_CARRY_PENDING', 'stale': true}), 'Older unresolved');
+      expect(lockIssueText(_t('ko'), {'kind': 'LINEAGE_CARRY_PENDING', 'stale': false}), '승계 상태 미지정');
     });
   });
 

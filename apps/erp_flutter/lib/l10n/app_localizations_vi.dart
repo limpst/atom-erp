@@ -2242,7 +2242,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fldMatchIntro =>
-      'Đây là đề xuất ghép 1:1 (Hungarian) giữa khuyết tật đợt này và đợt trước. Đề xuất không được lưu — hãy xác nhận từng cặp bằng \"Xác nhận nối\" và chọn trạng thái kế thừa. Mỗi khuyết tật đợt trước không có cặp phải được chỉ định đã sửa chữa · biến mất · không tiếp cận được thì mới khóa được khu vực cuối của đợt (BR-FLD-005 · TC-FLD-011).';
+      'Đây là đề xuất ghép 1:1 (Hungarian) giữa khuyết tật đợt này và đợt trước. Đề xuất không được lưu — hãy xác nhận từng cặp bằng \"Xác nhận nối\" và chọn trạng thái kế thừa. Mỗi khuyết tật đợt trước không có cặp phải được chỉ định đã sửa chữa · không tìm thấy · không tiếp cận được thì mới khóa được khu vực cuối của đợt (BR-FLD-005 · TC-FLD-011).';
 
   @override
   String get fldMatchNoPrevious =>
@@ -2314,7 +2314,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get fldMatchBtnRepaired => 'Đã sửa';
 
   @override
-  String get fldMatchBtnDisappeared => 'Biến mất';
+  String get fldMatchBtnDisappeared => 'Không tìm thấy';
 
   @override
   String get fldMatchBtnInaccessible => 'Không tiếp cận…';
@@ -2490,7 +2490,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String fldAdmCarryBlockedNote(int count) {
-    return '$count khuyết tật của đợt trước chưa có trạng thái kế thừa. Hãy nối hoặc chỉ định đã sửa · biến mất · không tiếp cận trong ghép đợt rồi khóa lại.';
+    return '$count khuyết tật của đợt trước chưa có trạng thái kế thừa. Hãy nối hoặc chỉ định đã sửa · không tìm thấy · không tiếp cận trong ghép đợt rồi khóa lại.';
   }
 
   @override
@@ -3066,4 +3066,39 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get inboxSrcHrqDisabilityExpiry => 'Sắp hết hạn công nhận khuyết tật';
+
+  @override
+  String get fldMatchKpiStale => 'Chưa giải quyết từ đợt cũ';
+
+  @override
+  String fldMatchStaleTitle(int count) {
+    return 'Chưa giải quyết từ đợt cũ ($count) — khuyết tật còn ở trạng thái không tiếp cận được từ các đợt trước đợt liền trước';
+  }
+
+  @override
+  String get fldMatchStaleIntro =>
+      'Khuyết tật của các đợt cũ hơn đợt liền trước có trạng thái kế thừa cuối cùng là không tiếp cận được, sau đó không được nối và không được chỉ định đã sửa chữa · không tìm thấy. Phải chỉ định lại ở đợt này thì mới khóa được khu vực cuối của đợt (BR-FLD-005). Nếu đã tìm thấy cùng vết nứt ở đợt này, hãy nối từ màn hình theo dõi của khuyết tật đó.';
+
+  @override
+  String get fldMatchStaleEmpty =>
+      'Không có khuyết tật chưa giải quyết từ đợt cũ';
+
+  @override
+  String get fldMatchColLastCarryRound => 'Đợt chỉ định không tiếp cận';
+
+  @override
+  String get fldMatchColLastCarryReason => 'Lý do khi đó';
+
+  @override
+  String get fldAdmIssueStaleOpen => 'Chưa giải quyết từ đợt cũ';
+
+  @override
+  String fldAdmCarryStaleNote(int count) {
+    return '$count khuyết tật còn ở trạng thái không tiếp cận được từ các đợt trước đợt liền trước cũng phải chỉ định lại trạng thái kế thừa ở đợt này.';
+  }
+
+  @override
+  String fldAdmLockedWithWarnings(int count) {
+    return 'Đã khóa khu vực — $count khuyết tật chưa có trạng thái kế thừa được cho qua theo cấu hình (lock-requires-carry=false) và đã ghi vào nhật ký kiểm toán';
+  }
 }

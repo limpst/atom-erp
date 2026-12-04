@@ -146,7 +146,8 @@ internal class FldController(
     @RequirePermission(value = "fld:zone:lock", scopeCheckedInService = true)
     fun lockCheck(@PathVariable id: UUID): Map<String, Any?> {
         val issues = survey.lockCheck(id)
-        return mapOf("zoneId" to id, "ready" to issues.isEmpty(), "issues" to issues)
+        // warnings: atom.fld.lineage.lock-requires-carry=false 일 때 잠금을 막지 않는 승계 미지정 목록(켜져 있으면 빈 목록)
+        return mapOf("zoneId" to id, "ready" to issues.isEmpty(), "issues" to issues, "warnings" to survey.lockWarnings(id))
     }
 
     @PostMapping("/zones/{id}/lock")

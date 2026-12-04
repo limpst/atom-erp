@@ -384,20 +384,25 @@ void main() {
       }
     });
 
-    test('기준일 기본값 = 오늘(예전: 지난달 말일)', () {
+    test('기준일 기본값: 미수 = 오늘 · 독촉 = 지난달 말일(묶음 AG 사용자 결정)', () {
       expect(todayYmd(DateTime(2026, 12, 4, 23, 59)), '2026-12-04');
       expect(todayYmd(DateTime(2026, 1, 1)), '2026-01-01');
       expect(lastDayOfPrevMonth(DateTime(2026, 12, 4)), '2026-11-30');
+      expect(lastDayOfPrevMonth(DateTime(2026, 1, 1)), '2025-12-31');
     });
 
-    testWidgets('미수 · 독촉 화면을 기준일 없이 열면 오늘이 기준일 칸에 들어간다', (t) async {
+    testWidgets('기준일 없이 열면 미수 화면 = 오늘, 독촉 화면 = 지난달 말일(월 마감 기준)', (t) async {
       final today = todayYmd();
+      final monthEnd = lastDayOfPrevMonth();
       await _open(t, 'ko', '/cst/receivables');
       expect(find.text(today), findsWidgets);
       expect(t.takeException(), isNull);
-      await _open(t, 'en', '/cst/dunning');
-      expect(find.text(today), findsWidgets);
-      expect(t.takeException(), isNull);
+      for (final lang in ['ko', 'en']) {
+        await _open(t, lang, '/cst/dunning');
+        expect(find.widgetWithText(TextField, monthEnd), findsOneWidget, reason: '$lang 독촉 기준일 칸');
+        expect(find.widgetWithText(TextField, today), findsNothing, reason: '$lang 독촉 기준일은 오늘이 아니다');
+        expect(t.takeException(), isNull);
+      }
       t.view.reset();
     });
   });

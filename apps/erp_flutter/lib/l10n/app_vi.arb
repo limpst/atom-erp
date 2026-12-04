@@ -11084,5 +11084,201 @@
   "errTusNoOffset": "Thiếu header Upload-Offset",
   "@errTusNoOffset": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "navCstFxAccountMappings": "Ánh xạ tài khoản lãi/lỗ tỷ giá (Douzone)",
+  "@navCstFxAccountMappings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaTitle": "Ánh xạ tài khoản lãi/lỗ tỷ giá (Douzone)",
+  "@cstFxaTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterBtn": "Đăng ký ánh xạ",
+  "@cstFxaRegisterBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaBanner": "Liên kết lãi · lỗ chênh lệch tỷ giá (chưa thực hiện) với mã tài khoản Douzone. Kế toán nhập giá trị và EXEC phê duyệt. Dòng chưa phê duyệt và dòng bị từ chối không được dùng cho chứng từ. Tài khoản đối ứng (tài sản hợp đồng · phải thu ngoại tệ) cũng nhập theo cách này — thiếu một trong ba thì chứng từ chỉ ghi lại FAILED (đánh giá · khóa sổ vẫn tiến hành).",
+  "@cstFxaBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterDialog": "Đăng ký ánh xạ tài khoản lãi/lỗ tỷ giá (Tài chính/Hỗ trợ quản lý)",
+  "@cstFxaRegisterDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountRole": "Vai trò tài khoản",
+  "@cstFxaAccountRole": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveFrom": "Ngày hiệu lực",
+  "@cstFxaEffectiveFrom": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountCode": "Mã tài khoản Douzone",
+  "@cstFxaAccountCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountCodeHint": "Chữ · số · -, tối đa 20 ký tự",
+  "@cstFxaAccountCodeHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAccountName": "Tên tài khoản",
+  "@cstFxaAccountName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaCompanyCode": "Mã công ty (để trống = mặc định)",
+  "@cstFxaCompanyCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaCompanyCodeHint": "Mã công ty Douzone",
+  "@cstFxaCompanyCodeHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaSource": "Căn cứ",
+  "@cstFxaSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaSourceHint": "VD: ngày in hệ thống tài khoản Douzone · người kiểm tra",
+  "@cstFxaSourceHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNote": "Ghi chú",
+  "@cstFxaNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterSubmit": "Đăng ký",
+  "@cstFxaRegisterSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegisterNote": "Dòng đã đăng ký đang chờ phê duyệt. Chỉ được dùng cho chứng từ sau khi EXEC phê duyệt. Người đăng ký không thể tự phê duyệt (4-eyes).",
+  "@cstFxaRegisterNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRegistered": "Đã đăng ký {role} {code} — chờ phê duyệt",
+  "@cstFxaRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproveConfirm": "Phê duyệt {role} → {code} {name} (hiệu lực {from}).",
+  "@cstFxaApproveConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproveBtn": "Phê duyệt",
+  "@cstFxaApproveBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaApproved": "Đã phê duyệt — verified",
+  "@cstFxaApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejectDialog": "Từ chối — {code} {name}",
+  "@cstFxaRejectDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaReason": "Lý do",
+  "@cstFxaReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejectBtn": "Từ chối",
+  "@cstFxaRejectBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRejected": "Đã từ chối",
+  "@cstFxaRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveTitle": "Ánh xạ áp dụng hôm nay (công ty {company})",
+  "@cstFxaEffectiveTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveValue": "{code} {name} (hiệu lực {from})",
+  "@cstFxaEffectiveValue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEffectiveNone": "Không có — không thể tạo chứng từ",
+  "@cstFxaEffectiveNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaHistory": "Lịch sử ánh xạ",
+  "@cstFxaHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStatus": "Trạng thái",
+  "@cstFxaStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaAll": "Tất cả",
+  "@cstFxaAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaEmpty": "Chưa có ánh xạ nào — kế toán phải nhập thì mới tạo được chứng từ lãi/lỗ tỷ giá",
+  "@cstFxaEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColCompany": "Công ty",
+  "@cstFxaColCompany": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColAccountCode": "Mã tài khoản",
+  "@cstFxaColAccountCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaColDecided": "Quyết định",
+  "@cstFxaColDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaYes": "Có",
+  "@cstFxaYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNoWarn": "Không ⚠️",
+  "@cstFxaNoWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleGain": "Lãi chênh lệch tỷ giá",
+  "@cstFxaRoleGain": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleLoss": "Lỗ chênh lệch tỷ giá",
+  "@cstFxaRoleLoss": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaRoleCounterAsset": "Tài khoản đối ứng (tài sản hợp đồng · phải thu ngoại tệ)",
+  "@cstFxaRoleCounterAsset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStPending": "Chờ phê duyệt",
+  "@cstFxaStPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStApproved": "Đã phê duyệt",
+  "@cstFxaStApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaStRejected": "Bị từ chối",
+  "@cstFxaStRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateTitle": "Không thể khóa sổ — thiếu tỷ giá cuối tháng",
+  "@cstFxaGateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateBody": "Các ngoại tệ này không có tỷ giá trong vòng {days} ngày tính đến {date}. Hãy nhập tỷ giá rồi khóa sổ lại.",
+  "@cstFxaGateBody": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaGateGo": "Nhập tỷ giá",
+  "@cstFxaGateGo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaNoRateEntered": "Chưa nhập tỷ giá",
+  "@cstFxaNoRateEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaLastRate": "tỷ giá gần nhất {date} ({days} ngày trước)",
+  "@cstFxaLastRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxaMissingRateLine": "{currency} — {last} · dự án {projects}",
+  "@cstFxaMissingRateLine": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

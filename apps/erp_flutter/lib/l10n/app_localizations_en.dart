@@ -9354,4 +9354,180 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errTusNoOffset => 'The Upload-Offset header is missing';
+
+  @override
+  String get navCstFxAccountMappings =>
+      'FX gain/loss account mapping (Douzone)';
+
+  @override
+  String get cstFxaTitle => 'FX gain/loss account mapping (Douzone)';
+
+  @override
+  String get cstFxaRegisterBtn => 'Register mapping';
+
+  @override
+  String get cstFxaBanner =>
+      'Links FX translation gain · FX translation loss (unrealized) to Douzone account codes. Finance enters the values and EXEC approves them. Rows not yet approved and rejected rows are not used in vouchers. The counter account (foreign-currency contract assets · receivables) is entered the same way — if any of the three is missing, the voucher only leaves a FAILED record (valuation · closing go ahead as usual).';
+
+  @override
+  String get cstFxaRegisterDialog =>
+      'Register FX gain/loss account mapping (Finance/Management support)';
+
+  @override
+  String get cstFxaAccountRole => 'Account role';
+
+  @override
+  String get cstFxaEffectiveFrom => 'Effective from';
+
+  @override
+  String get cstFxaAccountCode => 'Douzone account code';
+
+  @override
+  String get cstFxaAccountCodeHint =>
+      'Letters · digits · -, up to 20 characters';
+
+  @override
+  String get cstFxaAccountName => 'Account name';
+
+  @override
+  String get cstFxaCompanyCode => 'Company code (blank = default)';
+
+  @override
+  String get cstFxaCompanyCodeHint => 'Douzone company code';
+
+  @override
+  String get cstFxaSource => 'Source';
+
+  @override
+  String get cstFxaSourceHint =>
+      'e.g. Douzone chart-of-accounts print date · who checked it';
+
+  @override
+  String get cstFxaNote => 'Memo';
+
+  @override
+  String get cstFxaRegisterSubmit => 'Register';
+
+  @override
+  String get cstFxaRegisterNote =>
+      'A registered row is pending approval. It is used in vouchers only after EXEC approves it. The person who registered it cannot approve it (4-eyes).';
+
+  @override
+  String cstFxaRegistered(String role, String code) {
+    return '$role $code registered — pending approval';
+  }
+
+  @override
+  String cstFxaApproveConfirm(
+    String role,
+    String code,
+    String name,
+    String from,
+  ) {
+    return 'Approve $role → $code $name (effective $from).';
+  }
+
+  @override
+  String get cstFxaApproveBtn => 'Approve';
+
+  @override
+  String get cstFxaApproved => 'Approved — verified';
+
+  @override
+  String cstFxaRejectDialog(String code, String name) {
+    return 'Reject — $code $name';
+  }
+
+  @override
+  String get cstFxaReason => 'Reason';
+
+  @override
+  String get cstFxaRejectBtn => 'Reject';
+
+  @override
+  String get cstFxaRejected => 'Rejected';
+
+  @override
+  String cstFxaEffectiveTitle(String company) {
+    return 'Mappings in effect today (company $company)';
+  }
+
+  @override
+  String cstFxaEffectiveValue(String code, String name, String from) {
+    return '$code $name (effective $from)';
+  }
+
+  @override
+  String get cstFxaEffectiveNone => 'None — vouchers cannot be created';
+
+  @override
+  String get cstFxaHistory => 'Mapping history';
+
+  @override
+  String get cstFxaStatus => 'Status';
+
+  @override
+  String get cstFxaAll => 'All';
+
+  @override
+  String get cstFxaEmpty =>
+      'No mappings registered — finance must enter them before FX gain/loss vouchers can be created';
+
+  @override
+  String get cstFxaColCompany => 'Company';
+
+  @override
+  String get cstFxaColAccountCode => 'Account code';
+
+  @override
+  String get cstFxaColDecided => 'Decision';
+
+  @override
+  String get cstFxaYes => 'Yes';
+
+  @override
+  String get cstFxaNoWarn => 'No ⚠️';
+
+  @override
+  String get cstFxaRoleGain => 'FX translation gain';
+
+  @override
+  String get cstFxaRoleLoss => 'FX translation loss';
+
+  @override
+  String get cstFxaRoleCounterAsset =>
+      'Counter account (foreign-currency contract assets · receivables)';
+
+  @override
+  String get cstFxaStPending => 'Pending approval';
+
+  @override
+  String get cstFxaStApproved => 'Approved';
+
+  @override
+  String get cstFxaStRejected => 'Rejected';
+
+  @override
+  String get cstFxaGateTitle => 'Cannot close — no month-end rate';
+
+  @override
+  String cstFxaGateBody(String date, String days) {
+    return 'These foreign currencies have no rate within $days days of $date. Enter the rates and close again.';
+  }
+
+  @override
+  String get cstFxaGateGo => 'Enter rates';
+
+  @override
+  String get cstFxaNoRateEntered => 'No rate entered';
+
+  @override
+  String cstFxaLastRate(String date, String days) {
+    return 'last rate $date ($days days ago)';
+  }
+
+  @override
+  String cstFxaMissingRateLine(String currency, String last, String projects) {
+    return '$currency — $last · projects $projects';
+  }
 }

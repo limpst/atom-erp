@@ -1,3 +1,4 @@
+import '../l10n/app_locale.dart';
 import '../l10n/formats.dart';
 import 'http_client.dart';
 
@@ -51,22 +52,25 @@ class CstFxApi {
   Future<List<Json>> projectRevaluations(String projectId) => c.list('/cst/projects/$projectId/fx-revaluations');
 }
 
-/// 평가 실행 결과 상태 → 한국어
-const revaluationStatusLabel = <String, String>{
-  'POSTED': '기록',
-  'UNCHANGED': '이미 평가(같은 날)',
-  'SKIPPED_EARLIER': '건너뜀(이전 평가일보다 이름)',
-  'SKIPPED_NO_RATE': '건너뜀(환율 없음)',
-  'NOT_FOREIGN': '외화 계약 아님',
-};
+/// 평가 실행 결과 상태 → 이름(현재 화면 언어 — 묶음 AB 에서 getter 로, 키 순서 · ko 값은 예전과 같음)
+Map<String, String> get revaluationStatusLabel {
+  final t = AppLocale.strings;
+  return {
+    'POSTED': t.cstRevalStPosted,
+    'UNCHANGED': t.cstRevalStUnchanged,
+    'SKIPPED_EARLIER': t.cstRevalStSkippedEarlier,
+    'SKIPPED_NO_RATE': t.cstRevalStSkippedNoRate,
+    'NOT_FOREIGN': t.cstRevalStNotForeign,
+  };
+}
 
-/// 평가 실행 결과 요약 한 줄 — "기록 2 · 이미 평가 1 · 건너뜀 1"
+/// 평가 실행 결과 요약 한 줄 — "평가일 … — 기록 2 · 이미 평가 1 · 건너뜀 1"(현재 화면 언어)
 String revaluationSummary(Json r) {
   final results = (r['results'] as List? ?? const []).whereType<Map>().toList();
   final posted = results.where((x) => x['status'] == 'POSTED').length;
   final same = results.where((x) => x['status'] == 'UNCHANGED').length;
   final skipped = results.length - posted - same;
-  return '평가일 ${r['valuationDate']} — 기록 $posted · 이미 평가 $same · 건너뜀 $skipped';
+  return AppLocale.strings.cstRevalSummary('${r['valuationDate']}', '$posted', '$same', '$skipped');
 }
 
 /// ISO 4217 소수 자릿수(서버 /cst/currencies 와 같은 값 — 화면 형식용). 모르는 통화는 2.

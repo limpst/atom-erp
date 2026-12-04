@@ -5,6 +5,7 @@ import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:http/http.dart' as http;
 
 import '../api/config.dart';
+import '../l10n/app_locale.dart';
 import 'oidc.dart';
 import 'token_store.dart';
 
@@ -42,7 +43,7 @@ Future<AuthCode> appAuthAuthorize(
     allowInsecureConnections: authorizationEndpoint.scheme == 'http',
   ));
   final code = r.authorizationCode, verifier = r.codeVerifier;
-  if (code == null || verifier == null) throw StateError('로그인 응답에 code 가 없습니다');
+  if (code == null || verifier == null) throw StateError(AppLocale.strings.authNoCode);
   return AuthCode(code, verifier);
 }
 
@@ -52,7 +53,7 @@ class OidcRefreshRejected implements Exception {
   final int status;
   final String body;
   @override
-  String toString() => 'refresh 거절 HTTP $status';
+  String toString() => AppLocale.strings.authRefreshRejected('$status');
 }
 
 /// Android OIDC: Authorization Code + PKCE(공개 클라이언트, 비밀값 없음) · custom scheme redirect ·
@@ -99,7 +100,7 @@ class NativeOidcClient {
       'client_id': clientId,
       'code_verifier': c.codeVerifier,
     });
-    if (res.statusCode != 200) throw StateError('토큰 교환 실패 HTTP ${res.statusCode}');
+    if (res.statusCode != 200) throw StateError(AppLocale.strings.authTokenExchangeFailed('${res.statusCode}'));
     final t = OidcTokens.fromTokenResponse(jsonDecode(res.body) as Map<String, dynamic>, _now());
     await _save(t);
     return t;
@@ -138,7 +139,7 @@ class NativeOidcClient {
   /// 400 · 401(invalid_grant 등)이면 저장 토큰을 지우고 [OidcRefreshRejected].
   Future<OidcTokens> refresh(OidcTokens current) async {
     final rt = current.refreshToken;
-    if (rt == null) throw OidcRefreshRejected(0, 'refresh token 없음');
+    if (rt == null) throw OidcRefreshRejected(0, AppLocale.strings.authNoRefreshToken);
     final res = await _http.post(tokenEndpoint, body: {
       'grant_type': 'refresh_token',
       'refresh_token': rt,
@@ -148,7 +149,7 @@ class NativeOidcClient {
       await store.delete();
       throw OidcRefreshRejected(res.statusCode, res.body);
     }
-    if (res.statusCode != 200) throw StateError('토큰 갱신 실패 HTTP ${res.statusCode}');
+    if (res.statusCode != 200) throw StateError(AppLocale.strings.authRefreshFailed('${res.statusCode}'));
     final t = OidcTokens.fromTokenResponse(jsonDecode(res.body) as Map<String, dynamic>, _now(), previousRefreshToken: rt);
     await _save(t);
     return t;

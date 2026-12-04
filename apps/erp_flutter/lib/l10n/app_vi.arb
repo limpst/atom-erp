@@ -7321,11 +7321,11 @@
   "@hrqSwRatioPct": {
     "x-review": "NEEDS_REVIEW"
   },
-  "hrqSwDisabledRatioPct": "Khuyết tật (%)",
+  "hrqSwDisabledRatioPct": "Tỷ lệ khuyết tật (%)",
   "@hrqSwDisabledRatioPct": {
     "x-review": "NEEDS_REVIEW"
   },
-  "hrqSwSevereSharePct": "Mức nặng (%)",
+  "hrqSwSevereSharePct": "Tỷ lệ nặng (%)",
   "@hrqSwSevereSharePct": {
     "x-review": "NEEDS_REVIEW"
   },
@@ -8983,6 +8983,2106 @@
   },
   "inboxHrqDisabilityExpiringTitle": "{count} người · hết hạn công nhận trong {days} ngày",
   "@inboxHrqDisabilityExpiringTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authOidcError": "Lỗi OIDC: {error}",
+  "@authOidcError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authSessionExpired": "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại ({error})",
+  "@authSessionExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authLoginFailed": "Đăng nhập OIDC thất bại: {error}",
+  "@authLoginFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authOidcUnsupported": "Nền tảng này không hỗ trợ đăng nhập OIDC (dùng chế độ dev)",
+  "@authOidcUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authStateMismatch": "state không khớp",
+  "@authStateMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authTokenExchangeFailed": "Trao đổi token thất bại HTTP {status}",
+  "@authTokenExchangeFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authNoCode": "Phản hồi đăng nhập không có code",
+  "@authNoCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authRefreshRejected": "refresh bị từ chối HTTP {status}",
+  "@authRefreshRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authNoRefreshToken": "không có refresh token",
+  "@authNoRefreshToken": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authRefreshFailed": "Làm mới token thất bại HTTP {status}",
+  "@authRefreshFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseDialog": "Khóa sổ kỳ kế toán (ADMIN)",
+  "@cstPerCloseDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerMonthField": "Tháng (yyyy-MM)",
+  "@cstPerMonthField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerClose": "Khóa sổ",
+  "@cstPerClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerClosed": "Đã khóa sổ {ym}",
+  "@cstPerClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseBlocked": "Không thể khóa sổ — {blockers}",
+  "@cstPerCloseBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReopenDialog": "Mở lại kỳ kế toán (SYSADMIN · bắt buộc lý do) — {ym}",
+  "@cstPerReopenDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReason": "Lý do",
+  "@cstPerReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReopen": "Mở lại",
+  "@cstPerReopen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerTitle": "Kỳ kế toán chi phí (CST)",
+  "@cstPerTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseBtn": "Khóa sổ kỳ",
+  "@cstPerCloseBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerBanner": "Điều kiện khóa sổ: đã nhận khóa sổ tháng HRQ + đối chiếu ngày công HRQ↔CST MATCHED. Chi phí phát sinh trong tháng đã khóa sẽ chuyển sang tháng mở tiếp theo.",
+  "@cstPerBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerListTitle": "Kỳ kế toán · kết quả đối chiếu",
+  "@cstPerListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColMonth": "Tháng",
+  "@cstPerColMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColStatus": "Trạng thái",
+  "@cstPerColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColHrqClosed": "Đã nhận khóa sổ HRQ",
+  "@cstPerColHrqClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColRecon": "Đối chiếu",
+  "@cstPerColRecon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColHrqMandays": "Ngày công HRQ",
+  "@cstPerColHrqMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColCstMandays": "Ngày công CST",
+  "@cstPerColCstMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColDiff": "Chênh lệch",
+  "@cstPerColDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColCloseReopen": "Khóa sổ / mở lại",
+  "@cstPerColCloseReopen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReconDetail": "Chi tiết đối chiếu {ym}",
+  "@cstPerReconDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerTime": "Thời điểm",
+  "@cstPerTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerNoDiff": "Không có chênh lệch",
+  "@cstPerNoDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColProject": "Dự án",
+  "@cstPerColProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColEngineer": "Kỹ sư",
+  "@cstPerColEngineer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColGrade": "Cấp",
+  "@cstPerColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColWork": "Loại công việc",
+  "@cstPerColWork": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerNoRecon": "Không có kết quả đối chiếu",
+  "@cstPerNoRecon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedTitle": "Sổ cái chi phí · EVM",
+  "@cstLedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedQuery": "Tra cứu",
+  "@cstLedQuery": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedEvmTrend": "Xu hướng EVM (snapshot hằng ngày {n})",
+  "@cstLedEvmTrend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedNoSnapshots": "Không có snapshot",
+  "@cstLedNoSnapshots": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedYWon": "KRW",
+  "@cstLedYWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedPv": "PV giá trị kế hoạch",
+  "@cstLedPv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedEv": "EV giá trị thu được",
+  "@cstLedEv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedAc": "AC chi phí thực tế",
+  "@cstLedAc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedYIndex": "Chỉ số",
+  "@cstLedYIndex": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedLedgerTitle": "Sổ cái chi phí (append-only · đính chính = bút toán đảo + dòng mới)",
+  "@cstLedLedgerTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeSubcontract": "Thầu phụ (địa phương)",
+  "@cstFxeSubcontract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeTravel": "Công tác phí",
+  "@cstFxeTravel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeLodging": "Lưu trú",
+  "@cstFxeLodging": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeVehicle": "Xe cộ",
+  "@cstFxeVehicle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeEquipUse": "Sử dụng thiết bị",
+  "@cstFxeEquipUse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeMaterialTest": "Thí nghiệm vật liệu",
+  "@cstFxeMaterialTest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeDrone": "Drone",
+  "@cstFxeDrone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxePrinting": "In ấn",
+  "@cstFxePrinting": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeOther": "Khác",
+  "@cstFxeOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCurOption": "{code} · {name} ({digits} chữ số thập phân)",
+  "@cstRateCurOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateDialog": "Nhập tỷ giá (thủ công · tài chính/hỗ trợ quản lý)",
+  "@cstRateDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCurrency": "Tiền tệ",
+  "@cstRateCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateDate": "Ngày tỷ giá",
+  "@cstRateDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateKrwPerUnit": "KRW mỗi đơn vị (tối đa 6 chữ số thập phân)",
+  "@cstRateKrwPerUnit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateKrwHint": "VD: 1390.25 · VND 0.054712",
+  "@cstRateKrwHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSource": "Nguồn",
+  "@cstRateSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSourceHint": "VD: thủ công · bảng tỷ giá tổng hợp 2026-12-01 tỷ giá cơ sở",
+  "@cstRateSourceHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateMemo": "Ghi chú",
+  "@cstRateMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSubmit": "Nhập",
+  "@cstRateSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateNote": "Tỷ giá đã lưu không sửa được. Nếu sai, hãy nhập giá trị mới cùng tiền tệ · ngày (đính chính).",
+  "@cstRateNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateTitle": "Chi phí đa tiền tệ · tỷ giá",
+  "@cstRateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateBanner": "Xem hợp đồng · chi phí của dự án nước ngoài (Timor-Leste USD · Việt Nam VND · Kyrgyzstan KGS, v.v.) theo cả KRW quy đổi và tiền tệ gốc. Tỷ giá được nhập thủ công, không gọi API bên ngoài.",
+  "@cstRateBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSectionTitle": "Tỷ giá (KRW mỗi đơn vị ngoại tệ)",
+  "@cstRateSectionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateAll": "Tất cả",
+  "@cstRateAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateEnterBtn": "Nhập tỷ giá",
+  "@cstRateEnterBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateEmpty": "Chưa nhập tỷ giá nào",
+  "@cstRateEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColDate": "Ngày",
+  "@cstRateColDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColKrwPerUnit": "KRW/đơn vị",
+  "@cstRateColKrwPerUnit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColCorrection": "Đính chính",
+  "@cstRateColCorrection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSuperseded": "Đã đính chính",
+  "@cstRateSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCorrectionRow": "Dòng đính chính",
+  "@cstRateCorrectionRow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColEntered": "Thời điểm nhập",
+  "@cstRateColEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPickProject": "Hãy chọn dự án",
+  "@cstCurPickProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalDialog": "Chạy định giá lãi/lỗ chênh lệch tỷ giá (tài chính/hỗ trợ quản lý)",
+  "@cstRevalDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalDate": "Ngày định giá",
+  "@cstRevalDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalCurrency": "Tiền tệ (để trống = tất cả)",
+  "@cstRevalCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalOnlyProject": "Chỉ dự án đã chọn",
+  "@cstRevalOnlyProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalSubmit": "Định giá",
+  "@cstRevalSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalNote": "Ghi vào sổ cái chênh lệch (chưa thực hiện) giữa số tiền hợp đồng quy đổi lại sang KRW theo tỷ giá cuối cùng trước ngày định giá và số KRW cố định khi ký hợp đồng. Mỗi ngày định giá chỉ ghi một lần, ngày sớm hơn ngày định giá trước sẽ bị bỏ qua. Khi khóa sổ tháng, hệ thống tự định giá theo ngày cuối tháng đó.",
+  "@cstRevalNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalTitle": "Bản ghi định giá lãi/lỗ chênh lệch tỷ giá (chưa thực hiện)",
+  "@cstRevalTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalRun": "Chạy định giá",
+  "@cstRevalRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalPickProject": "Chọn dự án để xem bản ghi định giá của dự án đó",
+  "@cstRevalPickProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalEmpty": "Không có bản ghi định giá",
+  "@cstRevalEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColContractOrig": "Hợp đồng (tiền tệ gốc)",
+  "@cstRevalColContractOrig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColContractKrw": "Hợp đồng KRW (cố định)",
+  "@cstRevalColContractKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColRate": "Tỷ giá định giá",
+  "@cstRevalColRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColDiff": "Chênh lệch quy đổi lũy kế",
+  "@cstRevalColDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColDelta": "Thay đổi lần này",
+  "@cstRevalColDelta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColTrigger": "Kích hoạt",
+  "@cstRevalColTrigger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalPeriodClose": "Khóa sổ tháng",
+  "@cstRevalPeriodClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalManual": "Thủ công",
+  "@cstRevalManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractDialog": "Đặt tiền tệ hợp đồng — ngân sách thực hiện Rev.{rev} (chỉ bản nháp)",
+  "@cstCurContractDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAmount": "Giá trị hợp đồng (tiền tệ gốc)",
+  "@cstCurAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAmountHint": "Tối đa số chữ số thập phân theo ISO 4217",
+  "@cstCurAmountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurFxDate": "Ngày tham chiếu tỷ giá (ngoại tệ)",
+  "@cstCurFxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurSet": "Đặt",
+  "@cstCurSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractNote": "Với ngoại tệ, giá trị hợp đồng KRW được tính lại theo tỷ giá cuối cùng trước ngày tham chiếu (làm tròn HALF_UP theo đơn vị won một lần).",
+  "@cstCurContractNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractSet": "Hợp đồng {orig} → {krw}",
+  "@cstCurContractSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostDialog": "Ghi sổ chi phí ngoại tệ (tài chính/hỗ trợ quản lý)",
+  "@cstCurCostDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostElement": "Yếu tố chi phí",
+  "@cstCurCostElement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPostingDate": "Ngày ghi sổ",
+  "@cstCurPostingDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurOrigAmount": "Số tiền theo tiền tệ gốc",
+  "@cstCurOrigAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurOrigAmountHint": "VND · JPY là số nguyên; USD · KGS · EUR tối đa 2 chữ số thập phân",
+  "@cstCurOrigAmountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostFxDate": "Ngày tham chiếu tỷ giá (để trống = ngày ghi sổ)",
+  "@cstCurCostFxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurWbs": "Mã WBS (tùy chọn)",
+  "@cstCurWbs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPost": "Ghi sổ",
+  "@cstCurPost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostNote": "Sổ cái không sửa được. Nếu sai, hãy ghi bút toán đảo.",
+  "@cstCurCostNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPosted": "Đã ghi sổ {orig} → {krw}",
+  "@cstCurPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAlreadyPosted": "Nguồn đã được ghi sổ (idempotent)",
+  "@cstCurAlreadyPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurBudgetTitle": "Tiền tệ hợp đồng của ngân sách thực hiện",
+  "@cstCurBudgetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPostBtn": "Ghi sổ chi phí ngoại tệ",
+  "@cstCurPostBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoBudget": "Không có phiên bản ngân sách thực hiện",
+  "@cstCurNoBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColContractCurrency": "Tiền tệ hợp đồng",
+  "@cstCurColContractCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColOrigContract": "Hợp đồng (gốc)",
+  "@cstCurColOrigContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColKrwContract": "Hợp đồng (KRW)",
+  "@cstCurColKrwContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColRate": "Tỷ giá",
+  "@cstCurColRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurViewTitle": "Khả năng sinh lời · EVM — KRW và tiền tệ gốc ({cur})",
+  "@cstCurViewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurBasis": "Cơ sở {basis}",
+  "@cstCurBasis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurValRate": "Tỷ giá định giá {rate} ({date}, {days} ngày trước)",
+  "@cstCurValRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColProfit": "Khả năng sinh lời",
+  "@cstCurColProfit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurKrwAtContract": "Hợp đồng KRW (tỷ giá hợp đồng)",
+  "@cstCurKrwAtContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurKrwAtValuation": "Hợp đồng KRW (tỷ giá định giá)",
+  "@cstCurKrwAtValuation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurTranslationDiff": "Chênh lệch quy đổi",
+  "@cstCurTranslationDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurRecorded": "Lãi/lỗ quy đổi đã ghi sổ (lũy kế)",
+  "@cstCurRecorded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurActualByCurrency": "Chi phí thực tế theo tiền tệ gốc",
+  "@cstCurActualByCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoCost": "Không có chi phí",
+  "@cstCurNoCost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColRows": "Dòng",
+  "@cstCurColRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoEvm": "Không có EVM (cần ngân sách thực hiện đã duyệt)",
+  "@cstCurNoEvm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStPosted": "Đã ghi",
+  "@cstRevalStPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStUnchanged": "Đã định giá (cùng ngày)",
+  "@cstRevalStUnchanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStSkippedEarlier": "Bỏ qua (sớm hơn ngày định giá trước)",
+  "@cstRevalStSkippedEarlier": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStSkippedNoRate": "Bỏ qua (không có tỷ giá)",
+  "@cstRevalStSkippedNoRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStNotForeign": "Không phải hợp đồng ngoại tệ",
+  "@cstRevalStNotForeign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalSummary": "Ngày định giá {date} — đã ghi {posted} · đã định giá {same} · bỏ qua {skipped}",
+  "@cstRevalSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstMillionKrw": "{amount} triệu KRW",
+  "@cstMillionKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNoFilePicked": "Chưa chọn tệp (tải lên trên Android ở bước sau — hãy tải lên từ web)",
+  "@fcdNoFilePicked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdUploaded": "{file} — {status} · dòng {rows} · lỗi {errors}",
+  "@fcdUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRunQueue": "Chạy hàng đợi kiểm tra",
+  "@fcdRunQueue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPeriodField": "Kỳ (yyyy-MM)",
+  "@fcdPeriodField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicy": "Chính sách",
+  "@fcdPolicy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicyMonthly": "MONTHLY_BUDGET (20 trên 1.000 giao dịch)",
+  "@fcdPolicyMonthly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicyThreshold": "THRESHOLD (điểm từ 60)",
+  "@fcdPolicyThreshold": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdKPer1000": "Ngoại lệ: số lượng trên 1.000 (để trống = mặc định)",
+  "@fcdKPer1000": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMinScore": "Ngoại lệ: điểm tối thiểu",
+  "@fcdMinScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOverrideReason": "Lý do ngoại lệ (bắt buộc nếu nhập giá trị ngoại lệ)",
+  "@fcdOverrideReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRun": "Chạy",
+  "@fcdRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdQueueResult": "Hàng đợi kiểm tra {period}: chọn {selected} trong {txns} giao dịch, mở {cases} hồ sơ",
+  "@fcdQueueResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCasesTitle": "Hàng đợi kiểm tra thẻ công ty",
+  "@fcdCasesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdUploadStatement": "Tải lên sao kê",
+  "@fcdUploadStatement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCases": "Hồ sơ",
+  "@fcdCases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNo": "Số",
+  "@fcdColNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColStatus": "Trạng thái",
+  "@fcdColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColGrade": "Cấp",
+  "@fcdColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColScore": "Điểm",
+  "@fcdColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSubject": "Đối tượng",
+  "@fcdColSubject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDue": "Hạn",
+  "@fcdColDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSample": "Mẫu",
+  "@fcdColSample": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAuditSample": "Mẫu kiểm toán",
+  "@fcdAuditSample": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCaseTitle": "Hồ sơ {no}",
+  "@fcdCaseTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOpenedReason": "Lý do mở",
+  "@fcdOpenedReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOpenedAt": "Mở lúc",
+  "@fcdOpenedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSuspension": "Xem xét đình chỉ",
+  "@fcdSuspension": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdYes": "Có",
+  "@fcdYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNo": "Không",
+  "@fcdNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdLabel": "Phán quyết",
+  "@fcdLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdResolution": "Lý do phán quyết",
+  "@fcdResolution": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationRequested": "Đã yêu cầu giải trình → {to} (hạn {due})",
+  "@fcdExplanationRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRequestExplanation": "Yêu cầu giải trình",
+  "@fcdRequestExplanation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSubmitExplanation": "Nộp giải trình",
+  "@fcdSubmitExplanation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationSubmitted": "Đã nộp giải trình",
+  "@fcdExplanationSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurpose": "Mục đích",
+  "@fcdPurpose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeBusiness": "Công việc (BUSINESS)",
+  "@fcdPurposeBusiness": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeMeal": "Liên hoan · ăn uống (MEAL)",
+  "@fcdPurposeMeal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeSupplies": "Mua vật tư (SUPPLIES)",
+  "@fcdPurposeSupplies": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeOther": "Khác (OTHER)",
+  "@fcdPurposeOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationText": "Nội dung giải trình",
+  "@fcdExplanationText": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSubmit": "Nộp",
+  "@fcdSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRequestSupplement": "Yêu cầu bổ sung",
+  "@fcdRequestSupplement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSupplementRequested": "Đã yêu cầu bổ sung",
+  "@fcdSupplementRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdEscalate": "Chuyển cấp trên",
+  "@fcdEscalate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdEscalated": "Đã chuyển cấp trên",
+  "@fcdEscalated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAuditDecisionDialog": "Phán quyết kiểm toán",
+  "@fcdAuditDecisionDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdReason": "Lý do",
+  "@fcdReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRecoveryAmount": "Số tiền thu hồi (khi sử dụng sai)",
+  "@fcdRecoveryAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDecided": "Phán quyết: {label} ({status})",
+  "@fcdDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTxns": "Giao dịch",
+  "@fcdTxns": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRiskRules": "Quy tắc phát hiện (hits) — {merchant}",
+  "@fcdRiskRules": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColApprovedAt": "Thời điểm duyệt",
+  "@fcdColApprovedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColMerchant": "Đơn vị bán",
+  "@fcdColMerchant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAmount": "Số tiền",
+  "@fcdColAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCard": "Thẻ",
+  "@fcdColCard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColRiskScore": "Điểm rủi ro",
+  "@fcdColRiskScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdHistory": "Lịch sử",
+  "@fcdHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColTime": "Thời điểm",
+  "@fcdColTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEvent": "Sự kiện",
+  "@fcdColEvent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColActor": "Người xử lý",
+  "@fcdColActor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNote": "Ghi chú",
+  "@fcdColNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdImportsTitle": "Nhập thẻ công ty · kiểm tra trùng",
+  "@fcdImportsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTabBatches": "Lô nhập",
+  "@fcdTabBatches": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdListCsv": "CSV danh sách",
+  "@fcdListCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdBatchTitle": "Lô {file}",
+  "@fcdBatchTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFile": "Tệp",
+  "@fcdColFile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColChannel": "Kênh",
+  "@fcdColChannel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFormat": "Định dạng",
+  "@fcdColFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEncoding": "Mã hóa ký tự",
+  "@fcdColEncoding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColRows": "Dòng",
+  "@fcdColRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColErrors": "Lỗi",
+  "@fcdColErrors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColProfile": "Hồ sơ cấu hình",
+  "@fcdColProfile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColUploaded": "Tải lên",
+  "@fcdColUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdErrorsCsv": "CSV lỗi",
+  "@fcdErrorsCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCommitted": "Đã xác nhận — {status}",
+  "@fcdCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCommit": "Xác nhận",
+  "@fcdCommit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDiscarded": "Đã hủy",
+  "@fcdDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDiscard": "Hủy bỏ",
+  "@fcdDiscard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTabDedup": "Hàng đợi kiểm tra trùng",
+  "@fcdTabDedup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNoDedup": "Không có ứng viên trùng cần kiểm tra",
+  "@fcdNoDedup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColExistingTxn": "Giao dịch hiện có",
+  "@fcdColExistingTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNewTxn": "Giao dịch mới vào",
+  "@fcdColNewTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFeatures": "Điểm đặc trưng",
+  "@fcdColFeatures": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDecision": "Quyết định",
+  "@fcdColDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCreated": "Tạo lúc",
+  "@fcdColCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMerged": "Đã gộp thành cùng giao dịch",
+  "@fcdMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMerge": "Gộp",
+  "@fcdMerge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdKeptSeparate": "Giữ là giao dịch khác",
+  "@fcdKeptSeparate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSeparate": "Tách riêng",
+  "@fcdSeparate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRulesetsTitle": "Bộ quy tắc phát hiện sử dụng sai",
+  "@fcdRulesetsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftDialog": "Đăng ký bản nháp phiên bản mới (YAML)",
+  "@fcdDraftDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftSubmit": "Đăng ký bản nháp",
+  "@fcdDraftSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftRegistered": "Bản nháp {version} — {rules} quy tắc",
+  "@fcdDraftRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdFourEyesBanner": "4-eyes: tác giả không thể tự phê duyệt (kiểm toán · lãnh đạo phê duyệt).",
+  "@fcdFourEyesBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdVersions": "Phiên bản",
+  "@fcdVersions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColVersion": "Phiên bản",
+  "@fcdColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColName": "Tên",
+  "@fcdColName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEffective": "Hiệu lực",
+  "@fcdColEffective": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAuthor": "Người soạn",
+  "@fcdColAuthor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColApprover": "Người duyệt",
+  "@fcdColApprover": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSource": "Nguồn",
+  "@fcdColSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRulesetApproved": "Đã duyệt {version} → {status}",
+  "@fcdRulesetApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdFourEyesApprove": "Phê duyệt 4-eyes",
+  "@fcdFourEyesApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCardsTitle": "Danh sách thẻ công ty",
+  "@fcdCardsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCardsSection": "Thẻ (chỉ lưu · hiển thị số đã che)",
+  "@fcdCardsSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCardCompany": "Tổ chức phát hành",
+  "@fcdColCardCompany": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAlias": "Biệt danh",
+  "@fcdColAlias": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColType": "Loại",
+  "@fcdColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColHolder": "Chủ thẻ",
+  "@fcdColHolder": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDept": "Phòng ban",
+  "@fcdColDept": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitTxn": "Hạn mức mỗi giao dịch",
+  "@fcdColLimitTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitDaily": "Hạn mức ngày",
+  "@fcdColLimitDaily": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitMonthly": "Hạn mức tháng",
+  "@fcdColLimitMonthly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDeactivationYes": "Có — {reason}",
+  "@fcdDeactivationYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcSalDiscount": "Duyệt chiết khấu báo giá",
+  "@inboxSrcSalDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstBudget": "Duyệt ngân sách thực hiện",
+  "@inboxSrcCstBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstRate": "Duyệt đơn giá nhân công chuẩn",
+  "@inboxSrcCstRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcHrqTimesheet": "Duyệt bảng chấm công",
+  "@inboxSrcHrqTimesheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcQarAssignment": "Phân công kiểm duyệt QAR",
+  "@inboxSrcQarAssignment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcFcdRuleset": "Duyệt bộ quy tắc phát hiện (4-eyes)",
+  "@inboxSrcFcdRuleset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcFcdCase": "Hồ sơ thẻ công ty",
+  "@inboxSrcFcdCase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipPromotion": "Duyệt nâng cấp mô hình AI",
+  "@inboxSrcAipPromotion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcDem": "Đính chính giám sát · phiên bản",
+  "@inboxSrcDem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepQaReview": "Kiểm duyệt QA",
+  "@inboxStepQaReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepPeerReview": "Kiểm duyệt chéo",
+  "@inboxStepPeerReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepFinalApproval": "Phê duyệt cuối cùng",
+  "@inboxStepFinalApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindDiscount": "Duyệt chiết khấu",
+  "@inboxKindDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDiscountTitle": "{estimate} v{version} — duyệt chiết khấu {rate}",
+  "@inboxDiscountTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDiscountDetail": "{opportunity} · hạn mức {limit}",
+  "@inboxDiscountDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindBudget": "Duyệt ngân sách",
+  "@inboxKindBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxBudgetTitle": "Duyệt ngân sách thực hiện Rev.{rev} ({status})",
+  "@inboxBudgetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxBudgetDetail": "BAC {bac} KRW · tỷ suất lợi nhuận dự kiến {margin}%",
+  "@inboxBudgetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRate": "Duyệt đơn giá",
+  "@inboxKindRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRateTitle": "Duyệt {kind} {code} {value}",
+  "@inboxRateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindTimesheet": "Duyệt bảng chấm công",
+  "@inboxKindTimesheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTimesheetTitle": "{empNo} {name} — {week} {entries} mục · {hours} giờ",
+  "@inboxTimesheetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTimesheetDetail": "Dự án {project} (tôi là người phụ trách)",
+  "@inboxTimesheetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxQarTitle": "Báo cáo {type} {step} (vòng {round} · Rev.{rev})",
+  "@inboxQarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDue": "Hạn {due}",
+  "@inboxDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRuleset": "Duyệt bộ quy tắc",
+  "@inboxKindRuleset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRulesetTitle": "Duyệt bộ quy tắc {version}",
+  "@inboxRulesetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRulesetDetail": "Hiệu lực từ {date}",
+  "@inboxRulesetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindExplain": "Nộp giải trình",
+  "@inboxKindExplain": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindJudge": "Phán quyết",
+  "@inboxKindJudge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxCaseExplainTitle": "{no} yêu cầu giải trình",
+  "@inboxCaseExplainTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxCaseJudgeTitle": "{no} chờ phán quyết",
+  "@inboxCaseJudgeTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindPromotion": "Duyệt nâng cấp",
+  "@inboxKindPromotion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxPromotionTitle": "{name} {version} → {to} phê duyệt ({approver})",
+  "@inboxPromotionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindAmend": "Yêu cầu đính chính",
+  "@inboxKindAmend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxAmendTitle": "Nhật ký giám sát {date}: {n} yêu cầu đính chính",
+  "@inboxAmendTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRevision": "Duyệt phiên bản",
+  "@inboxKindRevision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRevisionTitle": "Duyệt kiểm tra nội bộ {doc} Rev.{rev}",
+  "@inboxRevisionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTitle": "Việc của tôi",
+  "@inboxTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRefresh": "Làm mới",
+  "@inboxRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSources": "Nguồn",
+  "@inboxSources": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxList": "Danh sách việc",
+  "@inboxList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxEmpty": "Không có việc",
+  "@inboxEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColModule": "Mô-đun",
+  "@inboxColModule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColKind": "Loại",
+  "@inboxColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColContent": "Nội dung",
+  "@inboxColContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColRequestedAt": "Thời điểm yêu cầu",
+  "@inboxColRequestedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatNumMismatch": "Số liệu không khớp (bảng khối lượng · nội dung)",
+  "@qarCatNumMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatMissingEvidence": "Thiếu căn cứ (căn cứ xếp cấp, v.v.)",
+  "@qarCatMissingEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatLogicGap": "Lập luận thiếu chặt chẽ",
+  "@qarCatLogicGap": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatRiskyPhrase": "Cách diễn đạt rủi ro",
+  "@qarCatRiskyPhrase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatMissingSection": "Mục bị thiếu",
+  "@qarCatMissingSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevCritical": "Nghiêm trọng",
+  "@qarSevCritical": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevMajor": "Lớn",
+  "@qarSevMajor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevMinor": "Nhỏ",
+  "@qarSevMinor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevInfo": "Tham khảo",
+  "@qarSevInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStOpen": "Chưa quyết định",
+  "@qarStOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStAdopted": "Đã chấp nhận (tạo nhận xét)",
+  "@qarStAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStDismissed": "Đã bác bỏ",
+  "@qarStDismissed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisFalsePositive": "Phát hiện sai",
+  "@qarDisFalsePositive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisNotImportant": "Không quan trọng",
+  "@qarDisNotImportant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisAlreadyFixed": "Đã sửa",
+  "@qarDisAlreadyFixed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobQueued": "Đang chờ",
+  "@qarJobQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobRunning": "Đang chạy",
+  "@qarJobRunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobDone": "Hoàn tất",
+  "@qarJobDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobTimeout": "Hết thời gian",
+  "@qarJobTimeout": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobFailed": "Thất bại",
+  "@qarJobFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardNoCitation": "Không có trích dẫn",
+  "@qarGuardNoCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardNoReportCitation": "Không có trích dẫn báo cáo",
+  "@qarGuardNoReportCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownBlock": "Trích dẫn khối không tồn tại",
+  "@qarGuardUnknownBlock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownAnchor": "Khối không có neo",
+  "@qarGuardUnknownAnchor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardQuoteNotFound": "Trích dẫn không có trong văn bản gốc",
+  "@qarGuardQuoteNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardDataMismatch": "Giá trị dữ liệu căn cứ không khớp",
+  "@qarGuardDataMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardInsufficientEvidence": "Phát hiện số liệu không có trích dẫn dữ liệu",
+  "@qarGuardInsufficientEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardInvalidCategory": "Phân loại không xác định",
+  "@qarGuardInvalidCategory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownCitationKind": "Loại trích dẫn không xác định",
+  "@qarGuardUnknownCitationKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarUnknownSection": "Mục không rõ",
+  "@qarUnknownSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCiteWhere": "{section} · khối {block}",
+  "@qarCiteWhere": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarReportCitation": "Trích dẫn báo cáo — {where}",
+  "@qarReportCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarQuoteNotFound": "Không tìm thấy cùng đoạn chữ trong văn bản gốc (khác khoảng trắng · xuống dòng). Hãy kiểm tra toàn bộ khối.",
+  "@qarQuoteNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarEvidenceData": "Dữ liệu căn cứ {ref}",
+  "@qarEvidenceData": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarClaimedActual": "Giá trị AI trích {claimed} · thực tế {actual}",
+  "@qarClaimedActual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarValueMatch": "Giá trị khớp",
+  "@qarValueMatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarValueDiffer": "Giá trị khác",
+  "@qarValueDiffer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdoptDialog": "Chấp nhận phát hiện AI — tạo nhận xét QA",
+  "@qarAdoptDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSeverity": "Mức độ",
+  "@qarSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdopt": "Chấp nhận",
+  "@qarAdopt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdopted": "Đã chấp nhận — đã tạo nhận xét {comment}",
+  "@qarAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissDialog": "Bác bỏ phát hiện AI",
+  "@qarDismissDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissReason": "Lý do bác bỏ",
+  "@qarDismissReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismiss": "Bác bỏ",
+  "@qarDismiss": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissedToast": "Đã bác bỏ",
+  "@qarDismissedToast": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNote": "Ghi chú xử lý",
+  "@qarNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoteHint": "Đã sửa gì · vì sao giữ nguyên",
+  "@qarNoteHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoteSaved": "Đã lưu ghi chú xử lý",
+  "@qarNoteSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarReasonLine": "Lý do: {reason}",
+  "@qarReasonLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModel": "Mô hình {model}",
+  "@qarModel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNotesCount": "Ghi chú xử lý: {n}",
+  "@qarNotesCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunDialog": "Yêu cầu AI kiểm duyệt lại",
+  "@qarRerunDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunReason": "Lý do (đã sửa gì · vì sao xem lại)",
+  "@qarRerunReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRequest": "Yêu cầu",
+  "@qarRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunNote": "Thêm một tác vụ AI vào cùng vòng. Trạng thái kiểm duyệt (QA đang duyệt) không đổi.",
+  "@qarRerunNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunQueued": "Đã yêu cầu xem lại — tác vụ {job} đang chờ",
+  "@qarRerunQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAllDecisions": "Mọi quyết định",
+  "@qarAllDecisions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoFindings": "Không có phát hiện AI hiển thị. Chỉ hiện các phát hiện đã qua kiểm tra trích dẫn.",
+  "@qarNoFindings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoFilterMatch": "Không có phát hiện khớp bộ lọc.",
+  "@qarNoFilterMatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRule": "Quy tắc",
+  "@qarColRule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColMessage": "Nội dung",
+  "@qarColMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColExpected": "Giá trị mong đợi",
+  "@qarColExpected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColActual": "Giá trị thực tế",
+  "@qarColActual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColWaiver": "Miễn trừ",
+  "@qarColWaiver": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobsTitle": "Lịch sử tác vụ AI",
+  "@qarJobsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoJobs": "Không có tác vụ AI",
+  "@qarNoJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRequestedAt": "Yêu cầu lúc",
+  "@qarColRequestedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColMode": "Cách",
+  "@qarColMode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModeAuto": "Tự động sau khi nộp",
+  "@qarModeAuto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModeManual": "Thủ công",
+  "@qarModeManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColStatus": "Trạng thái",
+  "@qarColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColFindingCount": "Số phát hiện",
+  "@qarColFindingCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRerunReason": "Lý do xem lại",
+  "@qarColRerunReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColFinished": "Kết thúc",
+  "@qarColFinished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColError": "Lỗi",
+  "@qarColError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBoardTitle": "Kết quả kiểm duyệt AI — vòng {round}",
+  "@qarBoardTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBtnRerun": "Yêu cầu xem lại",
+  "@qarBtnRerun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobsProcessed": "Đã xử lý tác vụ AI {processed} (skip {skipped})",
+  "@qarJobsProcessed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBtnRunJobs": "Chạy tác vụ AI",
+  "@qarBtnRunJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAiSkipped": "Chưa thực hiện kiểm duyệt AI — {reason}",
+  "@qarAiSkipped": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobActive": "Tác vụ AI đang chờ · đang chạy. Phát hiện sẽ được thêm khi xong.",
+  "@qarJobActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarPastRound": "Đây là vòng trước. Quyết định · xem lại chỉ thực hiện ở vòng hiện tại.",
+  "@qarPastRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiVisible": "Phát hiện hiển thị",
+  "@qarKpiVisible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiAdopted": "Đã chấp nhận",
+  "@qarKpiAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiHidden": "Bị loại khi kiểm tra trích dẫn (ẩn)",
+  "@qarKpiHidden": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarHiddenReasons": "Lý do loại: {reasons}",
+  "@qarHiddenReasons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarTabFindings": "Phát hiện AI",
+  "@qarTabFindings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRoundFound": "Đã tìm thấy vòng",
+  "@qarRoundFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarResultsTitle": "Kết quả kiểm duyệt AI",
+  "@qarResultsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarMyAssignments": "Phân công QA của tôi",
+  "@qarMyAssignments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoAssignments": "Không có kiểm duyệt được phân công",
+  "@qarNoAssignments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColStep": "Bước",
+  "@qarColStep": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColReportType": "Loại báo cáo",
+  "@qarColReportType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColReviewStatus": "Trạng thái kiểm duyệt",
+  "@qarColReviewStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRound": "Vòng",
+  "@qarColRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColAssigned": "Phân công",
+  "@qarColAssigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColDue": "Hạn",
+  "@qarColDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNewReportDialog": "Báo cáo mới (rpt:report:create)",
+  "@rptNewReportDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTitle": "Tiêu đề",
+  "@rptTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReportType": "Loại báo cáo",
+  "@rptReportType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptInspectionDate": "Ngày kiểm tra",
+  "@rptInspectionDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReportLanguage": "Ngôn ngữ báo cáo",
+  "@rptReportLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptCreate": "Tạo",
+  "@rptCreate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptCreated": "Đã tạo báo cáo — Rev.{rev}",
+  "@rptCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPageTitle": "Báo cáo · Kiểm duyệt QAR",
+  "@rptPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNewReport": "Báo cáo mới",
+  "@rptNewReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptListTitle": "Danh sách báo cáo",
+  "@rptListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptType": "Loại",
+  "@rptType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptStatus": "Trạng thái",
+  "@rptStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTemplate": "Mẫu",
+  "@rptTemplate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRefresh": "Làm mới",
+  "@rptRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionTitle": "Phiên bản Rev.{rev}",
+  "@rptRevisionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptComputedGrade": "Cấp đã tính",
+  "@rptComputedGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFinalGrade": "Cấp cuối cùng",
+  "@rptFinalGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptScore": "Điểm",
+  "@rptScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPageCount": "Số trang",
+  "@rptPageCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFrozen": "Đã đóng băng snapshot — khuyết tật {defects} · BLOCKING {blocking}",
+  "@rptFrozen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnFreeze": "① Đóng băng snapshot (khuyết tật tổng hợp)",
+  "@rptBtnFreeze": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptComposed": "Đã soạn (compose) — cấp đã tính {grade} (điểm {score})",
+  "@rptComposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnCompose": "② Soạn (compose) · tính cấp",
+  "@rptBtnCompose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDecideGradeDialog": "Xác nhận cấp cuối cùng (PUT If-Match)",
+  "@rptDecideGradeDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeReason": "Lý do (từ 100 ký tự nếu khác cấp đã tính)",
+  "@rptGradeReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptConfirm": "Xác nhận",
+  "@rptConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeDecided": "Đã xác nhận cấp cuối cùng {grade}",
+  "@rptGradeDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnDecideGrade": "③ Xác nhận cấp cuối cùng",
+  "@rptBtnDecideGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRendered": "Đã render ({converter}, {pages} trang) → yêu cầu duyệt (IN_REVIEW)",
+  "@rptRendered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnRender": "④ Render · yêu cầu duyệt",
+  "@rptBtnRender": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPublished": "Đã phát hành — Rev.{rev} PUBLISHED",
+  "@rptPublished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnPublish": "Phát hành (publish)",
+  "@rptBtnPublish": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDelivered": "Đã ghi nhận bàn giao",
+  "@rptDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnDeliver": "Xác nhận bàn giao",
+  "@rptBtnDeliver": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionDetailLink": "Chi tiết phiên bản · tệp →",
+  "@rptRevisionDetailLink": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPublishNeedsQar": "Chỉ có thể phát hành sau khi QAR phê duyệt cuối cùng (qar.review.approved).",
+  "@rptPublishNeedsQar": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionHistory": "Lịch sử phiên bản",
+  "@rptRevisionHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColPublished": "Phát hành",
+  "@rptColPublished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColDelivered": "Bàn giao",
+  "@rptColDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarTitle": "Kiểm duyệt QAR",
+  "@rptQarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarNone": "Chưa có kiểm duyệt. ",
+  "@rptQarNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarCreated": "Đã tạo kiểm duyệt QAR — tự kiểm (SELF_CHECK)",
+  "@rptQarCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarStart": "Bắt đầu kiểm duyệt QAR",
+  "@rptQarStart": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarRoundTitle": "Kiểm duyệt QAR — vòng {round}",
+  "@rptQarRoundTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaAssignee": "Người phụ trách QA",
+  "@rptQaAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRejectSummary": "Tóm tắt trả lại",
+  "@rptRejectSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSelfChecklistPassed": "Danh mục tự kiểm: {n} mục PASS",
+  "@rptSelfChecklistPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnSelfChecklist": "Danh mục tự kiểm PASS",
+  "@rptBtnSelfChecklist": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSubmitted": "Đã nộp → {status}",
+  "@rptSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnSubmit": "Nộp",
+  "@rptBtnSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptAiJobsDone": "Đã xử lý tác vụ AI {processed} (skip {skipped}, timeout {timedOut})",
+  "@rptAiJobsDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnRunAiJobs": "Chạy tác vụ AI (ai-jobs:run)",
+  "@rptBtnRunAiJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaChecklistPassed": "Danh mục QA: {n} mục PASS",
+  "@rptQaChecklistPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnQaChecklist": "Danh mục QA PASS",
+  "@rptBtnQaChecklist": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaPassed": "QA đạt → {status}",
+  "@rptQaPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnQaPass": "QA đạt",
+  "@rptBtnQaPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReject": "Trả lại",
+  "@rptReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRejected": "Đã trả lại → {status}",
+  "@rptRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptApproved": "Phê duyệt cuối cùng → {status} (qar.review.approved → RPT)",
+  "@rptApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnApprove": "Phê duyệt cuối cùng",
+  "@rptBtnApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptChecklistTitle": "Danh mục {template} — chưa trả lời: tự kiểm {self} · QA {qa}",
+  "@rptChecklistTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCategory": "Phân loại",
+  "@rptColCategory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColQuestion": "Câu hỏi",
+  "@rptColQuestion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCriticality": "Mức quan trọng",
+  "@rptColCriticality": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColSelf": "Tự kiểm",
+  "@rptColSelf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBackToReport": "← Báo cáo",
+  "@rptBackToReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevInfo": "Thông tin phiên bản",
+  "@rptRevInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptContentHash": "Mã băm nội dung",
+  "@rptContentHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSupersededBy": "Thay thế bởi",
+  "@rptSupersededBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptChangeNote": "Ghi chú thay đổi",
+  "@rptChangeNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFileDownload": "Tải tệp",
+  "@rptFileDownload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxReport": "Báo cáo HWPX",
+  "@rptHwpxReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDxfFloor": "Bản đồ vết nứt DXF {building} {floor}",
+  "@rptDxfFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeTreeTitle": "Cây cấp (tòa → tầng → cấu kiện · căn cứ) — đã tính {computed} · cuối cùng {finalGrade}",
+  "@rptGradeTreeTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColBuilding": "Tòa",
+  "@rptColBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColFloor": "Tầng",
+  "@rptColFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColMember": "Cấu kiện",
+  "@rptColMember": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCount": "Số lượng",
+  "@rptColCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColGrade": "Cấp",
+  "@rptColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColWeight": "Trọng số",
+  "@rptColWeight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColEvidence": "Căn cứ",
+  "@rptColEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBodyTitle": "Nội dung (xem khối chỉ đọc)",
+  "@rptBodyTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTableRows": "Bảng {n} hàng",
+  "@rptTableRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptData": "(dữ liệu)",
+  "@rptData": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLocked": "(đã khóa)",
+  "@rptLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangKo": "Tiếng Hàn",
+  "@rptLangKo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangRu": "Русский (chỉ khung)",
+  "@rptLangRu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsSource": "Ngôn ngữ gốc",
+  "@rptGlsSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsReviewed": "Đã duyệt",
+  "@rptGlsReviewed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsNeedsReview": "Cần duyệt",
+  "@rptGlsNeedsReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsSkeleton": "Chỉ khung (thay bằng tiếng Anh)",
+  "@rptGlsSkeleton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangPanelTitle": "Ngôn ngữ báo cáo · xem trước",
+  "@rptLangPanelTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangCurrent": "Hiện tại {lang}",
+  "@rptLangCurrent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryBadge": "Thuật ngữ {version} · {status}",
+  "@rptGlossaryBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLanguage": "Ngôn ngữ",
+  "@rptLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryOption": "{lang} · {name} (khóa trống {missing})",
+  "@rptGlossaryOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreview": "Xem trước",
+  "@rptPreview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangEditTip": "Chỉ PM · ENG · ADMIN, ở trạng thái nháp · đóng băng · đang soạn (COMPOSING)",
+  "@rptLangEditTip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangSet": "Đã đặt ngôn ngữ {lang} — hãy render lại",
+  "@rptLangSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangSetRecomposed": "Đã đặt ngôn ngữ {lang} · đã compose lại — hãy render lại",
+  "@rptLangSetRecomposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSetLanguage": "Dùng ngôn ngữ này",
+  "@rptSetLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewNeedsSnapshot": "Có thể xem trước sau khi đóng băng snapshot.",
+  "@rptPreviewNeedsSnapshot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewFailed": "Xem trước thất bại: {error}",
+  "@rptPreviewFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewLang": "{lang} (phiên bản {revLang})",
+  "@rptPreviewLang": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSource": "Nguồn",
+  "@rptSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSourceStored": "Nội dung đã lưu",
+  "@rptSourceStored": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSourceComposed": "Bản xem trước compose bằng ngôn ngữ đó (không lưu)",
+  "@rptSourceComposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossary": "Thuật ngữ",
+  "@rptGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryFallback": "thay thế {fallback}",
+  "@rptGlossaryFallback": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxCheck": "Kiểm tra HWPX",
+  "@rptHwpxCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxPass": "Đạt (đoạn {paragraphs} · bảng {tables})",
+  "@rptHwpxPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxFail": "Thất bại {errors}",
+  "@rptHwpxFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryPageTitle": "Thuật ngữ báo cáo (đa ngôn ngữ)",
+  "@rptGlossaryPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryBanner": "Bản dịch thuật ngữ kỹ thuật chỉ thay đổi qua tệp thuật ngữ này (không có API dịch máy). Ngôn ngữ cần duyệt được nâng lên REVIEWED sau khi kỹ sư chịu trách nhiệm kiểm tra.",
+  "@rptGlossaryBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColName": "Tên",
+  "@rptColName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColVersion": "Phiên bản",
+  "@rptColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColReview": "Duyệt",
+  "@rptColReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColFallback": "Ngôn ngữ thay thế",
+  "@rptColFallback": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColMissingKeys": "Khóa trống",
+  "@rptColMissingKeys": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryCompare": "So sánh thuật ngữ (mục · loại báo cáo · khuyết tật · cấu kiện · cấp)",
+  "@rptGlossaryCompare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNoGlossary": "Không có thuật ngữ",
+  "@rptNoGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColKey": "Khóa",
+  "@rptColKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errTusNoOffset": "Thiếu header Upload-Offset",
+  "@errTusNoOffset": {
     "x-review": "NEEDS_REVIEW"
   }
 }

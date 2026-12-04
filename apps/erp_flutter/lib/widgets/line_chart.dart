@@ -69,7 +69,8 @@ class LineChart extends StatelessWidget {
               Row(mainAxisSize: MainAxisSize.min, children: [
                 SizedBox(width: 20, height: 12, child: CustomPaint(painter: _LegendPainter(shown[i].color, markerOf(i)))),
                 const SizedBox(width: 4),
-                Text(shown[i].label),
+                // 긴 범례(vi 등)가 좁은 화면에서 넘치지 않게 — 줄바꿈 2줄 · 넘치면 말줄임(묶음 AB)
+                Flexible(child: Text(shown[i].label, softWrap: true, maxLines: 2, overflow: TextOverflow.ellipsis)),
               ]),
           ]),
         ),

@@ -8984,5 +8984,2105 @@
   "inboxHrqDisabilityExpiringTitle": "{count} people · recognition ends within {days} days",
   "@inboxHrqDisabilityExpiringTitle": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "authOidcError": "OIDC error: {error}",
+  "@authOidcError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authSessionExpired": "Your login has expired. Please log in again ({error})",
+  "@authSessionExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authLoginFailed": "OIDC login failed: {error}",
+  "@authLoginFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authOidcUnsupported": "OIDC login is not supported on this platform (use dev mode)",
+  "@authOidcUnsupported": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authStateMismatch": "state mismatch",
+  "@authStateMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authTokenExchangeFailed": "Token exchange failed HTTP {status}",
+  "@authTokenExchangeFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authNoCode": "The login response has no code",
+  "@authNoCode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authRefreshRejected": "refresh rejected HTTP {status}",
+  "@authRefreshRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authNoRefreshToken": "no refresh token",
+  "@authNoRefreshToken": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "authRefreshFailed": "Token refresh failed HTTP {status}",
+  "@authRefreshFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseDialog": "Close accounting period (ADMIN)",
+  "@cstPerCloseDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerMonthField": "Month (yyyy-MM)",
+  "@cstPerMonthField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerClose": "Close",
+  "@cstPerClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerClosed": "{ym} closed",
+  "@cstPerClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseBlocked": "Cannot close — {blockers}",
+  "@cstPerCloseBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReopenDialog": "Reopen accounting period (SYSADMIN · reason required) — {ym}",
+  "@cstPerReopenDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReason": "Reason",
+  "@cstPerReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReopen": "Reopen",
+  "@cstPerReopen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerTitle": "Cost accounting periods (CST)",
+  "@cstPerTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerCloseBtn": "Close period",
+  "@cstPerCloseBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerBanner": "Close conditions: HRQ month close received + HRQ↔CST man-day reconciliation MATCHED. Costs that arrive in a closed month move to the next open month.",
+  "@cstPerBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerListTitle": "Periods · reconciliation results",
+  "@cstPerListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColMonth": "Month",
+  "@cstPerColMonth": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColStatus": "Status",
+  "@cstPerColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColHrqClosed": "HRQ close received",
+  "@cstPerColHrqClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColRecon": "Reconciliation",
+  "@cstPerColRecon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColHrqMandays": "HRQ man-days",
+  "@cstPerColHrqMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColCstMandays": "CST man-days",
+  "@cstPerColCstMandays": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColDiff": "Difference",
+  "@cstPerColDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColCloseReopen": "Closed / reopened",
+  "@cstPerColCloseReopen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerReconDetail": "{ym} reconciliation details",
+  "@cstPerReconDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerTime": "Time",
+  "@cstPerTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerNoDiff": "No differences",
+  "@cstPerNoDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColProject": "Project",
+  "@cstPerColProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColEngineer": "Engineer",
+  "@cstPerColEngineer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColGrade": "Grade",
+  "@cstPerColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerColWork": "Work type",
+  "@cstPerColWork": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstPerNoRecon": "No reconciliation results",
+  "@cstPerNoRecon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedTitle": "Cost ledger · EVM",
+  "@cstLedTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedQuery": "Search",
+  "@cstLedQuery": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedEvmTrend": "EVM trend (daily snapshots {n})",
+  "@cstLedEvmTrend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedNoSnapshots": "No snapshots",
+  "@cstLedNoSnapshots": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedYWon": "KRW",
+  "@cstLedYWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedPv": "PV planned value",
+  "@cstLedPv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedEv": "EV earned value",
+  "@cstLedEv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedAc": "AC actual cost",
+  "@cstLedAc": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedYIndex": "Index",
+  "@cstLedYIndex": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstLedLedgerTitle": "Cost ledger (append-only · corrections = reversal + new line)",
+  "@cstLedLedgerTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeSubcontract": "Subcontract (local)",
+  "@cstFxeSubcontract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeTravel": "Travel",
+  "@cstFxeTravel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeLodging": "Lodging",
+  "@cstFxeLodging": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeVehicle": "Vehicle",
+  "@cstFxeVehicle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeEquipUse": "Equipment use",
+  "@cstFxeEquipUse": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeMaterialTest": "Material testing",
+  "@cstFxeMaterialTest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeDrone": "Drone",
+  "@cstFxeDrone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxePrinting": "Printing",
+  "@cstFxePrinting": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstFxeOther": "Other",
+  "@cstFxeOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCurOption": "{code} · {name} ({digits} decimals)",
+  "@cstRateCurOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateDialog": "Enter FX rate (manual · finance/management support)",
+  "@cstRateDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCurrency": "Currency",
+  "@cstRateCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateDate": "Rate date",
+  "@cstRateDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateKrwPerUnit": "KRW per unit (up to 6 decimals)",
+  "@cstRateKrwPerUnit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateKrwHint": "e.g. 1390.25 · VND 0.054712",
+  "@cstRateKrwHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSource": "Source",
+  "@cstRateSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSourceHint": "e.g. manual · synthetic rate sheet 2026-12-01 base rate",
+  "@cstRateSourceHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateMemo": "Memo",
+  "@cstRateMemo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSubmit": "Enter",
+  "@cstRateSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateNote": "A saved rate cannot be edited. If it is wrong, enter a new value with the same currency · date (correction).",
+  "@cstRateNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateTitle": "Multi-currency cost · FX rates",
+  "@cstRateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateBanner": "See contracts · costs of overseas projects (Timor-Leste USD · Vietnam VND · Kyrgyzstan KGS, etc.) both converted to KRW and in the original currency. FX rates are entered manually; no external API is called.",
+  "@cstRateBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSectionTitle": "FX rates (KRW per unit of foreign currency)",
+  "@cstRateSectionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateAll": "All",
+  "@cstRateAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateEnterBtn": "Enter FX rate",
+  "@cstRateEnterBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateEmpty": "No FX rates entered",
+  "@cstRateEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColDate": "Date",
+  "@cstRateColDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColKrwPerUnit": "KRW/unit",
+  "@cstRateColKrwPerUnit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColCorrection": "Correction",
+  "@cstRateColCorrection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateSuperseded": "Corrected",
+  "@cstRateSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateCorrectionRow": "Correction row",
+  "@cstRateCorrectionRow": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRateColEntered": "Entered",
+  "@cstRateColEntered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPickProject": "Select a project",
+  "@cstCurPickProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalDialog": "Run FX translation gain/loss valuation (finance/management support)",
+  "@cstRevalDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalDate": "Valuation date",
+  "@cstRevalDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalCurrency": "Currency (blank = all)",
+  "@cstRevalCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalOnlyProject": "Selected project only",
+  "@cstRevalOnlyProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalSubmit": "Valuate",
+  "@cstRevalSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalNote": "Records in the ledger the (unrealized) difference between the contract amount re-converted to KRW at the last rate on or before the valuation date and the KRW fixed at contract time. Each valuation date is recorded only once, and dates earlier than the previous valuation date are skipped. At month close, valuation runs automatically for the last day of that month.",
+  "@cstRevalNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalTitle": "FX translation gain/loss (unrealized) valuations",
+  "@cstRevalTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalRun": "Run valuation",
+  "@cstRevalRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalPickProject": "Select a project to see its valuations",
+  "@cstRevalPickProject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalEmpty": "No valuations",
+  "@cstRevalEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColContractOrig": "Contract (original currency)",
+  "@cstRevalColContractOrig": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColContractKrw": "Contract KRW (fixed)",
+  "@cstRevalColContractKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColRate": "Valuation rate",
+  "@cstRevalColRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColDiff": "Cumulative translation difference",
+  "@cstRevalColDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColDelta": "This change",
+  "@cstRevalColDelta": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalColTrigger": "Trigger",
+  "@cstRevalColTrigger": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalPeriodClose": "Month close",
+  "@cstRevalPeriodClose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalManual": "Manual",
+  "@cstRevalManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractDialog": "Set contract currency — execution budget Rev.{rev} (draft only)",
+  "@cstCurContractDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAmount": "Contract amount (original currency)",
+  "@cstCurAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAmountHint": "Up to the ISO 4217 decimal places",
+  "@cstCurAmountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurFxDate": "FX reference date (foreign currency)",
+  "@cstCurFxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurSet": "Set",
+  "@cstCurSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractNote": "For a foreign currency, the KRW contract amount is recalculated with the last rate on or before the reference date (rounded HALF_UP to the won once).",
+  "@cstCurContractNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurContractSet": "Contract {orig} → {krw}",
+  "@cstCurContractSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostDialog": "Post foreign-currency cost (finance/management support)",
+  "@cstCurCostDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostElement": "Cost element",
+  "@cstCurCostElement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPostingDate": "Posting date",
+  "@cstCurPostingDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurOrigAmount": "Original currency amount",
+  "@cstCurOrigAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurOrigAmountHint": "VND · JPY are integers; USD · KGS · EUR up to 2 decimals",
+  "@cstCurOrigAmountHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostFxDate": "FX reference date (blank = posting date)",
+  "@cstCurCostFxDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurWbs": "WBS code (optional)",
+  "@cstCurWbs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPost": "Post",
+  "@cstCurPost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurCostNote": "The ledger cannot be edited. If it is wrong, post a reversal.",
+  "@cstCurCostNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPosted": "Posted {orig} → {krw}",
+  "@cstCurPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurAlreadyPosted": "Source already posted (idempotent)",
+  "@cstCurAlreadyPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurBudgetTitle": "Execution budget contract currency",
+  "@cstCurBudgetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurPostBtn": "Post foreign-currency cost",
+  "@cstCurPostBtn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoBudget": "No execution budget revisions",
+  "@cstCurNoBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColContractCurrency": "Contract currency",
+  "@cstCurColContractCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColOrigContract": "Contract (original)",
+  "@cstCurColOrigContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColKrwContract": "Contract (KRW)",
+  "@cstCurColKrwContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColRate": "FX rate",
+  "@cstCurColRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurViewTitle": "Profitability · EVM — KRW and original currency ({cur})",
+  "@cstCurViewTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurBasis": "Basis {basis}",
+  "@cstCurBasis": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurValRate": "Valuation rate {rate} ({date}, {days} days ago)",
+  "@cstCurValRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColProfit": "Profitability",
+  "@cstCurColProfit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurKrwAtContract": "Contract KRW (contract rate)",
+  "@cstCurKrwAtContract": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurKrwAtValuation": "Contract KRW (valuation rate)",
+  "@cstCurKrwAtValuation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurTranslationDiff": "Translation difference",
+  "@cstCurTranslationDiff": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurRecorded": "Recorded translation gain/loss (cumulative)",
+  "@cstCurRecorded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurActualByCurrency": "Actual cost by original currency",
+  "@cstCurActualByCurrency": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoCost": "No costs",
+  "@cstCurNoCost": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurColRows": "Rows",
+  "@cstCurColRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstCurNoEvm": "No EVM (approved execution budget required)",
+  "@cstCurNoEvm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStPosted": "Recorded",
+  "@cstRevalStPosted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStUnchanged": "Already valued (same day)",
+  "@cstRevalStUnchanged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStSkippedEarlier": "Skipped (earlier than the previous valuation date)",
+  "@cstRevalStSkippedEarlier": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStSkippedNoRate": "Skipped (no FX rate)",
+  "@cstRevalStSkippedNoRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalStNotForeign": "Not a foreign-currency contract",
+  "@cstRevalStNotForeign": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstRevalSummary": "Valuation date {date} — recorded {posted} · already valued {same} · skipped {skipped}",
+  "@cstRevalSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstMillionKrw": "KRW {amount}M",
+  "@cstMillionKrw": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNoFilePicked": "No file selected (Android upload comes in a later step — upload from the web)",
+  "@fcdNoFilePicked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdUploaded": "{file} — {status} · rows {rows} · errors {errors}",
+  "@fcdUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRunQueue": "Run review queue",
+  "@fcdRunQueue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPeriodField": "Period (yyyy-MM)",
+  "@fcdPeriodField": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicy": "Policy",
+  "@fcdPolicy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicyMonthly": "MONTHLY_BUDGET (20 per 1,000)",
+  "@fcdPolicyMonthly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPolicyThreshold": "THRESHOLD (score 60+)",
+  "@fcdPolicyThreshold": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdKPer1000": "Override: count per 1,000 (blank = default)",
+  "@fcdKPer1000": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMinScore": "Override: minimum score",
+  "@fcdMinScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOverrideReason": "Override reason (required if an override value is given)",
+  "@fcdOverrideReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRun": "Run",
+  "@fcdRun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdQueueResult": "Review queue {period}: {selected} of {txns} transactions selected, {cases} cases opened",
+  "@fcdQueueResult": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCasesTitle": "Corporate card review queue",
+  "@fcdCasesTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdUploadStatement": "Upload statement",
+  "@fcdUploadStatement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCases": "Cases",
+  "@fcdCases": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNo": "No.",
+  "@fcdColNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColStatus": "Status",
+  "@fcdColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColGrade": "Grade",
+  "@fcdColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColScore": "Score",
+  "@fcdColScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSubject": "Subject",
+  "@fcdColSubject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDue": "Due",
+  "@fcdColDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSample": "Sample",
+  "@fcdColSample": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAuditSample": "Audit sample",
+  "@fcdAuditSample": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCaseTitle": "Case {no}",
+  "@fcdCaseTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOpenedReason": "Opened reason",
+  "@fcdOpenedReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdOpenedAt": "Opened",
+  "@fcdOpenedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSuspension": "Suspension review",
+  "@fcdSuspension": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdYes": "Yes",
+  "@fcdYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNo": "No",
+  "@fcdNo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdLabel": "Decision",
+  "@fcdLabel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdResolution": "Decision reason",
+  "@fcdResolution": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationRequested": "Explanation requested → {to} (due {due})",
+  "@fcdExplanationRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRequestExplanation": "Request explanation",
+  "@fcdRequestExplanation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSubmitExplanation": "Submit explanation",
+  "@fcdSubmitExplanation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationSubmitted": "Explanation submitted",
+  "@fcdExplanationSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurpose": "Purpose",
+  "@fcdPurpose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeBusiness": "Business (BUSINESS)",
+  "@fcdPurposeBusiness": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeMeal": "Team dinner · meals (MEAL)",
+  "@fcdPurposeMeal": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeSupplies": "Supplies purchase (SUPPLIES)",
+  "@fcdPurposeSupplies": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdPurposeOther": "Other (OTHER)",
+  "@fcdPurposeOther": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdExplanationText": "Explanation",
+  "@fcdExplanationText": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSubmit": "Submit",
+  "@fcdSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRequestSupplement": "Request supplement",
+  "@fcdRequestSupplement": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSupplementRequested": "Supplement requested",
+  "@fcdSupplementRequested": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdEscalate": "Escalate",
+  "@fcdEscalate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdEscalated": "Escalated",
+  "@fcdEscalated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAuditDecisionDialog": "Audit decision",
+  "@fcdAuditDecisionDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdReason": "Reason",
+  "@fcdReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRecoveryAmount": "Recovery amount (for misuse)",
+  "@fcdRecoveryAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDecided": "Decision: {label} ({status})",
+  "@fcdDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTxns": "Transactions",
+  "@fcdTxns": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRiskRules": "Detection rules (hits) — {merchant}",
+  "@fcdRiskRules": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColApprovedAt": "Approved at",
+  "@fcdColApprovedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColMerchant": "Merchant",
+  "@fcdColMerchant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAmount": "Amount",
+  "@fcdColAmount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCard": "Card",
+  "@fcdColCard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColRiskScore": "Risk score",
+  "@fcdColRiskScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdHistory": "History",
+  "@fcdHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColTime": "Time",
+  "@fcdColTime": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEvent": "Event",
+  "@fcdColEvent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColActor": "Handled by",
+  "@fcdColActor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNote": "Note",
+  "@fcdColNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdImportsTitle": "Corporate card imports · duplicate check",
+  "@fcdImportsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTabBatches": "Import batches",
+  "@fcdTabBatches": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdListCsv": "List CSV",
+  "@fcdListCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdBatchTitle": "Batch {file}",
+  "@fcdBatchTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFile": "File",
+  "@fcdColFile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColChannel": "Channel",
+  "@fcdColChannel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFormat": "Format",
+  "@fcdColFormat": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEncoding": "Encoding",
+  "@fcdColEncoding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColRows": "Rows",
+  "@fcdColRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColErrors": "Errors",
+  "@fcdColErrors": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColProfile": "Profile",
+  "@fcdColProfile": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColUploaded": "Uploaded",
+  "@fcdColUploaded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdErrorsCsv": "Error CSV",
+  "@fcdErrorsCsv": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCommitted": "Committed — {status}",
+  "@fcdCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCommit": "Commit",
+  "@fcdCommit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDiscarded": "Discarded",
+  "@fcdDiscarded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDiscard": "Discard",
+  "@fcdDiscard": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdTabDedup": "Duplicate check queue",
+  "@fcdTabDedup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdNoDedup": "No duplicate candidates to check",
+  "@fcdNoDedup": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColExistingTxn": "Existing transaction",
+  "@fcdColExistingTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColNewTxn": "Incoming transaction",
+  "@fcdColNewTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColFeatures": "Feature scores",
+  "@fcdColFeatures": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDecision": "Decision",
+  "@fcdColDecision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCreated": "Created",
+  "@fcdColCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMerged": "Merged as the same transaction",
+  "@fcdMerged": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdMerge": "Merge",
+  "@fcdMerge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdKeptSeparate": "Kept as a separate transaction",
+  "@fcdKeptSeparate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdSeparate": "Separate",
+  "@fcdSeparate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRulesetsTitle": "Misuse detection rulesets",
+  "@fcdRulesetsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftDialog": "Register a new version draft (YAML)",
+  "@fcdDraftDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftSubmit": "Register draft",
+  "@fcdDraftSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDraftRegistered": "Draft {version} — {rules} rules",
+  "@fcdDraftRegistered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdFourEyesBanner": "4-eyes: the author cannot approve their own version (audit · executives approve).",
+  "@fcdFourEyesBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdVersions": "Versions",
+  "@fcdVersions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColVersion": "Version",
+  "@fcdColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColName": "Name",
+  "@fcdColName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColEffective": "Effective",
+  "@fcdColEffective": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAuthor": "Author",
+  "@fcdColAuthor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColApprover": "Approver",
+  "@fcdColApprover": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColSource": "Source",
+  "@fcdColSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdRulesetApproved": "Approved {version} → {status}",
+  "@fcdRulesetApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdFourEyesApprove": "4-eyes approve",
+  "@fcdFourEyesApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCardsTitle": "Corporate cards",
+  "@fcdCardsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdCardsSection": "Cards (only masked numbers are stored · shown)",
+  "@fcdCardsSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColCardCompany": "Issuer",
+  "@fcdColCardCompany": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColAlias": "Alias",
+  "@fcdColAlias": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColType": "Type",
+  "@fcdColType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColHolder": "Holder",
+  "@fcdColHolder": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColDept": "Department",
+  "@fcdColDept": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitTxn": "Per-transaction limit",
+  "@fcdColLimitTxn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitDaily": "Daily limit",
+  "@fcdColLimitDaily": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdColLimitMonthly": "Monthly limit",
+  "@fcdColLimitMonthly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdDeactivationYes": "Yes — {reason}",
+  "@fcdDeactivationYes": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcSalDiscount": "Approve quote discount",
+  "@inboxSrcSalDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstBudget": "Approve execution budget",
+  "@inboxSrcCstBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcCstRate": "Approve standard labor rate",
+  "@inboxSrcCstRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcHrqTimesheet": "Approve timesheets",
+  "@inboxSrcHrqTimesheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcQarAssignment": "QAR review assignments",
+  "@inboxSrcQarAssignment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcFcdRuleset": "Approve detection ruleset (4-eyes)",
+  "@inboxSrcFcdRuleset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcFcdCase": "Corporate card cases",
+  "@inboxSrcFcdCase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcAipPromotion": "Approve AI model promotion",
+  "@inboxSrcAipPromotion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSrcDem": "Supervision corrections · revisions",
+  "@inboxSrcDem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepQaReview": "QA review",
+  "@inboxStepQaReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepPeerReview": "Peer review",
+  "@inboxStepPeerReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxStepFinalApproval": "Final approval",
+  "@inboxStepFinalApproval": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindDiscount": "Discount approval",
+  "@inboxKindDiscount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDiscountTitle": "{estimate} v{version} — approve {rate} discount",
+  "@inboxDiscountTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDiscountDetail": "{opportunity} · limit {limit}",
+  "@inboxDiscountDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindBudget": "Budget approval",
+  "@inboxKindBudget": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxBudgetTitle": "Execution budget Rev.{rev} approval ({status})",
+  "@inboxBudgetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxBudgetDetail": "BAC KRW {bac} · expected margin {margin}%",
+  "@inboxBudgetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRate": "Rate approval",
+  "@inboxKindRate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRateTitle": "Approve {kind} {code} {value}",
+  "@inboxRateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindTimesheet": "Timesheet approval",
+  "@inboxKindTimesheet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTimesheetTitle": "{empNo} {name} — {week} {entries} entries · {hours} h",
+  "@inboxTimesheetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTimesheetDetail": "Project {project} (I am the manager)",
+  "@inboxTimesheetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxQarTitle": "{type} report {step} (round {round} · Rev.{rev})",
+  "@inboxQarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxDue": "Due {due}",
+  "@inboxDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRuleset": "Ruleset approval",
+  "@inboxKindRuleset": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRulesetTitle": "Approve ruleset {version}",
+  "@inboxRulesetTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRulesetDetail": "Effective {date}",
+  "@inboxRulesetDetail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindExplain": "Submit explanation",
+  "@inboxKindExplain": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindJudge": "Decision",
+  "@inboxKindJudge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxCaseExplainTitle": "{no} explanation requested",
+  "@inboxCaseExplainTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxCaseJudgeTitle": "{no} awaiting decision",
+  "@inboxCaseJudgeTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindPromotion": "Promotion approval",
+  "@inboxKindPromotion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxPromotionTitle": "{name} {version} → {to} approval ({approver})",
+  "@inboxPromotionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindAmend": "Correction request",
+  "@inboxKindAmend": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxAmendTitle": "Supervision log {date}: {n} correction requests",
+  "@inboxAmendTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxKindRevision": "Revision approval",
+  "@inboxKindRevision": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRevisionTitle": "{doc} Rev.{rev} internal review approval",
+  "@inboxRevisionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxTitle": "My tasks",
+  "@inboxTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxRefresh": "Refresh",
+  "@inboxRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxSources": "Sources",
+  "@inboxSources": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxList": "Task list",
+  "@inboxList": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxEmpty": "No tasks",
+  "@inboxEmpty": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColModule": "Module",
+  "@inboxColModule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColKind": "Kind",
+  "@inboxColKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColContent": "Details",
+  "@inboxColContent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "inboxColRequestedAt": "Requested at",
+  "@inboxColRequestedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatNumMismatch": "Numeric mismatch (quantity table · body)",
+  "@qarCatNumMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatMissingEvidence": "Missing evidence (grade basis etc.)",
+  "@qarCatMissingEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatLogicGap": "Logic gap",
+  "@qarCatLogicGap": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatRiskyPhrase": "Risky phrase",
+  "@qarCatRiskyPhrase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCatMissingSection": "Missing section",
+  "@qarCatMissingSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevCritical": "Critical",
+  "@qarSevCritical": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevMajor": "Major",
+  "@qarSevMajor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevMinor": "Minor",
+  "@qarSevMinor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSevInfo": "Info",
+  "@qarSevInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStOpen": "Undecided",
+  "@qarStOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStAdopted": "Adopted (comment created)",
+  "@qarStAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarStDismissed": "Dismissed",
+  "@qarStDismissed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisFalsePositive": "False positive",
+  "@qarDisFalsePositive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisNotImportant": "Not important",
+  "@qarDisNotImportant": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDisAlreadyFixed": "Already fixed",
+  "@qarDisAlreadyFixed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobQueued": "Queued",
+  "@qarJobQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobRunning": "Running",
+  "@qarJobRunning": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobDone": "Done",
+  "@qarJobDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobTimeout": "Timed out",
+  "@qarJobTimeout": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobFailed": "Failed",
+  "@qarJobFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardNoCitation": "No citation",
+  "@qarGuardNoCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardNoReportCitation": "No report citation",
+  "@qarGuardNoReportCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownBlock": "Cites a missing block",
+  "@qarGuardUnknownBlock": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownAnchor": "Block without anchor",
+  "@qarGuardUnknownAnchor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardQuoteNotFound": "Quote not in the source text",
+  "@qarGuardQuoteNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardDataMismatch": "Evidence data value mismatch",
+  "@qarGuardDataMismatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardInsufficientEvidence": "Numeric finding without a data citation",
+  "@qarGuardInsufficientEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardInvalidCategory": "Unknown category",
+  "@qarGuardInvalidCategory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarGuardUnknownCitationKind": "Unknown citation kind",
+  "@qarGuardUnknownCitationKind": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarUnknownSection": "Unknown section",
+  "@qarUnknownSection": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarCiteWhere": "{section} · block {block}",
+  "@qarCiteWhere": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarReportCitation": "Report citation — {where}",
+  "@qarReportCitation": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarQuoteNotFound": "The same text was not found in the source (whitespace · line break differences). Check the whole block.",
+  "@qarQuoteNotFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarEvidenceData": "Evidence data {ref}",
+  "@qarEvidenceData": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarClaimedActual": "AI cited value {claimed} · actual {actual}",
+  "@qarClaimedActual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarValueMatch": "Values match",
+  "@qarValueMatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarValueDiffer": "Values differ",
+  "@qarValueDiffer": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdoptDialog": "Adopt AI finding — creates a QA comment",
+  "@qarAdoptDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarSeverity": "Severity",
+  "@qarSeverity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdopt": "Adopt",
+  "@qarAdopt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAdopted": "Adopted — comment {comment} created",
+  "@qarAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissDialog": "Dismiss AI finding",
+  "@qarDismissDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissReason": "Dismissal reason",
+  "@qarDismissReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismiss": "Dismiss",
+  "@qarDismiss": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarDismissedToast": "Dismissed",
+  "@qarDismissedToast": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNote": "Action note",
+  "@qarNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoteHint": "What was fixed · why it stays as is",
+  "@qarNoteHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoteSaved": "Action note saved",
+  "@qarNoteSaved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarReasonLine": "Reason: {reason}",
+  "@qarReasonLine": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModel": "Model {model}",
+  "@qarModel": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNotesCount": "Action notes: {n}",
+  "@qarNotesCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunDialog": "Request AI re-review",
+  "@qarRerunDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunReason": "Reason (what was fixed · why review again)",
+  "@qarRerunReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRequest": "Request",
+  "@qarRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunNote": "Adds one more AI job to the same round. The review status (QA reviewing) does not change.",
+  "@qarRerunNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRerunQueued": "Re-review requested — job {job} queued",
+  "@qarRerunQueued": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAllDecisions": "All decisions",
+  "@qarAllDecisions": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoFindings": "No visible AI findings. Only findings that pass the citation check are shown.",
+  "@qarNoFindings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoFilterMatch": "No findings match the filter.",
+  "@qarNoFilterMatch": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRule": "Rule",
+  "@qarColRule": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColMessage": "Message",
+  "@qarColMessage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColExpected": "Expected",
+  "@qarColExpected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColActual": "Actual",
+  "@qarColActual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColWaiver": "Waiver",
+  "@qarColWaiver": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobsTitle": "AI job history",
+  "@qarJobsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoJobs": "No AI jobs",
+  "@qarNoJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRequestedAt": "Requested",
+  "@qarColRequestedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColMode": "Mode",
+  "@qarColMode": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModeAuto": "Automatic after submission",
+  "@qarModeAuto": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarModeManual": "Manual",
+  "@qarModeManual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColStatus": "Status",
+  "@qarColStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColFindingCount": "Findings",
+  "@qarColFindingCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRerunReason": "Re-review reason",
+  "@qarColRerunReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColFinished": "Finished",
+  "@qarColFinished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColError": "Error",
+  "@qarColError": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBoardTitle": "AI review results — round {round}",
+  "@qarBoardTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBtnRerun": "Request re-review",
+  "@qarBtnRerun": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobsProcessed": "AI jobs processed {processed} (skip {skipped})",
+  "@qarJobsProcessed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarBtnRunJobs": "Run AI jobs",
+  "@qarBtnRunJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarAiSkipped": "AI review not performed — {reason}",
+  "@qarAiSkipped": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarJobActive": "An AI job is queued · running. Findings are added when it finishes.",
+  "@qarJobActive": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarPastRound": "This is a past round. Decisions · re-reviews happen only in the current round.",
+  "@qarPastRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiVisible": "Visible findings",
+  "@qarKpiVisible": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiAdopted": "Adopted",
+  "@qarKpiAdopted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarKpiHidden": "Rejected by citation check (hidden)",
+  "@qarKpiHidden": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarHiddenReasons": "Rejection reasons: {reasons}",
+  "@qarHiddenReasons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarTabFindings": "AI findings",
+  "@qarTabFindings": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarRoundFound": "Round found",
+  "@qarRoundFound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarResultsTitle": "AI review results",
+  "@qarResultsTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarMyAssignments": "My QA assignments",
+  "@qarMyAssignments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarNoAssignments": "No assigned reviews",
+  "@qarNoAssignments": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColStep": "Step",
+  "@qarColStep": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColReportType": "Report type",
+  "@qarColReportType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColReviewStatus": "Review status",
+  "@qarColReviewStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColRound": "Round",
+  "@qarColRound": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColAssigned": "Assigned",
+  "@qarColAssigned": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "qarColDue": "Due",
+  "@qarColDue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNewReportDialog": "New report (rpt:report:create)",
+  "@rptNewReportDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTitle": "Title",
+  "@rptTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReportType": "Report type",
+  "@rptReportType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptInspectionDate": "Inspection date",
+  "@rptInspectionDate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReportLanguage": "Report language",
+  "@rptReportLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptCreate": "Create",
+  "@rptCreate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptCreated": "Report created — Rev.{rev}",
+  "@rptCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPageTitle": "Reports · QAR review",
+  "@rptPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNewReport": "New report",
+  "@rptNewReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptListTitle": "Reports",
+  "@rptListTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptType": "Type",
+  "@rptType": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptStatus": "Status",
+  "@rptStatus": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTemplate": "Template",
+  "@rptTemplate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRefresh": "Refresh",
+  "@rptRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionTitle": "Revision Rev.{rev}",
+  "@rptRevisionTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptComputedGrade": "Computed grade",
+  "@rptComputedGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFinalGrade": "Final grade",
+  "@rptFinalGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptScore": "Score",
+  "@rptScore": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPageCount": "Pages",
+  "@rptPageCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFrozen": "Snapshot frozen — defects {defects} · BLOCKING {blocking}",
+  "@rptFrozen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnFreeze": "① Freeze snapshot (synthetic defects)",
+  "@rptBtnFreeze": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptComposed": "Composed — computed grade {grade} (score {score})",
+  "@rptComposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnCompose": "② Compose · compute grade",
+  "@rptBtnCompose": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDecideGradeDialog": "Confirm final grade (PUT If-Match)",
+  "@rptDecideGradeDialog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeReason": "Reason (100+ characters if different from the computed grade)",
+  "@rptGradeReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptConfirm": "Confirm",
+  "@rptConfirm": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeDecided": "Final grade {grade} confirmed",
+  "@rptGradeDecided": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnDecideGrade": "③ Confirm final grade",
+  "@rptBtnDecideGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRendered": "Rendered ({converter}, {pages} pages) → review requested (IN_REVIEW)",
+  "@rptRendered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnRender": "④ Render · request review",
+  "@rptBtnRender": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPublished": "Published — Rev.{rev} PUBLISHED",
+  "@rptPublished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnPublish": "Publish",
+  "@rptBtnPublish": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDelivered": "Delivery recorded",
+  "@rptDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnDeliver": "Confirm delivery",
+  "@rptBtnDeliver": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionDetailLink": "Revision details · files →",
+  "@rptRevisionDetailLink": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPublishNeedsQar": "Publishing is possible only after QAR final approval (qar.review.approved).",
+  "@rptPublishNeedsQar": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevisionHistory": "Revision history",
+  "@rptRevisionHistory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColPublished": "Published",
+  "@rptColPublished": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColDelivered": "Delivered",
+  "@rptColDelivered": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarTitle": "QAR review",
+  "@rptQarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarNone": "No review yet. ",
+  "@rptQarNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarCreated": "QAR review created — self-check (SELF_CHECK)",
+  "@rptQarCreated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarStart": "Start QAR review",
+  "@rptQarStart": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQarRoundTitle": "QAR review — round {round}",
+  "@rptQarRoundTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaAssignee": "QA assignee",
+  "@rptQaAssignee": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRejectSummary": "Rejection summary",
+  "@rptRejectSummary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSelfChecklistPassed": "Self-check checklist: {n} items PASS",
+  "@rptSelfChecklistPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnSelfChecklist": "Self-check checklist PASS",
+  "@rptBtnSelfChecklist": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSubmitted": "Submitted → {status}",
+  "@rptSubmitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnSubmit": "Submit",
+  "@rptBtnSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptAiJobsDone": "AI jobs processed {processed} (skip {skipped}, timeout {timedOut})",
+  "@rptAiJobsDone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnRunAiJobs": "Run AI jobs (ai-jobs:run)",
+  "@rptBtnRunAiJobs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaChecklistPassed": "QA checklist: {n} items PASS",
+  "@rptQaChecklistPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnQaChecklist": "QA checklist PASS",
+  "@rptBtnQaChecklist": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptQaPassed": "QA passed → {status}",
+  "@rptQaPassed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnQaPass": "QA pass",
+  "@rptBtnQaPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptReject": "Reject",
+  "@rptReject": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRejected": "Rejected → {status}",
+  "@rptRejected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptApproved": "Final approval → {status} (qar.review.approved → RPT)",
+  "@rptApproved": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBtnApprove": "Final approval",
+  "@rptBtnApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptChecklistTitle": "Checklist {template} — unanswered: self {self} · QA {qa}",
+  "@rptChecklistTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCategory": "Category",
+  "@rptColCategory": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColQuestion": "Question",
+  "@rptColQuestion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCriticality": "Criticality",
+  "@rptColCriticality": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColSelf": "Self",
+  "@rptColSelf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBackToReport": "← Report",
+  "@rptBackToReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptRevInfo": "Revision info",
+  "@rptRevInfo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptContentHash": "Content hash",
+  "@rptContentHash": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSupersededBy": "Superseded by",
+  "@rptSupersededBy": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptChangeNote": "Change note",
+  "@rptChangeNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptFileDownload": "File downloads",
+  "@rptFileDownload": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxReport": "HWPX report",
+  "@rptHwpxReport": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptDxfFloor": "DXF crack map {building} {floor}",
+  "@rptDxfFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGradeTreeTitle": "Grade tree (building → floor → member · evidence) — computed {computed} · final {finalGrade}",
+  "@rptGradeTreeTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColBuilding": "Building",
+  "@rptColBuilding": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColFloor": "Floor",
+  "@rptColFloor": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColMember": "Member",
+  "@rptColMember": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColCount": "Count",
+  "@rptColCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColGrade": "Grade",
+  "@rptColGrade": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColWeight": "Weight",
+  "@rptColWeight": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColEvidence": "Evidence",
+  "@rptColEvidence": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptBodyTitle": "Body (read-only block view)",
+  "@rptBodyTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptTableRows": "Table, {n} rows",
+  "@rptTableRows": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptData": "(data)",
+  "@rptData": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLocked": "(locked)",
+  "@rptLocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangKo": "Korean",
+  "@rptLangKo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangRu": "Русский (skeleton only)",
+  "@rptLangRu": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsSource": "Source language",
+  "@rptGlsSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsReviewed": "Reviewed",
+  "@rptGlsReviewed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsNeedsReview": "Needs review",
+  "@rptGlsNeedsReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlsSkeleton": "Skeleton only (falls back to English)",
+  "@rptGlsSkeleton": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangPanelTitle": "Report language · preview",
+  "@rptLangPanelTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangCurrent": "Current {lang}",
+  "@rptLangCurrent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryBadge": "Glossary {version} · {status}",
+  "@rptGlossaryBadge": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLanguage": "Language",
+  "@rptLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryOption": "{lang} · {name} (missing keys {missing})",
+  "@rptGlossaryOption": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreview": "Preview",
+  "@rptPreview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangEditTip": "Only PM · ENG · ADMIN, in draft · frozen · composing (COMPOSING) state",
+  "@rptLangEditTip": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangSet": "Language set to {lang} — render again",
+  "@rptLangSet": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptLangSetRecomposed": "Language set to {lang} · composed again — render again",
+  "@rptLangSetRecomposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSetLanguage": "Use this language",
+  "@rptSetLanguage": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewNeedsSnapshot": "Preview is available after the snapshot is frozen.",
+  "@rptPreviewNeedsSnapshot": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewFailed": "Preview failed: {error}",
+  "@rptPreviewFailed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptPreviewLang": "{lang} (revision {revLang})",
+  "@rptPreviewLang": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSource": "Source",
+  "@rptSource": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSourceStored": "Stored body",
+  "@rptSourceStored": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptSourceComposed": "Preview composed in that language (not saved)",
+  "@rptSourceComposed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossary": "Glossary",
+  "@rptGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryFallback": "fallback {fallback}",
+  "@rptGlossaryFallback": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxCheck": "HWPX check",
+  "@rptHwpxCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxPass": "Passed (paragraphs {paragraphs} · tables {tables})",
+  "@rptHwpxPass": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptHwpxFail": "Failed {errors}",
+  "@rptHwpxFail": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryPageTitle": "Report glossary (multilingual)",
+  "@rptGlossaryPageTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryBanner": "Technical term translations change only through this glossary file (no machine translation API). Languages that need review are raised to REVIEWED after the responsible engineer checks them.",
+  "@rptGlossaryBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColName": "Name",
+  "@rptColName": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColVersion": "Version",
+  "@rptColVersion": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColReview": "Review",
+  "@rptColReview": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColFallback": "Fallback language",
+  "@rptColFallback": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColMissingKeys": "Missing keys",
+  "@rptColMissingKeys": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptGlossaryCompare": "Term comparison (sections · report types · defects · members · grades)",
+  "@rptGlossaryCompare": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptNoGlossary": "No glossary",
+  "@rptNoGlossary": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "rptColKey": "Key",
+  "@rptColKey": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "errTusNoOffset": "The Upload-Offset header is missing",
+  "@errTusNoOffset": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

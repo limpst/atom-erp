@@ -6136,10 +6136,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hrqSwRatioPct => 'Tỷ lệ (%)';
 
   @override
-  String get hrqSwDisabledRatioPct => 'Khuyết tật (%)';
+  String get hrqSwDisabledRatioPct => 'Tỷ lệ khuyết tật (%)';
 
   @override
-  String get hrqSwSevereSharePct => 'Mức nặng (%)';
+  String get hrqSwSevereSharePct => 'Tỷ lệ nặng (%)';
 
   @override
   String get hrqSwMonthlyTable => 'Bảng theo tháng';
@@ -7561,4 +7561,1811 @@ class AppLocalizationsVi extends AppLocalizations {
   String inboxHrqDisabilityExpiringTitle(int count, int days) {
     return '$count người · hết hạn công nhận trong $days ngày';
   }
+
+  @override
+  String authOidcError(String error) {
+    return 'Lỗi OIDC: $error';
+  }
+
+  @override
+  String authSessionExpired(String error) {
+    return 'Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại ($error)';
+  }
+
+  @override
+  String authLoginFailed(String error) {
+    return 'Đăng nhập OIDC thất bại: $error';
+  }
+
+  @override
+  String get authOidcUnsupported =>
+      'Nền tảng này không hỗ trợ đăng nhập OIDC (dùng chế độ dev)';
+
+  @override
+  String get authStateMismatch => 'state không khớp';
+
+  @override
+  String authTokenExchangeFailed(String status) {
+    return 'Trao đổi token thất bại HTTP $status';
+  }
+
+  @override
+  String get authNoCode => 'Phản hồi đăng nhập không có code';
+
+  @override
+  String authRefreshRejected(String status) {
+    return 'refresh bị từ chối HTTP $status';
+  }
+
+  @override
+  String get authNoRefreshToken => 'không có refresh token';
+
+  @override
+  String authRefreshFailed(String status) {
+    return 'Làm mới token thất bại HTTP $status';
+  }
+
+  @override
+  String get cstPerCloseDialog => 'Khóa sổ kỳ kế toán (ADMIN)';
+
+  @override
+  String get cstPerMonthField => 'Tháng (yyyy-MM)';
+
+  @override
+  String get cstPerClose => 'Khóa sổ';
+
+  @override
+  String cstPerClosed(String ym) {
+    return 'Đã khóa sổ $ym';
+  }
+
+  @override
+  String cstPerCloseBlocked(String blockers) {
+    return 'Không thể khóa sổ — $blockers';
+  }
+
+  @override
+  String cstPerReopenDialog(String ym) {
+    return 'Mở lại kỳ kế toán (SYSADMIN · bắt buộc lý do) — $ym';
+  }
+
+  @override
+  String get cstPerReason => 'Lý do';
+
+  @override
+  String get cstPerReopen => 'Mở lại';
+
+  @override
+  String get cstPerTitle => 'Kỳ kế toán chi phí (CST)';
+
+  @override
+  String get cstPerCloseBtn => 'Khóa sổ kỳ';
+
+  @override
+  String get cstPerBanner =>
+      'Điều kiện khóa sổ: đã nhận khóa sổ tháng HRQ + đối chiếu ngày công HRQ↔CST MATCHED. Chi phí phát sinh trong tháng đã khóa sẽ chuyển sang tháng mở tiếp theo.';
+
+  @override
+  String get cstPerListTitle => 'Kỳ kế toán · kết quả đối chiếu';
+
+  @override
+  String get cstPerColMonth => 'Tháng';
+
+  @override
+  String get cstPerColStatus => 'Trạng thái';
+
+  @override
+  String get cstPerColHrqClosed => 'Đã nhận khóa sổ HRQ';
+
+  @override
+  String get cstPerColRecon => 'Đối chiếu';
+
+  @override
+  String get cstPerColHrqMandays => 'Ngày công HRQ';
+
+  @override
+  String get cstPerColCstMandays => 'Ngày công CST';
+
+  @override
+  String get cstPerColDiff => 'Chênh lệch';
+
+  @override
+  String get cstPerColCloseReopen => 'Khóa sổ / mở lại';
+
+  @override
+  String cstPerReconDetail(String ym) {
+    return 'Chi tiết đối chiếu $ym';
+  }
+
+  @override
+  String get cstPerTime => 'Thời điểm';
+
+  @override
+  String get cstPerNoDiff => 'Không có chênh lệch';
+
+  @override
+  String get cstPerColProject => 'Dự án';
+
+  @override
+  String get cstPerColEngineer => 'Kỹ sư';
+
+  @override
+  String get cstPerColGrade => 'Cấp';
+
+  @override
+  String get cstPerColWork => 'Loại công việc';
+
+  @override
+  String get cstPerNoRecon => 'Không có kết quả đối chiếu';
+
+  @override
+  String get cstLedTitle => 'Sổ cái chi phí · EVM';
+
+  @override
+  String get cstLedQuery => 'Tra cứu';
+
+  @override
+  String cstLedEvmTrend(String n) {
+    return 'Xu hướng EVM (snapshot hằng ngày $n)';
+  }
+
+  @override
+  String get cstLedNoSnapshots => 'Không có snapshot';
+
+  @override
+  String get cstLedYWon => 'KRW';
+
+  @override
+  String get cstLedPv => 'PV giá trị kế hoạch';
+
+  @override
+  String get cstLedEv => 'EV giá trị thu được';
+
+  @override
+  String get cstLedAc => 'AC chi phí thực tế';
+
+  @override
+  String get cstLedYIndex => 'Chỉ số';
+
+  @override
+  String get cstLedLedgerTitle =>
+      'Sổ cái chi phí (append-only · đính chính = bút toán đảo + dòng mới)';
+
+  @override
+  String get cstFxeSubcontract => 'Thầu phụ (địa phương)';
+
+  @override
+  String get cstFxeTravel => 'Công tác phí';
+
+  @override
+  String get cstFxeLodging => 'Lưu trú';
+
+  @override
+  String get cstFxeVehicle => 'Xe cộ';
+
+  @override
+  String get cstFxeEquipUse => 'Sử dụng thiết bị';
+
+  @override
+  String get cstFxeMaterialTest => 'Thí nghiệm vật liệu';
+
+  @override
+  String get cstFxeDrone => 'Drone';
+
+  @override
+  String get cstFxePrinting => 'In ấn';
+
+  @override
+  String get cstFxeOther => 'Khác';
+
+  @override
+  String cstRateCurOption(String code, String name, String digits) {
+    return '$code · $name ($digits chữ số thập phân)';
+  }
+
+  @override
+  String get cstRateDialog =>
+      'Nhập tỷ giá (thủ công · tài chính/hỗ trợ quản lý)';
+
+  @override
+  String get cstRateCurrency => 'Tiền tệ';
+
+  @override
+  String get cstRateDate => 'Ngày tỷ giá';
+
+  @override
+  String get cstRateKrwPerUnit => 'KRW mỗi đơn vị (tối đa 6 chữ số thập phân)';
+
+  @override
+  String get cstRateKrwHint => 'VD: 1390.25 · VND 0.054712';
+
+  @override
+  String get cstRateSource => 'Nguồn';
+
+  @override
+  String get cstRateSourceHint =>
+      'VD: thủ công · bảng tỷ giá tổng hợp 2026-12-01 tỷ giá cơ sở';
+
+  @override
+  String get cstRateMemo => 'Ghi chú';
+
+  @override
+  String get cstRateSubmit => 'Nhập';
+
+  @override
+  String get cstRateNote =>
+      'Tỷ giá đã lưu không sửa được. Nếu sai, hãy nhập giá trị mới cùng tiền tệ · ngày (đính chính).';
+
+  @override
+  String get cstRateTitle => 'Chi phí đa tiền tệ · tỷ giá';
+
+  @override
+  String get cstRateBanner =>
+      'Xem hợp đồng · chi phí của dự án nước ngoài (Timor-Leste USD · Việt Nam VND · Kyrgyzstan KGS, v.v.) theo cả KRW quy đổi và tiền tệ gốc. Tỷ giá được nhập thủ công, không gọi API bên ngoài.';
+
+  @override
+  String get cstRateSectionTitle => 'Tỷ giá (KRW mỗi đơn vị ngoại tệ)';
+
+  @override
+  String get cstRateAll => 'Tất cả';
+
+  @override
+  String get cstRateEnterBtn => 'Nhập tỷ giá';
+
+  @override
+  String get cstRateEmpty => 'Chưa nhập tỷ giá nào';
+
+  @override
+  String get cstRateColDate => 'Ngày';
+
+  @override
+  String get cstRateColKrwPerUnit => 'KRW/đơn vị';
+
+  @override
+  String get cstRateColCorrection => 'Đính chính';
+
+  @override
+  String get cstRateSuperseded => 'Đã đính chính';
+
+  @override
+  String get cstRateCorrectionRow => 'Dòng đính chính';
+
+  @override
+  String get cstRateColEntered => 'Thời điểm nhập';
+
+  @override
+  String get cstCurPickProject => 'Hãy chọn dự án';
+
+  @override
+  String get cstRevalDialog =>
+      'Chạy định giá lãi/lỗ chênh lệch tỷ giá (tài chính/hỗ trợ quản lý)';
+
+  @override
+  String get cstRevalDate => 'Ngày định giá';
+
+  @override
+  String get cstRevalCurrency => 'Tiền tệ (để trống = tất cả)';
+
+  @override
+  String get cstRevalOnlyProject => 'Chỉ dự án đã chọn';
+
+  @override
+  String get cstRevalSubmit => 'Định giá';
+
+  @override
+  String get cstRevalNote =>
+      'Ghi vào sổ cái chênh lệch (chưa thực hiện) giữa số tiền hợp đồng quy đổi lại sang KRW theo tỷ giá cuối cùng trước ngày định giá và số KRW cố định khi ký hợp đồng. Mỗi ngày định giá chỉ ghi một lần, ngày sớm hơn ngày định giá trước sẽ bị bỏ qua. Khi khóa sổ tháng, hệ thống tự định giá theo ngày cuối tháng đó.';
+
+  @override
+  String get cstRevalTitle =>
+      'Bản ghi định giá lãi/lỗ chênh lệch tỷ giá (chưa thực hiện)';
+
+  @override
+  String get cstRevalRun => 'Chạy định giá';
+
+  @override
+  String get cstRevalPickProject =>
+      'Chọn dự án để xem bản ghi định giá của dự án đó';
+
+  @override
+  String get cstRevalEmpty => 'Không có bản ghi định giá';
+
+  @override
+  String get cstRevalColContractOrig => 'Hợp đồng (tiền tệ gốc)';
+
+  @override
+  String get cstRevalColContractKrw => 'Hợp đồng KRW (cố định)';
+
+  @override
+  String get cstRevalColRate => 'Tỷ giá định giá';
+
+  @override
+  String get cstRevalColDiff => 'Chênh lệch quy đổi lũy kế';
+
+  @override
+  String get cstRevalColDelta => 'Thay đổi lần này';
+
+  @override
+  String get cstRevalColTrigger => 'Kích hoạt';
+
+  @override
+  String get cstRevalPeriodClose => 'Khóa sổ tháng';
+
+  @override
+  String get cstRevalManual => 'Thủ công';
+
+  @override
+  String cstCurContractDialog(String rev) {
+    return 'Đặt tiền tệ hợp đồng — ngân sách thực hiện Rev.$rev (chỉ bản nháp)';
+  }
+
+  @override
+  String get cstCurAmount => 'Giá trị hợp đồng (tiền tệ gốc)';
+
+  @override
+  String get cstCurAmountHint => 'Tối đa số chữ số thập phân theo ISO 4217';
+
+  @override
+  String get cstCurFxDate => 'Ngày tham chiếu tỷ giá (ngoại tệ)';
+
+  @override
+  String get cstCurSet => 'Đặt';
+
+  @override
+  String get cstCurContractNote =>
+      'Với ngoại tệ, giá trị hợp đồng KRW được tính lại theo tỷ giá cuối cùng trước ngày tham chiếu (làm tròn HALF_UP theo đơn vị won một lần).';
+
+  @override
+  String cstCurContractSet(String orig, String krw) {
+    return 'Hợp đồng $orig → $krw';
+  }
+
+  @override
+  String get cstCurCostDialog =>
+      'Ghi sổ chi phí ngoại tệ (tài chính/hỗ trợ quản lý)';
+
+  @override
+  String get cstCurCostElement => 'Yếu tố chi phí';
+
+  @override
+  String get cstCurPostingDate => 'Ngày ghi sổ';
+
+  @override
+  String get cstCurOrigAmount => 'Số tiền theo tiền tệ gốc';
+
+  @override
+  String get cstCurOrigAmountHint =>
+      'VND · JPY là số nguyên; USD · KGS · EUR tối đa 2 chữ số thập phân';
+
+  @override
+  String get cstCurCostFxDate =>
+      'Ngày tham chiếu tỷ giá (để trống = ngày ghi sổ)';
+
+  @override
+  String get cstCurWbs => 'Mã WBS (tùy chọn)';
+
+  @override
+  String get cstCurPost => 'Ghi sổ';
+
+  @override
+  String get cstCurCostNote =>
+      'Sổ cái không sửa được. Nếu sai, hãy ghi bút toán đảo.';
+
+  @override
+  String cstCurPosted(String orig, String krw) {
+    return 'Đã ghi sổ $orig → $krw';
+  }
+
+  @override
+  String get cstCurAlreadyPosted => 'Nguồn đã được ghi sổ (idempotent)';
+
+  @override
+  String get cstCurBudgetTitle => 'Tiền tệ hợp đồng của ngân sách thực hiện';
+
+  @override
+  String get cstCurPostBtn => 'Ghi sổ chi phí ngoại tệ';
+
+  @override
+  String get cstCurNoBudget => 'Không có phiên bản ngân sách thực hiện';
+
+  @override
+  String get cstCurColContractCurrency => 'Tiền tệ hợp đồng';
+
+  @override
+  String get cstCurColOrigContract => 'Hợp đồng (gốc)';
+
+  @override
+  String get cstCurColKrwContract => 'Hợp đồng (KRW)';
+
+  @override
+  String get cstCurColRate => 'Tỷ giá';
+
+  @override
+  String cstCurViewTitle(String cur) {
+    return 'Khả năng sinh lời · EVM — KRW và tiền tệ gốc ($cur)';
+  }
+
+  @override
+  String cstCurBasis(String basis) {
+    return 'Cơ sở $basis';
+  }
+
+  @override
+  String cstCurValRate(String rate, String date, String days) {
+    return 'Tỷ giá định giá $rate ($date, $days ngày trước)';
+  }
+
+  @override
+  String get cstCurColProfit => 'Khả năng sinh lời';
+
+  @override
+  String get cstCurKrwAtContract => 'Hợp đồng KRW (tỷ giá hợp đồng)';
+
+  @override
+  String get cstCurKrwAtValuation => 'Hợp đồng KRW (tỷ giá định giá)';
+
+  @override
+  String get cstCurTranslationDiff => 'Chênh lệch quy đổi';
+
+  @override
+  String get cstCurRecorded => 'Lãi/lỗ quy đổi đã ghi sổ (lũy kế)';
+
+  @override
+  String get cstCurActualByCurrency => 'Chi phí thực tế theo tiền tệ gốc';
+
+  @override
+  String get cstCurNoCost => 'Không có chi phí';
+
+  @override
+  String get cstCurColRows => 'Dòng';
+
+  @override
+  String get cstCurNoEvm => 'Không có EVM (cần ngân sách thực hiện đã duyệt)';
+
+  @override
+  String get cstRevalStPosted => 'Đã ghi';
+
+  @override
+  String get cstRevalStUnchanged => 'Đã định giá (cùng ngày)';
+
+  @override
+  String get cstRevalStSkippedEarlier => 'Bỏ qua (sớm hơn ngày định giá trước)';
+
+  @override
+  String get cstRevalStSkippedNoRate => 'Bỏ qua (không có tỷ giá)';
+
+  @override
+  String get cstRevalStNotForeign => 'Không phải hợp đồng ngoại tệ';
+
+  @override
+  String cstRevalSummary(
+    String date,
+    String posted,
+    String same,
+    String skipped,
+  ) {
+    return 'Ngày định giá $date — đã ghi $posted · đã định giá $same · bỏ qua $skipped';
+  }
+
+  @override
+  String cstMillionKrw(String amount) {
+    return '$amount triệu KRW';
+  }
+
+  @override
+  String get fcdNoFilePicked =>
+      'Chưa chọn tệp (tải lên trên Android ở bước sau — hãy tải lên từ web)';
+
+  @override
+  String fcdUploaded(String file, String status, String rows, String errors) {
+    return '$file — $status · dòng $rows · lỗi $errors';
+  }
+
+  @override
+  String get fcdRunQueue => 'Chạy hàng đợi kiểm tra';
+
+  @override
+  String get fcdPeriodField => 'Kỳ (yyyy-MM)';
+
+  @override
+  String get fcdPolicy => 'Chính sách';
+
+  @override
+  String get fcdPolicyMonthly => 'MONTHLY_BUDGET (20 trên 1.000 giao dịch)';
+
+  @override
+  String get fcdPolicyThreshold => 'THRESHOLD (điểm từ 60)';
+
+  @override
+  String get fcdKPer1000 =>
+      'Ngoại lệ: số lượng trên 1.000 (để trống = mặc định)';
+
+  @override
+  String get fcdMinScore => 'Ngoại lệ: điểm tối thiểu';
+
+  @override
+  String get fcdOverrideReason =>
+      'Lý do ngoại lệ (bắt buộc nếu nhập giá trị ngoại lệ)';
+
+  @override
+  String get fcdRun => 'Chạy';
+
+  @override
+  String fcdQueueResult(
+    String period,
+    String txns,
+    String selected,
+    String cases,
+  ) {
+    return 'Hàng đợi kiểm tra $period: chọn $selected trong $txns giao dịch, mở $cases hồ sơ';
+  }
+
+  @override
+  String get fcdCasesTitle => 'Hàng đợi kiểm tra thẻ công ty';
+
+  @override
+  String get fcdUploadStatement => 'Tải lên sao kê';
+
+  @override
+  String get fcdCases => 'Hồ sơ';
+
+  @override
+  String get fcdColNo => 'Số';
+
+  @override
+  String get fcdColStatus => 'Trạng thái';
+
+  @override
+  String get fcdColGrade => 'Cấp';
+
+  @override
+  String get fcdColScore => 'Điểm';
+
+  @override
+  String get fcdColSubject => 'Đối tượng';
+
+  @override
+  String get fcdColDue => 'Hạn';
+
+  @override
+  String get fcdColSample => 'Mẫu';
+
+  @override
+  String get fcdAuditSample => 'Mẫu kiểm toán';
+
+  @override
+  String fcdCaseTitle(String no) {
+    return 'Hồ sơ $no';
+  }
+
+  @override
+  String get fcdOpenedReason => 'Lý do mở';
+
+  @override
+  String get fcdOpenedAt => 'Mở lúc';
+
+  @override
+  String get fcdSuspension => 'Xem xét đình chỉ';
+
+  @override
+  String get fcdYes => 'Có';
+
+  @override
+  String get fcdNo => 'Không';
+
+  @override
+  String get fcdLabel => 'Phán quyết';
+
+  @override
+  String get fcdResolution => 'Lý do phán quyết';
+
+  @override
+  String fcdExplanationRequested(String to, String due) {
+    return 'Đã yêu cầu giải trình → $to (hạn $due)';
+  }
+
+  @override
+  String get fcdRequestExplanation => 'Yêu cầu giải trình';
+
+  @override
+  String get fcdSubmitExplanation => 'Nộp giải trình';
+
+  @override
+  String get fcdExplanationSubmitted => 'Đã nộp giải trình';
+
+  @override
+  String get fcdPurpose => 'Mục đích';
+
+  @override
+  String get fcdPurposeBusiness => 'Công việc (BUSINESS)';
+
+  @override
+  String get fcdPurposeMeal => 'Liên hoan · ăn uống (MEAL)';
+
+  @override
+  String get fcdPurposeSupplies => 'Mua vật tư (SUPPLIES)';
+
+  @override
+  String get fcdPurposeOther => 'Khác (OTHER)';
+
+  @override
+  String get fcdExplanationText => 'Nội dung giải trình';
+
+  @override
+  String get fcdSubmit => 'Nộp';
+
+  @override
+  String get fcdRequestSupplement => 'Yêu cầu bổ sung';
+
+  @override
+  String get fcdSupplementRequested => 'Đã yêu cầu bổ sung';
+
+  @override
+  String get fcdEscalate => 'Chuyển cấp trên';
+
+  @override
+  String get fcdEscalated => 'Đã chuyển cấp trên';
+
+  @override
+  String get fcdAuditDecisionDialog => 'Phán quyết kiểm toán';
+
+  @override
+  String get fcdReason => 'Lý do';
+
+  @override
+  String get fcdRecoveryAmount => 'Số tiền thu hồi (khi sử dụng sai)';
+
+  @override
+  String fcdDecided(String label, String status) {
+    return 'Phán quyết: $label ($status)';
+  }
+
+  @override
+  String get fcdTxns => 'Giao dịch';
+
+  @override
+  String fcdRiskRules(String merchant) {
+    return 'Quy tắc phát hiện (hits) — $merchant';
+  }
+
+  @override
+  String get fcdColApprovedAt => 'Thời điểm duyệt';
+
+  @override
+  String get fcdColMerchant => 'Đơn vị bán';
+
+  @override
+  String get fcdColAmount => 'Số tiền';
+
+  @override
+  String get fcdColCard => 'Thẻ';
+
+  @override
+  String get fcdColRiskScore => 'Điểm rủi ro';
+
+  @override
+  String get fcdHistory => 'Lịch sử';
+
+  @override
+  String get fcdColTime => 'Thời điểm';
+
+  @override
+  String get fcdColEvent => 'Sự kiện';
+
+  @override
+  String get fcdColActor => 'Người xử lý';
+
+  @override
+  String get fcdColNote => 'Ghi chú';
+
+  @override
+  String get fcdImportsTitle => 'Nhập thẻ công ty · kiểm tra trùng';
+
+  @override
+  String get fcdTabBatches => 'Lô nhập';
+
+  @override
+  String get fcdListCsv => 'CSV danh sách';
+
+  @override
+  String fcdBatchTitle(String file) {
+    return 'Lô $file';
+  }
+
+  @override
+  String get fcdColFile => 'Tệp';
+
+  @override
+  String get fcdColChannel => 'Kênh';
+
+  @override
+  String get fcdColFormat => 'Định dạng';
+
+  @override
+  String get fcdColEncoding => 'Mã hóa ký tự';
+
+  @override
+  String get fcdColRows => 'Dòng';
+
+  @override
+  String get fcdColErrors => 'Lỗi';
+
+  @override
+  String get fcdColProfile => 'Hồ sơ cấu hình';
+
+  @override
+  String get fcdColUploaded => 'Tải lên';
+
+  @override
+  String get fcdErrorsCsv => 'CSV lỗi';
+
+  @override
+  String fcdCommitted(String status) {
+    return 'Đã xác nhận — $status';
+  }
+
+  @override
+  String get fcdCommit => 'Xác nhận';
+
+  @override
+  String get fcdDiscarded => 'Đã hủy';
+
+  @override
+  String get fcdDiscard => 'Hủy bỏ';
+
+  @override
+  String get fcdTabDedup => 'Hàng đợi kiểm tra trùng';
+
+  @override
+  String get fcdNoDedup => 'Không có ứng viên trùng cần kiểm tra';
+
+  @override
+  String get fcdColExistingTxn => 'Giao dịch hiện có';
+
+  @override
+  String get fcdColNewTxn => 'Giao dịch mới vào';
+
+  @override
+  String get fcdColFeatures => 'Điểm đặc trưng';
+
+  @override
+  String get fcdColDecision => 'Quyết định';
+
+  @override
+  String get fcdColCreated => 'Tạo lúc';
+
+  @override
+  String get fcdMerged => 'Đã gộp thành cùng giao dịch';
+
+  @override
+  String get fcdMerge => 'Gộp';
+
+  @override
+  String get fcdKeptSeparate => 'Giữ là giao dịch khác';
+
+  @override
+  String get fcdSeparate => 'Tách riêng';
+
+  @override
+  String get fcdRulesetsTitle => 'Bộ quy tắc phát hiện sử dụng sai';
+
+  @override
+  String get fcdDraftDialog => 'Đăng ký bản nháp phiên bản mới (YAML)';
+
+  @override
+  String get fcdDraftSubmit => 'Đăng ký bản nháp';
+
+  @override
+  String fcdDraftRegistered(String version, String rules) {
+    return 'Bản nháp $version — $rules quy tắc';
+  }
+
+  @override
+  String get fcdFourEyesBanner =>
+      '4-eyes: tác giả không thể tự phê duyệt (kiểm toán · lãnh đạo phê duyệt).';
+
+  @override
+  String get fcdVersions => 'Phiên bản';
+
+  @override
+  String get fcdColVersion => 'Phiên bản';
+
+  @override
+  String get fcdColName => 'Tên';
+
+  @override
+  String get fcdColEffective => 'Hiệu lực';
+
+  @override
+  String get fcdColAuthor => 'Người soạn';
+
+  @override
+  String get fcdColApprover => 'Người duyệt';
+
+  @override
+  String get fcdColSource => 'Nguồn';
+
+  @override
+  String fcdRulesetApproved(String version, String status) {
+    return 'Đã duyệt $version → $status';
+  }
+
+  @override
+  String get fcdFourEyesApprove => 'Phê duyệt 4-eyes';
+
+  @override
+  String get fcdCardsTitle => 'Danh sách thẻ công ty';
+
+  @override
+  String get fcdCardsSection => 'Thẻ (chỉ lưu · hiển thị số đã che)';
+
+  @override
+  String get fcdColCardCompany => 'Tổ chức phát hành';
+
+  @override
+  String get fcdColAlias => 'Biệt danh';
+
+  @override
+  String get fcdColType => 'Loại';
+
+  @override
+  String get fcdColHolder => 'Chủ thẻ';
+
+  @override
+  String get fcdColDept => 'Phòng ban';
+
+  @override
+  String get fcdColLimitTxn => 'Hạn mức mỗi giao dịch';
+
+  @override
+  String get fcdColLimitDaily => 'Hạn mức ngày';
+
+  @override
+  String get fcdColLimitMonthly => 'Hạn mức tháng';
+
+  @override
+  String fcdDeactivationYes(String reason) {
+    return 'Có — $reason';
+  }
+
+  @override
+  String get inboxSrcSalDiscount => 'Duyệt chiết khấu báo giá';
+
+  @override
+  String get inboxSrcCstBudget => 'Duyệt ngân sách thực hiện';
+
+  @override
+  String get inboxSrcCstRate => 'Duyệt đơn giá nhân công chuẩn';
+
+  @override
+  String get inboxSrcHrqTimesheet => 'Duyệt bảng chấm công';
+
+  @override
+  String get inboxSrcQarAssignment => 'Phân công kiểm duyệt QAR';
+
+  @override
+  String get inboxSrcFcdRuleset => 'Duyệt bộ quy tắc phát hiện (4-eyes)';
+
+  @override
+  String get inboxSrcFcdCase => 'Hồ sơ thẻ công ty';
+
+  @override
+  String get inboxSrcAipPromotion => 'Duyệt nâng cấp mô hình AI';
+
+  @override
+  String get inboxSrcDem => 'Đính chính giám sát · phiên bản';
+
+  @override
+  String get inboxStepQaReview => 'Kiểm duyệt QA';
+
+  @override
+  String get inboxStepPeerReview => 'Kiểm duyệt chéo';
+
+  @override
+  String get inboxStepFinalApproval => 'Phê duyệt cuối cùng';
+
+  @override
+  String get inboxKindDiscount => 'Duyệt chiết khấu';
+
+  @override
+  String inboxDiscountTitle(String estimate, String version, String rate) {
+    return '$estimate v$version — duyệt chiết khấu $rate';
+  }
+
+  @override
+  String inboxDiscountDetail(String opportunity, String limit) {
+    return '$opportunity · hạn mức $limit';
+  }
+
+  @override
+  String get inboxKindBudget => 'Duyệt ngân sách';
+
+  @override
+  String inboxBudgetTitle(String rev, String status) {
+    return 'Duyệt ngân sách thực hiện Rev.$rev ($status)';
+  }
+
+  @override
+  String inboxBudgetDetail(String bac, String margin) {
+    return 'BAC $bac KRW · tỷ suất lợi nhuận dự kiến $margin%';
+  }
+
+  @override
+  String get inboxKindRate => 'Duyệt đơn giá';
+
+  @override
+  String inboxRateTitle(String kind, String code, String value) {
+    return 'Duyệt $kind $code $value';
+  }
+
+  @override
+  String get inboxKindTimesheet => 'Duyệt bảng chấm công';
+
+  @override
+  String inboxTimesheetTitle(
+    String empNo,
+    String name,
+    String week,
+    String entries,
+    String hours,
+  ) {
+    return '$empNo $name — $week $entries mục · $hours giờ';
+  }
+
+  @override
+  String inboxTimesheetDetail(String project) {
+    return 'Dự án $project (tôi là người phụ trách)';
+  }
+
+  @override
+  String inboxQarTitle(String type, String step, String round, String rev) {
+    return 'Báo cáo $type $step (vòng $round · Rev.$rev)';
+  }
+
+  @override
+  String inboxDue(String due) {
+    return 'Hạn $due';
+  }
+
+  @override
+  String get inboxKindRuleset => 'Duyệt bộ quy tắc';
+
+  @override
+  String inboxRulesetTitle(String version) {
+    return 'Duyệt bộ quy tắc $version';
+  }
+
+  @override
+  String inboxRulesetDetail(String date) {
+    return 'Hiệu lực từ $date';
+  }
+
+  @override
+  String get inboxKindExplain => 'Nộp giải trình';
+
+  @override
+  String get inboxKindJudge => 'Phán quyết';
+
+  @override
+  String inboxCaseExplainTitle(String no) {
+    return '$no yêu cầu giải trình';
+  }
+
+  @override
+  String inboxCaseJudgeTitle(String no) {
+    return '$no chờ phán quyết';
+  }
+
+  @override
+  String get inboxKindPromotion => 'Duyệt nâng cấp';
+
+  @override
+  String inboxPromotionTitle(
+    String name,
+    String version,
+    String to,
+    String approver,
+  ) {
+    return '$name $version → $to phê duyệt ($approver)';
+  }
+
+  @override
+  String get inboxKindAmend => 'Yêu cầu đính chính';
+
+  @override
+  String inboxAmendTitle(String date, String n) {
+    return 'Nhật ký giám sát $date: $n yêu cầu đính chính';
+  }
+
+  @override
+  String get inboxKindRevision => 'Duyệt phiên bản';
+
+  @override
+  String inboxRevisionTitle(String doc, String rev) {
+    return 'Duyệt kiểm tra nội bộ $doc Rev.$rev';
+  }
+
+  @override
+  String get inboxTitle => 'Việc của tôi';
+
+  @override
+  String get inboxRefresh => 'Làm mới';
+
+  @override
+  String get inboxSources => 'Nguồn';
+
+  @override
+  String get inboxList => 'Danh sách việc';
+
+  @override
+  String get inboxEmpty => 'Không có việc';
+
+  @override
+  String get inboxColModule => 'Mô-đun';
+
+  @override
+  String get inboxColKind => 'Loại';
+
+  @override
+  String get inboxColContent => 'Nội dung';
+
+  @override
+  String get inboxColRequestedAt => 'Thời điểm yêu cầu';
+
+  @override
+  String get qarCatNumMismatch =>
+      'Số liệu không khớp (bảng khối lượng · nội dung)';
+
+  @override
+  String get qarCatMissingEvidence => 'Thiếu căn cứ (căn cứ xếp cấp, v.v.)';
+
+  @override
+  String get qarCatLogicGap => 'Lập luận thiếu chặt chẽ';
+
+  @override
+  String get qarCatRiskyPhrase => 'Cách diễn đạt rủi ro';
+
+  @override
+  String get qarCatMissingSection => 'Mục bị thiếu';
+
+  @override
+  String get qarSevCritical => 'Nghiêm trọng';
+
+  @override
+  String get qarSevMajor => 'Lớn';
+
+  @override
+  String get qarSevMinor => 'Nhỏ';
+
+  @override
+  String get qarSevInfo => 'Tham khảo';
+
+  @override
+  String get qarStOpen => 'Chưa quyết định';
+
+  @override
+  String get qarStAdopted => 'Đã chấp nhận (tạo nhận xét)';
+
+  @override
+  String get qarStDismissed => 'Đã bác bỏ';
+
+  @override
+  String get qarDisFalsePositive => 'Phát hiện sai';
+
+  @override
+  String get qarDisNotImportant => 'Không quan trọng';
+
+  @override
+  String get qarDisAlreadyFixed => 'Đã sửa';
+
+  @override
+  String get qarJobQueued => 'Đang chờ';
+
+  @override
+  String get qarJobRunning => 'Đang chạy';
+
+  @override
+  String get qarJobDone => 'Hoàn tất';
+
+  @override
+  String get qarJobTimeout => 'Hết thời gian';
+
+  @override
+  String get qarJobFailed => 'Thất bại';
+
+  @override
+  String get qarGuardNoCitation => 'Không có trích dẫn';
+
+  @override
+  String get qarGuardNoReportCitation => 'Không có trích dẫn báo cáo';
+
+  @override
+  String get qarGuardUnknownBlock => 'Trích dẫn khối không tồn tại';
+
+  @override
+  String get qarGuardUnknownAnchor => 'Khối không có neo';
+
+  @override
+  String get qarGuardQuoteNotFound => 'Trích dẫn không có trong văn bản gốc';
+
+  @override
+  String get qarGuardDataMismatch => 'Giá trị dữ liệu căn cứ không khớp';
+
+  @override
+  String get qarGuardInsufficientEvidence =>
+      'Phát hiện số liệu không có trích dẫn dữ liệu';
+
+  @override
+  String get qarGuardInvalidCategory => 'Phân loại không xác định';
+
+  @override
+  String get qarGuardUnknownCitationKind => 'Loại trích dẫn không xác định';
+
+  @override
+  String get qarUnknownSection => 'Mục không rõ';
+
+  @override
+  String qarCiteWhere(String section, String block) {
+    return '$section · khối $block';
+  }
+
+  @override
+  String qarReportCitation(String where) {
+    return 'Trích dẫn báo cáo — $where';
+  }
+
+  @override
+  String get qarQuoteNotFound =>
+      'Không tìm thấy cùng đoạn chữ trong văn bản gốc (khác khoảng trắng · xuống dòng). Hãy kiểm tra toàn bộ khối.';
+
+  @override
+  String qarEvidenceData(String ref) {
+    return 'Dữ liệu căn cứ $ref';
+  }
+
+  @override
+  String qarClaimedActual(String claimed, String actual) {
+    return 'Giá trị AI trích $claimed · thực tế $actual';
+  }
+
+  @override
+  String get qarValueMatch => 'Giá trị khớp';
+
+  @override
+  String get qarValueDiffer => 'Giá trị khác';
+
+  @override
+  String get qarAdoptDialog => 'Chấp nhận phát hiện AI — tạo nhận xét QA';
+
+  @override
+  String get qarSeverity => 'Mức độ';
+
+  @override
+  String get qarAdopt => 'Chấp nhận';
+
+  @override
+  String qarAdopted(String comment) {
+    return 'Đã chấp nhận — đã tạo nhận xét $comment';
+  }
+
+  @override
+  String get qarDismissDialog => 'Bác bỏ phát hiện AI';
+
+  @override
+  String get qarDismissReason => 'Lý do bác bỏ';
+
+  @override
+  String get qarDismiss => 'Bác bỏ';
+
+  @override
+  String get qarDismissedToast => 'Đã bác bỏ';
+
+  @override
+  String get qarNote => 'Ghi chú xử lý';
+
+  @override
+  String get qarNoteHint => 'Đã sửa gì · vì sao giữ nguyên';
+
+  @override
+  String get qarNoteSaved => 'Đã lưu ghi chú xử lý';
+
+  @override
+  String qarReasonLine(String reason) {
+    return 'Lý do: $reason';
+  }
+
+  @override
+  String qarModel(String model) {
+    return 'Mô hình $model';
+  }
+
+  @override
+  String qarNotesCount(String n) {
+    return 'Ghi chú xử lý: $n';
+  }
+
+  @override
+  String get qarRerunDialog => 'Yêu cầu AI kiểm duyệt lại';
+
+  @override
+  String get qarRerunReason => 'Lý do (đã sửa gì · vì sao xem lại)';
+
+  @override
+  String get qarRequest => 'Yêu cầu';
+
+  @override
+  String get qarRerunNote =>
+      'Thêm một tác vụ AI vào cùng vòng. Trạng thái kiểm duyệt (QA đang duyệt) không đổi.';
+
+  @override
+  String qarRerunQueued(String job) {
+    return 'Đã yêu cầu xem lại — tác vụ $job đang chờ';
+  }
+
+  @override
+  String get qarAllDecisions => 'Mọi quyết định';
+
+  @override
+  String get qarNoFindings =>
+      'Không có phát hiện AI hiển thị. Chỉ hiện các phát hiện đã qua kiểm tra trích dẫn.';
+
+  @override
+  String get qarNoFilterMatch => 'Không có phát hiện khớp bộ lọc.';
+
+  @override
+  String get qarColRule => 'Quy tắc';
+
+  @override
+  String get qarColMessage => 'Nội dung';
+
+  @override
+  String get qarColExpected => 'Giá trị mong đợi';
+
+  @override
+  String get qarColActual => 'Giá trị thực tế';
+
+  @override
+  String get qarColWaiver => 'Miễn trừ';
+
+  @override
+  String get qarJobsTitle => 'Lịch sử tác vụ AI';
+
+  @override
+  String get qarNoJobs => 'Không có tác vụ AI';
+
+  @override
+  String get qarColRequestedAt => 'Yêu cầu lúc';
+
+  @override
+  String get qarColMode => 'Cách';
+
+  @override
+  String get qarModeAuto => 'Tự động sau khi nộp';
+
+  @override
+  String get qarModeManual => 'Thủ công';
+
+  @override
+  String get qarColStatus => 'Trạng thái';
+
+  @override
+  String get qarColFindingCount => 'Số phát hiện';
+
+  @override
+  String get qarColRerunReason => 'Lý do xem lại';
+
+  @override
+  String get qarColFinished => 'Kết thúc';
+
+  @override
+  String get qarColError => 'Lỗi';
+
+  @override
+  String qarBoardTitle(String round) {
+    return 'Kết quả kiểm duyệt AI — vòng $round';
+  }
+
+  @override
+  String get qarBtnRerun => 'Yêu cầu xem lại';
+
+  @override
+  String qarJobsProcessed(String processed, String skipped) {
+    return 'Đã xử lý tác vụ AI $processed (skip $skipped)';
+  }
+
+  @override
+  String get qarBtnRunJobs => 'Chạy tác vụ AI';
+
+  @override
+  String qarAiSkipped(String reason) {
+    return 'Chưa thực hiện kiểm duyệt AI — $reason';
+  }
+
+  @override
+  String get qarJobActive =>
+      'Tác vụ AI đang chờ · đang chạy. Phát hiện sẽ được thêm khi xong.';
+
+  @override
+  String get qarPastRound =>
+      'Đây là vòng trước. Quyết định · xem lại chỉ thực hiện ở vòng hiện tại.';
+
+  @override
+  String get qarKpiVisible => 'Phát hiện hiển thị';
+
+  @override
+  String get qarKpiAdopted => 'Đã chấp nhận';
+
+  @override
+  String get qarKpiHidden => 'Bị loại khi kiểm tra trích dẫn (ẩn)';
+
+  @override
+  String qarHiddenReasons(String reasons) {
+    return 'Lý do loại: $reasons';
+  }
+
+  @override
+  String get qarTabFindings => 'Phát hiện AI';
+
+  @override
+  String get qarRoundFound => 'Đã tìm thấy vòng';
+
+  @override
+  String get qarResultsTitle => 'Kết quả kiểm duyệt AI';
+
+  @override
+  String get qarMyAssignments => 'Phân công QA của tôi';
+
+  @override
+  String get qarNoAssignments => 'Không có kiểm duyệt được phân công';
+
+  @override
+  String get qarColStep => 'Bước';
+
+  @override
+  String get qarColReportType => 'Loại báo cáo';
+
+  @override
+  String get qarColReviewStatus => 'Trạng thái kiểm duyệt';
+
+  @override
+  String get qarColRound => 'Vòng';
+
+  @override
+  String get qarColAssigned => 'Phân công';
+
+  @override
+  String get qarColDue => 'Hạn';
+
+  @override
+  String get rptNewReportDialog => 'Báo cáo mới (rpt:report:create)';
+
+  @override
+  String get rptTitle => 'Tiêu đề';
+
+  @override
+  String get rptReportType => 'Loại báo cáo';
+
+  @override
+  String get rptInspectionDate => 'Ngày kiểm tra';
+
+  @override
+  String get rptReportLanguage => 'Ngôn ngữ báo cáo';
+
+  @override
+  String get rptCreate => 'Tạo';
+
+  @override
+  String rptCreated(String rev) {
+    return 'Đã tạo báo cáo — Rev.$rev';
+  }
+
+  @override
+  String get rptPageTitle => 'Báo cáo · Kiểm duyệt QAR';
+
+  @override
+  String get rptNewReport => 'Báo cáo mới';
+
+  @override
+  String get rptListTitle => 'Danh sách báo cáo';
+
+  @override
+  String get rptType => 'Loại';
+
+  @override
+  String get rptStatus => 'Trạng thái';
+
+  @override
+  String get rptTemplate => 'Mẫu';
+
+  @override
+  String get rptRefresh => 'Làm mới';
+
+  @override
+  String rptRevisionTitle(String rev) {
+    return 'Phiên bản Rev.$rev';
+  }
+
+  @override
+  String get rptComputedGrade => 'Cấp đã tính';
+
+  @override
+  String get rptFinalGrade => 'Cấp cuối cùng';
+
+  @override
+  String get rptScore => 'Điểm';
+
+  @override
+  String get rptPageCount => 'Số trang';
+
+  @override
+  String rptFrozen(String defects, String blocking) {
+    return 'Đã đóng băng snapshot — khuyết tật $defects · BLOCKING $blocking';
+  }
+
+  @override
+  String get rptBtnFreeze => '① Đóng băng snapshot (khuyết tật tổng hợp)';
+
+  @override
+  String rptComposed(String grade, String score) {
+    return 'Đã soạn (compose) — cấp đã tính $grade (điểm $score)';
+  }
+
+  @override
+  String get rptBtnCompose => '② Soạn (compose) · tính cấp';
+
+  @override
+  String get rptDecideGradeDialog => 'Xác nhận cấp cuối cùng (PUT If-Match)';
+
+  @override
+  String get rptGradeReason => 'Lý do (từ 100 ký tự nếu khác cấp đã tính)';
+
+  @override
+  String get rptConfirm => 'Xác nhận';
+
+  @override
+  String rptGradeDecided(String grade) {
+    return 'Đã xác nhận cấp cuối cùng $grade';
+  }
+
+  @override
+  String get rptBtnDecideGrade => '③ Xác nhận cấp cuối cùng';
+
+  @override
+  String rptRendered(String converter, String pages) {
+    return 'Đã render ($converter, $pages trang) → yêu cầu duyệt (IN_REVIEW)';
+  }
+
+  @override
+  String get rptBtnRender => '④ Render · yêu cầu duyệt';
+
+  @override
+  String rptPublished(String rev) {
+    return 'Đã phát hành — Rev.$rev PUBLISHED';
+  }
+
+  @override
+  String get rptBtnPublish => 'Phát hành (publish)';
+
+  @override
+  String get rptDelivered => 'Đã ghi nhận bàn giao';
+
+  @override
+  String get rptBtnDeliver => 'Xác nhận bàn giao';
+
+  @override
+  String get rptRevisionDetailLink => 'Chi tiết phiên bản · tệp →';
+
+  @override
+  String get rptPublishNeedsQar =>
+      'Chỉ có thể phát hành sau khi QAR phê duyệt cuối cùng (qar.review.approved).';
+
+  @override
+  String get rptRevisionHistory => 'Lịch sử phiên bản';
+
+  @override
+  String get rptColPublished => 'Phát hành';
+
+  @override
+  String get rptColDelivered => 'Bàn giao';
+
+  @override
+  String get rptQarTitle => 'Kiểm duyệt QAR';
+
+  @override
+  String get rptQarNone => 'Chưa có kiểm duyệt. ';
+
+  @override
+  String get rptQarCreated => 'Đã tạo kiểm duyệt QAR — tự kiểm (SELF_CHECK)';
+
+  @override
+  String get rptQarStart => 'Bắt đầu kiểm duyệt QAR';
+
+  @override
+  String rptQarRoundTitle(String round) {
+    return 'Kiểm duyệt QAR — vòng $round';
+  }
+
+  @override
+  String get rptQaAssignee => 'Người phụ trách QA';
+
+  @override
+  String get rptRejectSummary => 'Tóm tắt trả lại';
+
+  @override
+  String rptSelfChecklistPassed(String n) {
+    return 'Danh mục tự kiểm: $n mục PASS';
+  }
+
+  @override
+  String get rptBtnSelfChecklist => 'Danh mục tự kiểm PASS';
+
+  @override
+  String rptSubmitted(String status) {
+    return 'Đã nộp → $status';
+  }
+
+  @override
+  String get rptBtnSubmit => 'Nộp';
+
+  @override
+  String rptAiJobsDone(String processed, String skipped, String timedOut) {
+    return 'Đã xử lý tác vụ AI $processed (skip $skipped, timeout $timedOut)';
+  }
+
+  @override
+  String get rptBtnRunAiJobs => 'Chạy tác vụ AI (ai-jobs:run)';
+
+  @override
+  String rptQaChecklistPassed(String n) {
+    return 'Danh mục QA: $n mục PASS';
+  }
+
+  @override
+  String get rptBtnQaChecklist => 'Danh mục QA PASS';
+
+  @override
+  String rptQaPassed(String status) {
+    return 'QA đạt → $status';
+  }
+
+  @override
+  String get rptBtnQaPass => 'QA đạt';
+
+  @override
+  String get rptReject => 'Trả lại';
+
+  @override
+  String rptRejected(String status) {
+    return 'Đã trả lại → $status';
+  }
+
+  @override
+  String rptApproved(String status) {
+    return 'Phê duyệt cuối cùng → $status (qar.review.approved → RPT)';
+  }
+
+  @override
+  String get rptBtnApprove => 'Phê duyệt cuối cùng';
+
+  @override
+  String rptChecklistTitle(String template, String self, String qa) {
+    return 'Danh mục $template — chưa trả lời: tự kiểm $self · QA $qa';
+  }
+
+  @override
+  String get rptColCategory => 'Phân loại';
+
+  @override
+  String get rptColQuestion => 'Câu hỏi';
+
+  @override
+  String get rptColCriticality => 'Mức quan trọng';
+
+  @override
+  String get rptColSelf => 'Tự kiểm';
+
+  @override
+  String get rptBackToReport => '← Báo cáo';
+
+  @override
+  String get rptRevInfo => 'Thông tin phiên bản';
+
+  @override
+  String get rptContentHash => 'Mã băm nội dung';
+
+  @override
+  String get rptSupersededBy => 'Thay thế bởi';
+
+  @override
+  String get rptChangeNote => 'Ghi chú thay đổi';
+
+  @override
+  String get rptFileDownload => 'Tải tệp';
+
+  @override
+  String get rptHwpxReport => 'Báo cáo HWPX';
+
+  @override
+  String rptDxfFloor(String building, String floor) {
+    return 'Bản đồ vết nứt DXF $building $floor';
+  }
+
+  @override
+  String rptGradeTreeTitle(String computed, String finalGrade) {
+    return 'Cây cấp (tòa → tầng → cấu kiện · căn cứ) — đã tính $computed · cuối cùng $finalGrade';
+  }
+
+  @override
+  String get rptColBuilding => 'Tòa';
+
+  @override
+  String get rptColFloor => 'Tầng';
+
+  @override
+  String get rptColMember => 'Cấu kiện';
+
+  @override
+  String get rptColCount => 'Số lượng';
+
+  @override
+  String get rptColGrade => 'Cấp';
+
+  @override
+  String get rptColWeight => 'Trọng số';
+
+  @override
+  String get rptColEvidence => 'Căn cứ';
+
+  @override
+  String get rptBodyTitle => 'Nội dung (xem khối chỉ đọc)';
+
+  @override
+  String rptTableRows(String n) {
+    return 'Bảng $n hàng';
+  }
+
+  @override
+  String get rptData => '(dữ liệu)';
+
+  @override
+  String get rptLocked => '(đã khóa)';
+
+  @override
+  String get rptLangKo => 'Tiếng Hàn';
+
+  @override
+  String get rptLangRu => 'Русский (chỉ khung)';
+
+  @override
+  String get rptGlsSource => 'Ngôn ngữ gốc';
+
+  @override
+  String get rptGlsReviewed => 'Đã duyệt';
+
+  @override
+  String get rptGlsNeedsReview => 'Cần duyệt';
+
+  @override
+  String get rptGlsSkeleton => 'Chỉ khung (thay bằng tiếng Anh)';
+
+  @override
+  String get rptLangPanelTitle => 'Ngôn ngữ báo cáo · xem trước';
+
+  @override
+  String rptLangCurrent(String lang) {
+    return 'Hiện tại $lang';
+  }
+
+  @override
+  String rptGlossaryBadge(String version, String status) {
+    return 'Thuật ngữ $version · $status';
+  }
+
+  @override
+  String get rptLanguage => 'Ngôn ngữ';
+
+  @override
+  String rptGlossaryOption(String lang, String name, String missing) {
+    return '$lang · $name (khóa trống $missing)';
+  }
+
+  @override
+  String get rptPreview => 'Xem trước';
+
+  @override
+  String get rptLangEditTip =>
+      'Chỉ PM · ENG · ADMIN, ở trạng thái nháp · đóng băng · đang soạn (COMPOSING)';
+
+  @override
+  String rptLangSet(String lang) {
+    return 'Đã đặt ngôn ngữ $lang — hãy render lại';
+  }
+
+  @override
+  String rptLangSetRecomposed(String lang) {
+    return 'Đã đặt ngôn ngữ $lang · đã compose lại — hãy render lại';
+  }
+
+  @override
+  String get rptSetLanguage => 'Dùng ngôn ngữ này';
+
+  @override
+  String get rptPreviewNeedsSnapshot =>
+      'Có thể xem trước sau khi đóng băng snapshot.';
+
+  @override
+  String rptPreviewFailed(String error) {
+    return 'Xem trước thất bại: $error';
+  }
+
+  @override
+  String rptPreviewLang(String lang, String revLang) {
+    return '$lang (phiên bản $revLang)';
+  }
+
+  @override
+  String get rptSource => 'Nguồn';
+
+  @override
+  String get rptSourceStored => 'Nội dung đã lưu';
+
+  @override
+  String get rptSourceComposed =>
+      'Bản xem trước compose bằng ngôn ngữ đó (không lưu)';
+
+  @override
+  String get rptGlossary => 'Thuật ngữ';
+
+  @override
+  String rptGlossaryFallback(String fallback) {
+    return 'thay thế $fallback';
+  }
+
+  @override
+  String get rptHwpxCheck => 'Kiểm tra HWPX';
+
+  @override
+  String rptHwpxPass(String paragraphs, String tables) {
+    return 'Đạt (đoạn $paragraphs · bảng $tables)';
+  }
+
+  @override
+  String rptHwpxFail(String errors) {
+    return 'Thất bại $errors';
+  }
+
+  @override
+  String get rptGlossaryPageTitle => 'Thuật ngữ báo cáo (đa ngôn ngữ)';
+
+  @override
+  String get rptGlossaryBanner =>
+      'Bản dịch thuật ngữ kỹ thuật chỉ thay đổi qua tệp thuật ngữ này (không có API dịch máy). Ngôn ngữ cần duyệt được nâng lên REVIEWED sau khi kỹ sư chịu trách nhiệm kiểm tra.';
+
+  @override
+  String get rptColName => 'Tên';
+
+  @override
+  String get rptColVersion => 'Phiên bản';
+
+  @override
+  String get rptColReview => 'Duyệt';
+
+  @override
+  String get rptColFallback => 'Ngôn ngữ thay thế';
+
+  @override
+  String get rptColMissingKeys => 'Khóa trống';
+
+  @override
+  String get rptGlossaryCompare =>
+      'So sánh thuật ngữ (mục · loại báo cáo · khuyết tật · cấu kiện · cấp)';
+
+  @override
+  String get rptNoGlossary => 'Không có thuật ngữ';
+
+  @override
+  String get rptColKey => 'Khóa';
+
+  @override
+  String get errTusNoOffset => 'Thiếu header Upload-Offset';
 }

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../api/config.dart';
 import '../app/storage.dart';
+import '../l10n/app_locale.dart';
 import 'dev_users.dart';
 import 'oidc.dart';
 import 'oidc_native.dart';
@@ -76,7 +77,7 @@ class AuthState extends ChangeNotifier {
         final t = usesNativeOidc ? await _nat.restore() : await _oidc.restoreOrHandleCallback();
         _applyToken(t);
       } catch (e) {
-        error = 'OIDC 오류: $e';
+        error = AppLocale.strings.authOidcError('$e');
       }
     }
     ready = true;
@@ -120,7 +121,7 @@ class AuthState extends ChangeNotifier {
       return true;
     } on OidcRefreshRejected catch (e) {
       _applyToken(null);
-      error = '로그인이 만료되었습니다. 다시 로그인하세요($e)';
+      error = AppLocale.strings.authSessionExpired('$e');
       notifyListeners();
       return false;
     } catch (_) {
@@ -164,7 +165,7 @@ class AuthState extends ChangeNotifier {
         _applyToken(await _nat.login());
         error = null;
       } catch (e) {
-        error = 'OIDC 로그인 실패: $e';
+        error = AppLocale.strings.authLoginFailed('$e');
       }
       notifyListeners();
       return;

@@ -54,6 +54,7 @@ const List<NavGroup> nav = [
     NavItem('다통화 원가 · 환율', 'CST', path: '/cst/fx-rates', roles: ['EXEC', 'PM', 'ADMIN', 'FIN', 'AUDITOR', 'SYSADMIN']),
     NavItem('미수 현황 · 통장 대사', 'CST', path: '/cst/receivables', roles: ['EXEC', 'ADMIN', 'FIN', 'AUDITOR']),
     NavItem('독촉 통지 (4-eyes)', 'CST', path: '/cst/dunning', roles: ['EXEC', 'ADMIN', 'FIN', 'AUDITOR']),
+    NavItem('환산손익 계정 매핑 (더존)', 'CST', path: '/cst/fx-account-mappings', roles: ['EXEC', 'ADMIN', 'FIN', 'AUDITOR']),
   ]),
   NavGroup('G4', 'G4 영업·견적·고객', [
     NavItem('영업 파이프라인 · 공고', 'SAL', path: '/sal/pipeline', roles: ['SALES', 'EXEC', 'ADMIN']),

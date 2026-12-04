@@ -9,6 +9,8 @@ import '../../widgets/line_chart.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
 import '../projects/projects_page.dart' show ledgerTable;
+import 'cst_fx_account_api.dart';
+import 'cst_fx_account_page.dart' show showFxCloseRateMissingDialog;
 
 String ymKey(String ym) => ym.replaceAll('-', '');
 String ymLabel(Object? k) {
@@ -36,10 +38,21 @@ class _CstPeriodsPageState extends State<CstPeriodsPage> {
   Future<void> _close() async {
     final f = await formDialog(context, '회계 마감 (ADMIN)', [FSpec('ym', '월(yyyy-MM)', initial: prevMonth(), required: true)], submit: '마감');
     if (f == null || !mounted) return;
-    await act(context, () => context.api.cst.closePeriod(ymKey(f['ym'])), ok: (r) {
+    // 묶음 V: 외화 계약 통화에 말일 유효 환율이 없으면 409 CST-409-041 → 빠진 환율 목록 + "환율 입력" 화면 이동
+    ProblemError? gate;
+    await act<Json>(context, () async {
+      try {
+        return await context.api.cst.closePeriod(ymKey(f['ym']));
+      } on ProblemError catch (e) {
+        if (e.code == fxCloseRateMissingCode) gate = e;
+        rethrow;
+      }
+    }, ok: (r) {
       final bl = ((r['blockers'] as List?) ?? const []).map((b) => lbl(coreCloseBlockerLabel, b)).join(' · ');
       return r['closed'] == true ? '${ymLabel(r['periodYm'])} 마감' : '마감 불가 — $bl';
     }, then: _bump);
+    final g = gate;
+    if (g != null && mounted) await showFxCloseRateMissingDialog(context, g);
   }
 
   Future<void> _reopen(String k) async {

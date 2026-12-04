@@ -179,6 +179,10 @@ class CstFxRevaluationIntegrationTest : IntegrationTestBase() {
         jdbc.update("INSERT INTO cst.manday_reconciliation(id, period_ym, source_event_id, source_hash, hrq_total_mandays, " +
             "cst_total_mandays, diff_mandays, status, detail) VALUES (gen_random_uuid(), '203202', gen_random_uuid(), ?, 0, 0, 0, " +
             "'MATCHED', '{}'::jsonb)", UUID.randomUUID().toString().replace("-", "").repeat(2))
+        // 묶음 V: 월 마감은 평가 대상 통화에 말일 유효 환율이 없으면 409(CST-409-041). 이 시험의 EUR 는 2032-02-27 값이 있다.
+        // 같은 DB 를 쓰는 다른 시험의 외화 계약(예: CstFxIntegrationTest USD 2031)도 2032-02 평가 대상이라, 실행 순서에 따라
+        // 막히지 않게 그 통화의 마지막 환율을 말일로 복사한다(값은 같음). EUR 는 2일 전 값이 있어 복사하지 않는다
+        assertThat(com.atomeng.erp.support.FxCloseRates.topUp(jdbc, "203202", fin)).doesNotContain("EUR")
         val admin = actor()
         try {
             closeAndCheck(prj, admin)

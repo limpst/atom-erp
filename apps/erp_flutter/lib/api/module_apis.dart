@@ -231,6 +231,8 @@ class DemApi {
   Future<Json> reply(String commentId, Json body) async => asJson(await c.post('/dem/comments/$commentId/replies', body));
   Future<Json> revisionCommand(String id, String cmd) async => asJson(await c.post('/dem/revisions/$id:$cmd', {}));
   Future<Json> template(String phaseCode, String date) => c.obj('/dem/checklist-templates/$phaseCode', {'date': date});
+  /// 감리원 지정 전 HRQ 자격 미리 보기(credentials[] · status · expiresOn) — 묶음 AI
+  Future<Json> employee(String employeeId) => c.obj('/hrq/employees/$employeeId');
 
   /// 감리일지 저장 · 제출(PUT, clientOpId 로 멱등). httpStatus · replayed 를 붙여 돌려준다.
   Future<Json> upsertLog(String wpId, String date, Json body) async {

@@ -134,5 +134,21 @@ String? problemStatusHint(AppLocalizations t, int status) => switch (status) {
 String problemSnack(AppLocalizations t, Object e) {
   if (e is! ProblemError) return '$e';
   if (e.status == 0 && t.localeName != 'ko') return '${t.errNetworkTitle} — ${t.errNetworkDetail}';
-  return e.code == null ? e.detail : '${e.code} — ${e.detail}';
+  final head = e.code == null ? e.detail : '${e.code} — ${e.detail}';
+  return [head, ...problemFieldErrors(e), if (problemTraceId(e) != null) 'traceId ${problemTraceId(e)}'].join('\n');
+}
+
+/// 칸별 오류(problem+json errors[]) 앞 5개를 "칸: 사유" 줄로(erp-web describeError 와 같은 규칙, 서버 문구 그대로)
+List<String> problemFieldErrors(ProblemError e) => [
+      for (final x in e.errors)
+        if (x is Map)
+          [x['field'] ?? x['pointer'] ?? x['name'], x['message'] ?? x['detail'] ?? x['reason']].whereType<Object>().map((v) => '$v').where((v) => v.isNotEmpty).join(': ')
+        else
+          '$x',
+    ].where((l) => l.isNotEmpty).take(5).toList();
+
+/// 서버 추적 ID(problem+json traceId) — 문의할 때 쓴다
+String? problemTraceId(ProblemError e) {
+  final v = e.problem['traceId'];
+  return v == null || '$v'.isEmpty ? null : '$v';
 }

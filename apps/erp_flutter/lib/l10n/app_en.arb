@@ -11280,5 +11280,393 @@
   "cstFxaMissingRateLine": "{currency} — {last} · projects {projects}",
   "@cstFxaMissingRateLine": {
     "x-review": "NEEDS_REVIEW"
+  },
+  "downloadSavedAt": "Saved {name} ({bytes} bytes) — {path}",
+  "@downloadSavedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "csvSavedAt": "Saved {filename} ({rows} rows) — {path}",
+  "@csvSavedAt": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupTitle": "{count} possible duplicate facilities (FAC-409-001)",
+  "@aiFacDupTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupCandidate": "{name} — matched by {matchedBy}",
+  "@aiFacDupCandidate": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupSimilarity": " · name similarity {pct}%",
+  "@aiFacDupSimilarity": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupPnuDong": "{name} — exact PNU · building match (force registration not allowed)",
+  "@aiFacDupPnuDong": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacDupBlocked": "A facility with the same PNU and building already exists, so it cannot be registered. Use the existing facility.",
+  "@aiFacDupBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacForceReason": "Reason for forced registration (5+ characters)",
+  "@aiFacForceReason": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacForceSubmit": "Register with reason",
+  "@aiFacForceSubmit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacUseRestrictionBanner": "Safety grade D or lower — use restriction recommended",
+  "@aiFacUseRestrictionBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFacMergedBanner": "This record was merged into another facility (read-only).",
+  "@aiFacMergedBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemDecisionNote": "Decision note (required to reject)",
+  "@aiDemDecisionNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemRejectNeedsNote": "Enter the decision note before rejecting",
+  "@aiDemRejectNeedsNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOwnRequest": "Your own request — another person decides",
+  "@aiDemOwnRequest": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOwnLog": "Your own log — another person decides",
+  "@aiDemOwnLog": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemAutoResent": "Connected — resent {count} pending supervision logs with the same clientOpId",
+  "@aiDemAutoResent": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemGapBanner": "Supervisor gap — the chief supervisor's qualification has lapsed. Writing supervision logs is blocked until a new chief supervisor is assigned (DEM-409-006).",
+  "@aiDemGapBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredWarnBanner": "{count} supervisors with expired or expiring qualifications — when they expire this package has a supervisor gap.",
+  "@aiDemCredWarnBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredExpired": "Qualification expired",
+  "@aiDemCredExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredExpiring": "Qualification expiring (D-{days})",
+  "@aiDemCredExpiring": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCredValid": "Valid",
+  "@aiDemCredValid": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateTitle": "HRQ qualification check before assignment",
+  "@aiDemCandidateTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateNone": "No registered qualification",
+  "@aiDemCandidateNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemCandidateContinue": "Assign anyway",
+  "@aiDemCandidateContinue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemAssignRefused": "Supervisor assignment refused",
+  "@aiDemAssignRefused": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemRefusedReasons": "Reasons: {reasons}",
+  "@aiDemRefusedReasons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemReasonNoQual": "No valid supervision qualification",
+  "@aiDemReasonNoQual": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemReasonTerminated": "Employee has left",
+  "@aiDemReasonTerminated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemFcBlocked": "Cannot issue FOR_CONSTRUCTION — unresolved review comments: {docs}. Close the comments before issuing.",
+  "@aiDemFcBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemFcDocItem": "{docNo} ({count})",
+  "@aiDemFcDocItem": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemOpenCommentsRefused": "[DEM-409-002] {count} unresolved review comments — cannot issue FOR_CONSTRUCTION",
+  "@aiDemOpenCommentsRefused": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiDemSupersededNoComment": "New review comments cannot be added to a SUPERSEDED revision",
+  "@aiDemSupersededNoComment": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipAutoRefresh": "Auto refresh every 5 s",
+  "@aiAipAutoRefresh": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipNoTabs": "None of your roles can view the AIP screen (EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).",
+  "@aiAipNoTabs": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiAipOtherStepSelf": "You approved the other step — 4-eyes",
+  "@aiAipOtherStepSelf": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldColLockCheck": "Lock check",
+  "@aiFldColLockCheck": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldLockedNote": "Locked — changes need a PM reason",
+  "@aiFldLockedNote": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldNoPermission": "No permission to check",
+  "@aiFldNoPermission": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiFldSetupRoleWarn": "Only PM (assigned project) · ADMIN can set up rounds and zones — the server will refuse.",
+  "@aiFldSetupRoleWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadCommit": "Upload · commit",
+  "@fcdAiUploadCommit": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadCommitted": "Statement committed — {profile} · {rows} rows (scored automatically on commit)",
+  "@fcdAiUploadCommitted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiUploadNotValidated": "Statement status {status}: {warnings}",
+  "@fcdAiUploadNotValidated": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideReasonRequired": "Enter the override reason (FCD-13).",
+  "@fcdAiOverrideReasonRequired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideRange": "Override range: k per 1,000 = 5–100 · min score 20–60",
+  "@fcdAiOverrideRange": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiOverrideAuditorOnly": "Only AUDITOR can override the defaults (20 per 1,000 · min score).",
+  "@fcdAiOverrideAuditorOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupFinOnly": "Only FIN decides the duplicate check queue (fcd:dedup:decide).",
+  "@fcdAiDedupFinOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupOwn": "Your own card transaction — another person decides (SoD)",
+  "@fcdAiDedupOwn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiDedupPending": "Duplicate checks pending: {count}",
+  "@fcdAiDedupPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiSelfCase": "You cannot decide your own case (server also returns 403 FCD-403-001).",
+  "@fcdAiSelfCase": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiYamlOpen": "Open YAML file",
+  "@fcdAiYamlOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "fcdAiYamlHint": "The server validates the YAML (legal basis · weights · expression whitelist; FCD-422-004 on failure).",
+  "@fcdAiYamlHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiNoClientOrg": "This account has no client organization (cid). Please select the user again.",
+  "@portalAiNoClientOrg": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiSuperseded": "A report replaced by a corrected version cannot be downloaded (PTL-409-001).",
+  "@portalAiSuperseded": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "portalAiViewOnly": "View only",
+  "@portalAiViewOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiOpen": "Open opportunities",
+  "@salesAiKpiOpen": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiWeighted": "Expected amount (weighted)",
+  "@salesAiKpiWeighted": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiKpiWon": "Won · contracted",
+  "@salesAiKpiWon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiCount": "{count}",
+  "@salesAiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiDragHint": "Long-press a card and drop it on another column, or use the stage buttons. Green border = allowed column, red = outside the transition table (the server decides).",
+  "@salesAiDragHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused403": "This role cannot change the opportunity stage (server permission check).",
+  "@salesAiRefused403": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused412": "Another user changed it first — the board was reloaded. Try again.",
+  "@salesAiRefused412": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiRefused409": "This move is not in the stage transition table.",
+  "@salesAiRefused409": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiBidApprove": "Approve bid (EXEC)",
+  "@salesAiBidApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiAll": "All",
+  "@salesAiAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiClosingWithin": "Closing within (days)",
+  "@salesAiClosingWithin": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiMinPrice": "Estimated price at least (KRW)",
+  "@salesAiMinPrice": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiHideClosed": "Hide superseded · cancelled",
+  "@salesAiHideClosed": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiNoticesShown": "Showing {shown} / {total}",
+  "@salesAiNoticesShown": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiSelfApproveBlocked": "You cannot approve an estimate you wrote (SoD, SAL-06) — another EXEC must approve.",
+  "@salesAiSelfApproveBlocked": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiApprovedReissue": "Approved by EXEC — it becomes ISSUED when SALES issues it again.",
+  "@salesAiApprovedReissue": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "salesAiWaitingExec": "Discount over the limit — waiting for EXEC approval.",
+  "@salesAiWaitingExec": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpOverlapWarn": "This period already has reservations: {list} — the server rejects overlaps.",
+  "@aiEqpOverlapWarn": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSendAnyway": "Send anyway",
+  "@aiEqpSendAnyway": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSwapTo": "Switch to {code}",
+  "@aiEqpSwapTo": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCalendarTitle": "Reservation calendar ({days} days from {today})",
+  "@aiEqpCalendarTitle": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCellPick": "Tap to pick the reservation start / end",
+  "@aiEqpCellPick": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpCalendarHint": "Tap two cells to pick a period (same equipment)",
+  "@aiEqpCalendarHint": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSelected": "Selected: {code} {from} ~ {to} — prefilled in the reservation request",
+  "@aiEqpSelected": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpSelfApprove": "Your own reservation must be approved by another PM · ADMIN (EQP-403-003).",
+  "@aiEqpSelfApprove": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpQrEngOnly": "QR check-out · return is done on site by engineers (ENG).",
+  "@aiEqpQrEngOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiCount": "Equipment",
+  "@aiEqpKpiCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiExpired": "Calibration expired",
+  "@aiEqpKpiExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiDueSoon": "Calibration due in 60 days",
+  "@aiEqpKpiDueSoon": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpKpiNone": "No calibration record",
+  "@aiEqpKpiNone": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiEqpUnits": "{n}",
+  "@aiEqpUnits": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiAll": "All",
+  "@cstAiAll": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiPairsOnly": "Correction pairs only",
+  "@cstAiPairsOnly": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiLedgerCount": "{rows} of {all} rows · {pairs} correction pairs · standard cost total {sum}",
+  "@cstAiLedgerCount": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiMaskedBanner": "The actual cost column is hidden without the actual-rate permission (cst:cost-real:read — EXEC · ADMIN). Only standard cost is shown.",
+  "@cstAiMaskedBanner": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiColPair": "Correction pair",
+  "@cstAiColPair": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "cstAiColSourceRef": "Business idempotency key",
+  "@cstAiColSourceRef": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiEmployees": "Employees",
+  "@aiHrqKpiEmployees": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiPending": "Credentials pending",
+  "@aiHrqKpiPending": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiExpiring": "Expiring within 90 days",
+  "@aiHrqKpiExpiring": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqKpiExpired": "Expired",
+  "@aiHrqKpiExpired": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqPersons": "{n}",
+  "@aiHrqPersons": {
+    "x-review": "NEEDS_REVIEW"
+  },
+  "aiHrqCount": "{n}",
+  "@aiHrqCount": {
+    "x-review": "NEEDS_REVIEW"
   }
 }

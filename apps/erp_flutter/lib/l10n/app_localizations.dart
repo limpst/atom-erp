@@ -17118,6 +17118,588 @@ abstract class AppLocalizations {
   /// In ko, this message translates to:
   /// **'{currency} — {last} · 프로젝트 {projects}'**
   String cstFxaMissingRateLine(String currency, String last, String projects);
+
+  /// Android 파일 저장 성공(저장 경로)
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} {bytes} bytes 저장 — {path}'**
+  String downloadSavedAt(String name, String bytes, String path);
+
+  /// Android CSV 저장 성공(저장 경로)
+  ///
+  /// In ko, this message translates to:
+  /// **'{filename} {rows}행 저장 — {path}'**
+  String csvSavedAt(String filename, String rows, String path);
+
+  /// 등록 409 중복 후보 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'중복 시설물 후보 {count}건 (FAC-409-001)'**
+  String aiFacDupTitle(String count);
+
+  /// 중복 후보 한 줄(일치 근거 코드)
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} — 일치 근거 {matchedBy}'**
+  String aiFacDupCandidate(String name, String matchedBy);
+
+  /// 중복 후보 이름 유사도 덧붙임(앞에 공백)
+  ///
+  /// In ko, this message translates to:
+  /// **' · 이름 유사도 {pct}%'**
+  String aiFacDupSimilarity(String pct);
+
+  /// PNU_DONG 후보 한 줄
+  ///
+  /// In ko, this message translates to:
+  /// **'{name} — PNU · 동 완전 일치(강제 등록 불가)'**
+  String aiFacDupPnuDong(String name);
+
+  /// PNU_DONG 후보가 있어 강제 등록 불가 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'PNU · 동이 완전히 같은 시설물이 있어 등록할 수 없습니다. 기존 시설물을 쓰세요.'**
+  String get aiFacDupBlocked;
+
+  /// 강제 등록 사유 입력 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'강제 등록 사유(5자 이상)'**
+  String get aiFacForceReason;
+
+  /// 강제 등록 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'사유 남기고 등록'**
+  String get aiFacForceSubmit;
+
+  /// 시설물 상세 사용 제한 배너
+  ///
+  /// In ko, this message translates to:
+  /// **'안전등급 D 이하 — 사용 제한 권고 대상'**
+  String get aiFacUseRestrictionBanner;
+
+  /// 병합된 시설물 배너
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 시설물로 병합된 기록입니다(읽기 전용).'**
+  String get aiFacMergedBanner;
+
+  /// 감리일지 정정 결정 메모 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'결정 메모(반려 시 필수)'**
+  String get aiDemDecisionNote;
+
+  /// 정정 반려 버튼 안내 — 메모가 비었을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'반려 사유(결정 메모)를 먼저 적으세요'**
+  String get aiDemRejectNeedsNote;
+
+  /// 정정 요청자 본인에게 보이는 안내(4-eyes)
+  ///
+  /// In ko, this message translates to:
+  /// **'본인 요청 — 다른 사람이 승인'**
+  String get aiDemOwnRequest;
+
+  /// 일지 작성자 본인에게 보이는 안내(4-eyes)
+  ///
+  /// In ko, this message translates to:
+  /// **'본인이 쓴 일지 — 다른 사람이 결정'**
+  String get aiDemOwnLog;
+
+  /// 앱이 다시 연결 · 재개될 때 자동 재전송 결과
+  ///
+  /// In ko, this message translates to:
+  /// **'연결됨 — 전송 대기 감리일지 {count}건을 같은 작업 ID(clientOpId)로 다시 보냈습니다'**
+  String aiDemAutoResent(String count);
+
+  /// 작업 패키지 감리자 공백 배너
+  ///
+  /// In ko, this message translates to:
+  /// **'감리자 공백 — 책임 감리원 자격이 끊겼습니다. 새 책임 감리원을 지정할 때까지 감리일지 작성이 막힙니다(DEM-409-006).'**
+  String get aiDemGapBanner;
+
+  /// 활동 감리원 자격 경고 배너
+  ///
+  /// In ko, this message translates to:
+  /// **'자격 만료 · 만료 임박 감리원 {count}명 — 만료되면 이 패키지는 감리자 공백이 됩니다.'**
+  String aiDemCredWarnBanner(String count);
+
+  /// 자격 경고 칩 — 만료
+  ///
+  /// In ko, this message translates to:
+  /// **'자격 만료'**
+  String get aiDemCredExpired;
+
+  /// 자격 경고 칩 — 30일 이내 만료
+  ///
+  /// In ko, this message translates to:
+  /// **'자격 만료 임박(D-{days})'**
+  String aiDemCredExpiring(String days);
+
+  /// 자격 칩 — 유효
+  ///
+  /// In ko, this message translates to:
+  /// **'유효'**
+  String get aiDemCredValid;
+
+  /// 감리원 지정 전 자격 미리 보기 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'배정 전 HRQ 자격 확인'**
+  String get aiDemCandidateTitle;
+
+  /// 지정 후보에게 HRQ 자격이 없음
+  ///
+  /// In ko, this message translates to:
+  /// **'등록된 자격 없음'**
+  String get aiDemCandidateNone;
+
+  /// 자격 경고가 있어도 지정(서버가 최종 판정)
+  ///
+  /// In ko, this message translates to:
+  /// **'그래도 지정'**
+  String get aiDemCandidateContinue;
+
+  /// 지정 거절 대화상자 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'감리원 지정 거절'**
+  String get aiDemAssignRefused;
+
+  /// 지정 거절 사유 목록
+  ///
+  /// In ko, this message translates to:
+  /// **'사유: {reasons}'**
+  String aiDemRefusedReasons(String reasons);
+
+  /// 지정 거절 사유 NO_VALID_QUALIFICATION
+  ///
+  /// In ko, this message translates to:
+  /// **'유효한 감리 자격 없음'**
+  String get aiDemReasonNoQual;
+
+  /// 지정 거절 사유 EMPLOYEE_TERMINATED
+  ///
+  /// In ko, this message translates to:
+  /// **'퇴사자'**
+  String get aiDemReasonTerminated;
+
+  /// 시공용 발행 전 화면 검사(BR-DEM-009)
+  ///
+  /// In ko, this message translates to:
+  /// **'시공용(FOR_CONSTRUCTION) 발행 불가 — 미결 검토의견: {docs}. 의견을 종결한 뒤 발행하세요.'**
+  String aiDemFcBlocked(String docs);
+
+  /// 미결 의견이 있는 도서 1개
+  ///
+  /// In ko, this message translates to:
+  /// **'{docNo} {count}건'**
+  String aiDemFcDocItem(String docNo, String count);
+
+  /// 서버 409 DEM-409-002 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'[DEM-409-002] 미결 검토의견 {count}건 — 시공용 발행 불가'**
+  String aiDemOpenCommentsRefused(String count);
+
+  /// 검토의견 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'대체된(SUPERSEDED) 리비전에는 새 검토의견을 달 수 없습니다'**
+  String get aiDemSupersededNoComment;
+
+  /// Job 목록 자동 새로고침 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'5초마다 자동 새로고침'**
+  String get aiAipAutoRefresh;
+
+  /// 역할별 탭이 하나도 없을 때
+  ///
+  /// In ko, this message translates to:
+  /// **'AIP 화면을 볼 수 있는 역할이 없습니다(EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).'**
+  String get aiAipNoTabs;
+
+  /// QA · EXEC 승인을 한 사람이 둘 다 할 수 없음(AIP-01b)
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 단계를 본인이 승인함 — 4-eyes'**
+  String get aiAipOtherStepSelf;
+
+  /// 구역 표 — 잠금 미리 검사 칸
+  ///
+  /// In ko, this message translates to:
+  /// **'잠금 검사'**
+  String get aiFldColLockCheck;
+
+  /// 잠긴 구역 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'잠김 — 수정은 PM 사유 필요'**
+  String get aiFldLockedNote;
+
+  /// 잠금 미리 검사 실패(권한 · 오류)
+  ///
+  /// In ko, this message translates to:
+  /// **'확인 권한 없음'**
+  String get aiFldNoPermission;
+
+  /// 현장 설정 화면 역할 경고
+  ///
+  /// In ko, this message translates to:
+  /// **'회차 · 구역 설정은 PM(투입 프로젝트) · ADMIN 만 할 수 있습니다 — 서버가 거부합니다.'**
+  String get aiFldSetupRoleWarn;
+
+  /// 카드 명세서 업로드 뒤 바로 확정하는 버튼(검토 큐 화면)
+  ///
+  /// In ko, this message translates to:
+  /// **'업로드 · 확정'**
+  String get fcdAiUploadCommit;
+
+  /// 명세서 업로드 · 확정 성공 알림
+  ///
+  /// In ko, this message translates to:
+  /// **'명세서 확정 — {profile} · {rows}행 (확정 시 자동 점수)'**
+  String fcdAiUploadCommitted(String profile, String rows);
+
+  /// 업로드한 명세서가 VALIDATED 가 아니라 확정하지 않음
+  ///
+  /// In ko, this message translates to:
+  /// **'명세서 상태 {status}: {warnings}'**
+  String fcdAiUploadNotValidated(String status, String warnings);
+
+  /// 검토 큐 기본값 재정의 때 사유 필수
+  ///
+  /// In ko, this message translates to:
+  /// **'재정의 사유를 적어 주세요(FCD-13).'**
+  String get fcdAiOverrideReasonRequired;
+
+  /// 검토 큐 재정의 값 범위 안내 · 범위 밖 거절
+  ///
+  /// In ko, this message translates to:
+  /// **'재정의 범위: 1,000건당 k 5~100 · 최소 점수 20~60'**
+  String get fcdAiOverrideRange;
+
+  /// 검토 큐 대화상자 안내(감사가 아닐 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'기본값(1,000건당 20건 · 최소 점수) 재정의는 감사(AUDITOR)만 합니다.'**
+  String get fcdAiOverrideAuditorOnly;
+
+  /// 중복 확인 탭 — FIN 이 아닐 때
+  ///
+  /// In ko, this message translates to:
+  /// **'중복 확인 큐는 재무(FIN)만 결정합니다(fcd:dedup:decide).'**
+  String get fcdAiDedupFinOnly;
+
+  /// 중복 후보가 본인 카드 거래일 때(FCD-403-004)
+  ///
+  /// In ko, this message translates to:
+  /// **'본인 카드 거래 — 다른 담당자가 결정(직무 분리)'**
+  String get fcdAiDedupOwn;
+
+  /// 중복 확인 대기 건수
+  ///
+  /// In ko, this message translates to:
+  /// **'중복 확인 대기 {count}건'**
+  String fcdAiDedupPending(String count);
+
+  /// 케이스 판정 — 대상자 본인
+  ///
+  /// In ko, this message translates to:
+  /// **'본인 케이스는 판정할 수 없습니다(서버도 403 FCD-403-001).'**
+  String get fcdAiSelfCase;
+
+  /// 룰셋 YAML 파일 고르기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'YAML 파일 열기'**
+  String get fcdAiYamlOpen;
+
+  /// 룰셋 초안 대화상자 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'서버가 YAML 을 검증합니다(근거 법령 · 가중치 · 표현식 화이트리스트, 실패 시 FCD-422-004).'**
+  String get fcdAiYamlHint;
+
+  /// 고객 포털 — 고객사 번호가 없는 세션
+  ///
+  /// In ko, this message translates to:
+  /// **'고객사 정보(cid)가 없는 계정입니다. 사용자 선택을 다시 해 주세요.'**
+  String get portalAiNoClientOrg;
+
+  /// 고객 포털 보고서 내려받기 409
+  ///
+  /// In ko, this message translates to:
+  /// **'정정본으로 대체된 보고서는 내려받을 수 없습니다(PTL-409-001).'**
+  String get portalAiSuperseded;
+
+  /// 내려받을 수 없는 보고서 행의 비활성 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'열람만 가능'**
+  String get portalAiViewOnly;
+
+  /// 파이프라인 보드 KPI — 진행 중 기회 수
+  ///
+  /// In ko, this message translates to:
+  /// **'진행 중 기회'**
+  String get salesAiKpiOpen;
+
+  /// 보드 KPI — 예상 금액 × 확률 합
+  ///
+  /// In ko, this message translates to:
+  /// **'예상 금액(가중)'**
+  String get salesAiKpiWeighted;
+
+  /// 보드 KPI — WON + CONTRACTED 수
+  ///
+  /// In ko, this message translates to:
+  /// **'수주 · 계약'**
+  String get salesAiKpiWon;
+
+  /// 건수 값
+  ///
+  /// In ko, this message translates to:
+  /// **'{count}건'**
+  String salesAiCount(String count);
+
+  /// 파이프라인 보드 끌어 놓기 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'카드를 길게 눌러 다른 열로 끌어 놓거나 단계 버튼을 누르면 단계가 바뀝니다. 초록 테두리 = 갈 수 있는 열, 빨강 = 전이표 밖(서버가 판정).'**
+  String get salesAiDragHint;
+
+  /// 보드 이동 거절 403 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'이 역할로는 영업기회 단계를 바꿀 수 없습니다(서버 권한 검사).'**
+  String get salesAiRefused403;
+
+  /// 보드 이동 거절 412 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'다른 사용자가 먼저 바꿨습니다 — 보드를 새로 읽었습니다. 다시 시도하세요.'**
+  String get salesAiRefused412;
+
+  /// 보드 이동 거절 409 설명
+  ///
+  /// In ko, this message translates to:
+  /// **'단계 전이표에 없는 이동입니다.'**
+  String get salesAiRefused409;
+
+  /// BID_APPROVED 이동 버튼(EXEC)
+  ///
+  /// In ko, this message translates to:
+  /// **'입찰 품의 승인'**
+  String get salesAiBidApprove;
+
+  /// 공고 상태 필터 — 전체
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get salesAiAll;
+
+  /// 공고 필터 — 마감까지 N일 이내
+  ///
+  /// In ko, this message translates to:
+  /// **'마감까지(일 이내)'**
+  String get salesAiClosingWithin;
+
+  /// 공고 필터 — 최소 추정가격
+  ///
+  /// In ko, this message translates to:
+  /// **'추정가격 이상(원)'**
+  String get salesAiMinPrice;
+
+  /// 공고 필터 — SUPERSEDED · CANCELLED 숨기기
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 전 차수 · 취소 숨기기'**
+  String get salesAiHideClosed;
+
+  /// 공고 필터 결과 건수
+  ///
+  /// In ko, this message translates to:
+  /// **'{shown} / {total}건 표시'**
+  String salesAiNoticesShown(String shown, String total);
+
+  /// 할인 승인 — 작성자 본인 EXEC
+  ///
+  /// In ko, this message translates to:
+  /// **'본인이 작성한 견적은 승인할 수 없습니다(직무 분리, SAL-06) — 다른 임원의 승인이 필요합니다.'**
+  String get salesAiSelfApproveBlocked;
+
+  /// 할인 승인 뒤 다시 발행 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'임원 승인 완료 — 영업이 다시 발행하면 ISSUED 가 됩니다.'**
+  String get salesAiApprovedReissue;
+
+  /// 할인 승인 대기 안내(EXEC 가 아닐 때)
+  ///
+  /// In ko, this message translates to:
+  /// **'할인 한도 초과 — 임원(EXEC) 승인 대기 중입니다.'**
+  String get salesAiWaitingExec;
+
+  /// 예약 겹침 미리 경고(같은 장비 · 살아 있는 예약 목록)
+  ///
+  /// In ko, this message translates to:
+  /// **'이 기간에 이미 예약이 있습니다: {list} — 서버가 겹침을 거절합니다.'**
+  String aiEqpOverlapWarn(String list);
+
+  /// 겹침 경고 뒤 보내기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'그래도 보내기'**
+  String get aiEqpSendAnyway;
+
+  /// 409 안내의 대체 장비로 바꿔 다시 보내기 버튼
+  ///
+  /// In ko, this message translates to:
+  /// **'{code}로 바꾸기'**
+  String aiEqpSwapTo(String code);
+
+  /// 장비 예약 달력 제목
+  ///
+  /// In ko, this message translates to:
+  /// **'예약 달력 ({today} 부터 {days}일)'**
+  String aiEqpCalendarTitle(String today, String days);
+
+  /// 빈 달력 칸 도움말
+  ///
+  /// In ko, this message translates to:
+  /// **'눌러서 예약 시작 · 종료 고르기'**
+  String get aiEqpCellPick;
+
+  /// 달력 범례 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'칸을 두 번 눌러 기간 선택(같은 장비)'**
+  String get aiEqpCalendarHint;
+
+  /// 달력에서 고른 장비 · 기간
+  ///
+  /// In ko, this message translates to:
+  /// **'고른 기간: {code} {from} ~ {to} — 예약 요청에 미리 채워짐'**
+  String aiEqpSelected(String code, String from, String to);
+
+  /// 본인 신청 예약 승인 비활성 도움말(4-eyes)
+  ///
+  /// In ko, this message translates to:
+  /// **'본인이 신청한 예약은 다른 PM · ADMIN 이 승인합니다(EQP-403-003).'**
+  String get aiEqpSelfApprove;
+
+  /// ENG 가 아닌 역할의 QR 반출 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'QR 반출 · 반납은 참여기술자(ENG)가 현장에서 합니다.'**
+  String get aiEqpQrEngOnly;
+
+  /// 장비 KPI — 대수
+  ///
+  /// In ko, this message translates to:
+  /// **'장비'**
+  String get aiEqpKpiCount;
+
+  /// 장비 KPI — 교정 만료(EXPIRED + FAILED)
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 만료'**
+  String get aiEqpKpiExpired;
+
+  /// 장비 KPI — DUE_SOON
+  ///
+  /// In ko, this message translates to:
+  /// **'60일 이내 교정'**
+  String get aiEqpKpiDueSoon;
+
+  /// 장비 KPI — NONE
+  ///
+  /// In ko, this message translates to:
+  /// **'교정 이력 없음'**
+  String get aiEqpKpiNone;
+
+  /// 장비 대수 단위
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}대'**
+  String aiEqpUnits(String n);
+
+  /// 원장 필터 — 전체(거르지 않음)
+  ///
+  /// In ko, this message translates to:
+  /// **'전체'**
+  String get cstAiAll;
+
+  /// 원장 필터 — 정정 짝만
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 짝만 보기'**
+  String get cstAiPairsOnly;
+
+  /// 원장 행 수 · 정정 짝 수 · 표준원가 합계
+  ///
+  /// In ko, this message translates to:
+  /// **'{rows}행 / 전체 {all}행 · 정정 짝 {pairs}쌍 · 표준원가 합계 {sum}'**
+  String cstAiLedgerCount(String rows, String all, String pairs, String sum);
+
+  /// 실원가 가림 안내
+  ///
+  /// In ko, this message translates to:
+  /// **'실원가 열은 실단가 열람 권한(cst:cost-real:read — EXEC · ADMIN)이 없어 가려집니다. 표준원가만 봅니다.'**
+  String get cstAiMaskedBanner;
+
+  /// 원장 칸 — 정정 짝 배지
+  ///
+  /// In ko, this message translates to:
+  /// **'정정 짝'**
+  String get cstAiColPair;
+
+  /// 원장 칸 — sourceRef
+  ///
+  /// In ko, this message translates to:
+  /// **'업무 멱등키'**
+  String get cstAiColSourceRef;
+
+  /// 인력 KPI — 직원 수
+  ///
+  /// In ko, this message translates to:
+  /// **'직원'**
+  String get aiHrqKpiEmployees;
+
+  /// 인력 KPI — PENDING 자격 수
+  ///
+  /// In ko, this message translates to:
+  /// **'승인 대기 자격'**
+  String get aiHrqKpiPending;
+
+  /// 인력 KPI — 90일 안에 만료되는 자격 수
+  ///
+  /// In ko, this message translates to:
+  /// **'90일 내 만료'**
+  String get aiHrqKpiExpiring;
+
+  /// 인력 KPI — 만료 자격 수
+  ///
+  /// In ko, this message translates to:
+  /// **'만료'**
+  String get aiHrqKpiExpired;
+
+  /// 사람 수 단위
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}명'**
+  String aiHrqPersons(String n);
+
+  /// 건수 단위
+  ///
+  /// In ko, this message translates to:
+  /// **'{n}건'**
+  String aiHrqCount(String n);
 }
 
 class _AppLocalizationsDelegate

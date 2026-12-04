@@ -9,7 +9,7 @@ import '../../widgets/data_table_view.dart';
 import '../../widgets/line_chart.dart';
 import '../../widgets/loader.dart';
 import '../../widgets/pickers.dart';
-import '../projects/projects_page.dart' show ledgerTable;
+import '../../widgets/role_gate.dart';
 import 'cst_fx_account_api.dart';
 import 'cst_fx_account_page.dart' show showFxCloseRateMissingDialog;
 
@@ -64,8 +64,12 @@ class _CstPeriodsPageState extends State<CstPeriodsPage> {
     await act(context, () => context.api.cst.reopenPeriod(k, f['reason']), ok: (r) => '${ymLabel(r['periodYm'])} → ${lbl(corePeriodStatusLabel, r['status'])}', then: _bump);
   }
 
+  // 읽기 = EXEC · ADMIN · FIN · AUDITOR · SYSADMIN(erp-web CstPeriodsPage, 묶음 AI)
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      RoleGate(roles: const ['EXEC', 'ADMIN', 'FIN', 'AUDITOR', 'SYSADMIN'], what: context.l10n.cstPerTitle, child: _page(context));
+
+  Widget _page(BuildContext context) {
     final t = context.l10n;
     return PageScaffold(title: t.cstPerTitle, actions: [
       if (context.hasRole(['ADMIN'])) FilledButton(onPressed: _close, child: Text(t.cstPerCloseBtn)),
@@ -128,6 +132,52 @@ class _CstPeriodsPageState extends State<CstPeriodsPage> {
   }
 }
 
+/// 정정 묶음(erp-web correctionGroups): 원 행 ↔ 역분개(reversalOf) 짝 번호, 같은 업무 멱등키(sourceRef)로 들어온 새 행 = 정정 후.
+/// 돌려주는 값: 행 id → (짝 번호, ORIGINAL · REVERSAL · REPLACEMENT)
+Map<String, (int, String)> ledgerCorrectionGroups(List<Json> rows) {
+  final pair = <String, int>{};
+  var n = 0;
+  for (final r in rows) {
+    final of = r['reversalOf'];
+    if (of != null) {
+      final k = pair['$of'] ?? ++n;
+      pair['$of'] = k;
+      pair['${r['id']}'] = k;
+    }
+  }
+  final out = <String, (int, String)>{};
+  final refPair = <String, int>{};
+  for (final r in rows) {
+    final k = pair['${r['id']}'];
+    if (k == null) continue;
+    if (r['reversalOf'] != null) {
+      out['${r['id']}'] = (k, 'REVERSAL');
+      if (r['sourceRef'] != null) refPair['${r['sourceRef']}'] = k;
+    } else {
+      out['${r['id']}'] = (k, 'ORIGINAL');
+    }
+  }
+  for (final r in rows) {
+    final ref = r['sourceRef'];
+    if (!out.containsKey('${r['id']}') && ref != null && r['sourceType'] != 'REVERSAL' && refPair.containsKey('$ref')) {
+      out['${r['id']}'] = (refPair['$ref']!, 'REPLACEMENT');
+    }
+  }
+  return out;
+}
+
+/// 원장 필터(erp-web filterLedger). 빈 값 = 전체.
+List<Json> filterLedger(List<Json> rows, Map<String, (int, String)> groups,
+        {String? periodYm, String? sourceType, String? costElement, String? employeeId, bool pairsOnly = false}) =>
+    [
+      for (final r in rows)
+        if ((periodYm ?? '').isEmpty || '${r['periodYm']}' == periodYm)
+          if ((sourceType ?? '').isEmpty || '${r['sourceType']}' == sourceType)
+            if ((costElement ?? '').isEmpty || '${r['costElement']}' == costElement)
+              if ((employeeId ?? '').isEmpty || '${r['employeeId']}' == employeeId)
+                if (!pairsOnly || groups.containsKey('${r['id']}')) r,
+    ];
+
 class CostLedgerPage extends StatefulWidget {
   const CostLedgerPage({super.key});
   @override
@@ -137,6 +187,82 @@ class CostLedgerPage extends StatefulWidget {
 class _CostLedgerPageState extends State<CostLedgerPage> {
   String? _pid;
   String? _from, _to;
+  String? _fPeriod, _fSource, _fElement, _fEmployee;
+  bool _pairsOnly = false;
+  List<Json> _emps = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    // 기술자 이름(사번 이름) — 직원 대장. 못 읽으면 ID 앞 8자리
+    context.api.hrq.employees().then((e) {
+      if (mounted) setState(() => _emps = e);
+    }, onError: (_) {});
+  }
+
+  String _empLabel(Object? id) {
+    if (id == null) return '—';
+    final e = _emps.where((x) => '${x['id']}' == '$id').firstOrNull;
+    return e == null ? short(id) : '${e['empNo'] ?? ''} ${e['name'] ?? ''}'.trim();
+  }
+
+  Widget _drop(String key, String label, String? value, Iterable<String> values, ValueChanged<String?> on, {String Function(String)? text}) => SizedBox(
+        width: 170,
+        child: DropdownButtonFormField<String>(
+          key: ValueKey(key),
+          initialValue: value ?? '',
+          isExpanded: true,
+          decoration: InputDecoration(isDense: true, labelText: label),
+          items: [
+            DropdownMenuItem(value: '', child: Text(context.l10n.cstAiAll)),
+            for (final v in values) DropdownMenuItem(value: v, child: Text(text == null ? v : text(v), overflow: TextOverflow.ellipsis)),
+          ],
+          onChanged: (v) => setState(() => on(v)),
+        ),
+      );
+
+  Widget _ledger(BuildContext context, List<Json> all) {
+    final t = context.l10n;
+    final groups = ledgerCorrectionGroups(all);
+    final rows = filterLedger(all, groups, periodYm: _fPeriod, sourceType: _fSource, costElement: _fElement, employeeId: _fEmployee, pairsOnly: _pairsOnly);
+    Set<String> distinct(String k) => {for (final r in all) if (r[k] != null) '${r[k]}'};
+    final periods = distinct('periodYm').toList()..sort((a, b) => b.compareTo(a));
+    final pairs = {for (final g in groups.values) if (g.$2 == 'REVERSAL') g.$1}.length;
+    final sumStd = rows.fold<num>(0, (a, r) => a + ((r['amountStdKrw'] as num?) ?? 0));
+    Tone tone(String role) => role == 'REVERSAL' ? Tone.danger : (role == 'ORIGINAL' ? Tone.warn : Tone.ok);
+    return Section(
+      title: t.cstLedLedgerTitle,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          _drop('led-f-period', t.prjPeriod, _fPeriod, periods, (v) => _fPeriod = v),
+          _drop('led-f-source', t.prjSource, _fSource, ['TIMESHEET', 'EXPENSE', 'EQUIP', 'SUBCON', 'ADJUST', 'REVERSAL'], (v) => _fSource = v),
+          _drop('led-f-element', t.prjCostElement, _fElement,
+              ['LABOR', 'TRAVEL', 'LODGING', 'VEHICLE', 'EQUIP_USE', 'MATERIAL_TEST', 'DRONE', 'SUBCONTRACT', 'PRINTING', 'OVERHEAD', 'TECH_FEE', 'OTHER'], (v) => _fElement = v),
+          _drop('led-f-employee', t.prjEmployee, _fEmployee, distinct('employeeId'), (v) => _fEmployee = v, text: _empLabel),
+          FilterChip(key: const ValueKey('led-f-pairs'), label: Text(t.cstAiPairsOnly), selected: _pairsOnly, onSelected: (v) => setState(() => _pairsOnly = v)),
+        ]),
+        const SizedBox(height: 8),
+        Text(t.cstAiLedgerCount('${rows.length}', '${all.length}', '$pairs', fmtMoney(sumStd)), key: const ValueKey('ledger-count')),
+        if (all.any((r) => r['amountKrwMasked'] == true)) Banner2(t.cstAiMaskedBanner),
+        DataTableView<Json>(rows: rows, columns: [
+          Col(t.cstAiColPair, (r) => groups['${r['id']}']?.$1, cell: (r) {
+            final g = groups['${r['id']}'];
+            return g == null ? const Text('') : StatusBadge('#${g.$1} ${lbl(coreCorrectionRoleLabel, g.$2)}', tone: tone(g.$2));
+          }),
+          jc(t.prjPeriod, 'periodYm'),
+          jc(t.prjPostingDate, 'postingDate'),
+          jc(t.prjSource, 'sourceType'),
+          jc(t.prjCostElement, 'costElement'),
+          Col(t.prjEmployee, (r) => _empLabel(r['employeeId'])),
+          jc(t.prjGrade, 'gradeCode'),
+          jc(t.prjHours, 'hours', fmt: fmtNum, numeric: true),
+          jc(t.prjStdAmount, 'amountStdKrw', fmt: fmtMoney, numeric: true),
+          Col(t.prjActualAmount, (r) => r['amountKrw'], text: (r) => r['amountKrwMasked'] == true ? t.prjMasked : fmtMoney(r['amountKrw']), numeric: true),
+          jc(t.cstAiColSourceRef, 'sourceRef'),
+        ]),
+      ]),
+    );
+  }
   final _fromC = TextEditingController(), _toC = TextEditingController();
 
   @override
@@ -193,7 +319,7 @@ class _CostLedgerPageState extends State<CostLedgerPage> {
         Loader<List<Json>>(
           deps: [_pid, _from, _to],
           load: () => context.api.cst.ledger(_pid!, from: (_from ?? '').isEmpty ? null : _from, to: (_to ?? '').isEmpty ? null : _to),
-          builder: (context, rows, _) => Section(title: t.cstLedLedgerTitle, child: ledgerTable(rows)),
+          builder: (context, rows, _) => _ledger(context, rows),
         ),
       ],
     ]);

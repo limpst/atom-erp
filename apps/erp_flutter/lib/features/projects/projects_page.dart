@@ -144,7 +144,7 @@ class _ProjectDetailPageState extends State<ProjectDetailPage> {
                 load: () => c.api.core.members(widget.id),
                 builder: (c, rows, _) => Section(
                   title: t.prjTabMembers,
-                  actions: [OutlinedButton(onPressed: _assign, child: Text(t.prjAssign))],
+                  actions: [if (c.hasRole(['EXEC', 'ADMIN', 'PM'])) OutlinedButton(key: const ValueKey('prj-assign'), onPressed: _assign, child: Text(t.prjAssign))], // 투입 배정 = EXEC · ADMIN · PM(erp-web ProjectDetailPage)
                   child: DataTableView<Json>(rows: rows, columns: [
                     jc(t.prjEmpNo, 'empNo'),
                     Col(t.prjName, (r) => devUsers.where((u) => u.id == r['employeeId']).map((u) => u.name).firstOrNull ?? short(r['employeeId'])),

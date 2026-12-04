@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
@@ -93,6 +94,20 @@ class DemDraftStore {
   }
 }
 
+/// 전송 대기(PENDING_SEND) 초안을 같은 clientOpId 로 모두 다시 보낸다. 돌려주는 값 = 보낸 건수(erp-web `online` 이벤트 재전송과 같음).
+Future<int> resendPendingDrafts(DemDraftStore drafts, DemApi api) async {
+  var ok = 0;
+  for (final d in (await drafts.all()).values.where((d) => d.state == 'PENDING_SEND')) {
+    final (s, _) = await drafts.send(api, d);
+    if (s) ok++;
+  }
+  return ok;
+}
+
+/// 정정 결정 가능 여부(4-eyes): 대기 중 · 요청자 아님 · 일지 작성자 아님 · PM 또는 EXEC
+bool canDecideCorrection(Json amendment, Json log, String me, bool pmOrExec) =>
+    amendment['status'] == 'PENDING' && pmOrExec && me.isNotEmpty && amendment['amendedBy'] != me && log['authorId'] != me;
+
 class DemLogWritePage extends StatefulWidget {
   const DemLogWritePage({super.key, this.initialWp, this.initialLog});
   final String? initialWp, initialLog;
@@ -109,7 +124,38 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
   final _results = <String, Json>{};
   int _v = 0;
   late final DemDraftStore _drafts = DemDraftStore(PrefsStore());
+  final _note = TextEditingController();
+  Timer? _resendTimer;
+  AppLifecycleListener? _life;
+  bool _resending = false;
   void _bump() => setState(() => _v++);
+
+  @override
+  void initState() {
+    super.initState();
+    // 다시 연결되면 자동 재전송: 앱이 다시 앞으로 올 때 + 30초마다(전송 대기 초안이 있을 때만 서버를 부른다)
+    _life = AppLifecycleListener(onResume: _autoResend);
+    _resendTimer = Timer.periodic(const Duration(seconds: 30), (_) => _autoResend());
+  }
+
+  Future<void> _autoResend() async {
+    if (_resending || !mounted) return;
+    _resending = true;
+    try {
+      final m = ScaffoldMessenger.maybeOf(context);
+      final api = context.api.dem;
+      final tr = t;
+      final n = await resendPendingDrafts(_drafts, api);
+      if (n > 0 && mounted) {
+        m?.showSnackBar(SnackBar(content: Text(tr.aiDemAutoResent('$n'))));
+        _bump();
+      }
+    } catch (_) {
+      // 기기 저장소 · 네트워크 오류는 다음 기회에 다시 시도한다
+    } finally {
+      _resending = false;
+    }
+  }
   /// 현재 화면 언어 문자열. 요청이 끝난 뒤(화면을 떠난 뒤) 불려도 안전하게 전역 값으로 대신한다.
   AppLocalizations get t => mounted ? context.l10n : AppLocale.strings;
 
@@ -118,6 +164,9 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
     _progress.dispose();
     _workers.dispose();
     _remarks.dispose();
+    _note.dispose();
+    _resendTimer?.cancel();
+    _life?.dispose();
     super.dispose();
   }
 
@@ -138,12 +187,7 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
     final m = ScaffoldMessenger.of(context);
     final api = context.api.dem;
     final tr = t;
-    final all = await _drafts.all();
-    var ok = 0;
-    for (final d in all.values.where((d) => d.state == 'PENDING_SEND')) {
-      final (s, _) = await _drafts.send(api, d);
-      if (s) ok++;
-    }
+    final ok = await resendPendingDrafts(_drafts, api);
     m.showSnackBar(SnackBar(content: Text(tr.demSendPendingDone('$ok'))));
     _bump();
   }
@@ -305,6 +349,8 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
         builder: (context, d, _) => Section(
           title: t.demCorrectionTitle('${d['logDate']}', '${d['status']}'),
           actions: [
+            // 정정 요청: 잠긴(LOCKED) 일지에 PM · ENG 만(erp-web 과 같음)
+            if (d['status'] == 'LOCKED' && context.hasRole(['PM', 'ENG']))
             OutlinedButton(
               key: const ValueKey('correction-request'),
               onPressed: () async {
@@ -325,7 +371,8 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
               child: Text(t.demRequestCorrection),
             ),
           ],
-          child: DataTableView<Json>(searchable: false, rows: asList(d['amendments']), empty: t.demNoCorrections, columns: [
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          DataTableView<Json>(searchable: false, rows: asList(d['amendments']), empty: t.demNoCorrections, columns: [
             jc(t.demColItem, 'fieldPath', fmt: (v) => lbl(demAmendableFields, v)),
             Col(t.demNewValue, (a) => jsonEncode(a['newValue'])),
             jc(t.demReason, 'reason'),
@@ -333,11 +380,40 @@ class _DemLogWritePageState extends State<DemLogWritePage> {
             Col(t.demColRequester, (a) => empName(a['amendedBy'])),
             jc(t.demColTime, 'amendedAt', fmt: fmtDateTime),
           ], actions: (a) => [
-            if (a['status'] == 'PENDING' && a['amendedBy'] != context.me && context.hasRole(['PM'])) ...[
+            // 4-eyes: 요청자 · 일지 작성자는 결정하지 않는다. 결정 = PM · EXEC. 반려는 결정 메모 필수. 늦은 동기화 초안($)은 반려만.
+            if (canDecideCorrection(a, d, context.me, context.hasRole(['PM', 'EXEC']))) ...[
               if (a['fieldPath'] != r'$')
-                TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'approve'), ok: (_) => t.demCorrectionApproved, then: _bump), child: Text(t.demApprove)),
-              TextButton(onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'reject'), ok: (_) => t.demCorrectionRejected, then: _bump), child: Text(t.demReject)),
-            ],
+                TextButton(
+                    key: ValueKey('amend-approve-${a['id']}'),
+                    onPressed: () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'approve', note: _note.text.trim()),
+                        ok: (_) => t.demCorrectionApproved, then: _bump),
+                    child: Text(t.demApprove)),
+              ValueListenableBuilder<TextEditingValue>(
+                valueListenable: _note,
+                builder: (context, v, _) => Tooltip(
+                  message: v.text.trim().isEmpty ? t.aiDemRejectNeedsNote : '',
+                  child: TextButton(
+                      key: ValueKey('amend-reject-${a['id']}'),
+                      onPressed: v.text.trim().isEmpty
+                          ? null
+                          : () => act(context, () => context.api.dem.decideCorrection(logId, '${a['id']}', 'reject', note: v.text.trim()),
+                              ok: (_) => t.demCorrectionRejected, then: () {
+                                _note.clear();
+                                _bump();
+                              }),
+                      child: Text(t.demReject)),
+                ),
+              ),
+            ] else if (a['status'] == 'PENDING' && a['amendedBy'] == context.me)
+              Text(t.aiDemOwnRequest, key: ValueKey('amend-own-${a['id']}'))
+            else if (a['status'] == 'PENDING' && d['authorId'] == context.me && context.hasRole(['PM', 'EXEC']))
+              Text(t.aiDemOwnLog),
+          ]),
+          if (asList(d['amendments']).any((a) => a['status'] == 'PENDING') && context.hasRole(['PM', 'EXEC']))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: TextField(key: const ValueKey('amend-note'), controller: _note, decoration: InputDecoration(isDense: true, labelText: t.aiDemDecisionNote)),
+            ),
           ]),
         ),
       );

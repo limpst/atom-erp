@@ -9543,4 +9543,375 @@ class AppLocalizationsVi extends AppLocalizations {
   String cstFxaMissingRateLine(String currency, String last, String projects) {
     return '$currency — $last · dự án $projects';
   }
+
+  @override
+  String downloadSavedAt(String name, String bytes, String path) {
+    return 'Đã lưu $name ($bytes bytes) — $path';
+  }
+
+  @override
+  String csvSavedAt(String filename, String rows, String path) {
+    return 'Đã lưu $filename ($rows dòng) — $path';
+  }
+
+  @override
+  String aiFacDupTitle(String count) {
+    return '$count cơ sở có thể trùng (FAC-409-001)';
+  }
+
+  @override
+  String aiFacDupCandidate(String name, String matchedBy) {
+    return '$name — khớp theo $matchedBy';
+  }
+
+  @override
+  String aiFacDupSimilarity(String pct) {
+    return ' · độ giống tên $pct%';
+  }
+
+  @override
+  String aiFacDupPnuDong(String name) {
+    return '$name — trùng hoàn toàn PNU · tòa (không thể đăng ký cưỡng chế)';
+  }
+
+  @override
+  String get aiFacDupBlocked =>
+      'Đã có cơ sở trùng PNU và tòa nên không thể đăng ký. Hãy dùng cơ sở hiện có.';
+
+  @override
+  String get aiFacForceReason => 'Lý do đăng ký cưỡng chế (từ 5 ký tự)';
+
+  @override
+  String get aiFacForceSubmit => 'Đăng ký kèm lý do';
+
+  @override
+  String get aiFacUseRestrictionBanner =>
+      'Cấp an toàn D trở xuống — khuyến nghị hạn chế sử dụng';
+
+  @override
+  String get aiFacMergedBanner =>
+      'Bản ghi này đã được gộp vào cơ sở khác (chỉ đọc).';
+
+  @override
+  String get aiDemDecisionNote => 'Ghi chú quyết định (bắt buộc khi từ chối)';
+
+  @override
+  String get aiDemRejectNeedsNote =>
+      'Hãy nhập ghi chú quyết định trước khi từ chối';
+
+  @override
+  String get aiDemOwnRequest => 'Yêu cầu của bạn — người khác quyết định';
+
+  @override
+  String get aiDemOwnLog => 'Nhật ký của bạn — người khác quyết định';
+
+  @override
+  String aiDemAutoResent(String count) {
+    return 'Đã kết nối — đã gửi lại $count nhật ký giám sát chờ gửi với cùng clientOpId';
+  }
+
+  @override
+  String get aiDemGapBanner =>
+      'Thiếu giám sát — chứng chỉ của giám sát trưởng đã hết hiệu lực. Không thể ghi nhật ký giám sát cho đến khi chỉ định giám sát trưởng mới (DEM-409-006).';
+
+  @override
+  String aiDemCredWarnBanner(String count) {
+    return '$count giám sát có chứng chỉ đã hoặc sắp hết hạn — khi hết hạn gói này sẽ thiếu giám sát.';
+  }
+
+  @override
+  String get aiDemCredExpired => 'Chứng chỉ hết hạn';
+
+  @override
+  String aiDemCredExpiring(String days) {
+    return 'Chứng chỉ sắp hết hạn (D-$days)';
+  }
+
+  @override
+  String get aiDemCredValid => 'Còn hiệu lực';
+
+  @override
+  String get aiDemCandidateTitle =>
+      'Kiểm tra chứng chỉ HRQ trước khi phân công';
+
+  @override
+  String get aiDemCandidateNone => 'Không có chứng chỉ đã đăng ký';
+
+  @override
+  String get aiDemCandidateContinue => 'Vẫn phân công';
+
+  @override
+  String get aiDemAssignRefused => 'Từ chối phân công giám sát';
+
+  @override
+  String aiDemRefusedReasons(String reasons) {
+    return 'Lý do: $reasons';
+  }
+
+  @override
+  String get aiDemReasonNoQual => 'Không có chứng chỉ giám sát hợp lệ';
+
+  @override
+  String get aiDemReasonTerminated => 'Nhân viên đã nghỉ việc';
+
+  @override
+  String aiDemFcBlocked(String docs) {
+    return 'Không thể phát hành FOR_CONSTRUCTION — ý kiến xem xét chưa giải quyết: $docs. Hãy đóng các ý kiến trước khi phát hành.';
+  }
+
+  @override
+  String aiDemFcDocItem(String docNo, String count) {
+    return '$docNo ($count)';
+  }
+
+  @override
+  String aiDemOpenCommentsRefused(String count) {
+    return '[DEM-409-002] $count ý kiến xem xét chưa giải quyết — không thể phát hành FOR_CONSTRUCTION';
+  }
+
+  @override
+  String get aiDemSupersededNoComment =>
+      'Không thể thêm ý kiến xem xét mới cho bản sửa đổi SUPERSEDED';
+
+  @override
+  String get aiAipAutoRefresh => 'Tự động làm mới mỗi 5 giây';
+
+  @override
+  String get aiAipNoTabs =>
+      'Không vai trò nào của bạn xem được màn hình AIP (EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).';
+
+  @override
+  String get aiAipOtherStepSelf => 'Bạn đã duyệt bước kia — 4-eyes';
+
+  @override
+  String get aiFldColLockCheck => 'Kiểm tra khóa';
+
+  @override
+  String get aiFldLockedNote => 'Đã khóa — thay đổi cần lý do của PM';
+
+  @override
+  String get aiFldNoPermission => 'Không có quyền kiểm tra';
+
+  @override
+  String get aiFldSetupRoleWarn =>
+      'Chỉ PM (dự án được giao) · ADMIN mới thiết lập được đợt và khu vực — máy chủ sẽ từ chối.';
+
+  @override
+  String get fcdAiUploadCommit => 'Tải lên · xác nhận';
+
+  @override
+  String fcdAiUploadCommitted(String profile, String rows) {
+    return 'Đã xác nhận sao kê — $profile · $rows dòng (tự chấm điểm khi xác nhận)';
+  }
+
+  @override
+  String fcdAiUploadNotValidated(String status, String warnings) {
+    return 'Trạng thái sao kê $status: $warnings';
+  }
+
+  @override
+  String get fcdAiOverrideReasonRequired => 'Nhập lý do ghi đè (FCD-13).';
+
+  @override
+  String get fcdAiOverrideRange =>
+      'Phạm vi ghi đè: k trên 1.000 = 5–100 · điểm tối thiểu 20–60';
+
+  @override
+  String get fcdAiOverrideAuditorOnly =>
+      'Chỉ AUDITOR được ghi đè giá trị mặc định (20 trên 1.000 · điểm tối thiểu).';
+
+  @override
+  String get fcdAiDedupFinOnly =>
+      'Chỉ FIN quyết định hàng đợi kiểm tra trùng lặp (fcd:dedup:decide).';
+
+  @override
+  String get fcdAiDedupOwn =>
+      'Giao dịch thẻ của chính bạn — người khác quyết định (SoD)';
+
+  @override
+  String fcdAiDedupPending(String count) {
+    return 'Chờ kiểm tra trùng lặp: $count';
+  }
+
+  @override
+  String get fcdAiSelfCase =>
+      'Bạn không thể phán quyết hồ sơ của chính mình (máy chủ cũng trả 403 FCD-403-001).';
+
+  @override
+  String get fcdAiYamlOpen => 'Mở tệp YAML';
+
+  @override
+  String get fcdAiYamlHint =>
+      'Máy chủ kiểm tra YAML (căn cứ pháp lý · trọng số · danh sách biểu thức cho phép; lỗi FCD-422-004).';
+
+  @override
+  String get portalAiNoClientOrg =>
+      'Tài khoản này không có thông tin khách hàng (cid). Vui lòng chọn lại người dùng.';
+
+  @override
+  String get portalAiSuperseded =>
+      'Không thể tải báo cáo đã được thay bằng bản đính chính (PTL-409-001).';
+
+  @override
+  String get portalAiViewOnly => 'Chỉ xem';
+
+  @override
+  String get salesAiKpiOpen => 'Cơ hội đang xử lý';
+
+  @override
+  String get salesAiKpiWeighted => 'Số tiền dự kiến (có trọng số)';
+
+  @override
+  String get salesAiKpiWon => 'Trúng thầu · hợp đồng';
+
+  @override
+  String salesAiCount(String count) {
+    return '$count';
+  }
+
+  @override
+  String get salesAiDragHint =>
+      'Nhấn giữ thẻ rồi thả sang cột khác, hoặc dùng nút giai đoạn. Viền xanh = cột được phép, đỏ = ngoài bảng chuyển (máy chủ quyết định).';
+
+  @override
+  String get salesAiRefused403 =>
+      'Vai trò này không thể đổi giai đoạn cơ hội (máy chủ kiểm tra quyền).';
+
+  @override
+  String get salesAiRefused412 =>
+      'Người dùng khác đã thay đổi trước — đã tải lại bảng. Hãy thử lại.';
+
+  @override
+  String get salesAiRefused409 =>
+      'Bước chuyển này không có trong bảng chuyển giai đoạn.';
+
+  @override
+  String get salesAiBidApprove => 'Duyệt hồ sơ thầu (EXEC)';
+
+  @override
+  String get salesAiAll => 'Tất cả';
+
+  @override
+  String get salesAiClosingWithin => 'Hạn chót trong (ngày)';
+
+  @override
+  String get salesAiMinPrice => 'Giá ước tính tối thiểu (KRW)';
+
+  @override
+  String get salesAiHideClosed => 'Ẩn bản cũ · đã hủy';
+
+  @override
+  String salesAiNoticesShown(String shown, String total) {
+    return 'Hiển thị $shown / $total';
+  }
+
+  @override
+  String get salesAiSelfApproveBlocked =>
+      'Bạn không thể duyệt báo giá do chính mình lập (SoD, SAL-06) — cần EXEC khác duyệt.';
+
+  @override
+  String get salesAiApprovedReissue =>
+      'EXEC đã duyệt — trở thành ISSUED khi SALES phát hành lại.';
+
+  @override
+  String get salesAiWaitingExec =>
+      'Chiết khấu vượt hạn mức — đang chờ EXEC duyệt.';
+
+  @override
+  String aiEqpOverlapWarn(String list) {
+    return 'Khoảng thời gian này đã có đặt trước: $list — máy chủ từ chối khi trùng.';
+  }
+
+  @override
+  String get aiEqpSendAnyway => 'Vẫn gửi';
+
+  @override
+  String aiEqpSwapTo(String code) {
+    return 'Đổi sang $code';
+  }
+
+  @override
+  String aiEqpCalendarTitle(String today, String days) {
+    return 'Lịch đặt trước ($days ngày từ $today)';
+  }
+
+  @override
+  String get aiEqpCellPick => 'Chạm để chọn ngày bắt đầu / kết thúc';
+
+  @override
+  String get aiEqpCalendarHint =>
+      'Chạm hai ô để chọn khoảng thời gian (cùng thiết bị)';
+
+  @override
+  String aiEqpSelected(String code, String from, String to) {
+    return 'Đã chọn: $code $from ~ $to — điền sẵn vào yêu cầu đặt';
+  }
+
+  @override
+  String get aiEqpSelfApprove =>
+      'Đặt trước của chính bạn phải do PM · ADMIN khác phê duyệt (EQP-403-003).';
+
+  @override
+  String get aiEqpQrEngOnly =>
+      'Xuất · trả thiết bị bằng QR do kỹ sư (ENG) thực hiện tại hiện trường.';
+
+  @override
+  String get aiEqpKpiCount => 'Thiết bị';
+
+  @override
+  String get aiEqpKpiExpired => 'Hết hạn hiệu chuẩn';
+
+  @override
+  String get aiEqpKpiDueSoon => 'Hiệu chuẩn trong 60 ngày';
+
+  @override
+  String get aiEqpKpiNone => 'Chưa có lịch sử hiệu chuẩn';
+
+  @override
+  String aiEqpUnits(String n) {
+    return '$n';
+  }
+
+  @override
+  String get cstAiAll => 'Tất cả';
+
+  @override
+  String get cstAiPairsOnly => 'Chỉ cặp điều chỉnh';
+
+  @override
+  String cstAiLedgerCount(String rows, String all, String pairs, String sum) {
+    return '$rows / $all dòng · $pairs cặp điều chỉnh · tổng chi phí chuẩn $sum';
+  }
+
+  @override
+  String get cstAiMaskedBanner =>
+      'Cột chi phí thực bị ẩn vì không có quyền xem đơn giá thực (cst:cost-real:read — EXEC · ADMIN). Chỉ hiển thị chi phí chuẩn.';
+
+  @override
+  String get cstAiColPair => 'Cặp điều chỉnh';
+
+  @override
+  String get cstAiColSourceRef => 'Khóa idempotency nghiệp vụ';
+
+  @override
+  String get aiHrqKpiEmployees => 'Nhân viên';
+
+  @override
+  String get aiHrqKpiPending => 'Chứng chỉ chờ duyệt';
+
+  @override
+  String get aiHrqKpiExpiring => 'Hết hạn trong 90 ngày';
+
+  @override
+  String get aiHrqKpiExpired => 'Đã hết hạn';
+
+  @override
+  String aiHrqPersons(String n) {
+    return '$n người';
+  }
+
+  @override
+  String aiHrqCount(String n) {
+    return '$n';
+  }
 }

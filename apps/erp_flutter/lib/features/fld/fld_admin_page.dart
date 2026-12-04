@@ -19,6 +19,19 @@ String lockIssueKindText(AppLocalizations t, Object? kind) =>
 String lockIssueText(AppLocalizations t, Json issue) =>
     issue['kind'] == 'LINEAGE_CARRY_PENDING' && issue['stale'] == true ? t.fldAdmIssueStaleOpen : lockIssueKindText(t, issue['kind']);
 
+/// 잠그지 않은 구역마다 잠금 검사를 미리 읽는다(erp-web 과 같음). 값 = 검사 결과, 실패(권한 · 오류)면 null.
+Future<Map<String, Json?>> preloadLockChecks(Future<Json> Function(String zoneId) check, List<Json> zones) async {
+  final ids = [for (final z in zones) if (z['status'] != 'LOCKED') '${z['id']}'];
+  final rs = await Future.wait([
+    for (final id in ids)
+      check(id).then<Json?>((r) => r, onError: (Object _) => null),
+  ]);
+  return {for (var i = 0; i < ids.length; i++) ids[i]: rs[i]};
+}
+
+/// 잠금 버튼을 눌러도 되나: 미리 읽은 검사가 "준비 안 됨(ready=false)"이면 막는다. 결과를 모르면(실패 · 빈 응답) 서버가 판정하게 둔다.
+bool lockAllowed(Json? check) => check == null || check['ready'] != false;
+
 /// 현장조사 (관리) — 회차 · 구역 잠금 · 동기화 충돌 해결 · 사진 검증 · 회차 매칭(승계 상태) 진입
 class FldAdminPage extends StatefulWidget {
   const FldAdminPage({super.key});
@@ -143,12 +156,28 @@ class _FldAdminPageState extends State<FldAdminPage> {
               ),
               Section(
                 title: t.fldAdmZonesTitle,
-                child: DataTableView<Json>(rows: asList(round['zones']), columns: [
+                child: Loader<Map<String, Json?>>(
+                  deps: [rid, _v],
+                  load: () => preloadLockChecks((id) => context.api.fld.lockCheck(id), asList(round['zones'])),
+                  builder: (context, checks, _) => DataTableView<Json>(rows: asList(round['zones']), columns: [
                   jc(t.fldAdmColZone, 'zoneName'),
                   Col(t.fldAdmColAssignee, (z) => empName(z['assigneeId'])),
                   Col(t.fldAdmColStatus, (z) => z['status'],
                       cell: (z) => StatusBadge(lbl(fldZoneStatusLabel, z['status']), tone: z['status'] == 'LOCKED' ? Tone.ok : Tone.info)),
                   jc(t.fldAdmColDefects, 'defectCount', numeric: true),
+                  Col(t.aiFldColLockCheck, (z) => checks['${z['id']}']?['ready'], cell: (z) {
+                    if (z['status'] == 'LOCKED') return Text(t.aiFldLockedNote);
+                    final id = '${z['id']}';
+                    if (!checks.containsKey(id)) return const Text('—');
+                    final ck = checks[id];
+                    if (ck == null) return Text(t.aiFldNoPermission, key: ValueKey('fld-lock-pre-$id'));
+                    if (ck['ready'] == true) return StatusBadge(t.fldAdmLockReady, key: ValueKey('fld-lock-pre-$id'), tone: Tone.ok);
+                    final issues = asList(ck['issues']);
+                    if (ck['ready'] != false) return const Text('—');
+                    return Column(key: ValueKey('fld-lock-pre-$id'), crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                      for (final x in issues) Text('${lockIssueText(t, x)} ${x['defectCode'] ?? ''} — ${x['message'] ?? ''}'),
+                    ]);
+                  }),
                 ], actions: (z) => [
                   TextButton(
                     key: ValueKey('fld-lock-check-${z['id']}'),
@@ -159,9 +188,14 @@ class _FldAdminPageState extends State<FldAdminPage> {
                     },
                     child: Text(t.fldAdmLockCheck),
                   ),
-                  if (z['status'] != 'LOCKED')
-                    TextButton(key: ValueKey('fld-lock-${z['id']}'), onPressed: () => _lock(z, rid), child: Text(t.fldAdmLock)),
+                  // 잠금 = PM(erp-web 과 같음). 미리 읽은 검사가 준비 안 됨이면 비활성
+                  if (z['status'] != 'LOCKED' && context.hasRole(['PM']))
+                    TextButton(
+                        key: ValueKey('fld-lock-${z['id']}'),
+                        onPressed: lockAllowed(checks['${z['id']}']) ? () => _lock(z, rid) : null,
+                        child: Text(t.fldAdmLock)),
                 ]),
+                ),
               ),
               Loader<List<Json>>(
                 deps: [rid, _v],
@@ -176,7 +210,10 @@ class _FldAdminPageState extends State<FldAdminPage> {
                     Col(t.fldAdmColLocal, (c) => '${c['localValue']}'),
                     Col(t.fldAdmColDeviceActor, (c) => '${short(c['localDeviceId'])} · ${empName(c['localActorId'])}'),
                     jc('HLC', 'localHlc'),
-                  ], actions: (c) => [TextButton(key: ValueKey('resolve-${c['id']}'), onPressed: () => _resolve(c), child: Text(t.fldAdmResolve))]),
+                  ], actions: (c) => [
+                    // 충돌 해결 = PM · ENG(erp-web 과 같음)
+                    if (context.hasRole(['PM', 'ENG'])) TextButton(key: ValueKey('resolve-${c['id']}'), onPressed: () => _resolve(c), child: Text(t.fldAdmResolve)),
+                  ]),
                 ),
               ),
               Loader<List<Json>>(
@@ -194,6 +231,8 @@ class _FldAdminPageState extends State<FldAdminPage> {
                     Col(t.fldAdmColServerHash, (p) => shortHash(p['serverSha256'])),
                     jc(t.fldAdmColReason, 'rejectReason'),
                   ], actions: (p) => [
+                    // 사진 재검증 = PM · QA · AUDITOR(erp-web 과 같음)
+                    if (context.hasRole(['PM', 'QA', 'AUDITOR']))
                     TextButton(
                       onPressed: () => act(context, () => context.api.fld.verify('${p['photoId']}'), ok: (r) => t.fldAdmVerified('${r['result']}')),
                       child: Text(t.fldAdmVerify),

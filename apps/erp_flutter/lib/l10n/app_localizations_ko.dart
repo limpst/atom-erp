@@ -9424,4 +9424,358 @@ class AppLocalizationsKo extends AppLocalizations {
   String cstFxaMissingRateLine(String currency, String last, String projects) {
     return '$currency — $last · 프로젝트 $projects';
   }
+
+  @override
+  String downloadSavedAt(String name, String bytes, String path) {
+    return '$name $bytes bytes 저장 — $path';
+  }
+
+  @override
+  String csvSavedAt(String filename, String rows, String path) {
+    return '$filename $rows행 저장 — $path';
+  }
+
+  @override
+  String aiFacDupTitle(String count) {
+    return '중복 시설물 후보 $count건 (FAC-409-001)';
+  }
+
+  @override
+  String aiFacDupCandidate(String name, String matchedBy) {
+    return '$name — 일치 근거 $matchedBy';
+  }
+
+  @override
+  String aiFacDupSimilarity(String pct) {
+    return ' · 이름 유사도 $pct%';
+  }
+
+  @override
+  String aiFacDupPnuDong(String name) {
+    return '$name — PNU · 동 완전 일치(강제 등록 불가)';
+  }
+
+  @override
+  String get aiFacDupBlocked =>
+      'PNU · 동이 완전히 같은 시설물이 있어 등록할 수 없습니다. 기존 시설물을 쓰세요.';
+
+  @override
+  String get aiFacForceReason => '강제 등록 사유(5자 이상)';
+
+  @override
+  String get aiFacForceSubmit => '사유 남기고 등록';
+
+  @override
+  String get aiFacUseRestrictionBanner => '안전등급 D 이하 — 사용 제한 권고 대상';
+
+  @override
+  String get aiFacMergedBanner => '다른 시설물로 병합된 기록입니다(읽기 전용).';
+
+  @override
+  String get aiDemDecisionNote => '결정 메모(반려 시 필수)';
+
+  @override
+  String get aiDemRejectNeedsNote => '반려 사유(결정 메모)를 먼저 적으세요';
+
+  @override
+  String get aiDemOwnRequest => '본인 요청 — 다른 사람이 승인';
+
+  @override
+  String get aiDemOwnLog => '본인이 쓴 일지 — 다른 사람이 결정';
+
+  @override
+  String aiDemAutoResent(String count) {
+    return '연결됨 — 전송 대기 감리일지 $count건을 같은 작업 ID(clientOpId)로 다시 보냈습니다';
+  }
+
+  @override
+  String get aiDemGapBanner =>
+      '감리자 공백 — 책임 감리원 자격이 끊겼습니다. 새 책임 감리원을 지정할 때까지 감리일지 작성이 막힙니다(DEM-409-006).';
+
+  @override
+  String aiDemCredWarnBanner(String count) {
+    return '자격 만료 · 만료 임박 감리원 $count명 — 만료되면 이 패키지는 감리자 공백이 됩니다.';
+  }
+
+  @override
+  String get aiDemCredExpired => '자격 만료';
+
+  @override
+  String aiDemCredExpiring(String days) {
+    return '자격 만료 임박(D-$days)';
+  }
+
+  @override
+  String get aiDemCredValid => '유효';
+
+  @override
+  String get aiDemCandidateTitle => '배정 전 HRQ 자격 확인';
+
+  @override
+  String get aiDemCandidateNone => '등록된 자격 없음';
+
+  @override
+  String get aiDemCandidateContinue => '그래도 지정';
+
+  @override
+  String get aiDemAssignRefused => '감리원 지정 거절';
+
+  @override
+  String aiDemRefusedReasons(String reasons) {
+    return '사유: $reasons';
+  }
+
+  @override
+  String get aiDemReasonNoQual => '유효한 감리 자격 없음';
+
+  @override
+  String get aiDemReasonTerminated => '퇴사자';
+
+  @override
+  String aiDemFcBlocked(String docs) {
+    return '시공용(FOR_CONSTRUCTION) 발행 불가 — 미결 검토의견: $docs. 의견을 종결한 뒤 발행하세요.';
+  }
+
+  @override
+  String aiDemFcDocItem(String docNo, String count) {
+    return '$docNo $count건';
+  }
+
+  @override
+  String aiDemOpenCommentsRefused(String count) {
+    return '[DEM-409-002] 미결 검토의견 $count건 — 시공용 발행 불가';
+  }
+
+  @override
+  String get aiDemSupersededNoComment =>
+      '대체된(SUPERSEDED) 리비전에는 새 검토의견을 달 수 없습니다';
+
+  @override
+  String get aiAipAutoRefresh => '5초마다 자동 새로고침';
+
+  @override
+  String get aiAipNoTabs =>
+      'AIP 화면을 볼 수 있는 역할이 없습니다(EXEC · PM · ENG · QA · SYSADMIN · AUDITOR).';
+
+  @override
+  String get aiAipOtherStepSelf => '다른 단계를 본인이 승인함 — 4-eyes';
+
+  @override
+  String get aiFldColLockCheck => '잠금 검사';
+
+  @override
+  String get aiFldLockedNote => '잠김 — 수정은 PM 사유 필요';
+
+  @override
+  String get aiFldNoPermission => '확인 권한 없음';
+
+  @override
+  String get aiFldSetupRoleWarn =>
+      '회차 · 구역 설정은 PM(투입 프로젝트) · ADMIN 만 할 수 있습니다 — 서버가 거부합니다.';
+
+  @override
+  String get fcdAiUploadCommit => '업로드 · 확정';
+
+  @override
+  String fcdAiUploadCommitted(String profile, String rows) {
+    return '명세서 확정 — $profile · $rows행 (확정 시 자동 점수)';
+  }
+
+  @override
+  String fcdAiUploadNotValidated(String status, String warnings) {
+    return '명세서 상태 $status: $warnings';
+  }
+
+  @override
+  String get fcdAiOverrideReasonRequired => '재정의 사유를 적어 주세요(FCD-13).';
+
+  @override
+  String get fcdAiOverrideRange => '재정의 범위: 1,000건당 k 5~100 · 최소 점수 20~60';
+
+  @override
+  String get fcdAiOverrideAuditorOnly =>
+      '기본값(1,000건당 20건 · 최소 점수) 재정의는 감사(AUDITOR)만 합니다.';
+
+  @override
+  String get fcdAiDedupFinOnly => '중복 확인 큐는 재무(FIN)만 결정합니다(fcd:dedup:decide).';
+
+  @override
+  String get fcdAiDedupOwn => '본인 카드 거래 — 다른 담당자가 결정(직무 분리)';
+
+  @override
+  String fcdAiDedupPending(String count) {
+    return '중복 확인 대기 $count건';
+  }
+
+  @override
+  String get fcdAiSelfCase => '본인 케이스는 판정할 수 없습니다(서버도 403 FCD-403-001).';
+
+  @override
+  String get fcdAiYamlOpen => 'YAML 파일 열기';
+
+  @override
+  String get fcdAiYamlHint =>
+      '서버가 YAML 을 검증합니다(근거 법령 · 가중치 · 표현식 화이트리스트, 실패 시 FCD-422-004).';
+
+  @override
+  String get portalAiNoClientOrg => '고객사 정보(cid)가 없는 계정입니다. 사용자 선택을 다시 해 주세요.';
+
+  @override
+  String get portalAiSuperseded => '정정본으로 대체된 보고서는 내려받을 수 없습니다(PTL-409-001).';
+
+  @override
+  String get portalAiViewOnly => '열람만 가능';
+
+  @override
+  String get salesAiKpiOpen => '진행 중 기회';
+
+  @override
+  String get salesAiKpiWeighted => '예상 금액(가중)';
+
+  @override
+  String get salesAiKpiWon => '수주 · 계약';
+
+  @override
+  String salesAiCount(String count) {
+    return '$count건';
+  }
+
+  @override
+  String get salesAiDragHint =>
+      '카드를 길게 눌러 다른 열로 끌어 놓거나 단계 버튼을 누르면 단계가 바뀝니다. 초록 테두리 = 갈 수 있는 열, 빨강 = 전이표 밖(서버가 판정).';
+
+  @override
+  String get salesAiRefused403 => '이 역할로는 영업기회 단계를 바꿀 수 없습니다(서버 권한 검사).';
+
+  @override
+  String get salesAiRefused412 => '다른 사용자가 먼저 바꿨습니다 — 보드를 새로 읽었습니다. 다시 시도하세요.';
+
+  @override
+  String get salesAiRefused409 => '단계 전이표에 없는 이동입니다.';
+
+  @override
+  String get salesAiBidApprove => '입찰 품의 승인';
+
+  @override
+  String get salesAiAll => '전체';
+
+  @override
+  String get salesAiClosingWithin => '마감까지(일 이내)';
+
+  @override
+  String get salesAiMinPrice => '추정가격 이상(원)';
+
+  @override
+  String get salesAiHideClosed => '정정 전 차수 · 취소 숨기기';
+
+  @override
+  String salesAiNoticesShown(String shown, String total) {
+    return '$shown / $total건 표시';
+  }
+
+  @override
+  String get salesAiSelfApproveBlocked =>
+      '본인이 작성한 견적은 승인할 수 없습니다(직무 분리, SAL-06) — 다른 임원의 승인이 필요합니다.';
+
+  @override
+  String get salesAiApprovedReissue => '임원 승인 완료 — 영업이 다시 발행하면 ISSUED 가 됩니다.';
+
+  @override
+  String get salesAiWaitingExec => '할인 한도 초과 — 임원(EXEC) 승인 대기 중입니다.';
+
+  @override
+  String aiEqpOverlapWarn(String list) {
+    return '이 기간에 이미 예약이 있습니다: $list — 서버가 겹침을 거절합니다.';
+  }
+
+  @override
+  String get aiEqpSendAnyway => '그래도 보내기';
+
+  @override
+  String aiEqpSwapTo(String code) {
+    return '$code로 바꾸기';
+  }
+
+  @override
+  String aiEqpCalendarTitle(String today, String days) {
+    return '예약 달력 ($today 부터 $days일)';
+  }
+
+  @override
+  String get aiEqpCellPick => '눌러서 예약 시작 · 종료 고르기';
+
+  @override
+  String get aiEqpCalendarHint => '칸을 두 번 눌러 기간 선택(같은 장비)';
+
+  @override
+  String aiEqpSelected(String code, String from, String to) {
+    return '고른 기간: $code $from ~ $to — 예약 요청에 미리 채워짐';
+  }
+
+  @override
+  String get aiEqpSelfApprove =>
+      '본인이 신청한 예약은 다른 PM · ADMIN 이 승인합니다(EQP-403-003).';
+
+  @override
+  String get aiEqpQrEngOnly => 'QR 반출 · 반납은 참여기술자(ENG)가 현장에서 합니다.';
+
+  @override
+  String get aiEqpKpiCount => '장비';
+
+  @override
+  String get aiEqpKpiExpired => '교정 만료';
+
+  @override
+  String get aiEqpKpiDueSoon => '60일 이내 교정';
+
+  @override
+  String get aiEqpKpiNone => '교정 이력 없음';
+
+  @override
+  String aiEqpUnits(String n) {
+    return '$n대';
+  }
+
+  @override
+  String get cstAiAll => '전체';
+
+  @override
+  String get cstAiPairsOnly => '정정 짝만 보기';
+
+  @override
+  String cstAiLedgerCount(String rows, String all, String pairs, String sum) {
+    return '$rows행 / 전체 $all행 · 정정 짝 $pairs쌍 · 표준원가 합계 $sum';
+  }
+
+  @override
+  String get cstAiMaskedBanner =>
+      '실원가 열은 실단가 열람 권한(cst:cost-real:read — EXEC · ADMIN)이 없어 가려집니다. 표준원가만 봅니다.';
+
+  @override
+  String get cstAiColPair => '정정 짝';
+
+  @override
+  String get cstAiColSourceRef => '업무 멱등키';
+
+  @override
+  String get aiHrqKpiEmployees => '직원';
+
+  @override
+  String get aiHrqKpiPending => '승인 대기 자격';
+
+  @override
+  String get aiHrqKpiExpiring => '90일 내 만료';
+
+  @override
+  String get aiHrqKpiExpired => '만료';
+
+  @override
+  String aiHrqPersons(String n) {
+    return '$n명';
+  }
+
+  @override
+  String aiHrqCount(String n) {
+    return '$n건';
+  }
 }

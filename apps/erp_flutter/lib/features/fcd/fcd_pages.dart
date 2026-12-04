@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
@@ -22,7 +23,8 @@ String safeMasked(Object? m) {
   return digits.length > 10 ? s.replaceAll(RegExp(r'\d(?=(?:\D*\d){4})'), '*') : s;
 }
 
-Future<void> uploadStatement(BuildContext context, VoidCallback then) async {
+/// 명세서 업로드. [commit] 이면 erp-web 검토 큐 화면처럼 업로드 뒤 바로 확정한다(VALIDATED 가 아니면 확정하지 않고 상태 · 경고를 알린다).
+Future<void> uploadStatement(BuildContext context, VoidCallback then, {bool commit = false}) async {
   final t = context.l10n;
   final f = await pickFile(accept: '.csv,.xlsx,.xls,.html');
   if (f == null) {
@@ -30,8 +32,41 @@ Future<void> uploadStatement(BuildContext context, VoidCallback then) async {
     return;
   }
   if (!context.mounted) return;
-  await act(context, () => context.api.fcd.uploadStatement(f.$1, f.$2),
-      ok: (b) => t.fcdUploaded('${b['filename']}', lbl(fcdBatchStatusLabel, b['status']), '${b['rows_total']}', '${b['rows_error']}'), then: then);
+  if (!commit) {
+    await act(context, () => context.api.fcd.uploadStatement(f.$1, f.$2),
+        ok: (b) => t.fcdUploaded('${b['filename']}', lbl(fcdBatchStatusLabel, b['status']), '${b['rows_total']}', '${b['rows_error']}'), then: then);
+    return;
+  }
+  await uploadAndCommit(context, f.$1, f.$2, then);
+}
+
+/// 업로드 → VALIDATED 면 :commit(확정 시 자동 점수). 아니면 확정하지 않고 상태 · 경고를 알린다(erp-web FcdCasesPage 와 같음).
+Future<void> uploadAndCommit(BuildContext context, String name, List<int> bytes, VoidCallback then) async {
+  final t = context.l10n;
+  final api = context.api.fcd;
+  await act(context, () async {
+    final b = await api.uploadStatement(name, Uint8List.fromList(bytes));
+    if (b['status'] != 'VALIDATED') {
+      // 화면 안 오류(서버 호출은 성공) — problem 꼴로 던져 act() 가 문구만 보이게
+      throw ProblemError({'status': 422, 'title': '${b['status']}', 'detail': t.fcdAiUploadNotValidated('${b['status']}', ((b['warnings'] as List?) ?? const []).join(' / '))});
+    }
+    return api.commitImport('${b['id']}');
+  }, ok: (b) => t.fcdAiUploadCommitted('${b['profile_code']}', '${b['rows_total']}'), then: then);
+}
+
+/// 중복 후보가 본인 카드 거래인가(FCD-11 직무 분리 — 서버도 403 FCD-403-004). [txns] = 거래 id → 거래.
+bool dedupIsOwn(Json cand, Map<String, Json> txns, String me) => me.isNotEmpty &&
+    [cand['txn_id'], cand['new_txn_id']].any((id) {
+      final e = txns['$id']?['employee_id'];
+      return e != null && '$e' == me;
+    });
+
+/// 검토 큐 재정의 값 확인: 범위(k 5~100 · 점수 20~60)와 사유. 문제 없으면 null.
+String? queueOverrideProblem(AppLocalizations t, num? k, num? minScore, String? reason) {
+  if (k == null && minScore == null) return null;
+  if ((k != null && (k < 5 || k > 100)) || (minScore != null && (minScore < 20 || minScore > 60))) return t.fcdAiOverrideRange;
+  if ((reason ?? '').trim().isEmpty) return t.fcdAiOverrideReasonRequired;
+  return null;
 }
 
 class FcdCasesPage extends StatefulWidget {
@@ -47,14 +82,23 @@ class _FcdCasesPageState extends State<FcdCasesPage> {
 
   Future<void> _run() async {
     final t = context.l10n;
+    // FCD-13: 기본값 재정의(k · 최소 점수)는 감사(AUDITOR)만, 사유 필수 — 서버 범위 k 5~100 · 점수 20~60
+    final auditor = context.hasRole(['AUDITOR']);
     final f = await formDialog(context, t.fcdRunQueue, [
       FSpec('ym', t.fcdPeriodField, initial: todayIso().substring(0, 7), required: true),
       FSpec('policy', t.fcdPolicy, kind: FKind.select, options: {'MONTHLY_BUDGET': t.fcdPolicyMonthly, 'THRESHOLD': t.fcdPolicyThreshold}),
-      FSpec('kPer1000', t.fcdKPer1000, kind: FKind.number),
-      FSpec('minScore', t.fcdMinScore, kind: FKind.number),
-      FSpec('reason', t.fcdOverrideReason),
-    ], submit: t.fcdRun);
+      if (auditor) ...[
+        FSpec('kPer1000', t.fcdKPer1000, kind: FKind.number),
+        FSpec('minScore', t.fcdMinScore, kind: FKind.number),
+        FSpec('reason', t.fcdOverrideReason),
+      ],
+    ], submit: t.fcdRun, note: auditor ? t.fcdAiOverrideRange : t.fcdAiOverrideAuditorOnly);
     if (f == null || !mounted) return;
+    final problem = queueOverrideProblem(t, f['kPer1000'] as num?, f['minScore'] as num?, f['reason'] as String?);
+    if (problem != null) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(problem)));
+      return;
+    }
     final override = f['kPer1000'] != null || f['minScore'] != null ? {'kPer1000': f['kPer1000'], 'minScore': f['minScore'], 'reason': f['reason'] ?? ''} : null;
     await act(context, () => context.api.fcd.runReviewQueue(f['ym'], f['policy'], override),
         ok: (r) => t.fcdQueueResult('${r['period']}', '${r['nTxn']}', '${((r['selected'] as List?) ?? const []).length}', '${((r['casesOpened'] as List?) ?? const []).length}'),
@@ -63,13 +107,13 @@ class _FcdCasesPageState extends State<FcdCasesPage> {
 
   @override
   Widget build(BuildContext context) {
-    final canQueue = context.hasRole(['FIN', 'AUDITOR']);
+    // erp-web: 수집 · 검토 큐 패널 = FIN · AUDITOR · ADMIN, 명세서 업로드 · 확정 = FIN · ADMIN
+    final canQueue = context.hasRole(['FIN', 'AUDITOR', 'ADMIN']);
+    final canUpload = context.hasRole(['FIN', 'ADMIN']);
     final t = context.l10n;
     return PageScaffold(title: t.fcdCasesTitle, actions: [
-      if (canQueue) ...[
-        OutlinedButton(onPressed: () => uploadStatement(context, _bump), child: Text(t.fcdUploadStatement)),
-        FilledButton(onPressed: _run, child: Text(t.fcdRunQueue)),
-      ],
+      if (canUpload) OutlinedButton(key: const ValueKey('fcd-upload-commit'), onPressed: () => uploadStatement(context, _bump, commit: true), child: Text(t.fcdAiUploadCommit)),
+      if (canQueue) FilledButton(key: const ValueKey('fcd-run-queue'), onPressed: _run, child: Text(t.fcdRunQueue)),
     ], children: [
       Loader<List<Json>>(
         deps: [_v],
@@ -141,11 +185,15 @@ class _CaseDetail extends StatelessWidget {
                   },
                   child: Text(t.fcdSubmitExplanation),
                 ),
-              if (context.hasRole(['AUDITOR']) && (st == 'SUBMITTED' || st == 'ESCALATED')) ...[
-                OutlinedButton(onPressed: () => act(context, () => api.requestSupplement(id), ok: (_) => t.fcdSupplementRequested, then: onChanged), child: Text(t.fcdRequestSupplement)),
-                if (st == 'SUBMITTED') OutlinedButton(onPressed: () => act(context, () => api.escalate(id), ok: (_) => t.fcdEscalated, then: onChanged), child: Text(t.fcdEscalate)),
+              if (st == 'SUBMITTED' && context.hasRole(['FIN', 'AUDITOR']))
+                OutlinedButton(key: const ValueKey('fcd-supplement'), onPressed: () => act(context, () => api.requestSupplement(id), ok: (_) => t.fcdSupplementRequested, then: onChanged), child: Text(t.fcdRequestSupplement)),
+              if (st == 'SUBMITTED' && context.hasRole(['AUDITOR', 'EXEC']))
+                OutlinedButton(key: const ValueKey('fcd-escalate'), onPressed: () => act(context, () => api.escalate(id), ok: (_) => t.fcdEscalated, then: onChanged), child: Text(t.fcdEscalate)),
+              if (context.hasRole(['AUDITOR', 'EXEC']) && (st == 'SUBMITTED' || st == 'ESCALATED')) ...[
+                if (mine) Text(t.fcdAiSelfCase, key: const ValueKey('fcd-self-case'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
                 FilledButton(
-                  onPressed: () async {
+                  key: const ValueKey('fcd-verdict'),
+                  onPressed: mine ? null : () async {
                     final f = await formDialog(context, t.fcdAuditDecisionDialog, [
                       FSpec('label', t.fcdLabel, kind: FKind.select, options: fcdLabelLabel),
                       FSpec('reason', t.fcdReason, required: true, kind: FKind.multiline),
@@ -253,22 +301,39 @@ class _FcdImportsPageState extends State<FcdImportsPage> {
               ]),
               ]),
             ),
-        t.fcdTabDedup: (c) => Loader<List<Json>>(
+        t.fcdTabDedup: (c) => !c.hasRole(['FIN'])
+            ? Padding(padding: const EdgeInsets.all(16), child: Text(t.fcdAiDedupFinOnly, key: const ValueKey('fcd-dedup-fin-only')))
+            : Loader<(List<Json>, Map<String, Json>)>(
               deps: [_v],
-              load: () => api.dedupCandidates(),
-              builder: (c, rows, _) => DataTableView<Json>(rows: rows, empty: t.fcdNoDedup, columns: [
+              load: () async {
+                final rows = await api.dedupCandidates();
+                final txns = await api.transactions().catchError((_) => <Json>[]);
+                return (rows, {for (final x in txns) '${x['id']}': x});
+              },
+              builder: (c, d, _) {
+                final (rows, txns) = d;
+                return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                Wrap(children: [Kpi(t.fcdTabDedup, t.fcdAiDedupPending('${rows.where((x) => x['decision'] == null).length}'))]),
+                DataTableView<Json>(rows: rows, empty: t.fcdNoDedup, columns: [
                 jc(t.fcdColExistingTxn, 'txn_id', fmt: short),
                 jc(t.fcdColNewTxn, 'new_txn_id', fmt: short),
                 jc(t.fcdColScore, 'score', fmt: (v) => fmtNum(v, 3), numeric: true),
                 jc(t.fcdColFeatures, 'features'),
                 jc(t.fcdColDecision, 'decision'),
                 jc(t.fcdColCreated, 'created_at', fmt: fmtDateTime),
-              ], actions: (d) => [
-                if (d['decision'] == null) ...[
-                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'MERGE'), ok: (_) => t.fcdMerged, then: _bump), child: Text(t.fcdMerge)),
-                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'SEPARATE'), ok: (_) => t.fcdKeptSeparate, then: _bump), child: Text(t.fcdSeparate)),
-                ],
-              ]),
+              ], actions: (d) {
+                // FCD-11 직무 분리: 본인 카드 거래는 다른 담당자가 결정(서버도 403 FCD-403-004)
+                final own = dedupIsOwn(d, txns, c.me);
+                return [
+                  if (d['decision'] == null) ...[
+                    TextButton(key: ValueKey('dedup-merge-${d['id']}'), onPressed: own ? null : () => act(c, () => api.decideDedup('${d['id']}', 'MERGE'), ok: (_) => t.fcdMerged, then: _bump), child: Text(t.fcdMerge)),
+                    TextButton(onPressed: own ? null : () => act(c, () => api.decideDedup('${d['id']}', 'SEPARATE'), ok: (_) => t.fcdKeptSeparate, then: _bump), child: Text(t.fcdSeparate)),
+                    if (own) Tooltip(message: t.fcdAiDedupOwn, child: Text(t.fcdAiDedupOwn, key: ValueKey('dedup-sod-${d['id']}'), style: const TextStyle(fontSize: 12))),
+                  ],
+                ];
+              }),
+                ]);
+              },
             ),
       }),
     ]);
@@ -287,17 +352,31 @@ class _FcdRulesetsPageState extends State<FcdRulesetsPage> {
   Widget build(BuildContext context) {
     final api = context.api.fcd;
     final t = context.l10n;
+    Future<void> draft([String? initial]) async {
+      final f = await formDialog(context, t.fcdDraftDialog, [FSpec('yaml', 'YAML', kind: FKind.multiline, required: true, hint: 'version: 2026.2\nrules: ...', initial: initial)],
+          submit: t.fcdDraftSubmit, note: t.fcdAiYamlHint);
+      if (f == null || !context.mounted) return;
+      await act(context, () => api.draftRuleSet(f['yaml']), ok: (r) => t.fcdDraftRegistered('${r['version']}', '${r['rules']}'), then: () => setState(() => _v++));
+    }
+
     return PageScaffold(title: t.fcdRulesetsTitle, actions: [
-      if (context.hasRole(['FIN', 'AUDITOR']))
-        FilledButton(
-          key: const ValueKey('rs-draft'),
+      if (context.hasRole(['FIN', 'AUDITOR'])) ...[
+        OutlinedButton.icon(
+          key: const ValueKey('rs-yaml-file'),
           onPressed: () async {
-            final f = await formDialog(context, t.fcdDraftDialog, [const FSpec('yaml', 'YAML', kind: FKind.multiline, required: true, hint: 'version: 2026.2\nrules: ...')], submit: t.fcdDraftSubmit);
-            if (f == null || !context.mounted) return;
-            await act(context, () => api.draftRuleSet(f['yaml']), ok: (r) => t.fcdDraftRegistered('${r['version']}', '${r['rules']}'), then: () => setState(() => _v++));
+            final f = await pickFile(accept: '.yaml,.yml,text/yaml');
+            if (!context.mounted) return;
+            if (f == null) {
+              ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.fcdNoFilePicked)));
+              return;
+            }
+            await draft(utf8.decode(f.$2, allowMalformed: true).replaceFirst('\uFEFF', ''));
           },
-          child: Text(t.fcdDraftSubmit),
+          icon: const Icon(Icons.file_open),
+          label: Text(t.fcdAiYamlOpen),
         ),
+        FilledButton(key: const ValueKey('rs-draft'), onPressed: draft, child: Text(t.fcdDraftSubmit)),
+      ],
     ], children: [
       Banner2(t.fcdFourEyesBanner),
       Loader<List<Json>>(

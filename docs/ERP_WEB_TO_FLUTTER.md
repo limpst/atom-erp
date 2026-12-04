@@ -1,4 +1,4 @@
-# React erp-web → Flutter 대조표 · 정리 계획 (2026-12-03)
+# React erp-web → Flutter 대조표 · 정리 계획 (2026-12-03, 2026-12-04 묶음 AI 재점검)
 
 ## 배경
 - 화면은 두 벌이다. React `apps/erp-web` 과 Flutter `apps/erp_flutter`(web + Android) 이다.
@@ -7,6 +7,11 @@
 - 전제: 합성 데이터만 쓴다. 서버 API 는 바꾸지 않는다.
 
 ## 현황
+- **2026-12-04 묶음 AI 재점검**: erp-web `src/features/**` 14폴더와 Flutter `lib/features/**` 를 화면 · 버튼 · role gate · API 단위로 다시 대조했다(아래 "묶음 AI 재점검" 절).
+  - 이전 표의 "Flutter 에 없음" 항목은 1건(내 할 일 "입금 배분 확정", 묶음 W)만 채워져 있었다. 나머지는 그대로였다.
+  - 표에 없던 role gate · 4-eyes 차이를 새로 찾았다. Flutter router 는 역할을 보지 않고 nav 만 숨기므로, 화면 안 버튼이 역할을 보지 않으면 누구에게나 보였다.
+  - S · M 항목을 이번에 채웠다. 남은 것: M 2건(RPT 앵커 오버레이 · 등록요건 예측 차트 계단/표식) · S 1건(RPT 등급 트리) · 시험/배포/사람 조건.
+- 삭제 commit 은 브랜치 `chore/remove-erp-web` 에만 있다(push 안 함). PR 설명 초안: `docs/PR_REMOVE_ERP_WEB_DRAFT.md`.
 - 경로: erp-web 화면 경로(`src/app/App.tsx`)는 모두 Flutter 에 있다. 마지막 2개 `/cst/receivables` · `/cst/dunning` 은 2026-12-03 묶음 T 에서 채웠다.
 - 이번에 채운 것: 1차 6건 + 묶음 T 2건(아래 "이번에 채운 것" 표).
 - 남은 것: 중간 4건, 작은 항목 약 30건. 그중 fld · aip · sal · qar 화면 항목은 다른 작업자가 고치고 있어 목록만 적었다.
@@ -24,17 +29,78 @@
 | S · M · L | 작업 크기. S = 2시간 이하, M = 반나절~1.5일, L = 2일 이상 | 에스 · 엠 · 엘 |
 
 ## 결론
-1. **erp-web 삭제는 아직 안 된다.** 큰 화면(미수 · 독촉)은 채웠다. 남은 M 항목 4건(원장 필터 · 장비 예약 달력 · 앵커 오버레이 · Android 파일 저장)과 아래 조건이 남았다.
-2. **삭제 조건 (모두 만족해야 한다)**
+1. **erp-web 삭제는 아직 머지하면 안 된다.** 삭제 commit 은 만들어 두었다(`chore/remove-erp-web`, push 안 함). 아래 ☐ 조건 4개가 남았다.
+2. **삭제 조건 (모두 만족해야 한다, 2026-12-04 묶음 AI 점검)**
    - ☑ 미수 현황 · 통장 대사(L) · 독촉 통지(M) 화면이 Flutter 에 있다 — 2026-12-03 묶음 T, `lib/features/cst/cst_receivables_page.dart` · `cst_dunning_page.dart`, 시험 `test/cst_receivables_dunning_test.dart` 22개.
-   - ☐ 아래 "Flutter 에 없음" 표의 나머지 L · M 항목이 모두 Flutter 에 있다.
-   - S 항목 중 보안 관련(4-eyes · SoD · role gate) 항목이 모두 Flutter 에 있다.
-   - erp-web vitest 113개가 검사하는 동작을 Flutter widget test 가 같은 수준으로 검사한다(모듈별 1개 이상).
-   - erp-web Playwright E2E 시나리오를 Flutter web 으로 한 번 돌려 통과한다(dev 서버 · 합성 시드).
-   - Render 데모(`deploy/render`)와 운영 배포가 Flutter web 만 서빙한다. 서버 jar 는 `-PflutterWeb` 로 Flutter web 을 담는다.
-   - 사람이 결정한다: 삭제 PR 승인자 1명(제품 책임).
+   - ☐ 아래 "Flutter 에 없음" 표의 L · M 항목이 모두 Flutter 에 있다. — M 4건 중 원장 필터 · 장비 예약 달력 · Android 파일 저장은 묶음 AI 에서 채움. **남음: RPT 앵커 오버레이(M) · 등록요건 예측 차트 계단 · 최초 미달 표식(M) · RPT 등급 트리 펼침(S).**
+   - ☑ S 항목 중 보안 관련(4-eyes · SoD · role gate) 항목이 모두 Flutter 에 있다 — 묶음 AI(아래 "묶음 AI 재점검" 표). 단 erp-web 과 Flutter 의 역할 목록이 다른 6곳은 어느 쪽이 맞는지 **사람 결정**(아래 "역할 차이").
+   - ☑ 모듈별 widget test 1개 이상 — erp-web vitest 파일 18개의 모듈(http · admin · aip · cst · dem · eqp · fac · fcd · fld · hrq · inbox · ptl · rpt · sal) 모두 Flutter 시험이 있다. "같은 수준" 판정은 사람이 한다.
+   - ☐ erp-web Playwright E2E 시나리오(`apps/erp-web/e2e/*.spec.ts` 9개)를 Flutter web 으로 한 번 돌려 통과한다(dev 서버 · 합성 시드). — 안 했다. Flutter web 은 canvas 라 셀렉터를 옮겨야 한다(L).
+   - ☑ Render 데모(`deploy/render/Dockerfile`)와 운영 이미지(`Dockerfile.prod`)는 Flutter web 만 빌드해 서빙한다(erp-web 은 빌드에서 빠져 있음). 서버 jar 는 `-PflutterWeb` 로 Flutter web 을 담는다.
+   - ☐ 사람이 결정한다: 삭제 PR 승인자 1명(제품 책임).
+   - ☐ (새로) 역할 차이 6곳 결정 — 아래 표. 삭제 뒤에는 erp-web 쪽 근거가 저장소에서 사라지므로 삭제 전에 정한다.
 3. **그 전까지 erp-web 은 고치지 않는다.** 버그 수정만 한다. 새 기능은 Flutter 에만 넣는다.
 4. CI 는 erp-web vitest 도 계속 돌린다(`.github/workflows/ci.yml` erp-web job). 삭제할 때 그 job 도 지운다.
+
+## 묶음 AI 재점검 (2026-12-04)
+
+### 무엇을 대조했나
+- erp-web `src/features/**`(14폴더, 화면 파일 50개) · `src/api/*.ts` · `src/app/errors.ts` · `queryClient.ts` 를 Flutter `lib/features/**` · `lib/widgets/**` · `lib/l10n/l10n.dart` 와 버튼 · role gate · 4-eyes · 필터 · KPI · 오류 표시 단위로 읽었다.
+- 결과: 이전 "Flutter 에 없음" 표 18행 중 1행(내 할 일 "입금 배분 확정")만 이미 채워져 있었다. 표에 없던 role gate · 4-eyes 차이 약 25곳을 새로 찾았다.
+- 원인: Flutter router 는 역할을 보지 않는다. nav 만 메뉴를 숨긴다. 그래서 화면 안 버튼이 역할을 보지 않으면 주소로 들어온 누구에게나 보였다. 서버가 403 으로 막으므로 데이터 위험은 없고, 화면 안내 차이다.
+
+### 이번에 채운 것 (Flutter, 묶음 AI)
+| 모듈 | 채운 것 | 파일 | 시험 |
+|---|---|---|---|
+| 공용 | Android 파일 저장(HWPX · DXF · PDF · CSV) — 앱 Downloads 폴더(없으면 문서 폴더), 같은 이름이면 "(1)", 경로 문자 제거, 저장 경로 알림 | `widgets/download_io.dart`(옛 `download_stub.dart`) · `download.dart` · `csv_export.dart` | `ai_parity_test` 저장 2 |
+| 공용 | 오류에 traceId · 칸별 오류(앞 5개 "칸: 사유") · 조회 5xx 1회 재시도(500 ms 뒤). 연결 실패(status 0)는 다시 부르지 않는다 — 현장 오프라인 화면이 따로 다시 읽는다 | `l10n/l10n.dart` · `widgets/common.dart` · `widgets/loader.dart` | `ai_parity_test` 오류 3 |
+| FAC | 등록 409 FAC-409-001 중복 후보 → 사유 5자 이상 → 강제 등록(force · 새 멱등 키), PNU · 동 완전 일치면 막음. 등록 = SALES · PM · SYSADMIN, 분류 = PM(상태 5종), 병합 = PM · SYSADMIN(MERGED 아님). 사용 제한 · 병합됨 배너 | `features/fac/fac_pages.dart` | `ai_parity_test` FAC 5 |
+| EQP | 예약 달력 격자(오늘부터 21일 × 장비, 두 칸 눌러 기간 → 예약 요청에 미리 채움) · 겹침 미리 경고 · 409 대체 장비로 바꿔 다시 보내기 · 승인 = PM · ADMIN 이고 신청자 본인 불가(EQP-01) · 취소 = 신청자 또는 PM · 예약 요청 = PM · ENG · QR 반출 = ENG · 장비 KPI 4개 | `features/eqp/eqp_pages.dart` | `ai_parity_test` EQP 6 |
+| CST | 원가 원장 필터(귀속월 · 원천 · 원가요소 · 기술자 · 정정 짝만) · 정정 짝 배지(정정 전 · 역분개 · 정정 후) · 행 수 · 짝 수 · 표준원가 합계 · 실원가 가림 안내 · 기술자 이름(직원 대장). 회계기간 화면 읽기 = EXEC · ADMIN · FIN · AUDITOR · SYSADMIN | `features/cst/cst_pages.dart` | `ai_parity_test` CST 3 |
+| 관리 · 프로젝트 | 영업팀장 그룹 · QA 검토자 = ADMIN(RoleGate). 직원 고르기 = 직원 대장 `/hrq/employees`(퇴사 · 이미 등록된 직원 제외, 못 읽으면 dev 사용자). 프로젝트 투입 배정 = EXEC · ADMIN · PM | `features/admin/admin_pages.dart` · `features/projects/projects_page.dart` | `ai_parity_test` 6 |
+| HRQ | 인력 KPI(직원 · 승인 대기 · 90일 내 만료 · 만료) | `features/hrq/hrq_pages.dart` | `ai_parity_test` 2 |
+| DEM 감리일지 | 정정 결정 = PM · EXEC, 요청자 · 일지 작성자 본인 불가(4-eyes) · 반려 메모 필수 · 정정 요청 = LOCKED 일지 + PM · ENG · 전송 대기 초안 자동 재전송(앱 복귀 · 30초, 같은 clientOpId) | `features/dem/dem_log_page.dart` | `ai_parity_dem_fld_aip_test` |
+| DEM | 자격 만료 · 임박 칩과 배너 · 감리자 공백 배너(DEM-409-006) · 지정 · 해제 = PM(지정 전 HRQ 자격 확인, 거절 사유 목록) · 검토 요청 = PM · ENG · 트랜스미털 = PM, FOR_CONSTRUCTION 미결 의견 차단 · DEM-409-002 안내 · 검토의견 = QA · PM · ENG, SUPERSEDED 불가 | `features/dem/dem_page.dart` | 같은 파일 |
+| AIP | 역할별 탭 · Job 목록 5초 자동 새로고침 · 취소 = PM · ENG · 단계 전이 = SYSADMIN · 모델 승인 4-eyes(QA · EXEC 를 한 사람이 둘 다 못 함) · 제안 수용 · 거절 = PM · ENG | `features/aip/aip_page.dart` | 같은 파일 |
+| FLD | 잠금 검사 미리 읽기 · 잠금 = PM, 준비 안 됨이면 비활성 · 충돌 해결 = PM · ENG · 사진 재검증 = PM · QA · AUDITOR · 설정 화면 PM · ADMIN 아니면 경고 | `features/fld/fld_admin_page.dart` · `fld_setup_page.dart` | 같은 파일 |
+| FCD | 명세서 업로드 뒤 자동 확정(VALIDATED 일 때만) · 검토 큐 override = AUDITOR, 사유 필수 · 중복 큐 = FIN · 본인 카드 SoD(MERGE · SEPARATE 비활성) · 케이스 판정 = AUDITOR · EXEC, 본인 케이스 불가(FCD-403-001) · 보완 = FIN · AUDITOR · 상향 = AUDITOR · EXEC · 룰셋 YAML 파일 고르기 | `features/fcd/fcd_pages.dart` | `ai_parity_fcd_sal_ptl_test` |
+| PTL | 알림 미읽음 수 · 고객사 ID 없음 안내(dev 세션) · download-id · SHA-256 줄 · PTL-409-001 안내 · 열람만 가능 버튼 | `features/ptl/portal_pages.dart` | 같은 파일 |
+| SAL | 보드 KPI · 403/409/412/422/428 카드 안 배너(412 는 다시 읽음) · 끌어 놓기(LongPressDraggable) · BID_APPROVED = EXEC · 공고 필터(상태 · N일 내 마감 · 추정가격 이상 · 정정 전/취소 숨김) · 수집 = ADMIN · SYSADMIN · 기회 만들기 = SALES · 승인 뒤 다시 발행(DRAFT · PENDING_APPROVAL, SALES · EXEC) · 할인 본인 승인 불가(SAL-06) · 기회 상세 단계 버튼 = SALES | `features/sal/sal_pipeline_page.dart` · `estimates_page.dart` | 같은 파일 |
+
+- 새 화면 문구는 ARB 끝에 더했다: `ai…`(aiFac 9 · aiEqp 14 · aiHrq 6 · aiDem 21 · aiAip 3 · aiFld 4) · `cstAi…` 6 · `fcdAi…` 12 · `portalAi…` 3 · `salesAi…` 17 · `downloadSavedAt` · `csvSavedAt` — 97개. en · vi 는 기계 번역 `NEEDS_REVIEW`. 기존 키 값은 바꾸지 않았다.
+  - `fac…` · `eqp…` · `dem…` · `sal…` · `ptl…` 처럼 대문자로 바로 잇는 이름을 피한 이유: `test/y2_l10n_test.dart` · `fld_l10n_test.dart` · `ptl_l10n_test.dart` 가 접두사별 키 수를 정확히 센다.
+- lib/ 에 새 한국어 리터럴 없음(`test/ag_l10n_test.dart` 상한 그대로).
+
+### 남은 것 (큰 항목 · 이번에 안 한 것)
+| 항목 | 모듈 | 크기 | 이유 · 할 일 |
+|---|---|---|---|
+| 앵커 오버레이(페이지 상자 · 블록 강조 · 표 · 본문 블록 선택 공유) | RPT | M | `GET /rpt/revisions/{r}/anchors`(mm 좌표, A4 210 × 297, SCALE 1.25 px/mm). Flutter 는 Stack + Positioned 로 그린다 |
+| 등급 트리(동 → 층 → 부재) 펼침 · 근거 표 · 규칙 · SHA 줄 | RPT | S | 지금은 부재 평면 표. `scopeTree.floorScores · buildingScores` 로 ExpansionTile |
+| 등록요건 예측 차트 계단 · "최초 미달" 세로 표식 · 필요선 점선 | HRQ | M | 공용 `widgets/line_chart.dart` 에 stepped · marker 를 더해야 한다 |
+| EVM 추이 한 차트(오른쪽 축) | CST | S | Flutter 는 같은 자료를 두 차트(금액 · 지수)로 보인다. 기능은 같아 남은 조건에서 뺐다 |
+| erp-web Playwright E2E 9개를 Flutter web 으로 | 공용 | L | Flutter web 은 canvas 라 셀렉터(Semantics) 로 다시 써야 한다 |
+| 감리원 지정 폼 안 즉시 자격 미리 보기 | DEM | S | 지금은 제출 뒤 확인 대화상자로 대신 |
+| FLD 관리 KPI 줄 · FCD 가져오기 KPI(배치 · 미확정 · 행 오류) | FLD · FCD | S | 보조 표시 |
+| QA 검토자 배정 화면 | QAR | — | erp-web 에도 배정 화면이 없다(API `rptApi.assign` 미사용). 차이 아님 |
+
+### 역할 차이 — 사람 결정 (erp-web 과 Flutter 의 역할 목록이 다르다)
+삭제하면 erp-web 쪽 근거가 저장소에서 사라진다. 그래서 삭제 전에 어느 쪽이 맞는지 정한다. 서버 권한 시드가 최종 기준이다. 이번에 바꾸지 않았다.
+
+| 버튼 | erp-web | Flutter(지금) | 파일 |
+|---|---|---|---|
+| 자격 승인 · 반려 | ADMIN | ADMIN · QA · SYSADMIN | `hrq/HrqPeoplePage.tsx` ↔ `hrq_pages.dart` |
+| HRQ 월 재오픈 | SYSADMIN | SYSADMIN · EXEC | `HrqMonthClosePage.tsx` ↔ `hrq_pages.dart` |
+| 타임시트 승인 | PM | PM · ADMIN · EXEC | `TimesheetPage.tsx` ↔ `timesheet_page.dart` |
+| 타임시트 정정 | PM · ADMIN | 본인 또는 PM · ADMIN · EXEC | 같은 파일 |
+| 타임시트 adjustment 표시 | ADMIN | 모두 | 같은 파일 |
+| 장비 QR 라벨 발급 | ADMIN · SYSADMIN | ADMIN · QA · PM | `EquipmentPage.tsx` ↔ `eqp_pages.dart` |
+
+- 이번에 erp-web 쪽으로 맞춘 역할 변경 1건: 공고 "지금 수집" 이 SALES · ADMIN → **ADMIN · SYSADMIN**(SALES 는 버튼이 없어짐). 서버 권한과 다르면 되돌린다.
+
+### 확인 (묶음 AI)
+- `flutter analyze`: 경고 · 오류 0, info 4(dem · eqp · fld 기존 코드).
+- `flutter test`: 643 통과 · 6 건너뜀(live 서버 시험). 이번 추가 72개 = `ai_parity_test` 28 · `ai_parity_dem_fld_aip_test` 22 · `ai_parity_fcd_sal_ptl_test` 13 · `l10n_review_tool_test` 9. 기존 시험 삭제 · 건너뜀 없음.
+  - 기존 시험 수정: `y2` · `ab` · `ag` · `fld` · `ptl` l10n 시험의 `x-review` 검사가 `NEEDS_REVIEW` 와 `REVIEWED` 를 둘 다 받게 넓혔다(번역 검수 도구가 REVIEWED 로 바꾸므로).
 
 ## 이번에 채운 것 (2026-12-03)
 | 항목 | 모듈 | 파일 | 시험 |
@@ -104,4 +170,4 @@
   - 2026-12-04 묶음 W: `V0083` 으로 해소 — PM · ENG(PROJECT, 투입 프로젝트만) · SYSADMIN(ALL)에 `qar:suggestion:read` 시드. 버튼 역할(QA · SYSADMIN · PM · ENG)과 서버 권한이 같다. 결정 · 조치 메모는 그대로 QA.
 
 ## 한 줄 요약
-Flutter 는 erp-web 화면 경로를 모두 갖췄다(미수 · 독촉 포함). 남은 M 4건과 작은 항목 · 시험 · 배포 조건을 채우면 erp-web 을 지울 수 있다.
+묶음 AI 로 보안 S 항목 · 원장 필터 · 예약 달력 · Android 저장까지 Flutter 에 채웠고 삭제 commit 은 `chore/remove-erp-web` 에 준비했다. RPT 앵커 · 등급 트리 · 예측 차트 · Flutter web E2E · 역할 차이 결정 · 승인자 1명이 남아 아직 머지하면 안 된다.

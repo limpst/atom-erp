@@ -4,7 +4,8 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
-bool saveBytes(Uint8List bytes, String name, String type) {
+/// 브라우저 저장 — 돌려주는 값 = 파일 이름(브라우저가 저장 위치를 정한다)
+Future<String?> saveBytes(Uint8List bytes, String name, String type) async {
   final blob = web.Blob([bytes.toJS].toJS, web.BlobPropertyBag(type: type));
   final url = web.URL.createObjectURL(blob);
   final a = web.HTMLAnchorElement()
@@ -14,7 +15,7 @@ bool saveBytes(Uint8List bytes, String name, String type) {
   a.click();
   a.remove();
   web.URL.revokeObjectURL(url);
-  return true;
+  return name;
 }
 
 /// 브라우저 파일 선택 → (이름, 바이트)

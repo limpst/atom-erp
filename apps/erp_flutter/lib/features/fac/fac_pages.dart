@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../api/http_client.dart' show newIdempotencyKey;
+import '../../api/http_client.dart' show ProblemError, newIdempotencyKey;
 import '../../api/labels.dart';
 import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
@@ -20,6 +20,61 @@ import '../../widgets/pickers.dart';
 Map<String, String> get sitbeopClassLabel {
   final t = AppLocale.strings;
   return {'CLASS1': t.facClass1, 'CLASS2': t.facClass2, 'CLASS3': t.facClass3, 'NONE': t.facClassNone};
+}
+
+/// 시설물 등록 역할(erp-web BuildingsPage)
+const facRegisterRoles = ['SALES', 'PM', 'SYSADMIN'];
+
+/// 법적 분류를 확정할 수 있는 상태(erp-web BuildingDetailPage, 역할 PM)
+const facClassifiable = ['DRAFT', 'VERIFIED', 'CLASSIFIED', 'RECLASSIFY_REQUIRED', 'ACTIVE'];
+
+/// 중복 시설물 후보 409 코드
+const facDuplicateCode = 'FAC-409-001';
+
+/// 후보 한 줄(현재 언어). PNU_DONG = PNU · 동 완전 일치(강제 등록 불가).
+String facCandidateLine(AppLocalizations t, Json c) {
+  final sim = c['nameSimilarity'] is num ? t.aiFacDupSimilarity('${((c['nameSimilarity'] as num) * 100).round()}') : '';
+  return c['matchedBy'] == 'PNU_DONG' ? t.aiFacDupPnuDong('${c['name']}') : '${t.aiFacDupCandidate('${c['name']}', '${c['matchedBy']}')}$sim';
+}
+
+/// 중복 후보 대화상자. 강제 등록 사유(5자 이상)를 돌려준다. PNU · 동 완전 일치 후보가 있거나 취소하면 null.
+Future<String?> showFacDuplicateDialog(BuildContext context, List<Json> candidates) {
+  final t = context.l10n;
+  final blocked = candidates.any((c) => c['matchedBy'] == 'PNU_DONG');
+  final reason = TextEditingController();
+  return showDialog<String>(
+    context: context,
+    builder: (c) => StatefulBuilder(
+      builder: (c, setS) => AlertDialog(
+        key: const ValueKey('fac-duplicates'),
+        title: Text(t.aiFacDupTitle('${candidates.length}')),
+        content: SingleChildScrollView(
+          child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            for (final x in candidates) Text('• ${facCandidateLine(t, x)}'),
+            const SizedBox(height: 12),
+            if (blocked)
+              Text(t.aiFacDupBlocked)
+            else
+              TextField(
+                key: const ValueKey('fac-force-reason'),
+                controller: reason,
+                onChanged: (_) => setS(() {}),
+                decoration: InputDecoration(labelText: t.aiFacForceReason),
+              ),
+          ]),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(t.commonClose)),
+          if (!blocked)
+            FilledButton(
+              key: const ValueKey('fac-force-submit'),
+              onPressed: reason.text.trim().length < 5 ? null : () => Navigator.pop(c, reason.text.trim()),
+              child: Text(t.aiFacForceSubmit),
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 class BuildingsPage extends StatefulWidget {
@@ -65,8 +120,8 @@ class _BuildingsPageState extends State<BuildingsPage> {
         FSpec('pk', t.facDong, kind: FKind.select, options: {for (final x in titles) '${x['mgmBldrgstPk']}': '${x['buildingName']} ${x['dongName']} · ${x['mainPurposeNm'] ?? ''} · ${x['structureNm'] ?? ''}'}),
       ], submit: t.facRegisterSubmit);
       if (sel == null || !mounted) return;
-      await act(context, () => api.fac.register({'lookupAddress': a['address'], 'mgmBldrgstPk': sel['pk'], 'dataSource': 'REGISTER'}, idempotencyKey: key),
-          ok: (b) => t.facRegisteredLookup('${b['name']}', '${b['dongName']}'), then: () => setState(() => _v++));
+      await _submit({'lookupAddress': a['address'], 'mgmBldrgstPk': sel['pk'], 'dataSource': 'REGISTER'}, key,
+          (b) => t.facRegisteredLookup('${b['name']}', '${b['dongName']}'));
     } else {
       // 초기값 '본동' · '철근콘크리트구조' 는 서버에 그대로 저장되는 자료 값이라 번역하지 않는다
       final f = await formDialog(context, t.facRegisterManualTitle, [
@@ -82,9 +137,28 @@ class _BuildingsPageState extends State<BuildingsPage> {
       ], submit: t.facRegisterSubmit);
       if (f == null || !mounted) return;
       f.removeWhere((k, v) => v == null);
-      await act(context, () => api.fac.register({...f, 'dataSource': 'MANUAL'}, idempotencyKey: key),
-          ok: (b) => t.facRegisteredManual('${b['name']}', lbl(facBuildingStatusLabel, b['status'])), then: () => setState(() => _v++));
+      await _submit({...f, 'dataSource': 'MANUAL'}, key, (b) => t.facRegisteredManual('${b['name']}', lbl(facBuildingStatusLabel, b['status'])));
     }
+  }
+
+  /// 등록 보내기. 409 FAC-409-001(중복 시설물 후보)이면 후보를 보여 주고, PNU · 동 완전 일치가 없으면 사유(5자 이상)를 받아 강제 등록(force)한다.
+  /// erp-web RegisterWizard 와 같음. 강제 등록은 새 멱등 키(다른 요청)다.
+  Future<void> _submit(Json body, String key, String Function(Json b) ok) async {
+    final api = context.api;
+    List<Json>? candidates;
+    await act<Json>(context, () async {
+      try {
+        return await api.fac.register(body, idempotencyKey: key);
+      } on ProblemError catch (e) {
+        if (e.code == facDuplicateCode) candidates = asList(e.problem['candidates']);
+        rethrow;
+      }
+    }, ok: ok, then: () => setState(() => _v++));
+    final c = candidates;
+    if (c == null || !mounted) return;
+    final reason = await showFacDuplicateDialog(context, c);
+    if (reason == null || !mounted) return;
+    await act(context, () => api.fac.register({...body, 'force': true, 'forceReason': reason}, idempotencyKey: newIdempotencyKey()), ok: ok, then: () => setState(() => _v++));
   }
 
   @override
@@ -100,7 +174,8 @@ class _BuildingsPageState extends State<BuildingsPage> {
           ),
         ),
         OutlinedButton(onPressed: () => setState(() => _q = _ctrl.text.trim()), child: Text(t.facSearch)),
-        FilledButton.icon(onPressed: _register, icon: const Icon(Icons.add), label: Text(t.facRegister)),
+        // 등록 = SALES · PM · SYSADMIN(erp-web BuildingsPage, 서버도 같은 역할로 막는다)
+        if (context.hasRole(facRegisterRoles)) FilledButton.icon(key: const ValueKey('fac-register'), onPressed: _register, icon: const Icon(Icons.add), label: Text(t.facRegister)),
       ], children: [
         Loader<List<Json>>(
           deps: [_q, _v],
@@ -174,9 +249,13 @@ class _BuildingDetailPageState extends State<BuildingDetailPage> {
           final t = context.l10n;
           return PageScaffold(title: '${b['name']} ${b['dongName']}', actions: [
           StatusBadge(lbl(facBuildingStatusLabel, b['status']), tone: Tone.info),
-          OutlinedButton(key: const ValueKey('fac-classify'), onPressed: _classify, child: Text(t.facClassifyButton)),
-          OutlinedButton(key: const ValueKey('fac-merge-open'), onPressed: _merge, child: Text(t.facMergeButton)),
+          if (context.hasRole(['PM']) && facClassifiable.contains(b['status']))
+            OutlinedButton(key: const ValueKey('fac-classify'), onPressed: _classify, child: Text(t.facClassifyButton)),
+          if (context.hasRole(['PM', 'SYSADMIN']) && b['status'] != 'MERGED')
+            OutlinedButton(key: const ValueKey('fac-merge-open'), onPressed: _merge, child: Text(t.facMergeButton)),
         ], children: [
+          if (b['useRestrictionFlag'] == true) Banner2(t.aiFacUseRestrictionBanner, tone: Tone.danger),
+          if (b['status'] == 'MERGED') Banner2(t.aiFacMergedBanner),
           Section(
             title: t.facBasicInfo,
             child: KvList({

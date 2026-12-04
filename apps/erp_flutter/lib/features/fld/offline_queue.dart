@@ -95,6 +95,9 @@ class FldOfflineQueue extends ChangeNotifier {
   static const kPhotos = 'atom-erp.fld.photos.v1';
   static const kPull = 'atom-erp.fld.pull.v1';
 
+  /// "마지막 동기화" 시각(UTC ISO-8601). 앱을 다시 켜도 화면 띠에 남게 기기에 둔다(Android 점검 2026-12-04 결함 E)
+  static const kLastSync = 'atom-erp.fld.last-sync.v1';
+
   final KeyValueStore store;
   final String Function() _idGen;
   final int chunkBytes;
@@ -115,6 +118,8 @@ class FldOfflineQueue extends ChangeNotifier {
   final Map<String, Json> rounds = {};
   bool loaded = false;
   bool syncing = false;
+
+  /// 서버에 실제로 닿아 끝난 마지막 동기화 시각(기기 저장 [kLastSync]). 오프라인 시도는 바꾸지 않는다
   DateTime? lastSyncAt;
   String? lastResult;
 
@@ -153,8 +158,16 @@ class FldOfflineQueue extends ChangeNotifier {
       final st = RoundPullState.fromJson(j);
       pulls[st.roundId] = st;
     }
+    final ls = await store.read(kLastSync);
+    lastSyncAt = ls == null ? null : DateTime.tryParse(ls)?.toLocal();
     loaded = true;
     notifyListeners();
+  }
+
+  /// 동기화가 서버에 닿아 끝났다 — 시각을 남기고 기기에 저장
+  Future<void> _markSynced() async {
+    lastSyncAt = DateTime.now();
+    await store.write(kLastSync, lastSyncAt!.toUtc().toIso8601String());
   }
 
   static List<Json> _decodeList(String? s) {
@@ -405,7 +418,8 @@ class FldOfflineQueue extends ChangeNotifier {
       }
       if (byRound.isNotEmpty) await _savePulls();
       final (pv, pw, pr, pOffline) = photos.isEmpty ? (0, 0, 0, false) : await uploadPhotos(api);
-      lastSyncAt = DateTime.now();
+      // 서버에 실제로 보낸 것이 있고 끊기지 않았을 때만 시각을 바꾼다(보낼 것이 없으면 syncAll 의 pull 이 정한다)
+      if (!pOffline && (byRound.isNotEmpty || photos.isNotEmpty)) await _markSynced();
       final out = SyncOutcome(
           sent: sent,
           accepted: accepted,
@@ -468,9 +482,11 @@ class FldOfflineQueue extends ChangeNotifier {
     if (out.offline || out.error != null) return out;
     var pulled = 0;
     try {
-      for (final r in {...rounds.keys, ...entries.map((e) => e.roundId)}) {
+      final targets = {...rounds.keys, ...entries.map((e) => e.roundId)};
+      for (final r in targets) {
         pulled += await pull(api, r);
       }
+      if (targets.isNotEmpty) await _markSynced();
     } on ProblemError catch (e) {
       if (e.status == 0) return out.copyWith(offline: true);
       lastResult = '$out · ${AppLocale.strings.fldQPullFailed('$e')}';

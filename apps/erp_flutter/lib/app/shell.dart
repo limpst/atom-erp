@@ -9,13 +9,15 @@ import '../features/inbox/inbox_page.dart';
 import '../l10n/l10n.dart';
 import '../widgets/a11y.dart';
 import '../widgets/common.dart';
+import 'breakpoints.dart';
 import 'locale_state.dart';
 import 'nav.dart';
 import 'theme.dart';
 
-const double kWideBreakpoint = 900;
+// 폭 기준은 breakpoints.dart 한 곳에서 정한다(840dp). 이 파일을 import 하던 화면(고객 포털 등)이 그대로 쓰게 다시 내보낸다
+export 'breakpoints.dart' show kWideBreakpoint, isWideWidth;
 
-/// 내부 직원 화면 틀: 폭 ≥ 900 이면 사이드 메뉴, 좁으면 drawer
+/// 내부 직원 화면 틀: 폭 ≥ [kWideBreakpoint](840dp) 이면 사이드 메뉴, 좁으면 drawer
 class AppShell extends StatelessWidget {
   const AppShell({super.key, required this.path, required this.child});
   final String path;
@@ -26,22 +28,27 @@ class AppShell extends StatelessWidget {
     final auth = context.watch<AuthState>();
     final groups = navFor(auth.hasRole);
     return LayoutBuilder(builder: (context, c) {
-      final wide = c.maxWidth >= kWideBreakpoint;
+      final wide = isWideWidth(c.maxWidth);
       final menu = SideNav(groups: groups, current: path, inDrawer: !wide);
       if (wide) {
-        // 첫 Tab = "본문으로 건너뛰기"(2.4.1) — 메뉴 30여 항목을 지나지 않고 본문으로
+        // 첫 Tab = "본문으로 건너뛰기"(2.4.1) — 메뉴 30여 항목을 지나지 않고 본문으로.
+        // 넓은 틀은 AppBar 가 없어 태블릿(edge-to-edge)에서 상태 표시줄 밑으로 그려졌다 — SafeArea 로 비켜 둔다
+        // (Android 점검 2026-12-04 결함 C. 좁은 분기는 AppBar 가, 고객 포털 넓은 틀은 같은 SafeArea 가 처리한다)
         return Scaffold(
-          body: SkipLinkFrame(
-            builder: (content) => Row(children: [
-              SizedBox(width: 260, child: Material(elevation: 1, child: menu)),
-              Expanded(
-                child: Column(children: [
-                  const TopBar(),
-                  const Divider(height: 1),
-                  Expanded(child: content(child)),
-                ]),
-              ),
-            ]),
+          body: SafeArea(
+            key: const ValueKey('shell-wide-safe'),
+            child: SkipLinkFrame(
+              builder: (content) => Row(children: [
+                SizedBox(width: 260, child: Material(elevation: 1, child: menu)),
+                Expanded(
+                  child: Column(children: [
+                    const TopBar(),
+                    const Divider(height: 1),
+                    Expanded(child: content(child)),
+                  ]),
+                ),
+              ]),
+            ),
           ),
         );
       }
@@ -114,7 +121,10 @@ class TopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) => const Padding(
         padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        child: Row(children: [Spacer(), InboxBadge(), SizedBox(width: 8), UserPicker(), SizedBox(width: 8), LocaleMenu(), ThemeToggle()]),
+        // 기준 840dp 에서 본문 폭 580dp — 사용자 선택(280dp)이 줄어들 수 있게 Flexible, 오른쪽 정렬은 Spacer 대신 end
+        child: Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+          InboxBadge(), SizedBox(width: 8), Flexible(child: UserPicker()), SizedBox(width: 8), LocaleMenu(), ThemeToggle(),
+        ]),
       );
 }
 

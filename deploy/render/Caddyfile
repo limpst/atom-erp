@@ -1,0 +1,37 @@
+# Render 데모 앞단: basic auth · Flutter web 정적 파일 · /api → Kotlin 서버(127.0.0.1:8081)
+# Caddy 2.8 이상 문법(basicauth → basic_auth). 2026-12-03: named matcher(@api)를 사이트 블록 맨 위로 옮김(handle 안 정의는 판마다 다름).
+# CI(.github/workflows/ci.yml docker job)가 이미지 안의 caddy 로 `caddy validate` 를 돌린다.
+{
+	admin off
+	auto_https off
+}
+:{$PORT:10000} {
+	@api path /api/* /actuator/*
+
+	encode gzip
+
+	# Render health check 용(인증 없음) — 서버가 뜨기 전에는 502
+	handle /healthz {
+		rewrite * /actuator/health
+		reverse_proxy 127.0.0.1:{$ATOM_DEV_PORT:8081}
+	}
+	handle {
+		basic_auth {
+			{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+		}
+		handle @api {
+			reverse_proxy 127.0.0.1:{$ATOM_DEV_PORT:8081}
+		}
+		handle {
+			root * /app/web
+			try_files {path} /index.html
+			file_server
+		}
+	}
+	header {
+		X-Frame-Options DENY
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+}

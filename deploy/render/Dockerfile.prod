@@ -1,0 +1,82 @@
+# =====================================================================
+# atom-erp **운영판** 이미지 초안 (2026-12-03, 묶음 F) — render.prod.yaml 이 쓴다. 아직 빌드 · 배포하지 않았다.
+#  · 데모 이미지(deploy/render/Dockerfile: 내장 PG · 합성 시드 · basic auth)와 다르다: 시험 소스셋 · 개발 서버를 넣지 않는다.
+#  · 서버 = :apps:erp-server:installDist(bin/erp-server + lib/*.jar), Flutter web(OIDC 모드)을 jar 의 static/ 에 넣는다.
+#  · 기동 = start.prod.sh → preflight.sh(환경변수 · DB 확장 · 마이그레이션 · Keycloak issuer · S3 Object Lock) → run-erp.sh(prod 고정).
+#  · 비밀값은 이미지에 넣지 않는다. 실행 때 Render 환경변수로만 받는다.
+# =====================================================================
+ARG FLUTTER_VERSION=3.50.1
+ARG FLUTTER_SHA256=4ad17fc8462fbcef2ba19ff4a78c0a16b7147fde1add8578e267ea62cdb92678
+
+# 1) Flutter web — OIDC 모드(Keycloak atom-internal, 공개 PKCE 클라이언트 erp-web). authority 는 빌드 인자
+FROM debian:bookworm-slim AS web
+ARG FLUTTER_VERSION
+ARG FLUTTER_SHA256
+ARG ERP_OIDC_AUTHORITY
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils \
+ && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -u 10002 build && mkdir -p /opt /src && chown build /opt /src
+USER build
+RUN curl -fsSL -o /tmp/flutter.tar.xz \
+      "https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_${FLUTTER_VERSION}-stable.tar.xz" \
+ && echo "${FLUTTER_SHA256}  /tmp/flutter.tar.xz" | sha256sum -c - \
+ && tar -xJf /tmp/flutter.tar.xz -C /opt && rm /tmp/flutter.tar.xz
+ENV PATH=/opt/flutter/bin:$PATH PUB_CACHE=/home/build/.pub-cache
+RUN flutter config --no-analytics >/dev/null && flutter --version
+WORKDIR /src/apps/erp_flutter
+COPY --chown=build apps/erp_flutter/ ./
+RUN test -n "${ERP_OIDC_AUTHORITY}" || { echo "ERP_OIDC_AUTHORITY 빌드 인자가 비었습니다(https://<keycloak>/realms/atom-internal)" >&2; exit 64; } \
+ && flutter pub get --enforce-lockfile \
+ && flutter build web --release --dart-define=ERP_AUTH_MODE=oidc --dart-define=ERP_OIDC_AUTHORITY="${ERP_OIDC_AUTHORITY}"
+
+# 2a) Gradle 빌드 파일만 추린다 · 2b) 외부 의존성 층 — 데모 Dockerfile 과 같은 방식(묶음 Y1, 2026-12-04 CI 429 대응).
+#  설명(재시도 속성 근거 · cache mount 가 없어도 동작) = deploy/render/Dockerfile 의 2a · 2b 주석. cache mount id 도 같다(같은 의존성).
+FROM eclipse-temurin:21-jdk-noble AS gradle-files
+RUN --mount=type=bind,target=/ctx \
+    mkdir -p /out && cd /ctx \
+ && cp --parents gradlew /out/ && cp -r --parents gradle /out/ \
+ && find . \( -path ./apps/erp_flutter -o -path ./apps/erp-web -o -name build -o -name node_modules -o -name .gradle \) -prune \
+         -o \( -name '*.gradle.kts' -o -name gradle.properties \) -print | xargs -I{} cp --parents {} /out/
+
+FROM eclipse-temurin:21-jdk-noble AS gradle-deps
+WORKDIR /src
+COPY --from=gradle-files /out/ ./
+ENV GRADLE_USER_HOME=/gradle-home \
+    GRADLE_RETRY_OPTS="-Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000"
+RUN --mount=type=cache,id=atom-erp-gradle-home,target=/gradle-cache,sharing=locked \
+    ok=0; for n in 1 2 3; do \
+      if GRADLE_USER_HOME=/gradle-cache ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2g" $GRADLE_RETRY_OPTS \
+           --init-script deploy/render/resolve-deps.init.gradle.kts resolveDependencies --console=plain; then ok=1; break; fi; \
+      [ "$n" = 3 ] || { echo "[gradle-deps] 의존성 받기 실패 $n/3 — $((n * 60)) s 뒤 다시(Maven Central 429 등)" >&2; sleep $((n * 60)); }; \
+    done; [ "$ok" = 1 ] \
+ && mkdir -p "$GRADLE_USER_HOME/caches" "$GRADLE_USER_HOME/wrapper" \
+ && cp -a /gradle-cache/caches/modules-2 "$GRADLE_USER_HOME/caches/" \
+ && cp -a /gradle-cache/wrapper/dists "$GRADLE_USER_HOME/wrapper/" \
+ && find "$GRADLE_USER_HOME/caches" -name '*.lock' -type f -delete \
+ && find "$GRADLE_USER_HOME/wrapper" -name '*.zip' -type f -delete
+
+# 2c) Kotlin 서버 — installDist, Flutter web 을 jar static/ 에(-PflutterWeb, docs/CI_BUILD_DEPLOY.md). 의존성은 2b 층에 있다.
+FROM gradle-deps AS server
+COPY . ./
+COPY --from=web /src/apps/erp_flutter/build/web/ /web/
+RUN ./gradlew --no-daemon --max-workers=2 -Dorg.gradle.jvmargs="-Xmx2g" $GRADLE_RETRY_OPTS \
+      -Pkotlin.compiler.execution.strategy=in-process \
+      -PflutterWeb=/web :apps:erp-server:installDist --console=plain
+
+# 3) 실행 이미지 — preflight 도구: psql(postgresql-client) · curl(--aws-sigv4, 7.75+) · unzip(배포본 마이그레이션 목록)
+FROM eclipse-temurin:21-jre-noble
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends postgresql-client curl unzip \
+ && rm -rf /var/lib/apt/lists/*
+RUN useradd -m -u 10001 app
+COPY --from=server --chown=root:root /src/apps/erp-server/build/install/erp-server/ /opt/atom-erp/
+COPY --chown=root:root deploy/prod/run-erp.sh deploy/prod/preflight.sh /app/deploy/prod/
+COPY --chown=root:root deploy/keycloak/atom-internal-realm.json deploy/keycloak/atom-portal-realm.json /app/deploy/keycloak/
+COPY --chown=root:root deploy/render/start.prod.sh /app/
+RUN chmod 755 /app/start.prod.sh /app/deploy/prod/run-erp.sh /app/deploy/prod/preflight.sh
+# 앱 파일은 root 소유 · 읽기 전용, 실행은 app 사용자
+USER app
+WORKDIR /app
+ENV JAVA_OPTS="-Xmx1200m -XX:+UseSerialGC"
+CMD ["/app/start.prod.sh"]

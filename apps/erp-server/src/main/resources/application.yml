@@ -61,13 +61,20 @@ atom:
       enabled: true
       cron: "0 0 6 * * *"        # 매일 06:00 KST 만료 스캔
       thresholds: "90,60,30,7"
+    disability:
+      expiring-days: 30          # 장애 인정 만료 임박 집계(GET /hrq/disability-profiles/expiring-summary) 기본 창(일) — Flutter 내 할 일 배지. 요청 days 로 1~366 바꿀 수 있음(묶음 AA 2026-12-04)
+  cst:
+    fx:
+      # 월 마감 유효 환율 = 말일 전 7일 안에 확정한 환율(사용자 결정 2026-12-04). 말일(평가일) 이전 마지막 환율이 이 일수보다 오래되면
+      # 월 마감 409 CST-409-041. 화면의 "오래된 환율" 경고 기준과 같다. 코드 기본값도 7(FxRevaluationService)
+      close-rate-max-age-days: 7
   eqp:
     calibration-scan:
       enabled: true
       cron: "0 10 0 * * *"       # 매일 00:10 KST — due-soon(D-60/30/7/0) · expired 통합 스캔
       thresholds: "60,30,7,0"
     drone:
-      hrq-check: false           # HRQ 조종자 자격 어댑터 연동 전(true 면 Fail-closed 로 비행 등록 보류)
+      hrq-check: false           # 스텁(atom.hrq.ports=stub)에서만 읽음: false = 항상 VALID, true = Fail-closed. 기본 HrqPilotQualificationAdapter 는 HRQ 판정을 씀
   fcd:
     review:
       k-per-1000: 20        # 월 검토 예산(거래 1,000건당) — 프로토타입 라운드 3 채택값
@@ -86,11 +93,20 @@ atom:
       "[SALES_LEAD]": 0.10
       "[EXEC]": 0.49
     estimate-valid-days: 30
+    feasibility:
+      block-on-shortage: true    # BR-SAL-011 계약 서명 때 HRQ 등급별 투입 여력 부족(R-CAPACITY)이면 409 SAL-409-020(2026-12-03 사용자 결정). false = 경고만. HARD 위반은 설정과 관계없이 409 SAL-409-003
     collect-overlap: 10m         # BR-SAL-013 직전 성공 range_to − 10분부터 다시 조회
     initial-lookback: 2d
     collect:
       enabled: ${ATOM_SAL_G2B_COLLECT:false}   # 01-IMPL 배포: stg 7일 검증 후 ON
       cron: "0 0/30 * * * *"
+    due-auto-lead:               # 점검 도래 자동 영업(V0062) 정기 실행 — DueAutoLeadScheduler
+      # 두 스위치는 층이 다르다. 둘 다 켜져야 리드가 실제로 만들어진다.
+      # ① scheduler-enabled(이 파일, 기본 true): 정기 실행 빈을 만들지 말지(배포 · Pod 단위). false 면 cron 이 아예 돌지 않는다.
+      # ② 업무 enabled(DB sal.due_auto_lead_setting, 기본 false): 경영진이 화면(/sal/due-leads · PUT /sal/due-auto-lead/settings)에서 켠다.
+      #    빈이 돌아도 ② 가 false 면 실행 기록(enabled=false)만 남기고 리드를 만들지 않는다. 수동 :run 은 ② 가 false 면 거절, :preview 는 늘 된다.
+      scheduler-enabled: ${ATOM_SAL_DUE_AUTO_LEAD_SCHEDULER:true}
+      cron: "0 30 2 * * *"       # 매일 02:30 Asia/Seoul(@Scheduled zone) — FAC 도래 스캔 02:00 다음
     g2b:                         # ⚠️ 오퍼레이션명 · 파라미터는 공공데이터포털 명세서 확인 후 확정
       base-url: ${G2B_BASE_URL:https://apis.data.go.kr/1230000/ad/BidPublicInfoService}
       service-key: ${G2B_SERVICE_KEY:}
@@ -138,6 +154,12 @@ atom:
       max-open-sessions-per-user: 20     # 사용자당 열린 업로드 세션(초과 429 FLD-429-001)
     ai:
       discrepancy-ratio: 2.0             # A8-8 AI ↔ 사람 균열폭 2배 이상 → fld.ai-suggestion.discrepancy(QAR)
+    lineage:
+      # 구역 잠금 승계 검사(TC-FLD-011, 사용자 결정 2026-12-04). 05 FSD BR-FLD-005 는 이전 결함이 승계 상태 5종 중 하나를
+      # "반드시" 가진다고 쓴다 — true 가 그 규칙을 잠금에서 강제한다(미지정이면 422 FLD-422-005).
+      # false 는 운영 예외: 잠금은 통과하고 응답 warnings 에 미지정 목록, core.audit_log(FLD · ZoneLockLineageCarryBypass)에 기록.
+      # prod 프로필에서 false 면 기동 경고 로그(기동 거부 아님). docs/DEFECT_LINEAGE_RULES.md
+      lock-requires-carry: true
   dem:
     log-lock:
       enabled: true

@@ -1,0 +1,263 @@
+# atom-erp CI (묶음 D, 2026-12-03) — push · PR 마다 4개 job 을 병렬로 돌린다. 비밀값은 쓰지 않는다.
+#  1) gradle  : Kotlin 서버 · 모듈 · 공통 라이브러리 전체 시험(JDK 21). 내장 PostgreSQL 16(zonky)은 Maven 에서 받은 바이너리로 runner 사용자(non-root)가 띄운다.
+#               4코어 · 16GB runner(공개 저장소 표준)면 모듈 병렬(--parallel) — 묶음 U, docs/CI_BUILD_DEPLOY.md
+#  2) flutter : apps/erp_flutter — flutter analyze(경고 0) + flutter test. Flutter 3.50.1 고정.
+#  3) erp-web : apps/erp-web vitest(React 화면 — Flutter 로 옮기는 동안 유지, docs/ERP_WEB_TO_FLUTTER.md).
+#  4) docker  : deploy/render/Dockerfile 빌드(push 없음) → 컨테이너를 띄워 /healthz · basic auth · 화면 · API 를 확인.
+#  5) secret-scan : tools/secret_scan.py — 현재 트리 + 최근 200 commit 추가 줄의 키 · 토큰 · 비밀번호 패턴(묶음 AD, 2026-12-04).
+#  6) dependency-submission · dependency-review : GitHub 의존성 그래프 + 권고 DB 로 의존성 취약점 검사(묶음 AD).
+#     OWASP dependency-check(NVD DB 내려받기 · API 키 필요) · osv-scanner(바이너리 내려받기) 대신 외부 도구 다운로드가 없는
+#     GitHub 기본 기능을 쓴다. 근거 docs/SECURITY_REVIEW_20261204.md §2.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gradle:
+    name: Gradle 전체 시험 (JDK 21)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      # Gradle 배포판 · 의존성(zonky postgres 바이너리 포함) · 빌드 캐시
+      - uses: gradle/actions/setup-gradle@v4
+      - name: 내장 PostgreSQL 공유 라이브러리 확인(zonky 바이너리 NEEDED = libxml2.so.2 · libz.so.1)
+        run: |
+          ldconfig -p | grep -q 'libxml2\.so\.2'
+          ldconfig -p | grep -q 'libz\.so\.1'
+      # 묶음 U(2026-12-03): runner 가 4코어 · 16GB 이상일 때만 병렬을 켠다(작은 runner 는 예전과 같은 순차 · Gradle 3g).
+      #  - --parallel: 모듈 컴파일 · 모듈 시험 task 를 동시에(max-workers = 코어 수). Kotlin in-process 컴파일이 겹치므로 Gradle 힙 4g.
+      #  erp-server 시험 분할(maxParallelForks · matrix)은 하지 않는다: 시험 시간 합 81 s(1,275개 전체 중 가장 김)라 줄일 몫이 작고,
+      #  matrix 는 job 마다 전체 컴파일을 다시 한다(측정 근거 docs/CI_BUILD_DEPLOY.md 묶음 U).
+      #  설정 캐시(configuration cache)는 켜지 않는다: CI 사이에 저장하려면 setup-gradle 암호화 키(비밀값)가 필요하고, 한 번 실행 안에서는 이득이 없다.
+      - name: 전체 시험
+        run: |
+          cores=$(nproc)
+          mem_gb=$(awk '/MemTotal/ {printf "%d", $2/1024/1024}' /proc/meminfo)
+          if [ "$cores" -ge 4 ] && [ "$mem_gb" -ge 14 ]; then
+            extra="--parallel"; gradle_heap="-Xmx4g"
+          else
+            extra=""; gradle_heap="-Xmx3g"
+          fi
+          echo "runner ${cores} cores · ${mem_gb} GB → 옵션 [${extra:-순차}] · Gradle ${gradle_heap}"
+          # 묶음 Y1(2026-12-04): Maven Central 429 대비 — Gradle 9.7.1 은 408 · 429 · 5xx 를 일시 오류로 다시 받는다(기본 3번 · 1 s).
+          #  6번 · 첫 대기 5 s 로 늘린다(근거 = deploy/render/Dockerfile 2b 주석). 성능 시험(@Tag perf)은 기본 제외(루트 build.gradle.kts).
+          ./gradlew test --continue --console=plain \
+            -Dorg.gradle.jvmargs="${gradle_heap}" \
+            -Dorg.gradle.internal.repository.max.tentatives=6 -Dorg.gradle.internal.repository.initial.backoff=5000 \
+            -Pkotlin.compiler.execution.strategy=in-process $extra
+      - name: 시험 수 · 모듈별 시간 · 시험 JVM 힙 peak 요약
+        if: always()
+        run: |
+          python3 - <<'EOF'
+          import glob, collections, xml.etree.ElementTree as ET
+          t = f = e = s = 0
+          secs = collections.Counter()
+          for p in glob.glob('**/build/test-results/test/*.xml', recursive=True):
+              r = ET.parse(p).getroot()
+              t += int(r.get('tests', 0)); f += int(r.get('failures', 0)); e += int(r.get('errors', 0)); s += int(r.get('skipped', 0))
+              secs[p.split('/build/')[0]] += float(r.get('time', 0))
+          print(f"tests={t} failures={f} errors={e} skipped={s}")
+          for m, sec in secs.most_common():
+              print(f"  {m:32s} 시험 시간 합 {sec:8.1f} s")
+          # HeapPeakListener(common-testing) — 시험 JVM 마다 1개
+          for p in sorted(glob.glob('**/build/test-heap/heap-peak-*.properties', recursive=True)):
+              kv = dict(l.split('=', 1) for l in open(p, encoding='utf-8').read().splitlines() if '=' in l and not l.startswith('#'))
+              print(f"  heap {p.split('/build/')[0]:27s} max {kv.get('maxHeapMb')} MB · peakAfterGc {kv.get('peakAfterGcMb')} MB"
+                    f" · peakSampled {kv.get('peakSampledMb')} MB · tests {kv.get('tests')}")
+          EOF
+      - name: 시험 보고서 올리기(실패 때)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gradle-test-reports
+          path: |
+            **/build/reports/tests/test/
+            **/build/test-results/test/*.xml
+            **/build/test-heap/
+          retention-days: 7
+
+  flutter:
+    name: Flutter analyze · test (3.50.1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/erp_flutter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: "3.50.1"   # pubspec sdk ^3.14 = Dart 3.14 (Flutter 3.50)
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get --enforce-lockfile
+      # 규칙 = 경고 0(warning · error 는 실패). info 6건(dem · eqp · fld 기존 코드, 2026-12-03)은 실패로 보지 않는다
+      - run: flutter analyze --no-fatal-infos
+      # live_server_test 는 ERP_LIVE_BASE 가 없으면 건너뛴다(실제 서버 호출 없음)
+      - run: flutter test
+
+  erp-web:
+    name: erp-web vitest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: apps/erp-web
+    steps:
+      - uses: actions/checkout@v4
+      # jsdom 30 · vitest 5 가 Node ^22.22 또는 ^24.15 를 요구한다(package-lock engines)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/erp-web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      # 묶음 AD: 운영 의존(dev 제외)의 알려진 취약점 — 도구 내려받기 없음(npm 레지스트리 권고 질의). 실패로 보지 않고 경고만
+      #  (막는 검사는 PR 의 dependency-review — 새로 들어오는 high 이상만 막는다)
+      - name: npm audit (운영 의존, 경고만)
+        run: |
+          if ! npm audit --omit=dev --audit-level=high; then
+            echo "::warning::erp-web 운영 의존에 high 이상 알려진 취약점이 있다(npm audit --omit=dev) — docs/SECURITY_REVIEW_20261204.md"
+          fi
+
+  docker:
+    name: Render 데모 이미지 빌드 · 기동 확인 (push 없음)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      IMAGE: atom-erp-demo:ci
+      # 합성 값 — CI 컨테이너 안에서만 쓰고 버린다(비밀값 아님)
+      DEMO_USER: ci
+      DEMO_PASSWORD: ci-synthetic-only-0001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      # 묶음 Y1(2026-12-04): run 47304813676 1차가 Docker 안 Gradle 의 Maven Central 429 로 실패(코드 문제 아님).
+      #  1) Dockerfile 을 빌드 파일 층 → 의존성 층 → 소스 층으로 나눴다. gha 캐시(mode=max)가 의존성 층을 저장하므로
+      #     빌드 파일(*.gradle.kts · libs.versions.toml)이 그대로면 다음 실행은 Maven Central 을 부르지 않는다.
+      #     gha 캐시는 BuildKit cache mount 를 저장하지 않는다 — CI 에서 효과를 내는 것은 층 캐시다.
+      #  2) Dockerfile 안에서 Gradle 재시도(6번) + RUN 재시도(3번). 그래도 실패하면 아래에서 빌드 step 을 한 번 더(외부 재시도 액션 없이).
+      #     두 번째 빌드는 같은 builder 를 쓰므로 이미 끝난 단계(Flutter web 등)는 다시 하지 않는다.
+      - name: 이미지 빌드(load, push 없음)
+        id: build1
+        continue-on-error: true
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/render/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: 이미지 빌드 재시도 전 대기(1차 실패 때만)
+        if: steps.build1.outcome == 'failure'
+        run: |
+          echo "::warning::이미지 빌드 1차 실패 — 120 s 뒤 한 번 더(Maven Central 429 등 일시 오류 가정, 실패 원인은 1차 step 로그)"
+          sleep 120
+      - name: 이미지 빌드 재시도(1차 실패 때만)
+        if: steps.build1.outcome == 'failure'
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/render/Dockerfile
+          push: false
+          load: true
+          tags: ${{ env.IMAGE }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Caddyfile 문법 검사(이미지 안 caddy)
+        run: |
+          hash=$(docker run --rm "$IMAGE" caddy hash-password --plaintext "$DEMO_PASSWORD")
+          docker run --rm -e DEMO_USER -e DEMO_PASSWORD_HASH="$hash" -e PORT=10000 "$IMAGE" \
+            caddy validate --config /app/Caddyfile --adapter caddyfile
+      - name: 컨테이너 기동(내장 PostgreSQL non-root · 합성 시드)
+        run: |
+          docker run -d --name demo -p 10000:10000 -e PORT=10000 -e DEMO_USER -e DEMO_PASSWORD "$IMAGE"
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/healthz || true)
+            echo "healthz try $i: $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            if [ "$(docker inspect -f '{{.State.Running}}' demo)" != "true" ]; then break; fi
+            sleep 5
+          done
+          docker logs demo | tail -200
+          exit 1
+      - name: 앞단 확인(basic auth · 화면 · API)
+        run: |
+          set -e
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:10000/)" = "401"
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" http://127.0.0.1:10000/ | grep -qi '<html'
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" http://127.0.0.1:10000/projects | grep -qi '<html'
+          curl -fsS -u "$DEMO_USER:$DEMO_PASSWORD" \
+            -H 'X-Actor-Id: 00000000-0000-4000-8000-0000000000c1' -H 'X-Roles: EXEC' \
+            http://127.0.0.1:10000/api/v1/core/projects > /dev/null
+      - name: 컨테이너 로그(실패 때)
+        if: failure()
+        run: docker logs demo 2>&1 | tail -300 || true
+
+  # 묶음 AD(2026-12-04): 비밀값 스캔 — gitleaks 대신 저장소 안 Python 스크립트(표준 라이브러리만, 외부 다운로드 없음).
+  #  허용 목록 tools/secret_scan_allowlist.txt(공개 문서 예시 키 · 합성 시험 값만, 지문 = sha256 앞 16자).
+  secret-scan:
+    name: 비밀값 스캔 (현재 트리 + 최근 200 commit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - name: 규칙 자체 시험(합성 견본은 잡고 자리표시는 안 잡는다)
+        run: python3 tools/secret_scan.py --self-test
+      - name: 스캔(허용 목록 밖 발견이 있으면 실패)
+        run: python3 tools/secret_scan.py --history 200
+
+  # 묶음 AD(2026-12-04): Gradle 의존성 그래프를 GitHub 에 제출 — Kotlin DSL 은 GitHub 가 직접 읽지 못한다.
+  #  제출된 그래프는 Dependabot 경보(저장소 설정)와 아래 dependency-review 의 입력이다. npm(package-lock) · pub(pubspec.lock)은
+  #  GitHub 가 lock 파일을 직접 읽는다. 포크 PR 은 쓰기 권한이 없어 건너뛴다.
+  dependency-submission:
+    name: Gradle 의존성 그래프 제출
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/dependency-submission@v4
+
+  # PR 이 새로 들어오게 하는 의존성 중 high 이상 알려진 취약점이 있으면 실패(GitHub 권고 DB). 이미 있던 취약점은 막지 않는다
+  #  — 그것은 Dependabot 경보 · erp-web npm audit 경고 · docs/SECURITY_REVIEW_20261204.md 표로 본다.
+  dependency-review:
+    name: 의존성 취약점 검토 (PR)
+    # 포크 PR 은 제출 job 이 건너뛰어진다 — 그래도 npm · pub lock 파일 검사는 돌게 !cancelled()
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    needs: dependency-submission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          retry-on-snapshot-warnings: true

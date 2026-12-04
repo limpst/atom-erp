@@ -1,0 +1,12 @@
+**/build
+**/.gradle
+.gradle
+.idea
+.claude
+apps/erp-web/node_modules
+apps/erp_flutter/.dart_tool
+apps/erp_flutter/build
+build-logs
+*.log
+.env
+.env.*

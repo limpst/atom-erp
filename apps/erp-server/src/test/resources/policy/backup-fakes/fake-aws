@@ -1,0 +1,29 @@
+#!/bin/sh
+# 가짜 aws CLI (ProdDbBackupScriptTest) — s3api get-object-lock-configuration · put-object · head-object 만. 네트워크 없음.
+# 인자는 aws.argv, 자격 증명이 환경변수로 왔으면 aws.env 에 "aws-secret-env-set" 을 적는다(값은 적지 않는다).
+printf '%s\n' "$*" >> "$FAKE_DIR/aws.argv"
+[ -n "${AWS_SECRET_ACCESS_KEY:-}" ] && [ -n "${AWS_ACCESS_KEY_ID:-}" ] && echo "aws-secret-env-set" >> "$FAKE_DIR/aws.env"
+op=""; key=""; body=""; mode=""; prev=""
+for a in "$@"; do
+  case "$prev" in
+    --key) key="$a" ;;
+    --body) body="$a" ;;
+    --object-lock-mode) mode="$a" ;;
+  esac
+  case "$a" in put-object|head-object|get-object-lock-configuration) op="$a" ;; esac
+  prev="$a"
+done
+k=$(echo "$key" | sed 's#[^A-Za-z0-9.-]#_#g')
+mkdir -p "$FAKE_DIR/aws-s3"
+case "$op" in
+  get-object-lock-configuration)
+    echo '{"ObjectLockConfiguration": {"ObjectLockEnabled": "Enabled", "Rule": {"DefaultRetention": {"Mode": "COMPLIANCE", "Years": 5}}}}' ;;
+  put-object)
+    cp "$body" "$FAKE_DIR/aws-s3/$k"
+    printf '%s' "$mode" > "$FAKE_DIR/aws-s3/$k.mode"
+    echo '{"ETag": "\"synthetic\""}' ;;
+  head-object)
+    [ -f "$FAKE_DIR/aws-s3/$k" ] || { echo "An error occurred (404) when calling the HeadObject operation" >&2; exit 254; }
+    echo "{\"ContentLength\": 1, \"ObjectLockMode\": \"$(cat "$FAKE_DIR/aws-s3/$k.mode")\"}" ;;
+  *) echo "fake-aws: 모르는 명령" >&2; exit 2 ;;
+esac

@@ -5,6 +5,7 @@ ERP Java aip 모듈(AipWorkerHttpClient)이 같은 기록 파일로 계약 시�
 from __future__ import annotations
 
 from typing import Any, Literal
+from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -227,3 +228,69 @@ class Problem(BaseModel):
     code: str
     title: str
     detail: str | None = None
+
+
+# ---- 드론 영상 프레임 추출(FRAME_EXTRACT) ---------------------------------------------------
+# 계약 정본: modules/aip/contract/frame-extract.openapi.json — 필드를 바꾸면 그 문서도 같이 바꾼다
+# (tests/test_video_api.py 가 이 모델 필드와 응답을 그 문서 스키마로 검증한다).
+_SHA256 = r"^[0-9a-f]{64}$"
+
+
+class VideoRef(_M):
+    bucket: str = Field(min_length=1, max_length=63)
+    objectKey: str = Field(min_length=1, max_length=300)
+    sha256: str = Field(pattern=_SHA256)
+    sizeBytes: int = Field(ge=1)
+    mimeType: Literal["video/mp4", "video/quicktime"]
+
+
+class FrameExtractRequest(_M):
+    jobId: UUID
+    video: VideoRef
+    everyMs: int = Field(ge=200, le=600000, description="프레임 간격(ms). 첫 프레임 t=0. SCENE 모드에서는 최소 간격")
+    maxFrames: int = Field(ge=1, le=300)
+    maxWidth: int = Field(ge=160, le=4096, description="가로가 더 크면 비율 유지 축소")
+    format: Literal["jpeg"]
+    mode: Literal["INTERVAL", "SCENE"] = Field(default="INTERVAL",
+                                               description="INTERVAL = everyMs 간격, SCENE = 장면 변화(+ 최소 간격 everyMs)")
+    sceneThreshold: float = Field(default=0.3, ge=0.05, le=0.9, description="SCENE 모드 장면 변화 점수 임계값")
+
+
+class Gps(_M):
+    lat: float = Field(ge=-90, le=90)
+    lng: float = Field(ge=-180, le=180)
+    altM: float | None = None
+
+
+class Frame(_M):
+    index: int = Field(ge=0)
+    tMs: int = Field(ge=0)
+    width: int = Field(ge=1)
+    height: int = Field(ge=1)
+    sha256: str = Field(pattern=_SHA256)
+    imageB64: str = Field(min_length=4)
+    gps: Gps | None = None
+    telemetryTime: str | None = Field(default=None, description="SRT 자막의 기체 시계(시간대 없음) — 참고용")
+
+
+class VideoMeta(_M):
+    durationMs: int = Field(ge=0)
+    fps: float | None = Field(default=None, ge=0)
+    width: int = Field(ge=1)
+    height: int = Field(ge=1)
+    codec: str | None = None
+    telemetry: Literal["SRT", "MP4_META", "NONE"] | None = None
+    recordedAt: str | None = Field(default=None, description="컨테이너 creation_time(UTC) — 기체 설정에 따라 틀릴 수 있다")
+
+
+class FrameProvenance(BaseModel):
+    model_config = ConfigDict(extra="allow")
+    tool: str
+    worker: str | None = None
+
+
+class FrameExtractResponse(_M):
+    jobId: UUID
+    video: VideoMeta
+    frames: list[Frame] = Field(max_length=300)
+    provenance: FrameProvenance

@@ -232,6 +232,33 @@ cd apps/erp-web && npm install && npm run dev   # http://127.0.0.1:5173 — 자�
 
 보안 검토 정책 결정 적용(2026-10-26, 4-16 절 — 모두 기준선 등록): `V0039` hrq 타임시트 승인 방식(RESP · DELEGATED + 사유) · 월 마감 재개 분리 · `V0040` cst 예산 상신자 · SYSADMIN 회계기간 조회 · `V0042` core 고객(CUSTOMER) 권한 ptl:* 만 · PM 영업기회/장비 조회 ALL · `V0043` sal 견적 작성자 할인 한도 · `V0044` eqp 예약 · 반출 PROJECT 범위 · 예외 4-eyes · `V0045` fcd 배치 롤백 요청(4-eyes) · 검토 실행 재정의 기록 · `V0047` dem PM/ENG 권한 PROJECT 범위 · `V0048` dem 리비전 검토 요청자 · 일지 정정 결정 · `V0050` aip QA≠EXEC 승인 CHECK · 판정자≠라벨러 트리거 · `aip:model:read` · `V0051` core outbox 구독자별 전달(`outbox_delivery`). 번호 `V0041` · `V0046` · `V0049` 는 병렬 작업 예약 번호라 비어 있습니다(Flyway 는 빈 번호를 허용, 다음 새 파일은 `V0052`).
 
+청구 · 수금(2026-11-06 ~ 11-21, 4-18 절 — 아직 기준선 밖. `db/migration-baseline.txt` 최대는 `V0051`, 릴리스 직전 규칙 7로 올린다): `V0052` cst 청구 · 입금 · 배분 · `V0053` 권한 19건 · `V0054` 배분 제안 · 청구 번호 시퀀스 · `V0055` 권한 정정 18건 · `V0056` 독촉 통지 · 보류 · `V0057` 통장 줄 원장(`cst.bank_line`).
+
+고도화 A–G(2026-12-03, 4-19 절 — 기준선 밖 새 파일, `MigrationBaselineTest` 는 "새 번호 > 기준선 최대" 로 통과):
+
+| 번호 | 모듈 | 내용 | 새 표 · 열 | 권한 |
+|---|---|---|---|---|
+| `V0058` | fac | 도면 시트 그림(단일 이미지 모드) | `fac.drawing_version` + `mime_type` · `size_bytes` · 같은 원본 SHA-256 유일 | `fac:drawing:read`(8역할) · `fac:drawing:write`(PM · ENG · SYSADMIN), 모두 ALL |
+| `V0059` | — | 쓰지 않음(빈 번호) | — | — |
+| `V0060` | aip | AI 균열 제안 → FLD 결함 초안 연결 | `aip.suggestion.confirmed_defect_id` 1회 기록 트리거(ACCEPTED · MODIFIED 만, 바꾸기 금지) | 기존 `aip:suggestion:read · update` |
+| `V0061` | fld | 결함 계보(회차별 같은 균열 연결 · 진행 속도) | `fld.defect_lineage_event`(append-only) · `fld.defect_lineage`(프로젝션 1:1) | `fld:lineage:link` PM · ENG(PROJECT) |
+| `V0062` | sal | 점검 주기 기반 자동 영업(기본 OFF) | `sal.due_auto_lead_setting` · `sal.due_auto_lead_run` · `sal.due_auto_lead` | `sal:due-lead:read · run · configure`(ALL) |
+| `V0063` | qar | 보고서 AI 검토 화면 — 조치 메모 · 다시 검토 요청 | `qar.ai_finding_note`(append-only) · `qar.ai_review_job` + `rerun_reason` · `rerun_requested_by` | 기존 `qar:suggestion:decide` · `qar:ai-job:run` |
+| `V0064`~`V0067` | eqp · aip · rpt · cst | **진행 중** — H(드론: eqp · aip) · I(다국어 · 다통화: rpt · cst) 묶음 예약 번호. 내용은 그 묶음 merge 때 적는다 | — | — |
+| `V0068` | aip | 균열 라벨링 직무(장애인 표준사업장 × AI) | `aip.label_assignment`(단일 · 이중 slot) · `aip.label_submission`(append-only) · 판정자 ≠ 제출자 트리거 | `aip:label-queue:read · assign`(QA · SYSADMIN, ALL) |
+| `V0069` | hrq | 장애인 표준사업장 고용 인증 유지 지표 | `hrq.disability_profile` · `hrq.wage_month` · `hrq.standard_workplace_rule`(verified=false ⚠️) | `hrq:standard-workplace:read`(EXEC · ADMIN · AUDITOR) · `hrq:disability:read`(ADMIN · AUDITOR, VIEW_PII 감사) |
+
+`V0070` 은 쓰지 않습니다. 이후 번호는 작업 묶음마다 배정받아 씁니다(전역 단조 · 기준선 밖 새 파일).
+
+묶음 W(2026-12-04 — 작업자들이 찾은 문제 수정 + 내 할 일 새 출처, 배정 `V0083` · `V0084`):
+
+| 번호 | 모듈 | 내용 | 새 표 · 열 | 권한 |
+|---|---|---|---|---|
+| `V0083` | qar | AI 검토 결과 조회 권한 넓힘(Flutter QAR 패널 "AI 검토 결과" 버튼 역할과 맞춤) | — | `qar:suggestion:read` + PM · ENG(PROJECT, 서비스 범위 검사) · SYSADMIN(ALL). 결정 `qar:suggestion:decide` 는 그대로 QA 만 |
+| `V0084` | — | 쓰지 않음(빈 번호 — 이 묶음에 스키마 변경 없음) | — | — |
+
+같은 묶음의 코드 수정(마이그레이션 없음): RPT 다국어 결함물량표 행마다 코드(`data.rowCodes` → rpt::api `Block.rowCodes`)를 싣고 QAR 자동검사(AC-NUM-001 · 002)가 그 코드로 비교 — en 리비전 AC-NUM-002 오탐 해소(ko 본문 · 해시 · 골든 불변). FAC 건축물대장 · 주소 ACL 의 읽기 전용 GET 은 응답 본문 읽기 중 끊김도 같은 정책으로 재시도(`Retry.read`). QAR 새 API `GET /api/v1/qar/inbox/ai-decisions`(`qar:suggestion:decide`, 현재 라운드 QA 담당의 미결정 AI 지적 수 — Flutter "내 할 일" 출처).
+
 ## 3. 구현 내용 ↔ 설계 대응
 
 | 설계 | 구현 위치 | 핵심 |
@@ -346,7 +373,7 @@ cd apps/erp-web && npm install && npm run dev   # http://127.0.0.1:5173 — 자�
 | 예약 | 동시 요청은 DB EXCLUDE 가 1건만 통과(23P01 → 409 `EQP-409-002`) — 삽입 전 **장비 행 `FOR NO KEY UPDATE` 잠금**으로 같은 장비 예약을 직렬화(GiST EXCLUDE 동시 삽입이 서로의 미커밋 항목을 기다려 40P01 교착이 나던 간헐 실패 수정 — 잠금 없이 300회 재현 시 교착 62~82건, 잠금 후 0건), 그래도 40P01 이면 1회 재시도 후 23P01 과 같은 409 — 삽입은 짧은 트랜잭션, 대체 장비 추천(B7.2 점수 상위 3)은 롤백 뒤 계산. BR-EQP-002 기간 중 만료 409 · 승인 · 취소(슬롯 자동 해제) · 가용 조회 |
 | 반출 · 반납 | QR 검증 → 장비 행 `FOR UPDATE` → clientOpId 재전송 REPLAYED(200) → 판정 409 + `alternatives` · `overrideAllowed` → 슈미트해머 앤빌 80±2(422) → 활성 반출 있으면 `sync_conflict` 202 + `eqp.checkout.conflicted` → 예약 매칭(다른 프로젝트 예약 기간 409) / 반납: 사용 일수(KST 양 끝 포함) · 예약 RETURNED · 이상 시 고장 + BROKEN |
 | 스캔 | `CalibrationScanService` 매일 00:10 KST(`atom.eqp.calibration-scan`), 수동 `POST /calibration-scan:run`. due-soon 은 남은 일수 이하인 가장 작은 기준 1회(누락 없는 따라잡기), expired 는 `(equipmentId, expiredOn)` 1회 + CAL_DUE 보정, `notification_log ON CONFLICT DO NOTHING` 이 이긴 경우만 발행 |
-| 드론 | 기체 프로필(보험) · 비행승인(구역 · 기간) · 비행로그: 보험 만료 422, 조종자 자격 포트(`PilotQualificationPort`, 기본 스텁 VALID · `atom.eqp.drone.hrq-check=true` 면 Fail-closed 422), 구역 이탈 `out_of_area`, 기간 밖 경고 |
+| 드론 | 기체 프로필(보험) · 비행승인(구역 · 기간) · 비행로그: 보험 만료 422, 조종자 자격 포트(`PilotQualificationPort`, 기본 = 실제 HRQ 어댑터 `HrqPilotQualificationAdapter`(hrq::api `PilotQualificationQuery` 판정, 무효 · 조회 실패 → Fail-closed 422) · `atom.hrq.ports=stub` 일 때만 스텁(운영 프로필 기동 거부, `atom.eqp.drone.hrq-check=false` 면 VALID · `true` 면 Fail-closed 422)), 구역 이탈 `out_of_area`, 기간 밖 경고 |
 | API | `/api/v1/eqp/equipment` POST(멱등)·GET 목록(status·type·calDueWithinDays)·GET 단건(ETag)·PATCH(If-Match)·`:dispose`(If-Match) · `/{id}/validity` · `/{id}/labels` · `/scan/{qrToken}` · `/{id}/calibrations` · `/{id}/calibration-overrides` · `/calibration-scan:run` · `/reservations`(+`:approve`·`:cancel`·`availability`) · `/checkouts` · `/checkouts/{id}/return` · `/drones/{id}/profile`·`flight-approvals`·`flight-logs` |
 | 이벤트 | `eqp.equipment.registered` · `eqp.calibration.recorded` · **`eqp.calibration.due-soon`** · **`eqp.calibration.expired`** · `eqp.equipment.checked-out` · `eqp.checkout.conflicted` · **`eqp.equipment.returned`**(CST 스텁 계약과 필드 동일 — `EqpCstContractTest`, 반납 → Relay → CST EQUIP_USE 원장 E2E) · `eqp.fault.reported` · **`eqp.flight.logged`** |
 | 모듈 경계 | `allowedDependencies = core::api`, TC-EQP-012 ArchUnit(다른 모듈 → eqp 내부 0건, eqp → 다른 업무 모듈 0건) |
@@ -360,7 +387,7 @@ cd apps/erp-web && npm install && npm run dev   # http://127.0.0.1:5173 — 자�
 | 대가 엔진 | `FeeEngine`(순수 도메인, BigDecimal): 면적 구간 [from,to) 밖 → `SAL-422-005`(보간 금지) · 보정계수(화이트리스트 변수 한 단 조건, SpEL 없음) 곱 · 공종 override · 등급 인·일 HALF_UP 2자리 · 라인 절사(FLOOR_1/FLOOR_10/HALF_UP_1) · 제경비 · 기술료(규칙 min–max 밖 `SAL-422-002`) · 합계 절사(FLOOR_1000 등) · VAT. 기준일 ACTIVE 규칙만(`SAL-422-004`), 규칙 의미 검증(gradeMix 합 1 · 구간 연속). jsonb 키 순서 대신 공종 · 등급 표준 순서로 라인 고정 |
 | 골든 | `tools/sal_golden_gen.py` 가 **Python Decimal 독립 구현**으로 합성 사례 22건(`golden/estimates/G-01~22.json`, 규칙 4종) 생성 → `FeeEngineGoldenTest` 원 단위 · 라인 단위 일치. 시드 규칙 본문 = 픽스처 JSON(통합 시험 대조) |
 | 견적 | 기회당 견적번호 1개 · 버전 증가 · 이전 열린 버전 SUPERSEDED · 규칙/시설물/근거 스냅샷(BR-SAL-002) · 제안가 = 합계 × (1−할인) 천 원 절사. `:issue` 때 발행자 역할 + 그룹 한도(`atom.sal.discount-limits` SALES 0.05 · SALES_LEAD 0.10 · EXEC 0.49) 초과면 **PENDING_APPROVAL**(발송 `SAL-422-007`), `POST /estimates/{id}:approve-discount`(**EXEC 전용 `sal:discount:approve` · If-Match**) APPROVE → approved_by → `:issue` ISSUED · REJECT → DRAFT, EXEC 한도 초과 `SAL-422-006`. `:send`(기회 → NEGOTIATING) · `:accept`(→ WON) · `:reject` |
-| 계약 | 등록(WON 기회 · ACCEPTED 견적, 수의계약 사유 DB CHECK → `SAL-422-011`, 견적 대비 1% 이상 차이 사유 `SAL-422-012`, 외화 환산) → `:approve`(EXEC, If-Match) PENDING + **`sal.contract.ready-to-sign`** → `:sign`(고객 서명 기록, If-Match) HRQ 투입 가능성 포트(스텁, 충돌 `SAL-409-003` 전부 롤백) → **core::api `ProjectCommandApi.createFromContract`** 같은 트랜잭션(PRJ-{서명연도}, 지분 금액, contract_id 연결) → APPROVED · 기회 CONTRACTED → **`sal.contract.signed`**(산출내역 라인 포함) |
+| 계약 | 등록(WON 기회 · ACCEPTED 견적, 수의계약 사유 DB CHECK → `SAL-422-011`, 견적 대비 1% 이상 차이 사유 `SAL-422-012`, 외화 환산) → `:approve`(EXEC, If-Match) PENDING + **`sal.contract.ready-to-sign`** → `:sign`(고객 서명 기록, If-Match) HRQ 투입 가능성 검사 — `HrqAssignmentFeasibilityAdapter`(hrq::api `AssignmentFeasibilityQuery`: 제안 기술자 퇴사 · 동시 수행 한도 · 투입률 · 등급 + 견적 인건비 등급별 수요 R-CAPACITY, 기본 `atom.hrq.ports=hrq`; `stub` 은 운영 프로필 기동 실패 SAL-08). HARD 충돌 `SAL-409-003` · 여력 부족 `SAL-409-020`(`atom.sal.feasibility.block-on-shortage`) 이면 전부 롤백 → **core::api `ProjectCommandApi.createFromContract`** 같은 트랜잭션(PRJ-{서명연도}, 지분 금액, contract_id 연결) → APPROVED · 기회 CONTRACTED → **`sal.contract.signed`**(산출내역 라인 포함) |
 | 공고 수집 | `BidNoticeSourcePort` + `G2bApiClient`(RestClient, KST yyyyMMddHHmm, 본문 첫 글자로 XML 오류 판별, 5xx/타임아웃 3회 재시도, 4xx 즉시 실패, 원문 raw_json 보존, ⚠️ 명세 확인 필요). `BidCollectService`: 구간 = **직전 성공 NOTICE 실행 range_to − 10분** ~ 현재(첫 실행 2일), collect_log 시작/종료 별도 트랜잭션, Upsert(원문 같으면 갱신 없음), 정정 → 이전 차수 SUPERSEDED + 기회 criteria_changed, 취소 → 기회 DROPPED, 신규 → `sal.bid-notice.collected`. 스케줄러 30분(`atom.sal.collect.enabled`, 기본 false), 수동 `:collect`(BACKFILL) · `:collect-now` |
 | 적격심사 | `QualificationScorer`(순수): 항목 구간표 · 신용 등급표 · 가점 + 가격점수 유형 코드(LOCAL_GOV_A, ⚠️ 예시 산식) · 낙찰하한율 미만 탈락 · 추천 투찰률(참고용). 실적은 **`sal.performance_record` 만**(같은 용역 · 최근 5년, Σ 금액 × 지분/100), 입력 스냅샷 저장. 실적 이관 `POST /performance-records:import`(cert_no 중복 · 배치 안 중복 거부 리포트) |
 | 구독 | `fac.inspection.due-approaching`(fac::api) → DUE_SOON 리드(진행 중 기회 있으면 활동만, ON CONFLICT DO NOTHING) · `ptl.service-request.submitted`(스텁 계약 `SalSubscriptionContracts`) → PORTAL 리드 |
@@ -475,6 +502,7 @@ cd apps/erp-web && npm install && npm run dev   # http://127.0.0.1:5173 — 자�
 | 소비 모듈 연결 | **RPT**: `POST /reports/{id}/snapshots` 에 `fldRoundId` → 결함을 **fld::api `FldSurveyQuery.export`** 에서 읽음(확정 측정 · 균열폭 장비/측정일 · FAC 층 · 부재 매핑, RPT 표에 없는 유형은 제외 후 워터마크), source_watermarks = {fld::api, roundId, asOfSeq}. `fld.survey.completed` → `rpt.field_survey_completion`(V0022). **CST**: `fld.survey.completed` → milestone_event 가 같은 WBS 에 진척 100%(EVENT). **QAR**: `QarEvidencePort` 기본 구현을 `FldEvidenceAdapter` 로 교체 — **AC-PHO-001 · 002 가 FLD 검증 사진으로 실제 판정**(회차 없으면 기존처럼 INFO), `fld.ai-suggestion.discrepancy` → `qar.fld_ai_discrepancy`(V0025) |
 | 모듈 경계 | `allowedDependencies = core::api, fac::api, eqp::api, aip::api`, RPT · QAR 에 `fld::api` 추가, ArchUnit(fld → 다른 모듈 내부 0건, fld 내부 참조 0건, fld::api 소비자는 RPT · QAR 만 · FAC · CST 는 이벤트 계약만) |
 | TC | **TC-FLD-002**(3회 재전송 DUPLICATE · 배치 안 중복) · **003**(두 기기 폭 0.25/0.30 → CONFLICT · 재전송 같은 충돌 · 잠금 차단 · KEEP_CLIENT/MERGE/KEEP_SERVER) · **004**(메모/방향 자동 병합 · 같은 필드 LWW 도착 순서 무관) · **005**(60% 끊김 → 재시작 같은 세션 → HEAD 재개, 전송 합 = 파일 크기, 옛 offset 409, 체크섬 422) · **006**(1바이트 변조 → REJECTED · reuploadRequests → 재업로드 VERIFIED · WORM 변조 MISMATCH) · **011**(422 + 목록) · **013**(재구축 해시 동일 + 리듀서 무작위 순서 1,000가지 수렴) · **014**(교정 만료 → 잠정 · DRAFT · 추적 0) · **015**(+10분 드리프트 경고) + 불변 트리거 · 이벤트 계약(`FldContractTest`) · RPT 스냅샷 · CST 진척 · QAR 원천 · FAC 읽기 모델 실제 흐름 |
+| 결함 계보 (2026-12-03) | `V0061` 계보 이벤트(append-only) → 프로젝션 1:1 · 후보 점수(위치 0.5 + 도면 좌표 0.3 + 크기 0.2, ⚠️ 예시 기준) · 승계 상태 4종 연결 · 해제(사유) · 재구축 · 진행 속도(mm/년) · 진행성 판단. **회차 사이 1:1 최적 매칭(Hungarian)** `DefectLineage.matchRounds` — 점수 합 최대, 0.550 미만은 연결 없음 · `GET /api/v1/fld/rounds/{roundId}/lineage/matches[?prevRoundId=]` · 후보 응답 `proposedPrevDefectId`. golden `tools/fld_golden_gen.py` → `DefectLineageMatchGoldenTest`(TC-FLD-010). 설계 변경 승인 2026-12-03: 계보는 별도 append-only 표 유지 · 같은 시설물의 지난 점검 결함 조회 허용(05_FLD P4-4) |
 
 ## 4-13. 공통 관리 API — 영업팀장 그룹 · QA 검토자 · 기준 요율 승인 (웹 프론트엔드가 찾은 "관리 API 없음" 보완)
 
@@ -574,6 +602,39 @@ dev 서버 · 시드(`DevSeedRound3`, **API 로만**):
 - 시험: `InboxIntegrationTest`(4 — RESP/PART/본인/403, 다중 역할 제외, maker-checker, QAR 범위).
 - dev 시드 `DevSeedRound4`(API 로만): 겸직 사용자 `겸직임원`(SALES+EXEC) · `겸직책임`(PM+ENG+EXEC), 나라장터 WireMock 공고 5건(정정 · 취소 포함) · 공고 연결 기회, 겸직임원 작성 8% 할인 승인 대기 견적 2건, 직무 분리 연습 프로젝트(겸직책임 RESP) · 타임시트, 계약 2건째(PRJ-2026-0004 DRAFT 예산), 감리일지 늦은 동기화 정정 대기. DEM-03b 시드: 정참여의 본인 정정 요청(PENDING) 1건.
 - 화면 · E2E 는 `apps/erp-web/README.md` 를 보세요.
+
+## 4-18. CST 청구 · 수금 · 통장 대사 (08 Step 8 · 10 첫 단계, 2026-11-06 — `docs/CST_BILLING_COLLECTION_DESIGN.md`)
+
+| 항목 | 구현 |
+|---|---|
+| 스키마 | `V0052__cst_billing_collection.sql` — `cst.invoice`(합계 생성 열, 발행 뒤 금액 · 거래처 · 발행일 불변 `CST-409-020`, VOID 조건 `CST-409-021`) · `cst.bank_receipt`(INSERT 만 `CST-409-022`, 명세서 줄 유일) · `cst.receipt_allocation`(INSERT 만 `CST-409-023`, 역분개 1회 `CST-422-020`, 제안자 ≠ 확정자, 초과 배분 `CST-409-025·026`) · `cst.invoice_open_items(as_of)` · `cst.receivable_aging(as_of)` |
+| 권한 | `V0053__cst_billing_permissions.sql` — 세부 권한 19건. 재무(FIN) 등록 · 제안, 경영지원 · 임원 확정, 감사 조회 |
+| 도메인 | `cst.domain.billing` — `MatchScorer`(금액 50 + 이름 30 + 날짜 20, 90점 이상 자동 후보) · `AgingBucket`(A 0~30 … E 181+) · `PartyName`(법인 표기 제거) |
+| 시험 | `BillingMigrationTest` 6개(내장 PG) · `BillingMatchGoldenTest` 4개(Python 합성 정답 `tools/cst_billing_golden_gen.py` 16건 + aging 경계 12건) |
+| 서비스 · API | `BillingService`(쓰기 진입점 하나 — ArchUnit `cstBillingSingleWriter`) · `/api/v1/cst/invoices`(발행 · `:void`) · `/projects/{id}/invoices`(PM 범위) · `/receipts`(명세서 줄 멱등) · `/receivables/open-items|aging?asOf=` · `/allocations/candidates` · `/allocations:propose` · `/allocation-proposals/{id}:confirm|reject`(제안자 ≠ 확정자 `CST-403-010`) · `/allocations/{id}:reverse` · `V0054` 제안 표 · 청구 번호 시퀀스 · `V0055` 권한 18건 · `CstBillingIntegrationTest` |
+| 이벤트 | `cst.invoice.issued` · `cst.receipt.allocated`(음수 = 역분개) · `cst.invoice.settled`(전액 입금 1회) · `cst.invoice.reopened` · `cst.invoice.voided` — Outbox, payload 에 입금자 표기 · 계좌 별칭 없음(통합 시험에서 건수 · payload 검사) |
+| 웹 | `features/cst/CstReceivablesPage`(`/cst/receivables`): 기준일 선택 · aging 막대 · 미수 목록 검색 · 재무만 짝 후보 → 제안. Vitest `receivables.test.tsx`(npm 미설치 PC 라 미실행) |
+| 내 할 일 | `/cst/inbox/allocation-proposals`(제안자 본인 제외) → 웹 수신함 '입금 배분 확정' · 미수 화면의 확정/반려 패널 |
+| 독촉 | `V0056` `cst.dunning_notice`(청구 · 단계 유일, DRAFT→APPROVED→SENT/CANCELLED 만, 내용 불변 `CST-409-031`) · `cst.dunning_hold`(사유 필수) · `DunningService.run(asOf)`: L0 31일 · L1 61일 · L2 91일 초안 멱등 생성, 보류 건너뜀, 전액 입금분 CANCELLED · 결재(작성자 ≠ 결재자 `CST-403-011`) 뒤에만 발송 기록 · **자동 발송 없음** |
+| 명세 업로드 | `BankStatementParser`(CSV UTF-8/BOM/CP949 · XLSX · 머리글 자동 · 잔액 검증 · 줄 키 = 파일 지문:줄번호) · `POST /receipts:upload`(재무, 입금 줄만, 재업로드 replayed) — FCD 파서는 PyFormat 의존으로 공통화 보류(설계 §12) |
+| 통장 줄 원장 | V0057 `cst.bank_line`(모든 줄 · 불변 · 확정 3열만) · `BankLineClassifier`(시제품 규칙 25개, 대체만 자동 확정) · `/bank-lines` 조회 · 합계 · 계정 목록 · `:classify`(재무, 재확정은 force+사유) |
+| 웹 | `/cst/receivables` 명세 올리기 · 출금 계정 확정 패널 · `/cst/dunning` 독촉 통지(4-eyes) 화면 |
+| 남은 것 | 거래처 묶음(bank_line → BP) · 전체 시험 뒤 병합(사용자) |
+
+## 4-19. 고도화 A–G 모듈 기능 (2026-12-03, `V0058` ~ `V0069`)
+
+마이그레이션 번호 · 표 · 권한은 2-1 절 표에 있습니다. 여기는 모듈별 API 입니다. 출처는 각 마이그레이션 파일과 controller 입니다.
+
+| 모듈 | 기능 | API (`/api/v1/…`) | 권한 | 프롬프트 세트 |
+|---|---|---|---|---|
+| fac | 도면 시트 그림 · 판 · 그림 바이트(ETag · 304) | `POST fac/buildings/{buildingId}/drawings` · `GET fac/buildings/{buildingId}/drawings` · `GET fac/drawings/{id}` · `POST fac/drawings/{id}/versions` · `GET fac/drawings/{id}/image[?version=]` | `fac:drawing:read` · `fac:drawing:write` | `docs/prompt_bible/02_FAC.md` |
+| aip | AI 균열 검토 화면 — 사진 · 작업 · 제안 검토 · 결함 초안 연결 | `GET aip/photos/{attachmentId}/image` · `GET aip/photos/{attachmentId}/jobs` · `GET aip/suggestions/{id}/review` · `POST aip/suggestions/{id}/defect-link` | `aip:suggestion:read · update` · `aip:inference-job:read`(서비스 범위 확인) | `docs/prompt_bible/11_AIP.md` |
+| fld | 결함 계보 · 회차 매칭(Hungarian) | `GET fld/defects/{id}/lineage` · `GET fld/defects/{id}/lineage/candidates` · `POST fld/defects/{id}/lineage` · `POST fld/defects/{id}/lineage:unlink` · `GET fld/rounds/{roundId}/lineage/matches` · `GET fld/buildings/{buildingId}/lineages` · `POST fld/buildings/{buildingId}/lineages:rebuild` | `fld:defect:read` · `fld:lineage:link` · `fld:projection:rebuild` | `docs/prompt_bible/05_FLD.md` |
+| sal | 점검 도래 자동 영업(기본 OFF) | `GET · PUT sal/due-auto-lead/settings` · `POST sal/due-auto-lead:preview` · `POST sal/due-auto-lead:run` · `GET sal/due-auto-lead/runs` · `GET sal/opportunities/{id}/due-evidence` | `sal:due-lead:read · run · configure` · `sal:opportunity:read` | `docs/prompt_bible/01_SAL.md` |
+| qar | 보고서 AI 검토 화면 — 조치 메모 · 다시 검토 | `GET qar/rounds/{roundId}/ai-review` · `POST qar/ai-findings/{id}/notes` · `POST qar/rounds/{roundId}/ai-rerun` | `qar:suggestion:read · decide` · `qar:ai-job:run` | `docs/prompt_bible/07_QAR.md` |
+| aip | 균열 라벨링 직무 — 라벨러 과제 · 검수 큐 | `GET aip/label-tasks/mine` · `POST aip/label-tasks:claim-next` · `GET aip/label-tasks/{id}` · `GET aip/label-tasks/{id}/image` · `POST aip/label-tasks/{id}/submission` · `POST aip/label-tasks/{id}/release` · `GET aip/label-queue` · `GET aip/label-queue/{id}` · `POST aip/label-queue/{id}/assignments` · `POST aip/label-queue/{id}/review` | `aip:label-task:read · update`(LABELER SELF) · `aip:label-queue:read · assign` · `aip:adjudication:create` | `docs/prompt_bible/11_AIP.md` |
+| hrq | 장애인 표준사업장 고용 지표 | `GET hrq/standard-workplace/metrics` · `GET hrq/standard-workplace/rules` · `GET hrq/standard-workplace/roster` | `hrq:standard-workplace:read` · `hrq:disability:read`(VIEW_PII) | `docs/prompt_bible/03_HRQ.md` |
+| eqp · aip · rpt · cst | H 드론 · I 다국어 · 다통화 | **진행 중**(`V0064`~`V0067` 예약) | — | — |
 
 ## 5. 설계와 다른 점 (의도적 편차)
 

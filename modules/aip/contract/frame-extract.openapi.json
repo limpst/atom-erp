@@ -1,0 +1,124 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AIP worker — FRAME_EXTRACT (drone video frames)",
+    "version": "1.1.0",
+    "description": "ERP aip Job FRAME_EXTRACT 가 부르는 워커 계약(2026-12-03 초안 → 1.1.0 워커 구현 반영). 워커(services/aip-worker, 패키지 atomeng_aip.video)는 ffmpeg/ffprobe 로 영상을 읽어 everyMs 간격(INTERVAL) 또는 장면 변화(SCENE) 프레임을 JPEG 로 돌려준다. 영상 본문은 요청에 싣지 않는다 — 워커가 증거 저장소(S3 호환, 읽기 전용 자격)에서 bucket/objectKey 를 읽고 크기 · sha256 · ftyp 를 확인한다. 1.1.0 추가 필드는 모두 선택이다(1.0.0 요청 · 응답은 그대로 유효): 요청 mode · sceneThreshold, VideoMeta.telemetry 값 MP4_META · recordedAt, Frame.telemetryTime. 워커 FastAPI 모델은 services/aip-worker/contract/openapi.json 에 기록되고, 워커 시험(tests/test_video_api.py)이 실제 응답을 이 문서 스키마로 검증한다."
+  },
+  "paths": {
+    "/internal/v1/video/frames": {
+      "post": {
+        "operationId": "extract_frames",
+        "summary": "영상 → 프레임(JPEG) 추출",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FrameExtractRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "추출 성공(프레임 0장도 성공 — 영상이 짧은 경우)",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/FrameExtractResponse" } } }
+          },
+          "401": { "description": "HMAC 서명 누락 · 불일치 · 시각 창 밖 · 재전송(보안 검토 AIP-06, 다른 워커 경로와 같다)" },
+          "422": { "description": "요청 형식 오류 · 영상 sha256 · 크기 불일치 · 디코딩 불가 · 상한 초과(재시도 무의미). 본문 Problem{code,title,detail}: AIP-422-010 허용 밖 버킷 · 011 객체 키 형식 · 012 크기 불일치 · 013 sha256 불일치 · 014 ftyp 없음 · 015 디코딩 실패 · 016 코덱 · 해상도 · 길이 · 메모리 · 프레임 크기 상한 · 017 응답 크기 상한 · 018 객체 없음" },
+          "503": { "description": "저장소 · ffmpeg 일시 장애(ERP 가 백오프 재시도). 본문 Problem: AIP-503-010 저장소 미설정 · 011 저장소 응답 · 연결 실패 · 012 ffmpeg 없음 · 013 ffmpeg 시간 초과 · 014 워커 바쁨 · 015 임시 디스크 부족" }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "VideoRef": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bucket", "objectKey", "sha256", "sizeBytes", "mimeType"],
+        "properties": {
+          "bucket": { "type": "string", "minLength": 1, "maxLength": 63 },
+          "objectKey": { "type": "string", "minLength": 1, "maxLength": 300 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "sizeBytes": { "type": "integer", "minimum": 1 },
+          "mimeType": { "enum": ["video/mp4", "video/quicktime"] }
+        }
+      },
+      "FrameExtractRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jobId", "video", "everyMs", "maxFrames", "maxWidth", "format"],
+        "properties": {
+          "jobId": { "type": "string", "format": "uuid" },
+          "video": { "$ref": "#/components/schemas/VideoRef" },
+          "everyMs": { "type": "integer", "minimum": 200, "maximum": 600000, "description": "프레임 간격(ms). 첫 프레임 t=0. SCENE 모드에서는 고른 프레임 사이 최소 간격" },
+          "maxFrames": { "type": "integer", "minimum": 1, "maximum": 300 },
+          "maxWidth": { "type": "integer", "minimum": 160, "maximum": 4096, "description": "가로가 더 크면 비율 유지 축소" },
+          "format": { "const": "jpeg" },
+          "mode": { "enum": ["INTERVAL", "SCENE"], "default": "INTERVAL", "description": "INTERVAL = everyMs 칸(⌊t/everyMs⌋)마다 첫 디코딩 프레임, SCENE = ffmpeg 장면 변화 점수 > sceneThreshold 이고 직전 프레임과 everyMs 이상 떨어진 프레임(첫 프레임은 항상). 생략 = INTERVAL" },
+          "sceneThreshold": { "type": "number", "minimum": 0.05, "maximum": 0.9, "default": 0.3, "description": "SCENE 모드 장면 변화 점수 임계값(0~1)" }
+        }
+      },
+      "Gps": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["lat", "lng"],
+        "description": "영상 텔레메트리(예: DJI 자막 트랙 SRT)에서 읽은 위치. 없으면 생략 — ERP 가 비행 기록 경로로 보간",
+        "properties": {
+          "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+          "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+          "altM": { "type": "number", "description": "고도(m). SRT 의 rel_alt(이륙점 기준) → altitude → BAROMETER → abs_alt(해발) 순서로 읽는다" }
+        }
+      },
+      "Frame": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "tMs", "width", "height", "sha256", "imageB64"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "tMs": { "type": "integer", "minimum": 0, "description": "영상 시작부터의 시각(ms, 실제 디코딩한 프레임의 pts)" },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "imageB64 를 디코딩한 JPEG 바이트의 SHA-256" },
+          "imageB64": { "type": "string", "minLength": 4, "description": "JPEG(최대 15MB)" },
+          "gps": { "$ref": "#/components/schemas/Gps" },
+          "telemetryTime": { "type": "string", "maxLength": 40, "description": "SRT 자막 블록의 기체 시계(YYYY-MM-DDTHH:MM:SS.sss, 시간대 없음) — 참고용" }
+        }
+      },
+      "VideoMeta": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["durationMs", "width", "height"],
+        "properties": {
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "fps": { "type": "number", "minimum": 0 },
+          "width": { "type": "integer", "minimum": 1 },
+          "height": { "type": "integer", "minimum": 1 },
+          "codec": { "type": "string" },
+          "telemetry": { "enum": ["SRT", "MP4_META", "NONE"], "description": "SRT = 자막 트랙(DJI)에서 프레임마다 위치, MP4_META = 컨테이너 위치 태그(ISO 6709, 녹화 시작 위치 — tMs ≤ 1000 프레임에만 gps), NONE = 없음" },
+          "recordedAt": { "type": "string", "format": "date-time", "description": "컨테이너 creation_time(UTC). 기체 설정에 따라 현지 시각이 UTC 로 적히는 일이 있다 — ERP 는 사람이 입력한 촬영 시각을 우선한다" }
+        }
+      },
+      "Provenance": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["tool"],
+        "properties": {
+          "tool": { "type": "string", "description": "예: ffmpeg 6.1.1 (실제 실행한 ffmpeg -version)" },
+          "worker": { "type": "string" },
+          "mode": { "enum": ["INTERVAL", "SCENE"] },
+          "select": { "type": "string", "description": "쓴 ffmpeg select 식" },
+          "telemetrySource": { "enum": ["SRT", "MP4_META", "NONE"] },
+          "sha256Verified": { "type": "boolean" }
+        }
+      },
+      "FrameExtractResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jobId", "video", "frames", "provenance"],
+        "properties": {
+          "jobId": { "type": "string", "format": "uuid" },
+          "video": { "$ref": "#/components/schemas/VideoMeta" },
+          "frames": { "type": "array", "maxItems": 300, "items": { "$ref": "#/components/schemas/Frame" } },
+          "provenance": { "$ref": "#/components/schemas/Provenance" }
+        }
+      }
+    }
+  }
+}

@@ -4,10 +4,13 @@
 - 보안 검토 AIP-06: /internal/v1/*(health 제외)는 ERP 의 HMAC 서명(auth.py)이 맞아야 처리한다. 비밀이 없으면 전부 401.
 - vLLM 은 요청만 보낸다(기동 · 중지 · 학습 없음). 주소는 ATOM_VLM_BASE_URL(기본 http://127.0.0.1:8080/v1), 로컬 전용.
 - vLLM 이 응답하지 않으면 503 AIP-503-001(problem JSON) — ERP 는 Job 을 FAILED/재시도로 처리하고 ERP 기능은 그대로 동작.
+- /internal/v1/video/frames(FRAME_EXTRACT): 영상은 저장소(ATOM_AIP_VIDEO_STORE, 읽기 전용)에서 읽어 ffmpeg 로 프레임을 뽑는다
+  (video/ 패키지). 422 = 요청 · 영상 문제(재시도 무의미), 503 = 저장소 · ffmpeg 일시 장애(ERP 백오프 재시도).
 """
 from __future__ import annotations
 
 import os
+import threading
 import time
 from typing import Any, Callable
 
@@ -22,8 +25,12 @@ from .llm import draft as draft_mod
 from .llm import review as review_mod
 from .llm.search import keyword_search, sample_kb
 from .schemas import (CrackScoreRequest, CrackScoreResponse, DraftRequest, DraftResponse, FindingRequest,
-                      FindingResponse, Health, KbSearchRequest, KbSearchResponse, MeasureRequest, MeasureResponse,
-                      Problem, ReviewRequest, ReviewResponse)
+                      FindingResponse, FrameExtractRequest, FrameExtractResponse, Health, KbSearchRequest,
+                      KbSearchResponse, MeasureRequest, MeasureResponse, Problem, ReviewRequest, ReviewResponse)
+from .video import frames as frames_mod
+from .video.errors import BUSY, STORE_NOT_CONFIGURED, FrameError
+from .video.ffmpeg import Ffmpeg
+from .video.store import VideoStore, allowed_buckets, store_from_env
 from .vision import crack as crack_mod
 from .vision.measure import Scale, measure_mask
 from .vision.scale import scale_from_markers, detect_markers
@@ -51,14 +58,52 @@ def _json_llm(client: VLMClient, model: str, name: str) -> Callable[[str, dict[s
 OPEN_PATHS = frozenset({"/internal/v1/health"})
 
 
+_FROM_ENV: Any = object()
+
+
 def create_app(vlm_factory: VlmFactory = _default_vlm, secret: bytes | None = None,
-               verifier: RequestVerifier | None = None) -> FastAPI:
+               verifier: RequestVerifier | None = None, video_store: VideoStore | None = _FROM_ENV,
+               ffmpeg: Ffmpeg | None = None) -> FastAPI:
+    """video_store: 기본 = 환경변수(ATOM_AIP_VIDEO_STORE), None = 미설정(FRAME_EXTRACT 503). ffmpeg: 기본 = PATH."""
     app = FastAPI(title="atomeng-aip worker", version=__version__,
                   description="에이톰 ERP AIP 워커 내부 API — ERP aip 모듈 전용(설계 11 B4.4). 합성 데이터로만 시험. "
                               "health 를 뺀 모든 요청은 HMAC 공유 비밀 서명(X-Atom-Timestamp · X-Atom-Nonce · "
                               "X-Atom-Signature)이 필요하다(보안 검토 AIP-06).")
     state: dict[str, VLMClient] = {}
     auth = verifier or RequestVerifier(secret if secret is not None else secret_from_env())
+    video: dict[str, Any] = {} if video_store is _FROM_ENV else {"store": video_store}
+    frame_slots = threading.BoundedSemaphore(max(1, int(os.environ.get("ATOM_AIP_FFMPEG_CONCURRENCY", "1"))))
+
+    def store() -> VideoStore | None:
+        if "store" not in video:
+            try:
+                video["store"] = store_from_env()
+            except ValueError as e:   # 설정 오류(주소 · 자격 증명 빈칸) — 값은 메시지에 없다
+                raise FrameError(503, STORE_NOT_CONFIGURED, "영상 저장소 설정 오류", str(e)[:200]) from None
+        return video["store"]
+
+    def ff() -> Ffmpeg:
+        if "ff" not in video:
+            video["ff"] = ffmpeg or Ffmpeg()
+        return video["ff"]
+
+    @app.exception_handler(FrameError)
+    async def _frame_error(_: Request, e: FrameError):
+        return JSONResponse(status_code=e.status, content=Problem(code=e.code, title=e.title,
+                                                                  detail=e.detail).model_dump())
+
+    @app.post("/internal/v1/video/frames", response_model=FrameExtractResponse, response_model_exclude_none=True,
+              tags=["video"], responses={422: {"model": Problem}, 503: {"model": Problem}})
+    def video_frames(req: FrameExtractRequest) -> FrameExtractResponse:
+        """드론 영상 → 프레임(JPEG). 영상은 저장소(bucket · objectKey)에서 읽고 sha256 을 확인한다(계약:
+        modules/aip/contract/frame-extract.openapi.json). 동시 처리 ATOM_AIP_FFMPEG_CONCURRENCY(기본 1)."""
+        if not frame_slots.acquire(timeout=float(os.environ.get("ATOM_AIP_FFMPEG_QUEUE_SEC", "30"))):
+            raise FrameError(503, BUSY, "워커가 다른 영상을 처리 중", "잠시 뒤 재시도")
+        try:
+            out = frames_mod.extract(req.model_dump(mode="json"), store(), ff(), allowed_buckets())
+        finally:
+            frame_slots.release()
+        return FrameExtractResponse.model_validate(out)
 
     @app.middleware("http")
     async def _require_signature(request: Request, call_next):

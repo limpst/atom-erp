@@ -124,7 +124,7 @@
       "standardFlowEnabled": true,
       "directAccessGrantsEnabled": false,
       "attributes": { "pkce.code.challenge.method": "S256", "client.offline.session.idle.timeout": "2592000" },
-      "redirectUris": ["kr.atom.field:/oauth2redirect"],
+      "redirectUris": ["kr.atom.field:/oauth2redirect", "com.atomeng.erp:/oauth2redirect"],
       "defaultClientScopes": ["atom-claims", "profile"],
       "optionalClientScopes": ["offline_access"]
     },

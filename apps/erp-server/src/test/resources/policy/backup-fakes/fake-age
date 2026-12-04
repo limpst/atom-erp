@@ -1,0 +1,16 @@
+#!/bin/sh
+# 가짜 age (ProdDbBackupScriptTest) — 암호화 = 머리 줄 + 본문, 복호화 = 머리 줄 제거. 실제 암호가 아니다(시험 흐름 확인용).
+printf '%s\n' "$*" >> "$FAKE_DIR/age.argv"
+mode=""; out=""; prev=""; last=""
+for a in "$@"; do
+  case "$a" in -e) mode=e ;; -d) mode=d ;; esac
+  [ "$prev" = "-o" ] && out="$a"
+  prev="$a"; last="$a"
+done
+[ -f "$FAKE_DIR/age.fail" ] && { echo "age: error: no identity matched" >&2; exit 1; }
+if [ "$mode" = e ]; then
+  { printf 'age-encryption.org/v1 FAKE\n'; cat "$last"; } > "$out"
+else
+  head -n 1 "$last" | grep -q '^age-encryption.org/v1' || { echo "age: error: not an age file" >&2; exit 1; }
+  tail -n +2 "$last" > "$out"
+fi

@@ -1,0 +1,12 @@
+#!/bin/sh
+# 가짜 psql (ProdPreflightScriptTest) — -c 질의 종류에 맞춰 $FAKE_DIR 의 결과 파일을 돌려준다. 받은 인자는 psql.argv 에 적는다.
+printf '%s\n' "$*" >> "$FAKE_DIR/psql.argv"
+[ -n "${PGPASSWORD:-}" ] && echo "pgpassword-set" >> "$FAKE_DIR/psql.env"
+q=""; while [ $# -gt 0 ]; do [ "$1" = "-c" ] && { shift; q="$1"; }; shift; done
+[ -f "$FAKE_DIR/psql.fail" ] && { echo "psql: error: connection refused" >&2; exit 2; }
+case "$q" in
+  *pg_available_extensions*) cat "$FAKE_DIR/ext.out" ;;
+  *to_regclass*) cat "$FAKE_DIR/hist.out" ;;
+  *installed_rank*) cat "$FAKE_DIR/rows.out" ;;
+  *) echo "unknown query" >&2; exit 3 ;;
+esac

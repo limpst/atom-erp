@@ -1,0 +1,19 @@
+#!/bin/sh
+# 가짜 curl (ProdPreflightScriptTest) — URL 을 키로 $FAKE_DIR/resp/<key>.code · .body 를 돌려준다(없으면 404).
+# -K - 이면 stdin(자격 증명 설정)을 curl.stdin 에 따로 적는다. 받은 인자는 curl.argv 에 적는다.
+printf '%s\n' "$*" >> "$FAKE_DIR/curl.argv"
+out=""; url=""; stdin=0; prev=""
+for a in "$@"; do
+  [ "$prev" = "-o" ] && out="$a"
+  [ "$prev" = "-K" ] && [ "$a" = "-" ] && stdin=1
+  case "$a" in http://*|https://*) url="$a" ;; esac
+  prev="$a"
+done
+[ "$stdin" = 1 ] && cat >> "$FAKE_DIR/curl.stdin"
+key=$(echo "$url" | sed 's#^[a-z]*://[^/]*/##; s#[^A-Za-z0-9.-]#_#g')
+code=404
+[ -f "$FAKE_DIR/resp/$key.code" ] && code=$(cat "$FAKE_DIR/resp/$key.code")
+if [ -n "$out" ]; then
+  if [ -f "$FAKE_DIR/resp/$key.body" ]; then cp "$FAKE_DIR/resp/$key.body" "$out"; else : > "$out"; fi
+fi
+printf '%s' "$code"

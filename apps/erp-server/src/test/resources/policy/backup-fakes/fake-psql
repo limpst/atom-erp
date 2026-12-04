@@ -1,0 +1,21 @@
+#!/bin/sh
+# 가짜 psql (ProdDbBackupScriptTest) — -c 질의 종류 · -d DB 이름에 맞춰 $FAKE_DIR 의 결과 파일을 돌려준다. 인자는 psql.argv.
+printf '%s\n' "$*" >> "$FAKE_DIR/psql.argv"
+[ -n "${PGPASSWORD:-}" ] && echo "pgpassword-set" >> "$FAKE_DIR/psql.env"
+q=""; db=""; prev=""
+for a in "$@"; do
+  [ "$prev" = "-c" ] && q="$a"
+  [ "$prev" = "-d" ] && db="$a"
+  prev="$a"
+done
+[ -f "$FAKE_DIR/psql.fail" ] && { echo "psql: error: connection refused" >&2; exit 2; }
+case "$q" in
+  *query_to_xml*) cat "$FAKE_DIR/counts.out" ;;
+  *information_schema.tables*) cat "$FAKE_DIR/empty.out" ;;
+  *audit_verify_chain*)
+    case "$db" in
+      restore_*) cat "$FAKE_DIR/restore.meta.out" ;;
+      *) cat "$FAKE_DIR/meta.out" ;;
+    esac ;;
+  *) echo "unknown query" >&2; exit 3 ;;
+esac

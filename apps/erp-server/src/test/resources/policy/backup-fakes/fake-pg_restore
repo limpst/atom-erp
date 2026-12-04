@@ -1,0 +1,11 @@
+#!/bin/sh
+# 가짜 pg_restore (ProdDbBackupScriptTest) — 마지막 인자 파일이 "PGDMP" 로 시작해야 한다. -l 이면 합성 목차. 인자는 pg_restore.argv.
+printf '%s\n' "$*" >> "$FAKE_DIR/pg_restore.argv"
+last=""
+for a in "$@"; do last="$a"; done
+head -c 5 "$last" 2>/dev/null | grep -q PGDMP || { echo "pg_restore: error: input file does not appear to be a valid archive" >&2; exit 1; }
+[ -f "$FAKE_DIR/pg_restore.fail" ] && { echo "pg_restore: error: could not execute query" >&2; exit 1; }
+case " $* " in
+  *" -l "*) printf ';\n; Archive created at 2031-03-01 03:00:00 UTC\n;\n101; 2615 16385 SCHEMA - core atom_app\n102; 1259 16386 TABLE core audit_log atom_app\n103; 0 16386 TABLE DATA core audit_log atom_app\n' ;;
+esac
+exit 0

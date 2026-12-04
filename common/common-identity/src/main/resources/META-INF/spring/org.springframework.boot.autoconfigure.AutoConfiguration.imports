@@ -1,1 +1,2 @@
 com.atomeng.common.identity.IdentityAutoConfiguration
+com.atomeng.common.identity.StaticWebSecurityAutoConfiguration

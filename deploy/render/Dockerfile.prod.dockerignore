@@ -1,0 +1,21 @@
+# deploy/render/Dockerfile.prod 전용 제외 목록(BuildKit 은 <Dockerfile>.dockerignore 를 먼저 읽는다). 데모 목록과 같다.
+# 로컬 빌드 결과 · 캐시 · 비밀값 후보를 build context 에서 뺀다 — CI 의 새 checkout 에는 원래 없다.
+.git
+.claude
+**/build
+**/.gradle
+**/.kotlin
+**/node_modules
+**/.dart_tool
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+apps/erp_flutter/android/.gradle
+apps/erp_flutter/android/local.properties
+apps/erp-web/dist
+apps/erp-web/test-results
+apps/erp-web/playwright-report
+**/.env
+**/*.env
+!deploy/prod/erp.env.example
+**/.idea
+**/*.iml

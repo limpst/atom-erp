@@ -4,6 +4,10 @@
 #  2) flutter : apps/erp_flutter — flutter analyze(경고 0) + flutter test. Flutter 3.50.1 고정.
 #  3) erp-web : apps/erp-web vitest(React 화면 — Flutter 로 옮기는 동안 유지, docs/ERP_WEB_TO_FLUTTER.md).
 #  4) docker  : deploy/render/Dockerfile 빌드(push 없음) → 컨테이너를 띄워 /healthz · basic auth · 화면 · API 를 확인.
+#  5) secret-scan : tools/secret_scan.py — 현재 트리 + 최근 200 commit 추가 줄의 키 · 토큰 · 비밀번호 패턴(묶음 AD, 2026-12-04).
+#  6) dependency-submission · dependency-review : GitHub 의존성 그래프 + 권고 DB 로 의존성 취약점 검사(묶음 AD).
+#     OWASP dependency-check(NVD DB 내려받기 · API 키 필요) · osv-scanner(바이너리 내려받기) 대신 외부 도구 다운로드가 없는
+#     GitHub 기본 기능을 쓴다. 근거 docs/SECURITY_REVIEW_20261204.md §2.
 name: ci
 
 on:
@@ -125,6 +129,13 @@ jobs:
           cache-dependency-path: apps/erp-web/package-lock.json
       - run: npm ci
       - run: npm test
+      # 묶음 AD: 운영 의존(dev 제외)의 알려진 취약점 — 도구 내려받기 없음(npm 레지스트리 권고 질의). 실패로 보지 않고 경고만
+      #  (막는 검사는 PR 의 dependency-review — 새로 들어오는 high 이상만 막는다)
+      - name: npm audit (운영 의존, 경고만)
+        run: |
+          if ! npm audit --omit=dev --audit-level=high; then
+            echo "::warning::erp-web 운영 의존에 high 이상 알려진 취약점이 있다(npm audit --omit=dev) — docs/SECURITY_REVIEW_20261204.md"
+          fi
 
   docker:
     name: Render 데모 이미지 빌드 · 기동 확인 (push 없음)
@@ -201,3 +212,52 @@ jobs:
       - name: 컨테이너 로그(실패 때)
         if: failure()
         run: docker logs demo 2>&1 | tail -300 || true
+
+  # 묶음 AD(2026-12-04): 비밀값 스캔 — gitleaks 대신 저장소 안 Python 스크립트(표준 라이브러리만, 외부 다운로드 없음).
+  #  허용 목록 tools/secret_scan_allowlist.txt(공개 문서 예시 키 · 합성 시험 값만, 지문 = sha256 앞 16자).
+  secret-scan:
+    name: 비밀값 스캔 (현재 트리 + 최근 200 commit)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 200
+      - name: 규칙 자체 시험(합성 견본은 잡고 자리표시는 안 잡는다)
+        run: python3 tools/secret_scan.py --self-test
+      - name: 스캔(허용 목록 밖 발견이 있으면 실패)
+        run: python3 tools/secret_scan.py --history 200
+
+  # 묶음 AD(2026-12-04): Gradle 의존성 그래프를 GitHub 에 제출 — Kotlin DSL 은 GitHub 가 직접 읽지 못한다.
+  #  제출된 그래프는 Dependabot 경보(저장소 설정)와 아래 dependency-review 의 입력이다. npm(package-lock) · pub(pubspec.lock)은
+  #  GitHub 가 lock 파일을 직접 읽는다. 포크 PR 은 쓰기 권한이 없어 건너뛴다.
+  dependency-submission:
+    name: Gradle 의존성 그래프 제출
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/dependency-submission@v4
+
+  # PR 이 새로 들어오게 하는 의존성 중 high 이상 알려진 취약점이 있으면 실패(GitHub 권고 DB). 이미 있던 취약점은 막지 않는다
+  #  — 그것은 Dependabot 경보 · erp-web npm audit 경고 · docs/SECURITY_REVIEW_20261204.md 표로 본다.
+  dependency-review:
+    name: 의존성 취약점 검토 (PR)
+    # 포크 PR 은 제출 job 이 건너뛰어진다 — 그래도 npm · pub lock 파일 검사는 돌게 !cancelled()
+    if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+    needs: dependency-submission
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: high
+          retry-on-snapshot-warnings: true

@@ -7,6 +7,7 @@ import com.atomeng.erp.rpt.api.RptRevisionQuery.Anchor
 import com.atomeng.erp.rpt.api.RptRevisionQuery.AnchorSet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Authorship
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Block
+import com.atomeng.erp.rpt.api.RptRevisionQuery.BoundValue
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Defect
 import com.atomeng.erp.rpt.api.RptRevisionQuery.DrawingSheet
 import com.atomeng.erp.rpt.api.RptRevisionQuery.Editor
@@ -95,6 +96,7 @@ class RptRevisionQueryService(
                 val rows = ArrayList<List<String>>()
                 val bound = ArrayList<String>()
                 val rowCodes = ArrayList<List<String?>>()
+                val boundValues = ArrayList<BoundValue>()
                 if (data != null) {
                     data.path("columns").forEach { c -> columns.add(c.asText()) }
                     data.path("rows").forEach { r ->
@@ -106,11 +108,15 @@ class RptRevisionQueryService(
                     data.path(ComposeContent.ROW_CODES).forEach { r ->
                         rowCodes.add(java.util.Collections.unmodifiableList(r.map { x -> if (x.isNull) null else x.asText() }))
                     }
+                    data.path(ComposeContent.BOUND_VALUES).forEach { v ->
+                        boundValues.add(BoundValue(v.path("path").textValue(), v.path("value").textValue(),
+                            v.path("start").asInt(-1), v.path("end").asInt(-1)))
+                    }
                 }
                 blocks.add(Block(RptJdbc.uuid(b, "id"), RptJdbc.str(b, "section_key"), RptJdbc.integer(b, "order_no"),
                     RptJdbc.str(b, "kind"), RptJdbc.str(b, "text"), true == b["locked"],
                     RptJdbc.str(b, "source"), java.util.List.copyOf(columns), java.util.List.copyOf(rows),
-                    java.util.List.copyOf(bound), java.util.List.copyOf(rowCodes)))
+                    java.util.List.copyOf(bound), java.util.List.copyOf(rowCodes), java.util.List.copyOf(boundValues)))
             }
             sections.add(Section(RptJdbc.str(s, "section_key"), RptJdbc.str(s, "title"),
                 RptJdbc.integer(s, "order_no"), RptJdbc.str(s, "source"), java.util.List.copyOf(blocks)))
@@ -148,7 +154,7 @@ class RptRevisionQueryService(
             .map { d -> DrawingSheet(RptJdbc.str(d, "building_code"), RptJdbc.str(d, "floor_code"),
                 RptJdbc.integer(d, "entity_count")) }.toList()
         return Optional.of(RevisionContent(ri, facilityName, java.util.List.copyOf(sections), grade,
-            java.util.List.copyOf(groups), java.util.List.copyOf(defects), drawings))
+            java.util.List.copyOf(groups), java.util.List.copyOf(defects), drawings, RptJdbc.str(rev, "language")))
     }
 
     private fun grade(g: Map<String, Any?>): Grade {

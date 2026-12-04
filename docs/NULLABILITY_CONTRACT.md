@@ -36,7 +36,7 @@
 "반환 · 형" 은 함수의 반환 형 또는 속성의 형이다. 형 이름에서 패키지는 뺐다.
 
 <!-- nullability-contract:begin (ApiNullabilityContractTest 가 만든다 · 손으로 고치지 않는다) -->
-형 308개 · 멤버 587개 · 인자 · 필드 1062개 중 null 허용 785개
+형 309개 · 멤버 588개 · 인자 · 필드 1068개 중 null 허용 788개
 그중 common 공개 port · SPI: 라이브러리 5개 · 형 15개 · 멤버 28개
 
 ### aip
@@ -611,7 +611,8 @@
 | `RptRevisionQuery.Anchor` | constructor | `<init>` | `blockId: UUID?`, `sectionKey: String?`, `kind: String?`, `page: Int`, `rects: List<RptRevisionQuery.Rect>`, `textHash: String?` | — |
 | `RptRevisionQuery.AnchorSet` | constructor | `<init>` | `revisionId: UUID?`, `source: String?`, `unit: String?`, `pageCount: Int`, `sha256: String?`, `anchors: List<RptRevisionQuery.Anchor>` | — |
 | `RptRevisionQuery.Authorship` | constructor | `<init>` | `reportCreatedBy: UUID?`, `revisionCreatedBy: UUID?`, `gradeDecidedBy: UUID?` | — |
-| `RptRevisionQuery.Block` | constructor | `<init>` | `blockId: UUID?`, `sectionKey: String?`, `orderNo: Int`, `kind: String?`, `text: String?`, `locked: Boolean`, `source: String?`, `columns: List<String?>`, `rows: List<List<String?>>`, `bound: List<String?>`, `rowCodes: List<List<String?>>` | — |
+| `RptRevisionQuery.Block` | constructor | `<init>` | `blockId: UUID?`, `sectionKey: String?`, `orderNo: Int`, `kind: String?`, `text: String?`, `locked: Boolean`, `source: String?`, `columns: List<String?>`, `rows: List<List<String?>>`, `bound: List<String?>`, `rowCodes: List<List<String?>>`, `boundValues: List<RptRevisionQuery.BoundValue>` | — |
+| `RptRevisionQuery.BoundValue` | constructor | `<init>` | `path: String?`, `value: String?`, `start: Int`, `end: Int` | — |
 | `RptRevisionQuery.Defect` | constructor | `<init>` | `id: String?`, `buildingCode: String?`, `floorCode: String?`, `memberType: String?`, `memberId: String?`, `defectType: String?`, `widthMm: BigDecimal?`, `lengthM: BigDecimal?`, `areaM2: BigDecimal?`, `equipmentId: UUID?`, `measuredOn: LocalDate?`, `calibrationValid: Boolean?`, `calibrationReason: String?` | — |
 | `RptRevisionQuery.DrawingSheet` | constructor | `<init>` | `buildingCode: String?`, `floorCode: String?`, `entityCount: Int` | — |
 | `RptRevisionQuery.Editor` | constructor | `<init>` | `editorId: UUID?`, `sources: List<String?>`, `editCount: Int`, `firstEditedAt: Instant?`, `lastEditedAt: Instant?` | — |
@@ -619,7 +620,7 @@
 | `RptRevisionQuery.MemberGroup` | constructor | `<init>` | `buildingCode: String?`, `floorCode: String?`, `memberType: String?`, `memberCount: Int` | — |
 | `RptRevisionQuery.MemberRating` | constructor | `<init>` | `buildingCode: String?`, `floorCode: String?`, `memberType: String?`, `memberCount: Int`, `rating: String?`, `evidenceCount: Int`, `evidenceDefectIds: List<String?>` | — |
 | `RptRevisionQuery.Rect` | constructor | `<init>` | `page: Int`, `x: BigDecimal?`, `y: BigDecimal?`, `w: BigDecimal?`, `h: BigDecimal?` | — |
-| `RptRevisionQuery.RevisionContent` | constructor | `<init>` | `revision: RptRevisionQuery.RevisionInfo?`, `facilityName: String?`, `sections: List<RptRevisionQuery.Section>`, `grade: RptRevisionQuery.Grade?`, `memberGroups: List<RptRevisionQuery.MemberGroup>`, `defects: List<RptRevisionQuery.Defect>`, `drawings: List<RptRevisionQuery.DrawingSheet>` | — |
+| `RptRevisionQuery.RevisionContent` | constructor | `<init>` | `revision: RptRevisionQuery.RevisionInfo?`, `facilityName: String?`, `sections: List<RptRevisionQuery.Section>`, `grade: RptRevisionQuery.Grade?`, `memberGroups: List<RptRevisionQuery.MemberGroup>`, `defects: List<RptRevisionQuery.Defect>`, `drawings: List<RptRevisionQuery.DrawingSheet>`, `language: String?` | — |
 | `RptRevisionQuery.RevisionInfo` | constructor | `<init>` | `revisionId: UUID?`, `reportId: UUID?`, `projectId: UUID?`, `facilityId: UUID?`, `reportType: String?`, `revNo: Int`, `status: String?`, `snapshotVer: Int?`, `contentHash: String?`, `renderedPdfSha256: String?`, `renderFresh: Boolean`, `inspectionDate: LocalDate?` | — |
 | `RptRevisionQuery.Section` | constructor | `<init>` | `sectionKey: String?`, `title: String?`, `orderNo: Int`, `source: String?`, `blocks: List<RptRevisionQuery.Block>` | — |
 | `RptRevisionQuery.SectionEditors` | constructor | `<init>` | `sectionKey: String?`, `editors: List<RptRevisionQuery.Editor>` | — |

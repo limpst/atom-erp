@@ -55,6 +55,19 @@ class NumberExtractor private constructor() {
         private val DEFECTS: Map<String, String> = mapOf("균열" to "CRACK", "박리" to "SPALL", "박락" to "SPALL",
             "철근노출" to "REBAR_EXPOSURE", "철근 노출" to "REBAR_EXPOSURE", "백태" to "EFFLORESCENCE", "누수" to "LEAK")
 
+        /**
+         * 리비전 언어별 추출(2026-12-04 묶음 AD): ko(또는 null — 언어 열 이전 리비전)는 [extract] 그대로, en · vi 는
+         * [LocalizedNumberExtractor]. 그 밖의 언어(ru 등)는 null — 자동 비교를 할 수 없다는 뜻(호출자가 INFO 로 남긴다).
+         */
+        @JvmStatic
+        fun extract(text: String?, language: String?): List<Mention>? {
+            if (language == null || language.equals("ko", ignoreCase = true)) {
+                return extract(text)
+            }
+            val x = LocalizedNumberExtractor.of(language) ?: return null
+            return if (text == null) listOf() else x.extract(text)
+        }
+
         @JvmStatic
         fun extract(text: String?): List<Mention> {
             val out = mutableListOf<Mention>()

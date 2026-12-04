@@ -13,7 +13,7 @@ interface DouzoneVoucherPort {
 
     /**
      * 외화환산손익 전표(묶음 V, V0081 계정 매핑). 원장과 같게 "직전 평가 역분개 + 새 누계" 를 전표 행으로 만든다.
-     * 계정 코드는 평가일에 유효한 승인 매핑(cst.fx_account_mapping)에서 읽는다.
+     * 계정 코드는 평가일에 유효한 승인 매핑(cst.fx_account_mapping — 이익 · 손실 · 상대 계정 COUNTER_ASSET)에서 읽는다.
      * @throws com.atomeng.common.core.error.DomainException 매핑이 없으면 CST-422-081
      */
     fun syncFxRevaluationVoucher(request: FxRevaluationVoucherRequest): FxRevaluationVoucher
@@ -34,7 +34,7 @@ interface DouzoneVoucherPort {
         val differenceKrw: BigDecimal?,
     )
 
-    /** 전표 행 — side DEBIT · CREDIT, accountCode 가 null 이면 매핑이 없는 상대 계정(⚠️ 확인 필요) */
+    /** 전표 행 — side DEBIT · CREDIT. 묶음 AA(V0088) 부터 스텁은 상대 계정 코드도 채운다. null 은 옛 기록(묶음 V) 호환용 */
     @JvmRecord
     data class VoucherLine(val side: String, val accountCode: String?, val accountName: String, val amountKrw: BigDecimal,
                            val memo: String)

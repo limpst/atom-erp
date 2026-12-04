@@ -61,6 +61,13 @@ atom:
       enabled: true
       cron: "0 0 6 * * *"        # 매일 06:00 KST 만료 스캔
       thresholds: "90,60,30,7"
+    disability:
+      expiring-days: 30          # 장애 인정 만료 임박 집계(GET /hrq/disability-profiles/expiring-summary) 기본 창(일) — Flutter 내 할 일 배지. 요청 days 로 1~366 바꿀 수 있음(묶음 AA 2026-12-04)
+  cst:
+    fx:
+      # 월 마감 유효 환율 = 말일 전 7일 안에 확정한 환율(사용자 결정 2026-12-04). 말일(평가일) 이전 마지막 환율이 이 일수보다 오래되면
+      # 월 마감 409 CST-409-041. 화면의 "오래된 환율" 경고 기준과 같다. 코드 기본값도 7(FxRevaluationService)
+      close-rate-max-age-days: 7
   eqp:
     calibration-scan:
       enabled: true

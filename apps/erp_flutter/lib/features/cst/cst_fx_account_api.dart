@@ -37,4 +37,13 @@ String missingFxRateLine(Json r) {
 }
 
 const fxGainLossLabel = {'GAIN': '외화환산이익', 'LOSS': '외화환산손실'};
+
+/// 계정 역할(묶음 AA, 서버 V0088 account_role) — 이익 · 손실 + 상대 계정(평가 대상 외화 자산)
+const fxAccountRoleLabel = {...fxGainLossLabel, 'COUNTER_ASSET': '상대 계정(외화 계약자산 · 채권)'};
+
+/// 행의 계정 역할 — 새 칸 accountRole, 옛 서버 응답이면 gainLoss
+String? fxAccountRoleOf(Map<String, dynamic> r) => (r['accountRole'] ?? r['gainLoss']) as String?;
+
+/// 계정 역할 표시 이름(모르는 값은 그대로)
+String fxAccountRoleText(Map<String, dynamic> r) => fxAccountRoleLabel[fxAccountRoleOf(r)] ?? fxAccountRoleOf(r) ?? '';
 const fxMappingStatusLabel = {'PENDING': '승인 대기', 'APPROVED': '승인', 'REJECTED': '반려'};

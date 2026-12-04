@@ -124,7 +124,7 @@ class CstFxCloseGateIntegrationTest : IntegrationTestBase() {
     }
 
     @Test
-    @DisplayName("환산손익 계정 매핑: 등록(FIN) → 승인(EXEC, 4-eyes) · 반려 · 중복 · 권한, 매핑 없으면 전표 FAILED · 수동 422, 승인 뒤 전표 행에 계정 코드")
+    @DisplayName("환산손익 계정 매핑: 등록(FIN) → 승인(EXEC, 4-eyes) · 반려 · 중복 · 권한, 매핑 없으면 전표 FAILED · 수동 422, 상대 계정(COUNTER_ASSET)도 매핑 · 승인 뒤 전표 행에 양쪽 계정 코드")
     fun accountMappingAndVoucher() {
         val base = "/api/v1/cst/fx-account-mappings"
         // 권한: PM · 감사는 등록 불가, PM 은 조회도 불가
@@ -166,20 +166,46 @@ class CstFxCloseGateIntegrationTest : IntegrationTestBase() {
         val eff = call(get("$base/effective").param("date", "2035-01-31"), actor(), "AUDITOR", 200)
         assertThat(eff.at("/gain/accountCode").asText()).isEqualTo("T9901")
         assertThat(eff.get("loss").isNull).isTrue()
+        assertThat(eff.get("counterAsset").isNull).isTrue()
         call(postJson("/api/v1/cst/fx-revaluations/$revalId:voucher", "{}"), pm, "PM", 403)
 
-        // 수동 전표 → 201 SYNCED, 스텁 전표 행에 매핑 계정 코드(대변 이익) · 상대 계정(코드 없음)
+        // 묶음 AA(V0088): 상대 계정(COUNTER_ASSET) 매핑이 없으면 수동 전표도 422 — 무엇이 빠졌는지 missingAccountRoles
+        val noCounter = call(postJson("/api/v1/cst/fx-revaluations/$revalId:voucher", "{}"), fin, "FIN", 422)
+        assertThat(noCounter.get("code").asText()).isEqualTo("CST-422-081")
+        assertThat(noCounter.get("missingAccountRoles").map { it.asText() }).containsExactly("COUNTER_ASSET")
+        assertThat(noCounter.get("missingGainLoss").map { it.asText() }).isEmpty()
+        // 상대 계정 등록(accountRole) → 같은 4-eyes 승인. 옛 칸 gainLoss 와 다른 값을 같이 보내면 422, 그 밖의 역할 값도 422
+        val counterBody = """{"effectiveFrom":"2035-01-01","accountRole":"COUNTER_ASSET","accountCode":"T9903",
+            "accountName":"(합성) 외화 계약자산","source":"합성 — 회계 담당 확인 전"}"""
+        call(postJson(base, counterBody.replace("\"accountRole\"", "\"gainLoss\":\"GAIN\",\"accountRole\"")), fin, "FIN", 422)
+        call(postJson(base, counterBody.replace("COUNTER_ASSET", "COUNTER_LIABILITY")), fin, "FIN", 422)
+        val counter = call(postJson(base, counterBody), fin, "FIN", 201)
+        assertThat(counter.get("accountRole").asText()).isEqualTo("COUNTER_ASSET")
+        assertThat(counter.get("gainLoss").isNull).isTrue()
+        assertThat(counter.get("verified").asBoolean()).isFalse()
+        assertThat(call(postJson(base, counterBody), fin, "FIN", 409).get("code").asText()).isEqualTo("CST-409-081")
+        assertThat(call(postJson("$base/${counter.get("id").asText()}:approve", "{}"), fin, "EXEC", 403).get("code").asText())
+            .isEqualTo("CST-403-081")
+        call(postJson("$base/${counter.get("id").asText()}:approve", "{}"), actor(), "EXEC", 200)
+        assertThat(call(get("$base/effective").param("date", "2035-01-31"), actor(), "AUDITOR", 200).at("/counterAsset/accountCode")
+            .asText()).isEqualTo("T9903")
+        assertThat(approved.get("accountRole").asText()).isEqualTo("GAIN")
+        assertThat(approved.get("gainLoss").asText()).isEqualTo("GAIN")
+
+        // 수동 전표 → 201 SYNCED, 스텁 전표 행에 양쪽 계정 코드(대변 이익 T9901 · 차변 상대 계정 T9903)
         val v = call(postJson("/api/v1/cst/fx-revaluations/$revalId:voucher", "{}"), fin, "FIN", 201)
         assertThat(v.get("status").asText()).isEqualTo("SYNCED")
         assertThat(v.get("docNo").asText()).startsWith("DZ-STUB-203501-FX")
         assertThat(v.get("lines").map { listOf(it.get("side").asText(), it.get("accountCode").asText(), it.get("amountKrw").asText()) })
-            .containsExactly(listOf("CREDIT", "T9901", "5000000"), listOf("DEBIT", "null", "5000000"))
+            .containsExactly(listOf("CREDIT", "T9901", "5000000"), listOf("DEBIT", "T9903", "5000000"))
         assertThat(v.at("/lines/0/memo").asText()).contains("GBP").contains(prjNo)
         // 다시 부르면 200 · 같은 전표
         assertThat(call(postJson("/api/v1/cst/fx-revaluations/$revalId:voucher", "{}"), fin, "FIN", 200).get("docNo").asText())
             .isEqualTo(v.get("docNo").asText())
         assertThat(call(get("/api/v1/cst/fx-revaluations/$revalId/vouchers"), actor(), "AUDITOR", 200).map { it.get("status").asText() })
             .containsExactly("SYNCED", "FAILED")
+        assertThat(jdbc.queryForObject("SELECT count(*) FROM cst.fx_reval_voucher WHERE revaluation_id = ?::uuid", Long::class.java, revalId))
+            .isEqualTo(2L)   // 수동 422 두 번은 기록을 남기지 않는다(자동 평가의 FAILED 하나 + SYNCED 하나)
 
         // 손실 매핑: 반려(사유 필수) → 같은 키 다시 등록 → 승인
         val lossBody = """{"effectiveFrom":"2035-01-01","gainLoss":"LOSS","accountCode":"T9902","accountName":"(합성) 외화환산손실"}"""
@@ -198,7 +224,7 @@ class CstFxCloseGateIntegrationTest : IntegrationTestBase() {
         val two = r2.get("results").first { it.get("projectId").asText() == prj.toString() }
         assertThat(two.at("/voucher/status").asText()).isEqualTo("SYNCED")
         assertThat(two.at("/voucher/lines").map { listOf(it.get("side").asText(), it.get("accountCode").asText(), it.get("amountKrw").asText()) })
-            .containsExactly(listOf("DEBIT", "T9901", "5000000"), listOf("DEBIT", "T9902", "2000000"), listOf("CREDIT", "null", "7000000"))
+            .containsExactly(listOf("DEBIT", "T9901", "5000000"), listOf("DEBIT", "T9902", "2000000"), listOf("CREDIT", "T9903", "7000000"))
         assertThat(jdbc.queryForObject("SELECT count(*) FROM cst.fx_reval_voucher v JOIN cst.fx_revaluation f ON f.id = v.revaluation_id " +
             "WHERE f.project_id = ? AND v.status = 'SYNCED'", Long::class.java, prj)).isEqualTo(2L)
     }

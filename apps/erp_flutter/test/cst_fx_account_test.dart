@@ -104,6 +104,46 @@ void main() {
   });
 
   group('환산손익 계정 매핑', () {
+    test('계정 역할 이름 — 새 칸 accountRole · 옛 칸 gainLoss · 상대 계정', () {
+      expect(fxAccountRoleText({'accountRole': 'COUNTER_ASSET'}), '상대 계정(외화 계약자산 · 채권)');
+      expect(fxAccountRoleText({'gainLoss': 'LOSS'}), '외화환산손실');
+      expect(fxAccountRoleText({'accountRole': 'GAIN', 'gainLoss': 'GAIN'}), '외화환산이익');
+      expect(fxAccountRoleText({'accountRole': 'X'}), 'X');
+      expect(fxAccountRoleLabel.keys, ['GAIN', 'LOSS', 'COUNTER_ASSET']);
+    });
+
+    testWidgets('재무: 상대 계정 등록 → accountRole=COUNTER_ASSET, 적용 매핑 상대 계정 칸 · 표 계정 역할 칸', (t) async {
+      const counter = {
+        'id': 'm3', 'companyCode': 'ATOM', 'effectiveFrom': '2035-01-01', 'accountRole': 'COUNTER_ASSET', 'gainLoss': null,
+        'fxKind': 'UNREALIZED', 'accountCode': 'T9903', 'accountName': '(합성) 외화 계약자산', 'status': 'APPROVED', 'verified': true,
+      };
+      final s = await _pump(t, _user('윤재무'), '/cst/fx-account-mappings', (s) {
+        s.json('GET', '/api/v1/cst/fx-account-mappings/effective', {
+          'companyCode': 'ATOM', 'gain': null, 'loss': null,
+          'counterAsset': {'accountCode': 'T9903', 'accountName': '(합성) 외화 계약자산', 'effectiveFrom': '2035-01-01'},
+        });
+        s.json('GET', '/api/v1/cst/fx-account-mappings', [counter]);
+        s.json('POST', '/api/v1/cst/fx-account-mappings', {...counter, 'status': 'PENDING', 'verified': false});
+      });
+      expect(find.textContaining('T9903 (합성) 외화 계약자산 (시행 2035-01-01)'), findsOneWidget);
+      expect(find.textContaining('없음 — 전표를 만들 수 없습니다'), findsNWidgets(2));
+      expect(find.text('계정 역할'), findsWidgets);
+      expect(find.text('상대 계정(외화 계약자산 · 채권)'), findsWidgets);
+      await t.tap(find.byKey(const ValueKey('fx-account-register')));
+      await t.pumpAndSettle();
+      await t.tap(find.byKey(const ValueKey('f-accountRole')));
+      await t.pumpAndSettle();
+      await t.tap(find.text('상대 계정(외화 계약자산 · 채권)').last);
+      await t.pumpAndSettle();
+      await t.enterText(find.byKey(const ValueKey('f-accountCode')), 'T9903');
+      await t.enterText(find.byKey(const ValueKey('f-accountName')), '(합성) 외화 계약자산');
+      await t.tap(find.text('등록'));
+      await t.pumpAndSettle();
+      final body = jsonDecode(s.calls('POST', '/api/v1/cst/fx-account-mappings').single.body) as Map<String, dynamic>;
+      expect(body['accountRole'], 'COUNTER_ASSET');
+      expect(body['accountCode'], 'T9903');
+    });
+
     test('API 경로 · 본문', () async {
       final s = FakeServer();
       s.json('GET', '/api/v1/cst/fx-account-mappings', const []);
@@ -130,7 +170,8 @@ void main() {
         s.json('POST', '/api/v1/cst/fx-account-mappings', _pending);
       });
       expect(find.byKey(const ValueKey('fx-account-mappings')), findsOneWidget);
-      expect(find.textContaining('없음 — 전표를 만들 수 없습니다'), findsNWidgets(2));
+      // 이익 · 손실 · 상대 계정(묶음 AA) 세 칸 — 옛 서버 응답(counterAsset 칸 없음)도 "없음"
+      expect(find.textContaining('없음 — 전표를 만들 수 없습니다'), findsNWidgets(3));
       expect(find.byKey(const ValueKey('fx-account-approve-m1')), findsNothing);
       await t.tap(find.byKey(const ValueKey('fx-account-register')));
       await t.pumpAndSettle();
@@ -139,7 +180,8 @@ void main() {
       await t.tap(find.text('등록'));
       await t.pumpAndSettle();
       final body = jsonDecode(s.calls('POST', '/api/v1/cst/fx-account-mappings').single.body) as Map<String, dynamic>;
-      expect(body['gainLoss'], 'GAIN');
+      expect(body['accountRole'], 'GAIN');
+      expect(body.containsKey('gainLoss'), isFalse, reason: '묶음 AA 부터 accountRole 로 보낸다');
       expect(body['accountCode'], 'T9901');
       expect(body.containsKey('companyCode'), isFalse, reason: '비우면 서버 기본 회사 코드');
       expect(find.textContaining('승인 대기'), findsWidgets);

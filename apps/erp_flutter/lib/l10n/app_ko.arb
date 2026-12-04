@@ -11005,5 +11005,17 @@
         "type": "int"
       }
     }
+  },
+  "inboxHrqDisabilityExpiringTitle": "{count}명 · {days}일 안 인정 끝",
+  "@inboxHrqDisabilityExpiringTitle": {
+    "description": "내 할 일 — HRQ 장애 인정 만료 임박 건수(집계 API, 개인 식별 없음). count = 사람 수, days = 기준 일수(서버 설정)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      }
+    }
   }
 }

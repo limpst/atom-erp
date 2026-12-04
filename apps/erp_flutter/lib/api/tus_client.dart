@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 
+import '../l10n/app_locale.dart';
 import 'http_client.dart';
 
 /// tus 1.0 core 버전 머리 값(서버 common-evidence TusProtocol.VERSION 과 같다)
@@ -22,7 +23,7 @@ class TusClient {
   Future<int> offset(String uploadId) async {
     final r = await c.request('HEAD', '$basePath/$uploadId', extraHeaders: const {'Tus-Resumable': kTusVersion});
     final v = int.tryParse(r.headers['upload-offset'] ?? '');
-    if (v == null) throw ProblemError({'status': 502, 'code': 'TUS', 'detail': 'Upload-Offset 머리가 없습니다'});
+    if (v == null) throw ProblemError({'status': 502, 'code': 'TUS', 'detail': AppLocale.strings.errTusNoOffset});
     return v;
   }
 

@@ -36,8 +36,9 @@ void main() {
     expect(src('hrq-disability-expiry').label, 'Disability recognition expiring soon');
     AppLocale.set(const Locale('vi'), rebuild: false);
     expect(src('eqp-flight-plan').label, 'Phê duyệt kế hoạch bay drone');
-    // 예전 출처(한국어 문자열)는 그대로
-    expect(src('sal-discount').label, '견적 할인 승인');
+    // 예전 출처 9개도 묶음 AB 에서 ARB 로 옮겼다 — vi 화면이면 vi 이름(예전에는 한국어 그대로였다)
+    expect(src('sal-discount').label, lookupAppLocalizations(const Locale('vi')).inboxSrcSalDiscount);
+    expect(src('sal-discount').label, isNot('견적 할인 승인'));
   });
 
   test('CST 입금 배분 확정 대기: /cst/inbox/allocation-proposals → 청구 번호 · 원화 · 미수 화면', () async {

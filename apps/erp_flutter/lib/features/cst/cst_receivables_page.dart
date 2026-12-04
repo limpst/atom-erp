@@ -56,7 +56,7 @@ class _CstReceivablesPageState extends State<CstReceivablesPage> {
   @override
   void initState() {
     super.initState();
-    _asOf = widget.initialAsOf ?? lastDayOfPrevMonth();
+    _asOf = widget.initialAsOf ?? todayYmd();
     _asOfC = TextEditingController(text: _asOf);
     _from = firstDayOfMonth(_asOf);
     _fromC = TextEditingController(text: _from);

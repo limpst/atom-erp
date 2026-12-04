@@ -57,7 +57,7 @@ class _CstDunningPageState extends State<CstDunningPage> {
   @override
   void initState() {
     super.initState();
-    _asOfC = TextEditingController(text: widget.initialAsOf ?? lastDayOfPrevMonth());
+    _asOfC = TextEditingController(text: widget.initialAsOf ?? todayYmd());
   }
 
   @override

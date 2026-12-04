@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../api/erp_api.dart';
 import '../../api/models.dart';
 import '../../auth/auth_state.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 
@@ -47,22 +48,23 @@ class _InboxPageState extends State<InboxPage> {
   @override
   Widget build(BuildContext context) {
     final roles = context.watch<AuthState>().session?.roles ?? const [];
+    final t = context.l10n;
     return FutureBuilder<InboxResult>(
       future: _f,
       builder: (context, snap) {
         final r = snap.data;
         return PageScaffold(
-          title: '내 할 일 ${r == null ? '' : '(${r.items.length})'}',
+          title: '${t.inboxTitle} ${r == null ? '' : '(${r.items.length})'}',
           actions: [
             OutlinedButton.icon(
               onPressed: () => setState(() => _f = loadInbox(context.read<ErpApi>(), context.read<AuthState>())),
               icon: const Icon(Icons.refresh),
-              label: const Text('새로 고침'),
+              label: Text(t.inboxRefresh),
             ),
           ],
           children: [
             Section(
-              title: '출처',
+              title: t.inboxSources,
               child: Wrap(spacing: 8, runSpacing: 4, children: [
                 for (final s in inboxSourcesFor(roles))
                   StatusBadge('${s.module} · ${s.label}', tone: r?.errors.containsKey(s.label) ?? false ? Tone.danger : Tone.info),
@@ -73,16 +75,16 @@ class _InboxPageState extends State<InboxPage> {
             else ...[
               for (final e in r!.errors.entries) ProblemBox(e.value),
               Section(
-                title: '할 일 목록',
+                title: t.inboxList,
                 child: DataTableView<InboxItem>(
                   rows: r.items,
-                  empty: '할 일이 없습니다',
+                  empty: t.inboxEmpty,
                   onTap: (i) => context.go(i.link),
                   columns: [
-                    Col('모듈', (i) => i.module, cell: (i) => StatusBadge(i.module, tone: Tone.info)),
-                    Col('종류', (i) => i.kind),
-                    Col('내용', (i) => '${i.title}${i.detail == null ? '' : ' — ${i.detail}'}'),
-                    Col('요청 시각', (i) => i.at, text: (i) => fmtDateTime(i.at)),
+                    Col(t.inboxColModule, (i) => i.module, cell: (i) => StatusBadge(i.module, tone: Tone.info)),
+                    Col(t.inboxColKind, (i) => i.kind),
+                    Col(t.inboxColContent, (i) => '${i.title}${i.detail == null ? '' : ' — ${i.detail}'}'),
+                    Col(t.inboxColRequestedAt, (i) => i.at, text: (i) => fmtDateTime(i.at)),
                   ],
                 ),
               ),
@@ -117,7 +119,7 @@ class _InboxBadgeState extends State<InboxBadge> {
       future: _f,
       builder: (context, s) => IconButton(
         key: const ValueKey('inbox-badge'),
-        tooltip: '내 할 일',
+        tooltip: context.l10n.inboxTitle,
         onPressed: () => context.go('/inbox'),
         icon: Badge(
           isLabelVisible: (s.data?.items.length ?? 0) > 0,

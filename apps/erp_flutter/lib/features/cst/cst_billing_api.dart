@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/http_client.dart';
+import '../../l10n/formats.dart' show formatKrw, localizeDigits;
 import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 
@@ -74,8 +75,17 @@ String agingLabel(AppLocalizations t, Object? b) => switch (b) {
       _ => '$b',
     };
 
-/// 억 원 표시(소수 1자리). 계산은 서버 값(원)만 쓰고 여기서는 보여 주기만 한다(erp-web fmtEok 와 같음)
-String fmtEok(AppLocalizations t, num v) => t.cstEok((v / 1e8).toStringAsFixed(1));
+/// 억 원 표시(소수 1자리). 계산은 서버 값(원)만 쓰고 여기서는 보여 주기만 한다(erp-web fmtEok 와 같음).
+/// en · vi 는 "억" 단위가 없다. 예전에는 "KRW 0.0 × 100M" 처럼 억을 직역해 읽기 어려웠다(Android 점검 결함 G, 묶음 AB).
+/// 그래서 en · vi 는 백만 단위(M · triệu, 소수 1자리 · 끝 .0 생략, 언어별 구분자)로 보이고, 0 은 통화 금액("KRW 0" · "0 KRW")으로 보인다.
+String fmtEok(AppLocalizations t, num v) {
+  final lang = t.localeName;
+  if (lang == 'ko') return t.cstEok((v / 1e8).toStringAsFixed(1));
+  if (v == 0) return formatKrw(0, lang: lang);
+  var fixed = (v / 1e6).toStringAsFixed(1);
+  if (fixed.endsWith('.0')) fixed = fixed.substring(0, fixed.length - 2);
+  return t.cstMillionKrw(localizeDigits(fixed, lang));
+}
 
 num _n(Object? v) => v is num ? v : (num.tryParse('$v') ?? 0);
 
@@ -114,7 +124,14 @@ List<AgingBar> agingBars(List<Json> rows) {
   return (total, overdue, count);
 }
 
-/// 지난달 말일 yyyy-MM-dd — 기준일 기본값(같은 기준일이면 언제 계산해도 같은 숫자)
+/// 오늘 yyyy-MM-dd(기기 날짜) — 미수 · 독촉 화면 기준일 기본값(묶음 AB, Android 점검 결함 G).
+/// 예전 기본값은 [lastDayOfPrevMonth] 였다(12-04 에 열면 2026-11-30). 기준일을 바꾸면 그 날로 다시 계산한다.
+String todayYmd([DateTime? now]) {
+  final n = now ?? DateTime.now();
+  return '${n.year.toString().padLeft(4, '0')}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
+}
+
+/// 지난달 말일 yyyy-MM-dd(같은 기준일이면 언제 계산해도 같은 숫자)
 String lastDayOfPrevMonth([DateTime? now]) {
   final n = now ?? DateTime.now();
   final d = DateTime(n.year, n.month, 0);

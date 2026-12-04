@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 
 import '../../api/labels.dart';
+import '../../l10n/l10n.dart';
 import '../../widgets/common.dart';
 import '../../widgets/data_table_view.dart';
 import '../../widgets/csv_export.dart';
@@ -22,14 +23,15 @@ String safeMasked(Object? m) {
 }
 
 Future<void> uploadStatement(BuildContext context, VoidCallback then) async {
+  final t = context.l10n;
   final f = await pickFile(accept: '.csv,.xlsx,.xls,.html');
   if (f == null) {
-    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('파일을 고르지 않았습니다(Android 업로드는 다음 단계 — web 에서 올리세요)')));
+    if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t.fcdNoFilePicked)));
     return;
   }
   if (!context.mounted) return;
   await act(context, () => context.api.fcd.uploadStatement(f.$1, f.$2),
-      ok: (b) => '${b['filename']} — ${lbl(fcdBatchStatusLabel, b['status'])} · 행 ${b['rows_total']} · 오류 ${b['rows_error']}', then: then);
+      ok: (b) => t.fcdUploaded('${b['filename']}', lbl(fcdBatchStatusLabel, b['status']), '${b['rows_total']}', '${b['rows_error']}'), then: then);
 }
 
 class FcdCasesPage extends StatefulWidget {
@@ -44,42 +46,44 @@ class _FcdCasesPageState extends State<FcdCasesPage> {
   void _bump() => setState(() => _v++);
 
   Future<void> _run() async {
-    final f = await formDialog(context, '검토 큐 실행', [
-      FSpec('ym', '기간(yyyy-MM)', initial: todayIso().substring(0, 7), required: true),
-      const FSpec('policy', '정책', kind: FKind.select, options: {'MONTHLY_BUDGET': 'MONTHLY_BUDGET (1,000건당 20건)', 'THRESHOLD': 'THRESHOLD (점수 60↑)'}),
-      const FSpec('kPer1000', '예외: 1,000건당 건수(비우면 기본)', kind: FKind.number),
-      const FSpec('minScore', '예외: 최소 점수', kind: FKind.number),
-      const FSpec('reason', '예외 사유(예외 값을 넣으면 필수)'),
-    ], submit: '실행');
+    final t = context.l10n;
+    final f = await formDialog(context, t.fcdRunQueue, [
+      FSpec('ym', t.fcdPeriodField, initial: todayIso().substring(0, 7), required: true),
+      FSpec('policy', t.fcdPolicy, kind: FKind.select, options: {'MONTHLY_BUDGET': t.fcdPolicyMonthly, 'THRESHOLD': t.fcdPolicyThreshold}),
+      FSpec('kPer1000', t.fcdKPer1000, kind: FKind.number),
+      FSpec('minScore', t.fcdMinScore, kind: FKind.number),
+      FSpec('reason', t.fcdOverrideReason),
+    ], submit: t.fcdRun);
     if (f == null || !mounted) return;
     final override = f['kPer1000'] != null || f['minScore'] != null ? {'kPer1000': f['kPer1000'], 'minScore': f['minScore'], 'reason': f['reason'] ?? ''} : null;
     await act(context, () => context.api.fcd.runReviewQueue(f['ym'], f['policy'], override),
-        ok: (r) => '검토 큐 ${r['period']}: 거래 ${r['nTxn']}건 중 ${((r['selected'] as List?) ?? const []).length}건 선정, 케이스 ${((r['casesOpened'] as List?) ?? const []).length}건 열림',
+        ok: (r) => t.fcdQueueResult('${r['period']}', '${r['nTxn']}', '${((r['selected'] as List?) ?? const []).length}', '${((r['casesOpened'] as List?) ?? const []).length}'),
         then: _bump);
   }
 
   @override
   Widget build(BuildContext context) {
     final canQueue = context.hasRole(['FIN', 'AUDITOR']);
-    return PageScaffold(title: '법인카드 검토 큐', actions: [
+    final t = context.l10n;
+    return PageScaffold(title: t.fcdCasesTitle, actions: [
       if (canQueue) ...[
-        OutlinedButton(onPressed: () => uploadStatement(context, _bump), child: const Text('명세서 업로드')),
-        FilledButton(onPressed: _run, child: const Text('검토 큐 실행')),
+        OutlinedButton(onPressed: () => uploadStatement(context, _bump), child: Text(t.fcdUploadStatement)),
+        FilledButton(onPressed: _run, child: Text(t.fcdRunQueue)),
       ],
     ], children: [
       Loader<List<Json>>(
         deps: [_v],
         load: () => context.api.fcd.cases(),
         builder: (context, rows, _) => Section(
-          title: '케이스',
+          title: t.fcdCases,
           child: DataTableView<Json>(rows: rows, onTap: (c) => setState(() => _sel = '${c['id']}'), columns: [
-            jc('번호', 'case_no'),
-            Col('상태', (c) => c['status'], cell: (c) => StatusBadge(lbl(fcdCaseStatusLabel, c['status']), tone: Tone.info)),
-            Col('등급', (c) => c['grade'], cell: (c) => StatusBadge(lbl(fcdGradeLabel, c['grade']), tone: gradeTone(c['grade']))),
-            jc('점수', 'score', fmt: fmtNum, numeric: true),
-            Col('대상', (c) => empName(c['subject_employee_id'])),
-            jc('기한', 'due_on'),
-            Col('표본', (c) => c['audit_sample'] == true ? '감사 표본' : ''),
+            jc(t.fcdColNo, 'case_no'),
+            Col(t.fcdColStatus, (c) => c['status'], cell: (c) => StatusBadge(lbl(fcdCaseStatusLabel, c['status']), tone: Tone.info)),
+            Col(t.fcdColGrade, (c) => c['grade'], cell: (c) => StatusBadge(lbl(fcdGradeLabel, c['grade']), tone: gradeTone(c['grade']))),
+            jc(t.fcdColScore, 'score', fmt: fmtNum, numeric: true),
+            Col(t.fcdColSubject, (c) => empName(c['subject_employee_id'])),
+            jc(t.fcdColDue, 'due_on'),
+            Col(t.fcdColSample, (c) => c['audit_sample'] == true ? t.fcdAuditSample : ''),
           ]),
         ),
       ),
@@ -96,6 +100,7 @@ class _CaseDetail extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final api = context.api.fcd;
+    final t = context.l10n;
     return Loader<(Json, List<Json>)>(
       load: () async {
         final c = await api.caseDetail(id);
@@ -103,7 +108,7 @@ class _CaseDetail extends StatelessWidget {
         try {
           final all = await api.transactions();
           final ids = ((c['txnIds'] as List?) ?? const []).map((e) => '$e').toSet();
-          txns = all.where((t) => ids.contains('${t['id']}')).toList();
+          txns = all.where((x) => ids.contains('${x['id']}')).toList();
         } catch (_) {}
         return (c, txns);
       },
@@ -112,71 +117,71 @@ class _CaseDetail extends StatelessWidget {
         final st = '${c['status']}';
         final mine = c['subject_employee_id'] == context.me;
         return Section(
-          title: '케이스 ${c['case_no']}',
+          title: t.fcdCaseTitle('${c['case_no']}'),
           actions: [StatusBadge(lbl(fcdCaseStatusLabel, st), tone: Tone.info), StatusBadge(lbl(fcdGradeLabel, c['grade']), tone: gradeTone(c['grade']))],
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            KvList({'열린 사유': c['opened_reason'], '열림': fmtDateTime(c['opened_at']), '정지 검토': c['suspension_candidate'] == true ? '예' : '아니오', '판정': c['label'] == null ? null : lbl(fcdLabelLabel, c['label']), '판정 사유': c['resolution']}),
+            KvList({t.fcdOpenedReason: c['opened_reason'], t.fcdOpenedAt: fmtDateTime(c['opened_at']), t.fcdSuspension: c['suspension_candidate'] == true ? t.fcdYes : t.fcdNo, t.fcdLabel: c['label'] == null ? null : lbl(fcdLabelLabel, c['label']), t.fcdResolution: c['resolution']}),
             const SizedBox(height: 8),
             Wrap(spacing: 8, runSpacing: 8, children: [
               if (context.hasRole(['FIN', 'AUDITOR']) && (st == 'OPEN' || st == 'OVERDUE'))
                 OutlinedButton(
                   key: const ValueKey('request-explanation'),
-                  onPressed: () => act(context, () => api.requestExplanation(id), ok: (r) => '소명 요청 → ${empName(r['to'])} (기한 ${r['due']})', then: onChanged),
-                  child: const Text('소명 요청'),
+                  onPressed: () => act(context, () => api.requestExplanation(id), ok: (r) => t.fcdExplanationRequested(empName(r['to']), '${r['due']}'), then: onChanged),
+                  child: Text(t.fcdRequestExplanation),
                 ),
               if (mine && (st == 'EXPLANATION_REQUESTED' || st == 'SUPPLEMENT_REQUESTED' || st == 'OVERDUE'))
                 FilledButton(
                   onPressed: () async {
-                    final f = await formDialog(context, '소명 제출', [
-                      const FSpec('purpose', '용도', kind: FKind.select, options: {'BUSINESS': '업무 (BUSINESS)', 'MEAL': '회식 · 식대 (MEAL)', 'SUPPLIES': '물품 구매 (SUPPLIES)', 'OTHER': '기타 (OTHER)'}),
-                      const FSpec('text', '소명 내용', kind: FKind.multiline, required: true),
-                    ], submit: '제출');
+                    final f = await formDialog(context, t.fcdSubmitExplanation, [
+                      FSpec('purpose', t.fcdPurpose, kind: FKind.select, options: {'BUSINESS': t.fcdPurposeBusiness, 'MEAL': t.fcdPurposeMeal, 'SUPPLIES': t.fcdPurposeSupplies, 'OTHER': t.fcdPurposeOther}),
+                      FSpec('text', t.fcdExplanationText, kind: FKind.multiline, required: true),
+                    ], submit: t.fcdSubmit);
                     if (f == null || !context.mounted) return;
-                    await act(context, () => api.explain(id, {...f, 'attendees': [{'type': 'INTERNAL'}]}), ok: (_) => '소명 제출', then: onChanged);
+                    await act(context, () => api.explain(id, {...f, 'attendees': [{'type': 'INTERNAL'}]}), ok: (_) => t.fcdExplanationSubmitted, then: onChanged);
                   },
-                  child: const Text('소명 제출'),
+                  child: Text(t.fcdSubmitExplanation),
                 ),
               if (context.hasRole(['AUDITOR']) && (st == 'SUBMITTED' || st == 'ESCALATED')) ...[
-                OutlinedButton(onPressed: () => act(context, () => api.requestSupplement(id), ok: (_) => '보완 요청', then: onChanged), child: const Text('보완 요청')),
-                if (st == 'SUBMITTED') OutlinedButton(onPressed: () => act(context, () => api.escalate(id), ok: (_) => '상향', then: onChanged), child: const Text('상향')),
+                OutlinedButton(onPressed: () => act(context, () => api.requestSupplement(id), ok: (_) => t.fcdSupplementRequested, then: onChanged), child: Text(t.fcdRequestSupplement)),
+                if (st == 'SUBMITTED') OutlinedButton(onPressed: () => act(context, () => api.escalate(id), ok: (_) => t.fcdEscalated, then: onChanged), child: Text(t.fcdEscalate)),
                 FilledButton(
                   onPressed: () async {
-                    final f = await formDialog(context, '감사 판정', [
-                      FSpec('label', '판정', kind: FKind.select, options: fcdLabelLabel),
-                      const FSpec('reason', '사유', required: true, kind: FKind.multiline),
-                      const FSpec('recoveryAmount', '환수 금액(부정 사용일 때)', kind: FKind.number),
-                    ], submit: '판정');
+                    final f = await formDialog(context, t.fcdAuditDecisionDialog, [
+                      FSpec('label', t.fcdLabel, kind: FKind.select, options: fcdLabelLabel),
+                      FSpec('reason', t.fcdReason, required: true, kind: FKind.multiline),
+                      FSpec('recoveryAmount', t.fcdRecoveryAmount, kind: FKind.number),
+                    ], submit: t.fcdLabel);
                     if (f == null || !context.mounted) return;
                     await act(context, () => api.resolve(id, {
                           'label': f['label'], 'reason': f['reason'],
                           if (f['label'] == 'MISUSE' && f['recoveryAmount'] != null) 'recoveryAmount': f['recoveryAmount'],
-                        }), ok: (r) => '판정: ${lbl(fcdLabelLabel, r['label'])} (${lbl(fcdCaseStatusLabel, r['status'])})', then: onChanged);
+                        }), ok: (r) => t.fcdDecided(lbl(fcdLabelLabel, r['label']), lbl(fcdCaseStatusLabel, r['status'])), then: onChanged);
                   },
-                  child: const Text('판정'),
+                  child: Text(t.fcdLabel),
                 ),
               ],
             ]),
             const SizedBox(height: 8),
-            Text('거래', style: Theme.of(context).textTheme.titleSmall),
-            DataTableView<Json>(rows: txns, searchable: false, onTap: (t) async {
-              final rs = await api.risk('${t['id']}').catchError((_) => <Json>[]);
-              if (context.mounted) await showJson(context, '탐지 규칙 (hits) — ${t['merchant_name']}', rs.map((r) => {...r, 'hits': _parse(r['hits'])}).toList());
+            Text(t.fcdTxns, style: Theme.of(context).textTheme.titleSmall),
+            DataTableView<Json>(rows: txns, searchable: false, onTap: (x) async {
+              final rs = await api.risk('${x['id']}').catchError((_) => <Json>[]);
+              if (context.mounted) await showJson(context, t.fcdRiskRules('${x['merchant_name']}'), rs.map((r) => {...r, 'hits': _parse(r['hits'])}).toList());
             }, columns: [
-              jc('승인 일시', 'approved_at', fmt: fmtDateTime),
-              jc('가맹점', 'merchant_name'),
-              jc('금액', 'amount_krw', fmt: fmtMoney, numeric: true),
-              jc('카드', 'masked_no', fmt: safeMasked),
-              jc('위험 점수', 'risk_score', fmt: fmtNum, numeric: true),
-              jc('등급', 'risk_grade', fmt: (v) => lbl(fcdGradeLabel, v)),
+              jc(t.fcdColApprovedAt, 'approved_at', fmt: fmtDateTime),
+              jc(t.fcdColMerchant, 'merchant_name'),
+              jc(t.fcdColAmount, 'amount_krw', fmt: fmtMoney, numeric: true),
+              jc(t.fcdColCard, 'masked_no', fmt: safeMasked),
+              jc(t.fcdColRiskScore, 'risk_score', fmt: fmtNum, numeric: true),
+              jc(t.fcdColGrade, 'risk_grade', fmt: (v) => lbl(fcdGradeLabel, v)),
             ]),
             const SizedBox(height: 8),
-            Text('이력', style: Theme.of(context).textTheme.titleSmall),
+            Text(t.fcdHistory, style: Theme.of(context).textTheme.titleSmall),
             DataTableView<Json>(rows: asList(c['history']), searchable: false, columns: [
-              jc('시각', 'at', fmt: fmtDateTime),
-              jc('이벤트', 'event'),
-              Col('상태', (h) => '${h['from_status'] ?? '—'} → ${h['to_status']}'),
-              Col('처리자', (h) => empName(h['actor_id'])),
-              jc('메모', 'note'),
+              jc(t.fcdColTime, 'at', fmt: fmtDateTime),
+              jc(t.fcdColEvent, 'event'),
+              Col(t.fcdColStatus, (h) => '${h['from_status'] ?? '—'} → ${h['to_status']}'),
+              Col(t.fcdColActor, (h) => empName(h['actor_id'])),
+              jc(t.fcdColNote, 'note'),
             ]),
           ]),
         );
@@ -208,11 +213,12 @@ class _FcdImportsPageState extends State<FcdImportsPage> {
   Widget build(BuildContext context) {
     final api = context.api.fcd;
     final canWrite = context.hasRole(['FIN', 'ADMIN']);
-    return PageScaffold(title: '법인카드 가져오기 · 중복 확인', actions: [
-      if (canWrite) FilledButton(onPressed: () => uploadStatement(context, _bump), child: const Text('명세서 업로드')),
+    final t = context.l10n;
+    return PageScaffold(title: t.fcdImportsTitle, actions: [
+      if (canWrite) FilledButton(onPressed: () => uploadStatement(context, _bump), child: Text(t.fcdUploadStatement)),
     ], children: [
       Tabs(tabs: {
-        '가져오기 배치': (c) => Loader<List<Json>>(
+        t.fcdTabBatches: (c) => Loader<List<Json>>(
               deps: [_v],
               load: () => api.imports(),
               builder: (c, rows, _) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -222,45 +228,45 @@ class _FcdImportsPageState extends State<FcdImportsPage> {
                     key: const ValueKey('fcd-imports-csv'),
                     onPressed: rows.isEmpty ? null : () => exportCsv(c, 'fcd-imports-${todayIso()}.csv', fcdImportCsvHeader, rows.map(fcdImportCsvRow)),
                     icon: const Icon(Icons.download),
-                    label: const Text('목록 CSV'),
+                    label: Text(t.fcdListCsv),
                   ),
                 ),
                 DataTableView<Json>(rows: rows, onTap: (b) async {
                 final d = await api.importBatch('${b['id']}').catchError((_) => <String, dynamic>{});
-                if (c.mounted) await showJson(c, '배치 ${b['filename']}', d);
+                if (c.mounted) await showJson(c, t.fcdBatchTitle('${b['filename']}'), d);
               }, columns: [
-                jc('파일', 'filename'),
-                jc('채널', 'channel'),
-                Col('상태', (b) => b['status'], cell: (b) => StatusBadge(lbl(fcdBatchStatusLabel, b['status']), tone: b['status'] == 'COMMITTED' ? Tone.ok : (b['status'] == 'FAILED' ? Tone.danger : Tone.info))),
-                jc('형식', 'file_kind'),
-                jc('인코딩', 'detected_encoding'),
-                jc('행', 'rows_total', numeric: true),
-                jc('오류', 'rows_error', numeric: true),
-                jc('프로파일', 'profile_code'),
-                jc('업로드', 'uploaded_at', fmt: fmtDateTime),
+                jc(t.fcdColFile, 'filename'),
+                jc(t.fcdColChannel, 'channel'),
+                Col(t.fcdColStatus, (b) => b['status'], cell: (b) => StatusBadge(lbl(fcdBatchStatusLabel, b['status']), tone: b['status'] == 'COMMITTED' ? Tone.ok : (b['status'] == 'FAILED' ? Tone.danger : Tone.info))),
+                jc(t.fcdColFormat, 'file_kind'),
+                jc(t.fcdColEncoding, 'detected_encoding'),
+                jc(t.fcdColRows, 'rows_total', numeric: true),
+                jc(t.fcdColErrors, 'rows_error', numeric: true),
+                jc(t.fcdColProfile, 'profile_code'),
+                jc(t.fcdColUploaded, 'uploaded_at', fmt: fmtDateTime),
               ], actions: (b) => [
-                TextButton(onPressed: () => downloadFrom(c, c.api.client, '/fcd/imports/${b['id']}/errors.csv', 'errors-${b['id']}.csv', accept: 'text/csv'), child: const Text('오류 CSV')),
+                TextButton(onPressed: () => downloadFrom(c, c.api.client, '/fcd/imports/${b['id']}/errors.csv', 'errors-${b['id']}.csv', accept: 'text/csv'), child: Text(t.fcdErrorsCsv)),
                 if (canWrite && b['status'] == 'VALIDATED') ...[
-                  TextButton(onPressed: () => act(c, () => api.commitImport('${b['id']}'), ok: (r) => '확정 — ${lbl(fcdBatchStatusLabel, r['status'])}', then: _bump), child: const Text('확정')),
-                  TextButton(onPressed: () => act(c, () => api.discardImport('${b['id']}'), ok: (_) => '폐기', then: _bump), child: const Text('폐기')),
+                  TextButton(onPressed: () => act(c, () => api.commitImport('${b['id']}'), ok: (r) => t.fcdCommitted(lbl(fcdBatchStatusLabel, r['status'])), then: _bump), child: Text(t.fcdCommit)),
+                  TextButton(onPressed: () => act(c, () => api.discardImport('${b['id']}'), ok: (_) => t.fcdDiscarded, then: _bump), child: Text(t.fcdDiscard)),
                 ],
               ]),
               ]),
             ),
-        '중복 확인 큐': (c) => Loader<List<Json>>(
+        t.fcdTabDedup: (c) => Loader<List<Json>>(
               deps: [_v],
               load: () => api.dedupCandidates(),
-              builder: (c, rows, _) => DataTableView<Json>(rows: rows, empty: '확인할 중복 후보 없음', columns: [
-                jc('기존 거래', 'txn_id', fmt: short),
-                jc('새로 들어온 거래', 'new_txn_id', fmt: short),
-                jc('점수', 'score', fmt: (v) => fmtNum(v, 3), numeric: true),
-                jc('특징 점수', 'features'),
-                jc('결정', 'decision'),
-                jc('생성', 'created_at', fmt: fmtDateTime),
+              builder: (c, rows, _) => DataTableView<Json>(rows: rows, empty: t.fcdNoDedup, columns: [
+                jc(t.fcdColExistingTxn, 'txn_id', fmt: short),
+                jc(t.fcdColNewTxn, 'new_txn_id', fmt: short),
+                jc(t.fcdColScore, 'score', fmt: (v) => fmtNum(v, 3), numeric: true),
+                jc(t.fcdColFeatures, 'features'),
+                jc(t.fcdColDecision, 'decision'),
+                jc(t.fcdColCreated, 'created_at', fmt: fmtDateTime),
               ], actions: (d) => [
                 if (d['decision'] == null) ...[
-                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'MERGE'), ok: (_) => '같은 거래로 합침', then: _bump), child: const Text('합치기')),
-                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'SEPARATE'), ok: (_) => '다른 거래로 유지', then: _bump), child: const Text('따로')),
+                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'MERGE'), ok: (_) => t.fcdMerged, then: _bump), child: Text(t.fcdMerge)),
+                  TextButton(onPressed: () => act(c, () => api.decideDedup('${d['id']}', 'SEPARATE'), ok: (_) => t.fcdKeptSeparate, then: _bump), child: Text(t.fcdSeparate)),
                 ],
               ]),
             ),
@@ -280,36 +286,37 @@ class _FcdRulesetsPageState extends State<FcdRulesetsPage> {
   @override
   Widget build(BuildContext context) {
     final api = context.api.fcd;
-    return PageScaffold(title: '부정사용 탐지 룰셋', actions: [
+    final t = context.l10n;
+    return PageScaffold(title: t.fcdRulesetsTitle, actions: [
       if (context.hasRole(['FIN', 'AUDITOR']))
         FilledButton(
           key: const ValueKey('rs-draft'),
           onPressed: () async {
-            final f = await formDialog(context, '새 버전 초안 등록 (YAML)', [const FSpec('yaml', 'YAML', kind: FKind.multiline, required: true, hint: 'version: 2026.2\nrules: ...')], submit: '초안 등록');
+            final f = await formDialog(context, t.fcdDraftDialog, [const FSpec('yaml', 'YAML', kind: FKind.multiline, required: true, hint: 'version: 2026.2\nrules: ...')], submit: t.fcdDraftSubmit);
             if (f == null || !context.mounted) return;
-            await act(context, () => api.draftRuleSet(f['yaml']), ok: (r) => '초안 ${r['version']} — 규칙 ${r['rules']}개', then: () => setState(() => _v++));
+            await act(context, () => api.draftRuleSet(f['yaml']), ok: (r) => t.fcdDraftRegistered('${r['version']}', '${r['rules']}'), then: () => setState(() => _v++));
           },
-          child: const Text('초안 등록'),
+          child: Text(t.fcdDraftSubmit),
         ),
     ], children: [
-      const Banner2('4-eyes: 작성자 본인은 승인할 수 없습니다(감사 · 임원이 승인).'),
+      Banner2(t.fcdFourEyesBanner),
       Loader<List<Json>>(
         deps: [_v],
         load: () => api.ruleSets(),
         builder: (context, rows, _) => Section(
-          title: '버전',
+          title: t.fcdVersions,
           child: DataTableView<Json>(rows: rows, columns: [
-            jc('버전', 'version'),
-            jc('이름', 'name'),
-            Col('시행', (r) => r['effective_from'], text: (r) => '${r['effective_from']} ~ ${r['effective_to'] ?? ''}'),
-            Col('상태', (r) => r['status'], cell: (r) => StatusBadge('${r['status']}', tone: r['status'] == 'ACTIVE' ? Tone.ok : Tone.info)),
-            Col('작성', (r) => empName(r['authored_by'])),
-            Col('승인', (r) => r['approved_by'] == null ? '' : empName(r['approved_by'])),
+            jc(t.fcdColVersion, 'version'),
+            jc(t.fcdColName, 'name'),
+            Col(t.fcdColEffective, (r) => r['effective_from'], text: (r) => '${r['effective_from']} ~ ${r['effective_to'] ?? ''}'),
+            Col(t.fcdColStatus, (r) => r['status'], cell: (r) => StatusBadge('${r['status']}', tone: r['status'] == 'ACTIVE' ? Tone.ok : Tone.info)),
+            Col(t.fcdColAuthor, (r) => empName(r['authored_by'])),
+            Col(t.fcdColApprover, (r) => r['approved_by'] == null ? '' : empName(r['approved_by'])),
             jc('SHA-256', 'sha256', fmt: short),
-            jc('원천', 'source'),
+            jc(t.fcdColSource, 'source'),
           ], actions: (r) => [
             if ((r['status'] == 'DRAFT' || r['status'] == 'PENDING_APPROVAL') && r['authored_by'] != context.me && context.hasRole(['AUDITOR', 'EXEC']))
-              TextButton(onPressed: () => act(context, () => api.approveRuleSet('${r['version']}', name: r['name'] as String?), ok: (x) => '승인 ${x['version']} → ${x['status']}', then: () => setState(() => _v++)), child: const Text('4-eyes 승인')),
+              TextButton(onPressed: () => act(context, () => api.approveRuleSet('${r['version']}', name: r['name'] as String?), ok: (x) => t.fcdRulesetApproved('${x['version']}', '${x['status']}'), then: () => setState(() => _v++)), child: Text(t.fcdFourEyesApprove)),
           ]),
         ),
       ),
@@ -320,31 +327,38 @@ class _FcdRulesetsPageState extends State<FcdRulesetsPage> {
 class FcdCardsPage extends StatelessWidget {
   const FcdCardsPage({super.key});
   @override
-  Widget build(BuildContext context) => PageScaffold(title: '법인카드 목록', children: [
-        Loader<List<Json>>(
-          load: () => context.api.fcd.cards(),
-          builder: (context, rows, _) => Section(
-            title: '카드 (번호는 가린 값만 저장 · 표시)',
-            child: DataTableView<Json>(rows: rows, columns: [
-              jc('카드사', 'card_company'),
-              jc('번호', 'masked_no', fmt: safeMasked),
-              jc('별칭', 'alias'),
-              jc('종류', 'card_type', fmt: (v) => lbl(fcdCardTypeLabel, v)),
-              Col('소지자', (c) => empName(c['holder_employee_id'])),
-              jc('부서', 'dept'),
-              jc('건당 한도', 'limit_per_txn', fmt: fmtMoney, numeric: true),
-              jc('일 한도', 'limit_daily', fmt: fmtMoney, numeric: true),
-              jc('월 한도', 'limit_monthly', fmt: fmtMoney, numeric: true),
-              jc('상태', 'status'),
-              Col('정지 검토', (c) => c['deactivation_flag'] == true ? '예 — ${c['deactivation_reason'] ?? ''}' : ''),
-            ]),
-          ),
+  Widget build(BuildContext context) {
+    final t = context.l10n;
+    return PageScaffold(title: t.fcdCardsTitle, children: [
+      Loader<List<Json>>(
+        load: () => context.api.fcd.cards(),
+        builder: (context, rows, _) => Section(
+          title: t.fcdCardsSection,
+          child: DataTableView<Json>(rows: rows, columns: [
+            jc(t.fcdColCardCompany, 'card_company'),
+            jc(t.fcdColNo, 'masked_no', fmt: safeMasked),
+            jc(t.fcdColAlias, 'alias'),
+            jc(t.fcdColType, 'card_type', fmt: (v) => lbl(fcdCardTypeLabel, v)),
+            Col(t.fcdColHolder, (c) => empName(c['holder_employee_id'])),
+            jc(t.fcdColDept, 'dept'),
+            jc(t.fcdColLimitTxn, 'limit_per_txn', fmt: fmtMoney, numeric: true),
+            jc(t.fcdColLimitDaily, 'limit_daily', fmt: fmtMoney, numeric: true),
+            jc(t.fcdColLimitMonthly, 'limit_monthly', fmt: fmtMoney, numeric: true),
+            jc(t.fcdColStatus, 'status'),
+            Col(t.fcdSuspension, (c) => c['deactivation_flag'] == true ? t.fcdDeactivationYes('${c['deactivation_reason'] ?? ''}') : ''),
+          ]),
         ),
-      ]);
+      ),
+    ]);
+  }
 }
 
-/// 가져오기 배치 목록 CSV(erp-web FcdImportsPage 내보내기와 같은 칸)
-const fcdImportCsvHeader = ['id', '파일', '채널', '상태', '형식', '인코딩', '행', '오류', '프로파일', '업로드'];
+/// 가져오기 배치 목록 CSV(erp-web FcdImportsPage 내보내기와 같은 칸). 칸 이름은 현재 화면 언어(묶음 AB 에서 getter 로, ko 는 예전과 같음)
+List<String> get fcdImportCsvHeader {
+  final t = AppLocale.strings;
+  return ['id', t.fcdColFile, t.fcdColChannel, t.fcdColStatus, t.fcdColFormat, t.fcdColEncoding, t.fcdColRows, t.fcdColErrors, t.fcdColProfile, t.fcdColUploaded];
+}
+
 List<Object?> fcdImportCsvRow(Json b) => [
       b['id'], b['filename'], b['channel'], lbl(fcdBatchStatusLabel, b['status']), b['file_kind'], b['detected_encoding'],
       b['rows_total'], b['rows_error'], b['profile_code'], b['uploaded_at'],

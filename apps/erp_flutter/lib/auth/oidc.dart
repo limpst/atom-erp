@@ -5,6 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 import '../api/config.dart';
+import '../l10n/app_locale.dart';
 import 'oidc_platform_stub.dart' if (dart.library.js_interop) 'oidc_platform_web.dart' as platform;
 
 class OidcTokens {
@@ -55,7 +56,7 @@ class OidcClient {
   static String challengeOf(String verifier) => base64Url.encode(sha256.convert(ascii.encode(verifier)).bytes).replaceAll('=', '');
 
   Future<void> login() async {
-    if (!platform.supported) throw UnsupportedError('이 플랫폼에서는 OIDC 로그인을 지원하지 않습니다(dev 모드 사용)');
+    if (!platform.supported) throw UnsupportedError(AppLocale.strings.authOidcUnsupported);
     final verifier = _random(64), state = _random(24);
     platform.sessionSet(_kVerifier, verifier);
     platform.sessionSet(_kState, state);
@@ -77,7 +78,7 @@ class OidcClient {
     final u = platform.currentUri();
     if (u.path == '/auth/callback' && u.queryParameters['code'] != null) {
       final state = platform.sessionGet(_kState);
-      if (state != null && u.queryParameters['state'] != state) throw StateError('state 불일치');
+      if (state != null && u.queryParameters['state'] != state) throw StateError(AppLocale.strings.authStateMismatch);
       final res = await _http.post(Uri.parse('$authority/protocol/openid-connect/token'), body: {
         'grant_type': 'authorization_code',
         'code': u.queryParameters['code']!,
@@ -86,7 +87,7 @@ class OidcClient {
         'code_verifier': platform.sessionGet(_kVerifier) ?? '',
       });
       platform.replaceUrl('/');
-      if (res.statusCode != 200) throw StateError('토큰 교환 실패 HTTP ${res.statusCode}');
+      if (res.statusCode != 200) throw StateError(AppLocale.strings.authTokenExchangeFailed('${res.statusCode}'));
       final j = jsonDecode(res.body) as Map<String, dynamic>;
       final t = OidcTokens(
         accessToken: j['access_token'] as String,

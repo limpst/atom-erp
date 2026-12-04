@@ -11005,5 +11005,2715 @@
         "type": "int"
       }
     }
+  },
+  "authOidcError": "OIDC 오류: {error}",
+  "@authOidcError": {
+    "description": "로그인 화면 오류 — OIDC 시작 · 복원 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "authSessionExpired": "로그인이 만료되었습니다. 다시 로그인하세요({error})",
+  "@authSessionExpired": {
+    "description": "로그인 화면 오류 — refresh token 거절",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "authLoginFailed": "OIDC 로그인 실패: {error}",
+  "@authLoginFailed": {
+    "description": "로그인 화면 오류 — Android 로그인 실패",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "authOidcUnsupported": "이 플랫폼에서는 OIDC 로그인을 지원하지 않습니다(dev 모드 사용)",
+  "@authOidcUnsupported": {
+    "description": "OIDC 오류 — 지원하지 않는 플랫폼"
+  },
+  "authStateMismatch": "state 불일치",
+  "@authStateMismatch": {
+    "description": "OIDC 오류 — 콜백 state 가 다름"
+  },
+  "authTokenExchangeFailed": "토큰 교환 실패 HTTP {status}",
+  "@authTokenExchangeFailed": {
+    "description": "OIDC 오류 — code → token 교환 실패",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "authNoCode": "로그인 응답에 code 가 없습니다",
+  "@authNoCode": {
+    "description": "OIDC 오류 — 로그인 응답에 code 없음"
+  },
+  "authRefreshRejected": "refresh 거절 HTTP {status}",
+  "@authRefreshRejected": {
+    "description": "OIDC 오류 — refresh token 거절",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "authNoRefreshToken": "refresh token 없음",
+  "@authNoRefreshToken": {
+    "description": "OIDC 오류 본문 — refresh token 없음"
+  },
+  "authRefreshFailed": "토큰 갱신 실패 HTTP {status}",
+  "@authRefreshFailed": {
+    "description": "OIDC 오류 — 토큰 갱신 실패(네트워크 · 서버)",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "cstPerCloseDialog": "회계 마감 (ADMIN)",
+  "@cstPerCloseDialog": {
+    "description": "원가 회계기간 — 마감 대화상자 제목"
+  },
+  "cstPerMonthField": "월(yyyy-MM)",
+  "@cstPerMonthField": {
+    "description": "마감 대화상자 입력 칸 — 월"
+  },
+  "cstPerClose": "마감",
+  "@cstPerClose": {
+    "description": "마감 대화상자 제출 버튼"
+  },
+  "cstPerClosed": "{ym} 마감",
+  "@cstPerClosed": {
+    "description": "알림 — 마감 완료(년-월)",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "cstPerCloseBlocked": "마감 불가 — {blockers}",
+  "@cstPerCloseBlocked": {
+    "description": "알림 — 마감 불가 사유 목록",
+    "placeholders": {
+      "blockers": {
+        "type": "String"
+      }
+    }
+  },
+  "cstPerReopenDialog": "회계 재오픈 (SYSADMIN · 사유 필수) — {ym}",
+  "@cstPerReopenDialog": {
+    "description": "재오픈 대화상자 제목",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "cstPerReason": "사유",
+  "@cstPerReason": {
+    "description": "재오픈 대화상자 입력 칸 — 사유"
+  },
+  "cstPerReopen": "재오픈",
+  "@cstPerReopen": {
+    "description": "재오픈 제출 · 표 행 버튼"
+  },
+  "cstPerTitle": "원가 회계기간 (CST)",
+  "@cstPerTitle": {
+    "description": "/cst/periods 화면 제목"
+  },
+  "cstPerCloseBtn": "회계 마감",
+  "@cstPerCloseBtn": {
+    "description": "버튼 — 회계 마감"
+  },
+  "cstPerBanner": "마감 조건: HRQ 월 마감 수신 + HRQ↔CST 인·일 대사 MATCHED. 마감한 달에 들어오는 원가는 다음 열린 달로 넘어갑니다.",
+  "@cstPerBanner": {
+    "description": "원가 회계기간 안내 띠"
+  },
+  "cstPerListTitle": "회계기간 · 대사 결과",
+  "@cstPerListTitle": {
+    "description": "절 제목 — 회계기간 목록"
+  },
+  "cstPerColMonth": "월",
+  "@cstPerColMonth": {
+    "description": "표 칸 — 월"
+  },
+  "cstPerColStatus": "상태",
+  "@cstPerColStatus": {
+    "description": "표 칸 · 대사 상세 — 상태"
+  },
+  "cstPerColHrqClosed": "HRQ 마감 수신",
+  "@cstPerColHrqClosed": {
+    "description": "표 칸 — HRQ 마감 수신 시각"
+  },
+  "cstPerColRecon": "대사",
+  "@cstPerColRecon": {
+    "description": "표 칸 — 대사 결과"
+  },
+  "cstPerColHrqMandays": "HRQ 인·일",
+  "@cstPerColHrqMandays": {
+    "description": "표 칸 — HRQ 인·일"
+  },
+  "cstPerColCstMandays": "CST 인·일",
+  "@cstPerColCstMandays": {
+    "description": "표 칸 — CST 인·일"
+  },
+  "cstPerColDiff": "차이",
+  "@cstPerColDiff": {
+    "description": "표 칸 · 대사 상세 — 차이"
+  },
+  "cstPerColCloseReopen": "마감 / 재오픈",
+  "@cstPerColCloseReopen": {
+    "description": "표 칸 — 마감 · 재오픈 시각"
+  },
+  "cstPerReconDetail": "{ym} 대사 상세",
+  "@cstPerReconDetail": {
+    "description": "절 제목 — 고른 달의 대사 상세",
+    "placeholders": {
+      "ym": {
+        "type": "String"
+      }
+    }
+  },
+  "cstPerTime": "시각",
+  "@cstPerTime": {
+    "description": "대사 상세 — 시각"
+  },
+  "cstPerNoDiff": "차이 없음",
+  "@cstPerNoDiff": {
+    "description": "대사 차이 표 — 빈 표"
+  },
+  "cstPerColProject": "프로젝트",
+  "@cstPerColProject": {
+    "description": "표 칸 · 절 제목 — 프로젝트"
+  },
+  "cstPerColEngineer": "기술자",
+  "@cstPerColEngineer": {
+    "description": "대사 차이 표 칸 — 기술자"
+  },
+  "cstPerColGrade": "등급",
+  "@cstPerColGrade": {
+    "description": "대사 차이 표 칸 — 등급"
+  },
+  "cstPerColWork": "업무",
+  "@cstPerColWork": {
+    "description": "대사 차이 표 칸 — 업무"
+  },
+  "cstPerNoRecon": "대사 결과 없음",
+  "@cstPerNoRecon": {
+    "description": "대사 상세 — 결과 없음"
+  },
+  "cstLedTitle": "원가 원장 · EVM",
+  "@cstLedTitle": {
+    "description": "/cst/ledger 화면 제목"
+  },
+  "cstLedQuery": "조회",
+  "@cstLedQuery": {
+    "description": "원가 원장 — 조회 버튼"
+  },
+  "cstLedEvmTrend": "EVM 추이 (일별 스냅샷 {n})",
+  "@cstLedEvmTrend": {
+    "description": "절 제목 — EVM 추이(스냅샷 수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "cstLedNoSnapshots": "스냅샷 없음",
+  "@cstLedNoSnapshots": {
+    "description": "EVM 추이 — 스냅샷 없음"
+  },
+  "cstLedYWon": "원",
+  "@cstLedYWon": {
+    "description": "EVM 차트 세로 축 — 원"
+  },
+  "cstLedPv": "PV 계획가치",
+  "@cstLedPv": {
+    "description": "EVM 차트 계열 — PV"
+  },
+  "cstLedEv": "EV 획득가치",
+  "@cstLedEv": {
+    "description": "EVM 차트 계열 — EV"
+  },
+  "cstLedAc": "AC 실제원가",
+  "@cstLedAc": {
+    "description": "EVM 차트 계열 — AC"
+  },
+  "cstLedYIndex": "지수",
+  "@cstLedYIndex": {
+    "description": "SPI · CPI 차트 세로 축"
+  },
+  "cstLedLedgerTitle": "원가 원장 (append-only · 정정은 역분개 + 새 줄)",
+  "@cstLedLedgerTitle": {
+    "description": "절 제목 — 원가 원장"
+  },
+  "cstFxeSubcontract": "외주(현지)",
+  "@cstFxeSubcontract": {
+    "description": "외화 원가요소 SUBCONTRACT"
+  },
+  "cstFxeTravel": "여비",
+  "@cstFxeTravel": {
+    "description": "외화 원가요소 TRAVEL"
+  },
+  "cstFxeLodging": "숙박",
+  "@cstFxeLodging": {
+    "description": "외화 원가요소 LODGING"
+  },
+  "cstFxeVehicle": "차량",
+  "@cstFxeVehicle": {
+    "description": "외화 원가요소 VEHICLE"
+  },
+  "cstFxeEquipUse": "장비 사용",
+  "@cstFxeEquipUse": {
+    "description": "외화 원가요소 EQUIP_USE"
+  },
+  "cstFxeMaterialTest": "재료 시험",
+  "@cstFxeMaterialTest": {
+    "description": "외화 원가요소 MATERIAL_TEST"
+  },
+  "cstFxeDrone": "드론",
+  "@cstFxeDrone": {
+    "description": "외화 원가요소 DRONE"
+  },
+  "cstFxePrinting": "인쇄",
+  "@cstFxePrinting": {
+    "description": "외화 원가요소 PRINTING"
+  },
+  "cstFxeOther": "기타",
+  "@cstFxeOther": {
+    "description": "외화 원가요소 OTHER"
+  },
+  "cstRateCurOption": "{code} · {name} (소수 {digits}자리)",
+  "@cstRateCurOption": {
+    "description": "환율 입력 — 통화 선택 항목(ISO 4217 자릿수)",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "digits": {
+        "type": "String"
+      }
+    }
+  },
+  "cstRateDialog": "환율 입력 (수동 · 재무/경영지원)",
+  "@cstRateDialog": {
+    "description": "환율 입력 대화상자 제목"
+  },
+  "cstRateCurrency": "통화",
+  "@cstRateCurrency": {
+    "description": "입력 칸 · 필터 · 표 칸 — 통화"
+  },
+  "cstRateDate": "환율 일자",
+  "@cstRateDate": {
+    "description": "환율 입력 칸 — 일자"
+  },
+  "cstRateKrwPerUnit": "1 단위당 KRW (소수 6자리까지)",
+  "@cstRateKrwPerUnit": {
+    "description": "환율 입력 칸 — 1 단위당 KRW"
+  },
+  "cstRateKrwHint": "예: 1390.25 · VND 0.054712",
+  "@cstRateKrwHint": {
+    "description": "환율 입력 칸 도움말 — 값 예시"
+  },
+  "cstRateSource": "출처",
+  "@cstRateSource": {
+    "description": "환율 입력 칸 · 표 칸 — 출처"
+  },
+  "cstRateSourceHint": "예: 수동 · 합성 고시표 2026-12-01 매매기준율",
+  "@cstRateSourceHint": {
+    "description": "환율 입력 칸 도움말 — 출처 예시"
+  },
+  "cstRateMemo": "메모",
+  "@cstRateMemo": {
+    "description": "입력 칸 — 메모"
+  },
+  "cstRateSubmit": "입력",
+  "@cstRateSubmit": {
+    "description": "환율 입력 대화상자 제출 버튼"
+  },
+  "cstRateNote": "저장한 환율은 고칠 수 없습니다. 틀리면 같은 통화 · 일자로 새 값을 넣습니다(정정).",
+  "@cstRateNote": {
+    "description": "환율 입력 대화상자 안내문"
+  },
+  "cstRateTitle": "다통화 원가 · 환율",
+  "@cstRateTitle": {
+    "description": "/cst/fx-rates 화면 제목"
+  },
+  "cstRateBanner": "해외 실적(동티모르 USD · 베트남 VND · 키르기스스탄 KGS 등)의 계약 · 원가를 KRW 환산과 원통화 두 벌로 봅니다. 환율은 수동 입력이며 외부 API 를 부르지 않습니다.",
+  "@cstRateBanner": {
+    "description": "다통화 원가 화면 안내 띠"
+  },
+  "cstRateSectionTitle": "환율 (외화 1 단위당 KRW)",
+  "@cstRateSectionTitle": {
+    "description": "절 제목 — 환율 목록"
+  },
+  "cstRateAll": "전체",
+  "@cstRateAll": {
+    "description": "통화 필터 · 선택 — 전체"
+  },
+  "cstRateEnterBtn": "환율 입력",
+  "@cstRateEnterBtn": {
+    "description": "버튼 — 환율 입력"
+  },
+  "cstRateEmpty": "입력한 환율이 없습니다",
+  "@cstRateEmpty": {
+    "description": "환율 표 — 빈 표"
+  },
+  "cstRateColDate": "일자",
+  "@cstRateColDate": {
+    "description": "환율 표 칸 — 일자"
+  },
+  "cstRateColKrwPerUnit": "KRW/1단위",
+  "@cstRateColKrwPerUnit": {
+    "description": "환율 표 칸 — 1 단위당 KRW"
+  },
+  "cstRateColCorrection": "정정",
+  "@cstRateColCorrection": {
+    "description": "환율 표 칸 — 정정"
+  },
+  "cstRateSuperseded": "정정됨",
+  "@cstRateSuperseded": {
+    "description": "환율 표 — 뒤 값으로 정정된 행"
+  },
+  "cstRateCorrectionRow": "정정 행",
+  "@cstRateCorrectionRow": {
+    "description": "환율 표 — 앞 값을 정정한 행"
+  },
+  "cstRateColEntered": "입력",
+  "@cstRateColEntered": {
+    "description": "환율 표 칸 — 입력 시각"
+  },
+  "cstCurPickProject": "프로젝트를 고르세요",
+  "@cstCurPickProject": {
+    "description": "다통화 원가 — 프로젝트 고르기 안내"
+  },
+  "cstRevalDialog": "외화환산손익 평가 실행 (재무/경영지원)",
+  "@cstRevalDialog": {
+    "description": "평가 실행 대화상자 제목"
+  },
+  "cstRevalDate": "평가일",
+  "@cstRevalDate": {
+    "description": "평가 입력 칸 · 표 칸 — 평가일"
+  },
+  "cstRevalCurrency": "통화(비우면 전체)",
+  "@cstRevalCurrency": {
+    "description": "평가 입력 칸 — 통화"
+  },
+  "cstRevalOnlyProject": "고른 프로젝트만",
+  "@cstRevalOnlyProject": {
+    "description": "평가 입력 칸 — 고른 프로젝트만"
+  },
+  "cstRevalSubmit": "평가",
+  "@cstRevalSubmit": {
+    "description": "평가 대화상자 제출 버튼"
+  },
+  "cstRevalNote": "계약 원통화를 평가일 이전 마지막 환율로 다시 환산한 KRW 와 계약 때 고정한 KRW 의 차이(미실현)를 원장에 남깁니다. 같은 평가일은 한 번만 기록되고, 이전 평가일보다 이른 날은 건너뜁니다. 월 마감 때는 그 달 말일로 자동 평가합니다.",
+  "@cstRevalNote": {
+    "description": "평가 대화상자 안내문"
+  },
+  "cstRevalTitle": "외화환산손익 (미실현) 평가 기록",
+  "@cstRevalTitle": {
+    "description": "절 제목 — 평가 기록"
+  },
+  "cstRevalRun": "평가 실행",
+  "@cstRevalRun": {
+    "description": "버튼 — 평가 실행"
+  },
+  "cstRevalPickProject": "프로젝트를 고르면 그 프로젝트의 평가 기록을 봅니다",
+  "@cstRevalPickProject": {
+    "description": "평가 기록 — 프로젝트 고르기 안내"
+  },
+  "cstRevalEmpty": "평가 기록이 없습니다",
+  "@cstRevalEmpty": {
+    "description": "평가 기록 표 — 빈 표"
+  },
+  "cstRevalColContractOrig": "계약(원통화)",
+  "@cstRevalColContractOrig": {
+    "description": "평가 표 칸 — 원통화 계약 금액"
+  },
+  "cstRevalColContractKrw": "계약 KRW(고정)",
+  "@cstRevalColContractKrw": {
+    "description": "평가 표 칸 — 고정 KRW 계약 금액"
+  },
+  "cstRevalColRate": "평가 환율",
+  "@cstRevalColRate": {
+    "description": "평가 표 칸 — 평가 환율"
+  },
+  "cstRevalColDiff": "환산 차이 누계",
+  "@cstRevalColDiff": {
+    "description": "평가 표 칸 — 환산 차이 누계"
+  },
+  "cstRevalColDelta": "이번 변화",
+  "@cstRevalColDelta": {
+    "description": "평가 표 칸 — 이번 변화"
+  },
+  "cstRevalColTrigger": "실행",
+  "@cstRevalColTrigger": {
+    "description": "평가 표 칸 — 실행 방식"
+  },
+  "cstRevalPeriodClose": "월 마감",
+  "@cstRevalPeriodClose": {
+    "description": "평가 실행 방식 PERIOD_CLOSE"
+  },
+  "cstRevalManual": "수동",
+  "@cstRevalManual": {
+    "description": "평가 실행 방식 — 수동"
+  },
+  "cstCurContractDialog": "계약 통화 지정 — 실행예산 Rev.{rev} (초안만)",
+  "@cstCurContractDialog": {
+    "description": "계약 통화 대화상자 제목",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurAmount": "계약 금액(원통화)",
+  "@cstCurAmount": {
+    "description": "계약 통화 입력 칸 — 금액"
+  },
+  "cstCurAmountHint": "ISO 4217 소수 자릿수까지",
+  "@cstCurAmountHint": {
+    "description": "계약 금액 칸 도움말"
+  },
+  "cstCurFxDate": "환율 기준일(외화)",
+  "@cstCurFxDate": {
+    "description": "계약 통화 입력 칸 — 환율 기준일"
+  },
+  "cstCurSet": "지정",
+  "@cstCurSet": {
+    "description": "계약 통화 대화상자 제출 버튼"
+  },
+  "cstCurContractNote": "외화면 기준일 이전 마지막 환율로 KRW 계약금액을 다시 계산합니다(원 단위 HALF_UP 1회).",
+  "@cstCurContractNote": {
+    "description": "계약 통화 대화상자 안내문"
+  },
+  "cstCurContractSet": "계약 {orig} → {krw}",
+  "@cstCurContractSet": {
+    "description": "알림 — 계약 통화 지정 결과",
+    "placeholders": {
+      "orig": {
+        "type": "String"
+      },
+      "krw": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurCostDialog": "외화 원가 전기 (재무/경영지원)",
+  "@cstCurCostDialog": {
+    "description": "외화 원가 대화상자 제목"
+  },
+  "cstCurCostElement": "원가요소",
+  "@cstCurCostElement": {
+    "description": "외화 원가 입력 칸 — 원가요소"
+  },
+  "cstCurPostingDate": "전기일",
+  "@cstCurPostingDate": {
+    "description": "외화 원가 입력 칸 — 전기일"
+  },
+  "cstCurOrigAmount": "원통화 금액",
+  "@cstCurOrigAmount": {
+    "description": "외화 원가 입력 칸 · 표 칸 — 원통화 금액"
+  },
+  "cstCurOrigAmountHint": "VND · JPY 는 정수, USD · KGS · EUR 는 소수 2자리까지",
+  "@cstCurOrigAmountHint": {
+    "description": "원통화 금액 칸 도움말"
+  },
+  "cstCurCostFxDate": "환율 기준일(비우면 전기일)",
+  "@cstCurCostFxDate": {
+    "description": "외화 원가 입력 칸 — 환율 기준일"
+  },
+  "cstCurWbs": "WBS 코드(선택)",
+  "@cstCurWbs": {
+    "description": "외화 원가 입력 칸 — WBS 코드"
+  },
+  "cstCurPost": "전기",
+  "@cstCurPost": {
+    "description": "외화 원가 대화상자 제출 버튼"
+  },
+  "cstCurCostNote": "원장은 고칠 수 없습니다. 틀리면 역분개합니다.",
+  "@cstCurCostNote": {
+    "description": "외화 원가 대화상자 안내문"
+  },
+  "cstCurPosted": "전기 {orig} → {krw}",
+  "@cstCurPosted": {
+    "description": "알림 — 외화 원가 전기 결과",
+    "placeholders": {
+      "orig": {
+        "type": "String"
+      },
+      "krw": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurAlreadyPosted": "이미 전기된 원천(멱등)",
+  "@cstCurAlreadyPosted": {
+    "description": "알림 — 같은 원천을 다시 보냄"
+  },
+  "cstCurBudgetTitle": "실행예산 계약 통화",
+  "@cstCurBudgetTitle": {
+    "description": "절 제목 — 실행예산 계약 통화"
+  },
+  "cstCurPostBtn": "외화 원가 전기",
+  "@cstCurPostBtn": {
+    "description": "버튼 — 외화 원가 전기"
+  },
+  "cstCurNoBudget": "실행예산 판이 없습니다",
+  "@cstCurNoBudget": {
+    "description": "실행예산 표 — 빈 표"
+  },
+  "cstCurColContractCurrency": "계약 통화",
+  "@cstCurColContractCurrency": {
+    "description": "실행예산 표 칸 · 행 버튼 — 계약 통화"
+  },
+  "cstCurColOrigContract": "원통화 계약",
+  "@cstCurColOrigContract": {
+    "description": "실행예산 표 칸 — 원통화 계약 금액"
+  },
+  "cstCurColKrwContract": "KRW 계약",
+  "@cstCurColKrwContract": {
+    "description": "실행예산 표 칸 — KRW 계약 금액"
+  },
+  "cstCurColRate": "환율",
+  "@cstCurColRate": {
+    "description": "실행예산 표 칸 — 계약 환율"
+  },
+  "cstCurViewTitle": "수익성 · EVM — KRW 와 원통화({cur})",
+  "@cstCurViewTitle": {
+    "description": "절 제목 — 통화 보기",
+    "placeholders": {
+      "cur": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurBasis": "기준 {basis}",
+  "@cstCurBasis": {
+    "description": "배지 — 통화 보기 기준",
+    "placeholders": {
+      "basis": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurValRate": "평가 환율 {rate} ({date}, {days}일 전)",
+  "@cstCurValRate": {
+    "description": "배지 — 평가 환율 · 날짜 · 지난 날 수",
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "cstCurColProfit": "수익성",
+  "@cstCurColProfit": {
+    "description": "수익성 표 칸 — 항목"
+  },
+  "cstCurKrwAtContract": "계약 KRW(계약 환율)",
+  "@cstCurKrwAtContract": {
+    "description": "환산 정보 — 계약 환율 KRW"
+  },
+  "cstCurKrwAtValuation": "계약 KRW(평가 환율)",
+  "@cstCurKrwAtValuation": {
+    "description": "환산 정보 — 평가 환율 KRW"
+  },
+  "cstCurTranslationDiff": "환산 차이",
+  "@cstCurTranslationDiff": {
+    "description": "환산 정보 — 환산 차이"
+  },
+  "cstCurRecorded": "원장 기록 환산손익(누계)",
+  "@cstCurRecorded": {
+    "description": "환산 정보 — 원장 기록 누계"
+  },
+  "cstCurActualByCurrency": "원통화별 실적원가",
+  "@cstCurActualByCurrency": {
+    "description": "소제목 — 원통화별 실적원가"
+  },
+  "cstCurNoCost": "원가 없음",
+  "@cstCurNoCost": {
+    "description": "원통화별 원가 표 — 빈 표"
+  },
+  "cstCurColRows": "행",
+  "@cstCurColRows": {
+    "description": "원통화별 원가 표 칸 — 행 수"
+  },
+  "cstCurNoEvm": "EVM 없음(승인된 실행예산 필요)",
+  "@cstCurNoEvm": {
+    "description": "EVM 표 — 빈 표"
+  },
+  "cstRevalStPosted": "기록",
+  "@cstRevalStPosted": {
+    "description": "평가 결과 상태 POSTED"
+  },
+  "cstRevalStUnchanged": "이미 평가(같은 날)",
+  "@cstRevalStUnchanged": {
+    "description": "평가 결과 상태 UNCHANGED"
+  },
+  "cstRevalStSkippedEarlier": "건너뜀(이전 평가일보다 이름)",
+  "@cstRevalStSkippedEarlier": {
+    "description": "평가 결과 상태 SKIPPED_EARLIER"
+  },
+  "cstRevalStSkippedNoRate": "건너뜀(환율 없음)",
+  "@cstRevalStSkippedNoRate": {
+    "description": "평가 결과 상태 SKIPPED_NO_RATE"
+  },
+  "cstRevalStNotForeign": "외화 계약 아님",
+  "@cstRevalStNotForeign": {
+    "description": "평가 결과 상태 NOT_FOREIGN"
+  },
+  "cstRevalSummary": "평가일 {date} — 기록 {posted} · 이미 평가 {same} · 건너뜀 {skipped}",
+  "@cstRevalSummary": {
+    "description": "알림 — 평가 실행 결과 요약",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "posted": {
+        "type": "String"
+      },
+      "same": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "cstMillionKrw": "{amount}백만 원",
+  "@cstMillionKrw": {
+    "description": "백만 원 표시(en · vi 미수 · 독촉 금액 — ko 화면은 cstEok 억 원을 쓴다)",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdNoFilePicked": "파일을 고르지 않았습니다(Android 업로드는 다음 단계 — web 에서 올리세요)",
+  "@fcdNoFilePicked": {
+    "description": "알림 — 명세서 파일을 고르지 않음"
+  },
+  "fcdUploaded": "{file} — {status} · 행 {rows} · 오류 {errors}",
+  "@fcdUploaded": {
+    "description": "알림 — 명세서 업로드 결과",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "rows": {
+        "type": "String"
+      },
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdRunQueue": "검토 큐 실행",
+  "@fcdRunQueue": {
+    "description": "대화상자 제목 · 버튼 — 검토 큐 실행"
+  },
+  "fcdPeriodField": "기간(yyyy-MM)",
+  "@fcdPeriodField": {
+    "description": "검토 큐 입력 칸 — 기간"
+  },
+  "fcdPolicy": "정책",
+  "@fcdPolicy": {
+    "description": "검토 큐 입력 칸 — 정책"
+  },
+  "fcdPolicyMonthly": "MONTHLY_BUDGET (1,000건당 20건)",
+  "@fcdPolicyMonthly": {
+    "description": "검토 큐 정책 MONTHLY_BUDGET"
+  },
+  "fcdPolicyThreshold": "THRESHOLD (점수 60↑)",
+  "@fcdPolicyThreshold": {
+    "description": "검토 큐 정책 THRESHOLD"
+  },
+  "fcdKPer1000": "예외: 1,000건당 건수(비우면 기본)",
+  "@fcdKPer1000": {
+    "description": "검토 큐 입력 칸 — 예외 건수"
+  },
+  "fcdMinScore": "예외: 최소 점수",
+  "@fcdMinScore": {
+    "description": "검토 큐 입력 칸 — 예외 최소 점수"
+  },
+  "fcdOverrideReason": "예외 사유(예외 값을 넣으면 필수)",
+  "@fcdOverrideReason": {
+    "description": "검토 큐 입력 칸 — 예외 사유"
+  },
+  "fcdRun": "실행",
+  "@fcdRun": {
+    "description": "검토 큐 대화상자 제출 버튼"
+  },
+  "fcdQueueResult": "검토 큐 {period}: 거래 {txns}건 중 {selected}건 선정, 케이스 {cases}건 열림",
+  "@fcdQueueResult": {
+    "description": "알림 — 검토 큐 실행 결과",
+    "placeholders": {
+      "period": {
+        "type": "String"
+      },
+      "txns": {
+        "type": "String"
+      },
+      "selected": {
+        "type": "String"
+      },
+      "cases": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdCasesTitle": "법인카드 검토 큐",
+  "@fcdCasesTitle": {
+    "description": "/fcd/cases 화면 제목"
+  },
+  "fcdUploadStatement": "명세서 업로드",
+  "@fcdUploadStatement": {
+    "description": "버튼 — 명세서 업로드"
+  },
+  "fcdCases": "케이스",
+  "@fcdCases": {
+    "description": "절 제목 — 케이스 목록"
+  },
+  "fcdColNo": "번호",
+  "@fcdColNo": {
+    "description": "표 칸 — 케이스 · 카드 번호"
+  },
+  "fcdColStatus": "상태",
+  "@fcdColStatus": {
+    "description": "표 칸 — 상태"
+  },
+  "fcdColGrade": "등급",
+  "@fcdColGrade": {
+    "description": "표 칸 — 등급"
+  },
+  "fcdColScore": "점수",
+  "@fcdColScore": {
+    "description": "표 칸 — 점수"
+  },
+  "fcdColSubject": "대상",
+  "@fcdColSubject": {
+    "description": "케이스 표 칸 — 대상 직원"
+  },
+  "fcdColDue": "기한",
+  "@fcdColDue": {
+    "description": "케이스 표 칸 — 기한"
+  },
+  "fcdColSample": "표본",
+  "@fcdColSample": {
+    "description": "케이스 표 칸 — 감사 표본"
+  },
+  "fcdAuditSample": "감사 표본",
+  "@fcdAuditSample": {
+    "description": "케이스 표 — 감사 표본 표시"
+  },
+  "fcdCaseTitle": "케이스 {no}",
+  "@fcdCaseTitle": {
+    "description": "절 제목 — 케이스 상세",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdOpenedReason": "열린 사유",
+  "@fcdOpenedReason": {
+    "description": "케이스 정보 — 열린 사유"
+  },
+  "fcdOpenedAt": "열림",
+  "@fcdOpenedAt": {
+    "description": "케이스 정보 — 열린 시각"
+  },
+  "fcdSuspension": "정지 검토",
+  "@fcdSuspension": {
+    "description": "케이스 정보 · 카드 표 칸 — 정지 검토"
+  },
+  "fcdYes": "예",
+  "@fcdYes": {
+    "description": "예"
+  },
+  "fcdNo": "아니오",
+  "@fcdNo": {
+    "description": "아니오"
+  },
+  "fcdLabel": "판정",
+  "@fcdLabel": {
+    "description": "케이스 정보 · 입력 칸 · 버튼 — 판정"
+  },
+  "fcdResolution": "판정 사유",
+  "@fcdResolution": {
+    "description": "케이스 정보 — 판정 사유"
+  },
+  "fcdExplanationRequested": "소명 요청 → {to} (기한 {due})",
+  "@fcdExplanationRequested": {
+    "description": "알림 — 소명 요청",
+    "placeholders": {
+      "to": {
+        "type": "String"
+      },
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdRequestExplanation": "소명 요청",
+  "@fcdRequestExplanation": {
+    "description": "버튼 — 소명 요청"
+  },
+  "fcdSubmitExplanation": "소명 제출",
+  "@fcdSubmitExplanation": {
+    "description": "대화상자 제목 · 버튼 — 소명 제출"
+  },
+  "fcdExplanationSubmitted": "소명 제출",
+  "@fcdExplanationSubmitted": {
+    "description": "알림 — 소명 제출 완료"
+  },
+  "fcdPurpose": "용도",
+  "@fcdPurpose": {
+    "description": "소명 입력 칸 — 용도"
+  },
+  "fcdPurposeBusiness": "업무 (BUSINESS)",
+  "@fcdPurposeBusiness": {
+    "description": "소명 용도 BUSINESS"
+  },
+  "fcdPurposeMeal": "회식 · 식대 (MEAL)",
+  "@fcdPurposeMeal": {
+    "description": "소명 용도 MEAL"
+  },
+  "fcdPurposeSupplies": "물품 구매 (SUPPLIES)",
+  "@fcdPurposeSupplies": {
+    "description": "소명 용도 SUPPLIES"
+  },
+  "fcdPurposeOther": "기타 (OTHER)",
+  "@fcdPurposeOther": {
+    "description": "소명 용도 OTHER"
+  },
+  "fcdExplanationText": "소명 내용",
+  "@fcdExplanationText": {
+    "description": "소명 입력 칸 — 내용"
+  },
+  "fcdSubmit": "제출",
+  "@fcdSubmit": {
+    "description": "소명 대화상자 제출 버튼"
+  },
+  "fcdRequestSupplement": "보완 요청",
+  "@fcdRequestSupplement": {
+    "description": "버튼 — 보완 요청"
+  },
+  "fcdSupplementRequested": "보완 요청",
+  "@fcdSupplementRequested": {
+    "description": "알림 — 보완 요청 완료"
+  },
+  "fcdEscalate": "상향",
+  "@fcdEscalate": {
+    "description": "버튼 — 상향"
+  },
+  "fcdEscalated": "상향",
+  "@fcdEscalated": {
+    "description": "알림 — 상향 완료"
+  },
+  "fcdAuditDecisionDialog": "감사 판정",
+  "@fcdAuditDecisionDialog": {
+    "description": "대화상자 제목 — 감사 판정"
+  },
+  "fcdReason": "사유",
+  "@fcdReason": {
+    "description": "판정 입력 칸 — 사유"
+  },
+  "fcdRecoveryAmount": "환수 금액(부정 사용일 때)",
+  "@fcdRecoveryAmount": {
+    "description": "판정 입력 칸 — 환수 금액"
+  },
+  "fcdDecided": "판정: {label} ({status})",
+  "@fcdDecided": {
+    "description": "알림 — 판정 결과",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdTxns": "거래",
+  "@fcdTxns": {
+    "description": "소제목 — 케이스 거래"
+  },
+  "fcdRiskRules": "탐지 규칙 (hits) — {merchant}",
+  "@fcdRiskRules": {
+    "description": "JSON 대화상자 제목 — 거래의 탐지 규칙",
+    "placeholders": {
+      "merchant": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdColApprovedAt": "승인 일시",
+  "@fcdColApprovedAt": {
+    "description": "거래 표 칸 — 승인 일시"
+  },
+  "fcdColMerchant": "가맹점",
+  "@fcdColMerchant": {
+    "description": "거래 표 칸 — 가맹점"
+  },
+  "fcdColAmount": "금액",
+  "@fcdColAmount": {
+    "description": "거래 표 칸 — 금액"
+  },
+  "fcdColCard": "카드",
+  "@fcdColCard": {
+    "description": "거래 표 칸 — 카드 번호(가림)"
+  },
+  "fcdColRiskScore": "위험 점수",
+  "@fcdColRiskScore": {
+    "description": "거래 표 칸 — 위험 점수"
+  },
+  "fcdHistory": "이력",
+  "@fcdHistory": {
+    "description": "소제목 — 케이스 이력"
+  },
+  "fcdColTime": "시각",
+  "@fcdColTime": {
+    "description": "이력 표 칸 — 시각"
+  },
+  "fcdColEvent": "이벤트",
+  "@fcdColEvent": {
+    "description": "이력 표 칸 — 이벤트"
+  },
+  "fcdColActor": "처리자",
+  "@fcdColActor": {
+    "description": "이력 표 칸 — 처리자"
+  },
+  "fcdColNote": "메모",
+  "@fcdColNote": {
+    "description": "이력 표 칸 — 메모"
+  },
+  "fcdImportsTitle": "법인카드 가져오기 · 중복 확인",
+  "@fcdImportsTitle": {
+    "description": "/fcd/imports 화면 제목"
+  },
+  "fcdTabBatches": "가져오기 배치",
+  "@fcdTabBatches": {
+    "description": "탭 — 가져오기 배치"
+  },
+  "fcdListCsv": "목록 CSV",
+  "@fcdListCsv": {
+    "description": "버튼 — 배치 목록 CSV 내보내기"
+  },
+  "fcdBatchTitle": "배치 {file}",
+  "@fcdBatchTitle": {
+    "description": "JSON 대화상자 제목 — 배치 상세",
+    "placeholders": {
+      "file": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdColFile": "파일",
+  "@fcdColFile": {
+    "description": "배치 표 · CSV 칸 — 파일"
+  },
+  "fcdColChannel": "채널",
+  "@fcdColChannel": {
+    "description": "배치 표 · CSV 칸 — 채널"
+  },
+  "fcdColFormat": "형식",
+  "@fcdColFormat": {
+    "description": "배치 표 · CSV 칸 — 형식"
+  },
+  "fcdColEncoding": "인코딩",
+  "@fcdColEncoding": {
+    "description": "배치 표 · CSV 칸 — 인코딩"
+  },
+  "fcdColRows": "행",
+  "@fcdColRows": {
+    "description": "배치 표 · CSV 칸 — 행 수"
+  },
+  "fcdColErrors": "오류",
+  "@fcdColErrors": {
+    "description": "배치 표 · CSV 칸 — 오류 수"
+  },
+  "fcdColProfile": "프로파일",
+  "@fcdColProfile": {
+    "description": "배치 표 · CSV 칸 — 매핑 프로파일"
+  },
+  "fcdColUploaded": "업로드",
+  "@fcdColUploaded": {
+    "description": "배치 표 · CSV 칸 — 업로드 시각"
+  },
+  "fcdErrorsCsv": "오류 CSV",
+  "@fcdErrorsCsv": {
+    "description": "버튼 — 오류 행 CSV 내려받기"
+  },
+  "fcdCommitted": "확정 — {status}",
+  "@fcdCommitted": {
+    "description": "알림 — 배치 확정",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdCommit": "확정",
+  "@fcdCommit": {
+    "description": "버튼 — 배치 확정"
+  },
+  "fcdDiscarded": "폐기",
+  "@fcdDiscarded": {
+    "description": "알림 — 배치 폐기"
+  },
+  "fcdDiscard": "폐기",
+  "@fcdDiscard": {
+    "description": "버튼 — 배치 폐기"
+  },
+  "fcdTabDedup": "중복 확인 큐",
+  "@fcdTabDedup": {
+    "description": "탭 — 중복 확인 큐"
+  },
+  "fcdNoDedup": "확인할 중복 후보 없음",
+  "@fcdNoDedup": {
+    "description": "중복 표 — 빈 표"
+  },
+  "fcdColExistingTxn": "기존 거래",
+  "@fcdColExistingTxn": {
+    "description": "중복 표 칸 — 기존 거래"
+  },
+  "fcdColNewTxn": "새로 들어온 거래",
+  "@fcdColNewTxn": {
+    "description": "중복 표 칸 — 새 거래"
+  },
+  "fcdColFeatures": "특징 점수",
+  "@fcdColFeatures": {
+    "description": "중복 표 칸 — 특징 점수"
+  },
+  "fcdColDecision": "결정",
+  "@fcdColDecision": {
+    "description": "중복 표 칸 — 결정"
+  },
+  "fcdColCreated": "생성",
+  "@fcdColCreated": {
+    "description": "중복 표 칸 — 생성 시각"
+  },
+  "fcdMerged": "같은 거래로 합침",
+  "@fcdMerged": {
+    "description": "알림 — 중복 합침"
+  },
+  "fcdMerge": "합치기",
+  "@fcdMerge": {
+    "description": "버튼 — 중복 합치기"
+  },
+  "fcdKeptSeparate": "다른 거래로 유지",
+  "@fcdKeptSeparate": {
+    "description": "알림 — 따로 유지"
+  },
+  "fcdSeparate": "따로",
+  "@fcdSeparate": {
+    "description": "버튼 — 따로 유지"
+  },
+  "fcdRulesetsTitle": "부정사용 탐지 룰셋",
+  "@fcdRulesetsTitle": {
+    "description": "/fcd/rulesets 화면 제목"
+  },
+  "fcdDraftDialog": "새 버전 초안 등록 (YAML)",
+  "@fcdDraftDialog": {
+    "description": "대화상자 제목 — 룰셋 초안 등록"
+  },
+  "fcdDraftSubmit": "초안 등록",
+  "@fcdDraftSubmit": {
+    "description": "버튼 · 제출 — 초안 등록"
+  },
+  "fcdDraftRegistered": "초안 {version} — 규칙 {rules}개",
+  "@fcdDraftRegistered": {
+    "description": "알림 — 초안 등록 결과",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "rules": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdFourEyesBanner": "4-eyes: 작성자 본인은 승인할 수 없습니다(감사 · 임원이 승인).",
+  "@fcdFourEyesBanner": {
+    "description": "룰셋 화면 안내 띠"
+  },
+  "fcdVersions": "버전",
+  "@fcdVersions": {
+    "description": "절 제목 — 룰셋 버전"
+  },
+  "fcdColVersion": "버전",
+  "@fcdColVersion": {
+    "description": "룰셋 표 칸 — 버전"
+  },
+  "fcdColName": "이름",
+  "@fcdColName": {
+    "description": "룰셋 표 칸 — 이름"
+  },
+  "fcdColEffective": "시행",
+  "@fcdColEffective": {
+    "description": "룰셋 표 칸 — 시행 기간"
+  },
+  "fcdColAuthor": "작성",
+  "@fcdColAuthor": {
+    "description": "룰셋 표 칸 — 작성자"
+  },
+  "fcdColApprover": "승인",
+  "@fcdColApprover": {
+    "description": "룰셋 표 칸 — 승인자"
+  },
+  "fcdColSource": "원천",
+  "@fcdColSource": {
+    "description": "룰셋 표 칸 — 원천"
+  },
+  "fcdRulesetApproved": "승인 {version} → {status}",
+  "@fcdRulesetApproved": {
+    "description": "알림 — 룰셋 승인",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "fcdFourEyesApprove": "4-eyes 승인",
+  "@fcdFourEyesApprove": {
+    "description": "버튼 — 룰셋 4-eyes 승인"
+  },
+  "fcdCardsTitle": "법인카드 목록",
+  "@fcdCardsTitle": {
+    "description": "/fcd/cards 화면 제목"
+  },
+  "fcdCardsSection": "카드 (번호는 가린 값만 저장 · 표시)",
+  "@fcdCardsSection": {
+    "description": "절 제목 — 카드 목록"
+  },
+  "fcdColCardCompany": "카드사",
+  "@fcdColCardCompany": {
+    "description": "카드 표 칸 — 카드사"
+  },
+  "fcdColAlias": "별칭",
+  "@fcdColAlias": {
+    "description": "카드 표 칸 — 별칭"
+  },
+  "fcdColType": "종류",
+  "@fcdColType": {
+    "description": "카드 표 칸 — 종류"
+  },
+  "fcdColHolder": "소지자",
+  "@fcdColHolder": {
+    "description": "카드 표 칸 — 소지자"
+  },
+  "fcdColDept": "부서",
+  "@fcdColDept": {
+    "description": "카드 표 칸 — 부서"
+  },
+  "fcdColLimitTxn": "건당 한도",
+  "@fcdColLimitTxn": {
+    "description": "카드 표 칸 — 건당 한도"
+  },
+  "fcdColLimitDaily": "일 한도",
+  "@fcdColLimitDaily": {
+    "description": "카드 표 칸 — 일 한도"
+  },
+  "fcdColLimitMonthly": "월 한도",
+  "@fcdColLimitMonthly": {
+    "description": "카드 표 칸 — 월 한도"
+  },
+  "fcdDeactivationYes": "예 — {reason}",
+  "@fcdDeactivationYes": {
+    "description": "카드 표 — 정지 검토 대상(사유)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxSrcSalDiscount": "견적 할인 승인",
+  "@inboxSrcSalDiscount": {
+    "description": "내 할 일 출처 sal-discount"
+  },
+  "inboxSrcCstBudget": "실행예산 결재",
+  "@inboxSrcCstBudget": {
+    "description": "내 할 일 출처 cst-budget"
+  },
+  "inboxSrcCstRate": "표준 노임 단가 승인",
+  "@inboxSrcCstRate": {
+    "description": "내 할 일 출처 cst-rate"
+  },
+  "inboxSrcHrqTimesheet": "타임시트 승인",
+  "@inboxSrcHrqTimesheet": {
+    "description": "내 할 일 출처 hrq-timesheet"
+  },
+  "inboxSrcQarAssignment": "QAR 검토 배정",
+  "@inboxSrcQarAssignment": {
+    "description": "내 할 일 출처 qar-assignment"
+  },
+  "inboxSrcFcdRuleset": "탐지 룰셋 승인(4-eyes)",
+  "@inboxSrcFcdRuleset": {
+    "description": "내 할 일 출처 fcd-ruleset"
+  },
+  "inboxSrcFcdCase": "법인카드 건",
+  "@inboxSrcFcdCase": {
+    "description": "내 할 일 출처 fcd-case"
+  },
+  "inboxSrcAipPromotion": "AI 모델 승격 승인",
+  "@inboxSrcAipPromotion": {
+    "description": "내 할 일 출처 aip-promotion"
+  },
+  "inboxSrcDem": "감리 정정 · 리비전",
+  "@inboxSrcDem": {
+    "description": "내 할 일 출처 dem"
+  },
+  "inboxStepQaReview": "QA 검토",
+  "@inboxStepQaReview": {
+    "description": "QAR 배정 단계 QA_REVIEW"
+  },
+  "inboxStepPeerReview": "동료 검토",
+  "@inboxStepPeerReview": {
+    "description": "QAR 배정 단계 PEER_REVIEW"
+  },
+  "inboxStepFinalApproval": "최종 승인",
+  "@inboxStepFinalApproval": {
+    "description": "QAR 배정 단계 FINAL_APPROVAL"
+  },
+  "inboxKindDiscount": "할인 승인",
+  "@inboxKindDiscount": {
+    "description": "할 일 종류 — 할인 승인"
+  },
+  "inboxDiscountTitle": "{estimate} v{version} — 할인 {rate} 승인",
+  "@inboxDiscountTitle": {
+    "description": "할 일 내용 — 견적 할인 승인(견적 번호 · 판 · 할인율)",
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxDiscountDetail": "{opportunity} · 한도 {limit}",
+  "@inboxDiscountDetail": {
+    "description": "할 일 내용 — 영업 기회 · 할인 한도",
+    "placeholders": {
+      "opportunity": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindBudget": "예산 결재",
+  "@inboxKindBudget": {
+    "description": "할 일 종류 — 예산 결재"
+  },
+  "inboxBudgetTitle": "실행예산 Rev.{rev} 결재 ({status})",
+  "@inboxBudgetTitle": {
+    "description": "할 일 내용 — 실행예산 결재",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxBudgetDetail": "BAC {bac}원 · 예상 이익률 {margin}%",
+  "@inboxBudgetDetail": {
+    "description": "할 일 내용 — BAC(원) · 예상 이익률",
+    "placeholders": {
+      "bac": {
+        "type": "String"
+      },
+      "margin": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindRate": "요율 승인",
+  "@inboxKindRate": {
+    "description": "할 일 종류 — 요율 승인"
+  },
+  "inboxRateTitle": "{kind} {code} {value} 승인",
+  "@inboxRateTitle": {
+    "description": "할 일 내용 — 요율 승인(종류 · 코드 · 값)",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindTimesheet": "타임시트 승인",
+  "@inboxKindTimesheet": {
+    "description": "할 일 종류 — 타임시트 승인"
+  },
+  "inboxTimesheetTitle": "{empNo} {name} — {week} {entries}건 · {hours}시간",
+  "@inboxTimesheetTitle": {
+    "description": "할 일 내용 — 타임시트(사번 · 이름 · 주 · 건수 · 시간)",
+    "placeholders": {
+      "empNo": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "week": {
+        "type": "String"
+      },
+      "entries": {
+        "type": "String"
+      },
+      "hours": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxTimesheetDetail": "프로젝트 {project} (내가 책임자)",
+  "@inboxTimesheetDetail": {
+    "description": "할 일 내용 — 타임시트 프로젝트",
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxQarTitle": "{type} 보고서 {step} (라운드 {round} · Rev.{rev})",
+  "@inboxQarTitle": {
+    "description": "할 일 내용 — QAR 배정(보고서 유형 · 단계 · 라운드 · 리비전)",
+    "placeholders": {
+      "type": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "round": {
+        "type": "String"
+      },
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxDue": "기한 {due}",
+  "@inboxDue": {
+    "description": "할 일 내용 — 기한",
+    "placeholders": {
+      "due": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindRuleset": "룰셋 승인",
+  "@inboxKindRuleset": {
+    "description": "할 일 종류 — 룰셋 승인"
+  },
+  "inboxRulesetTitle": "룰셋 {version} 승인",
+  "@inboxRulesetTitle": {
+    "description": "할 일 내용 — 룰셋 승인",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxRulesetDetail": "{date} 시행",
+  "@inboxRulesetDetail": {
+    "description": "할 일 내용 — 룰셋 시행일",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindExplain": "소명 제출",
+  "@inboxKindExplain": {
+    "description": "할 일 종류 — 법인카드 소명 제출(본인)"
+  },
+  "inboxKindJudge": "판정",
+  "@inboxKindJudge": {
+    "description": "할 일 종류 — 법인카드 판정(감사)"
+  },
+  "inboxCaseExplainTitle": "{no} 소명 요청",
+  "@inboxCaseExplainTitle": {
+    "description": "할 일 내용 — 소명 요청 받은 케이스",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxCaseJudgeTitle": "{no} 판정 대기",
+  "@inboxCaseJudgeTitle": {
+    "description": "할 일 내용 — 판정 대기 케이스",
+    "placeholders": {
+      "no": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindPromotion": "승격 승인",
+  "@inboxKindPromotion": {
+    "description": "할 일 종류 — AI 모델 승격 승인"
+  },
+  "inboxPromotionTitle": "{name} {version} → {to} 승인({approver})",
+  "@inboxPromotionTitle": {
+    "description": "할 일 내용 — AI 모델 승격(이름 · 판 · 단계 · 승인 역할)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "approver": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindAmend": "정정 요청",
+  "@inboxKindAmend": {
+    "description": "할 일 종류 — 감리일지 정정 요청"
+  },
+  "inboxAmendTitle": "감리일지 {date} 정정 요청 {n}건",
+  "@inboxAmendTitle": {
+    "description": "할 일 내용 — 감리일지 정정 요청 수",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxKindRevision": "리비전 승인",
+  "@inboxKindRevision": {
+    "description": "할 일 종류 — 문서 리비전 승인"
+  },
+  "inboxRevisionTitle": "{doc} Rev.{rev} 내부 검토 승인",
+  "@inboxRevisionTitle": {
+    "description": "할 일 내용 — 문서 리비전 내부 검토 승인",
+    "placeholders": {
+      "doc": {
+        "type": "String"
+      },
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "inboxTitle": "내 할 일",
+  "@inboxTitle": {
+    "description": "/inbox 화면 제목 · 머리글 배지 도움말"
+  },
+  "inboxRefresh": "새로 고침",
+  "@inboxRefresh": {
+    "description": "내 할 일 — 새로 고침 버튼"
+  },
+  "inboxSources": "출처",
+  "@inboxSources": {
+    "description": "절 제목 — 내 할 일 출처"
+  },
+  "inboxList": "할 일 목록",
+  "@inboxList": {
+    "description": "절 제목 — 할 일 목록"
+  },
+  "inboxEmpty": "할 일이 없습니다",
+  "@inboxEmpty": {
+    "description": "할 일 표 — 빈 표"
+  },
+  "inboxColModule": "모듈",
+  "@inboxColModule": {
+    "description": "할 일 표 칸 — 모듈"
+  },
+  "inboxColKind": "종류",
+  "@inboxColKind": {
+    "description": "할 일 표 칸 — 종류"
+  },
+  "inboxColContent": "내용",
+  "@inboxColContent": {
+    "description": "할 일 표 칸 — 내용"
+  },
+  "inboxColRequestedAt": "요청 시각",
+  "@inboxColRequestedAt": {
+    "description": "할 일 표 칸 — 요청 시각"
+  },
+  "qarCatNumMismatch": "수치 불일치(물량표 · 본문)",
+  "@qarCatNumMismatch": {
+    "description": "AI 지적 분류 NUM_MISMATCH"
+  },
+  "qarCatMissingEvidence": "근거 누락(등급 근거 등)",
+  "@qarCatMissingEvidence": {
+    "description": "AI 지적 분류 MISSING_EVIDENCE"
+  },
+  "qarCatLogicGap": "논리 비약",
+  "@qarCatLogicGap": {
+    "description": "AI 지적 분류 LOGIC_GAP"
+  },
+  "qarCatRiskyPhrase": "위험 표현",
+  "@qarCatRiskyPhrase": {
+    "description": "AI 지적 분류 RISKY_PHRASE"
+  },
+  "qarCatMissingSection": "누락 항목",
+  "@qarCatMissingSection": {
+    "description": "AI 지적 분류 MISSING_SECTION"
+  },
+  "qarSevCritical": "치명",
+  "@qarSevCritical": {
+    "description": "AI 지적 심각도 CRITICAL"
+  },
+  "qarSevMajor": "중대",
+  "@qarSevMajor": {
+    "description": "AI 지적 심각도 MAJOR"
+  },
+  "qarSevMinor": "경미",
+  "@qarSevMinor": {
+    "description": "AI 지적 심각도 MINOR"
+  },
+  "qarSevInfo": "참고",
+  "@qarSevInfo": {
+    "description": "AI 지적 심각도 INFO"
+  },
+  "qarStOpen": "미결정",
+  "@qarStOpen": {
+    "description": "AI 지적 결정 상태 OPEN · KPI"
+  },
+  "qarStAdopted": "수락(코멘트 생성)",
+  "@qarStAdopted": {
+    "description": "AI 지적 결정 상태 ADOPTED"
+  },
+  "qarStDismissed": "기각",
+  "@qarStDismissed": {
+    "description": "AI 지적 결정 상태 DISMISSED · KPI"
+  },
+  "qarDisFalsePositive": "오탐",
+  "@qarDisFalsePositive": {
+    "description": "기각 사유 FALSE_POSITIVE"
+  },
+  "qarDisNotImportant": "중요하지 않음",
+  "@qarDisNotImportant": {
+    "description": "기각 사유 NOT_IMPORTANT"
+  },
+  "qarDisAlreadyFixed": "이미 고침",
+  "@qarDisAlreadyFixed": {
+    "description": "기각 사유 ALREADY_FIXED"
+  },
+  "qarJobQueued": "대기",
+  "@qarJobQueued": {
+    "description": "AI 작업 상태 QUEUED"
+  },
+  "qarJobRunning": "실행 중",
+  "@qarJobRunning": {
+    "description": "AI 작업 상태 RUNNING"
+  },
+  "qarJobDone": "완료",
+  "@qarJobDone": {
+    "description": "AI 작업 상태 DONE"
+  },
+  "qarJobTimeout": "시간 초과",
+  "@qarJobTimeout": {
+    "description": "AI 작업 상태 TIMEOUT"
+  },
+  "qarJobFailed": "실패",
+  "@qarJobFailed": {
+    "description": "AI 작업 상태 FAILED"
+  },
+  "qarGuardNoCitation": "인용 없음",
+  "@qarGuardNoCitation": {
+    "description": "인용 검증 거부 사유 NO_CITATION"
+  },
+  "qarGuardNoReportCitation": "보고서 인용 없음",
+  "@qarGuardNoReportCitation": {
+    "description": "인용 검증 거부 사유 NO_REPORT_CITATION"
+  },
+  "qarGuardUnknownBlock": "없는 블록 인용",
+  "@qarGuardUnknownBlock": {
+    "description": "인용 검증 거부 사유 UNKNOWN_BLOCK"
+  },
+  "qarGuardUnknownAnchor": "앵커 없는 블록",
+  "@qarGuardUnknownAnchor": {
+    "description": "인용 검증 거부 사유 UNKNOWN_ANCHOR"
+  },
+  "qarGuardQuoteNotFound": "인용문이 원문에 없음",
+  "@qarGuardQuoteNotFound": {
+    "description": "인용 검증 거부 사유 QUOTE_NOT_FOUND"
+  },
+  "qarGuardDataMismatch": "근거 데이터 값 불일치",
+  "@qarGuardDataMismatch": {
+    "description": "인용 검증 거부 사유 DATA_MISMATCH"
+  },
+  "qarGuardInsufficientEvidence": "수치 지적에 데이터 인용 없음",
+  "@qarGuardInsufficientEvidence": {
+    "description": "인용 검증 거부 사유 INSUFFICIENT_EVIDENCE"
+  },
+  "qarGuardInvalidCategory": "알 수 없는 분류",
+  "@qarGuardInvalidCategory": {
+    "description": "인용 검증 거부 사유 INVALID_CATEGORY"
+  },
+  "qarGuardUnknownCitationKind": "알 수 없는 인용 종류",
+  "@qarGuardUnknownCitationKind": {
+    "description": "인용 검증 거부 사유 UNKNOWN_CITATION_KIND"
+  },
+  "qarUnknownSection": "섹션 미상",
+  "@qarUnknownSection": {
+    "description": "보고서 인용 — 섹션 이름이 없을 때"
+  },
+  "qarCiteWhere": "{section} · 블록 {block}",
+  "@qarCiteWhere": {
+    "description": "보고서 인용 위치 — 섹션 · 블록 id",
+    "placeholders": {
+      "section": {
+        "type": "String"
+      },
+      "block": {
+        "type": "String"
+      }
+    }
+  },
+  "qarReportCitation": "보고서 인용 — {where}",
+  "@qarReportCitation": {
+    "description": "보고서 인용 머리줄",
+    "placeholders": {
+      "where": {
+        "type": "String"
+      }
+    }
+  },
+  "qarQuoteNotFound": "원문에서 같은 글자를 찾지 못했습니다(공백 · 줄바꿈 차이). 블록 전체를 확인하세요.",
+  "@qarQuoteNotFound": {
+    "description": "보고서 인용 — 일치 위치 없음 안내"
+  },
+  "qarEvidenceData": "근거 데이터 {ref}",
+  "@qarEvidenceData": {
+    "description": "데이터 인용 — 근거 데이터 경로",
+    "placeholders": {
+      "ref": {
+        "type": "String"
+      }
+    }
+  },
+  "qarClaimedActual": "AI 인용값 {claimed} · 실제값 {actual}",
+  "@qarClaimedActual": {
+    "description": "데이터 인용 — AI 주장값 · 실제값",
+    "placeholders": {
+      "claimed": {
+        "type": "String"
+      },
+      "actual": {
+        "type": "String"
+      }
+    }
+  },
+  "qarValueMatch": "값 일치",
+  "@qarValueMatch": {
+    "description": "데이터 인용 배지 — 일치"
+  },
+  "qarValueDiffer": "값 다름",
+  "@qarValueDiffer": {
+    "description": "데이터 인용 배지 — 다름"
+  },
+  "qarAdoptDialog": "AI 지적 수락 — QA 코멘트로 만듭니다",
+  "@qarAdoptDialog": {
+    "description": "대화상자 제목 — 지적 수락"
+  },
+  "qarSeverity": "심각도",
+  "@qarSeverity": {
+    "description": "입력 칸 · 표 칸 — 심각도"
+  },
+  "qarAdopt": "수락",
+  "@qarAdopt": {
+    "description": "버튼 · 제출 — 지적 수락"
+  },
+  "qarAdopted": "수락 — 코멘트 {comment} 생성",
+  "@qarAdopted": {
+    "description": "알림 — 지적 수락(코멘트 id)",
+    "placeholders": {
+      "comment": {
+        "type": "String"
+      }
+    }
+  },
+  "qarDismissDialog": "AI 지적 기각",
+  "@qarDismissDialog": {
+    "description": "대화상자 제목 — 지적 기각"
+  },
+  "qarDismissReason": "기각 사유",
+  "@qarDismissReason": {
+    "description": "입력 칸 — 기각 사유"
+  },
+  "qarDismiss": "기각",
+  "@qarDismiss": {
+    "description": "버튼 · 제출 — 지적 기각"
+  },
+  "qarDismissedToast": "기각했습니다",
+  "@qarDismissedToast": {
+    "description": "알림 — 지적 기각"
+  },
+  "qarNote": "조치 메모",
+  "@qarNote": {
+    "description": "대화상자 제목 · 버튼 — 조치 메모"
+  },
+  "qarNoteHint": "무엇을 고쳤나 · 왜 그대로 두나",
+  "@qarNoteHint": {
+    "description": "입력 칸 — 조치 메모 내용"
+  },
+  "qarNoteSaved": "조치 메모를 남겼습니다",
+  "@qarNoteSaved": {
+    "description": "알림 — 조치 메모 저장"
+  },
+  "qarReasonLine": "사유: {reason}",
+  "@qarReasonLine": {
+    "description": "지적 카드 — 기각 사유",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "qarModel": "모델 {model}",
+  "@qarModel": {
+    "description": "지적 카드 — AI 모델",
+    "placeholders": {
+      "model": {
+        "type": "String"
+      }
+    }
+  },
+  "qarNotesCount": "조치 메모 {n}건",
+  "@qarNotesCount": {
+    "description": "지적 카드 — 조치 메모 수",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "qarRerunDialog": "AI 다시 검토 요청",
+  "@qarRerunDialog": {
+    "description": "대화상자 제목 — 다시 검토 요청"
+  },
+  "qarRerunReason": "요청 사유(무엇을 고쳤나 · 왜 다시 보나)",
+  "@qarRerunReason": {
+    "description": "입력 칸 — 다시 검토 사유"
+  },
+  "qarRequest": "요청",
+  "@qarRequest": {
+    "description": "대화상자 제출 — 다시 검토 요청"
+  },
+  "qarRerunNote": "같은 라운드에 AI 작업을 하나 더 겁니다. 검토 상태(QA 검토 중)는 바뀌지 않습니다.",
+  "@qarRerunNote": {
+    "description": "다시 검토 대화상자 안내문"
+  },
+  "qarRerunQueued": "다시 검토 요청 — 작업 {job} 대기",
+  "@qarRerunQueued": {
+    "description": "알림 — 다시 검토 요청",
+    "placeholders": {
+      "job": {
+        "type": "String"
+      }
+    }
+  },
+  "qarAllDecisions": "결정 전체",
+  "@qarAllDecisions": {
+    "description": "결정 상태 필터 — 전체"
+  },
+  "qarNoFindings": "보이는 AI 지적이 없습니다. 인용 검증을 통과한 지적만 보입니다.",
+  "@qarNoFindings": {
+    "description": "안내 띠 — 지적 없음"
+  },
+  "qarNoFilterMatch": "필터에 맞는 지적이 없습니다.",
+  "@qarNoFilterMatch": {
+    "description": "안내 띠 — 필터 결과 없음"
+  },
+  "qarColRule": "규칙",
+  "@qarColRule": {
+    "description": "AUTO-CHECK 표 칸 — 규칙"
+  },
+  "qarColMessage": "내용",
+  "@qarColMessage": {
+    "description": "AUTO-CHECK 표 칸 — 내용"
+  },
+  "qarColExpected": "기대값",
+  "@qarColExpected": {
+    "description": "AUTO-CHECK 표 칸 — 기대값"
+  },
+  "qarColActual": "실제값",
+  "@qarColActual": {
+    "description": "AUTO-CHECK 표 칸 — 실제값"
+  },
+  "qarColWaiver": "예외 승인",
+  "@qarColWaiver": {
+    "description": "AUTO-CHECK 표 칸 — 예외 승인"
+  },
+  "qarJobsTitle": "AI 작업 이력",
+  "@qarJobsTitle": {
+    "description": "탭 · 절 제목 — AI 작업 이력"
+  },
+  "qarNoJobs": "AI 작업이 없습니다",
+  "@qarNoJobs": {
+    "description": "AI 작업 표 — 빈 표"
+  },
+  "qarColRequestedAt": "요청",
+  "@qarColRequestedAt": {
+    "description": "AI 작업 표 칸 — 요청 시각"
+  },
+  "qarColMode": "방식",
+  "@qarColMode": {
+    "description": "AI 작업 표 칸 — 요청 방식"
+  },
+  "qarModeAuto": "제출 직후 자동",
+  "@qarModeAuto": {
+    "description": "AI 작업 방식 AUTO"
+  },
+  "qarModeManual": "수동",
+  "@qarModeManual": {
+    "description": "AI 작업 방식 — 수동"
+  },
+  "qarColStatus": "상태",
+  "@qarColStatus": {
+    "description": "AI 작업 표 칸 — 상태"
+  },
+  "qarColFindingCount": "지적 수",
+  "@qarColFindingCount": {
+    "description": "AI 작업 표 칸 — 지적 수"
+  },
+  "qarColRerunReason": "다시 검토 사유",
+  "@qarColRerunReason": {
+    "description": "AI 작업 표 칸 — 다시 검토 사유"
+  },
+  "qarColFinished": "끝",
+  "@qarColFinished": {
+    "description": "AI 작업 표 칸 — 끝난 시각"
+  },
+  "qarColError": "오류",
+  "@qarColError": {
+    "description": "AI 작업 표 칸 — 오류"
+  },
+  "qarBoardTitle": "AI 검토 결과 — 라운드 {round}",
+  "@qarBoardTitle": {
+    "description": "/qar/rounds/:id/ai-review 화면 제목",
+    "placeholders": {
+      "round": {
+        "type": "String"
+      }
+    }
+  },
+  "qarBtnRerun": "다시 검토 요청",
+  "@qarBtnRerun": {
+    "description": "버튼 — 다시 검토 요청"
+  },
+  "qarJobsProcessed": "AI 작업 처리 {processed} (skip {skipped})",
+  "@qarJobsProcessed": {
+    "description": "알림 — AI 작업 실행 결과",
+    "placeholders": {
+      "processed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      }
+    }
+  },
+  "qarBtnRunJobs": "AI 작업 실행",
+  "@qarBtnRunJobs": {
+    "description": "버튼 — AI 작업 실행"
+  },
+  "qarAiSkipped": "AI 검토 미수행 — {reason}",
+  "@qarAiSkipped": {
+    "description": "안내 띠 — AI 검토 건너뜀(서버 사유)",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "qarJobActive": "AI 작업이 대기 · 실행 중입니다. 끝나면 지적이 더해집니다.",
+  "@qarJobActive": {
+    "description": "안내 띠 — AI 작업 진행 중"
+  },
+  "qarPastRound": "지난 라운드입니다. 결정 · 다시 검토는 현재 라운드에서만 합니다.",
+  "@qarPastRound": {
+    "description": "안내 띠 — 지난 라운드"
+  },
+  "qarKpiVisible": "보이는 지적",
+  "@qarKpiVisible": {
+    "description": "KPI — 보이는 지적 수"
+  },
+  "qarKpiAdopted": "수락",
+  "@qarKpiAdopted": {
+    "description": "KPI — 수락 수"
+  },
+  "qarKpiHidden": "인용 검증 거부(비노출)",
+  "@qarKpiHidden": {
+    "description": "KPI — 인용 검증에서 거부된 지적 수"
+  },
+  "qarHiddenReasons": "거부 사유: {reasons}",
+  "@qarHiddenReasons": {
+    "description": "인용 검증 거부 사유 목록",
+    "placeholders": {
+      "reasons": {
+        "type": "String"
+      }
+    }
+  },
+  "qarTabFindings": "AI 지적",
+  "@qarTabFindings": {
+    "description": "탭 — AI 지적"
+  },
+  "qarRoundFound": "라운드를 찾았습니다",
+  "@qarRoundFound": {
+    "description": "알림 — 배정에서 라운드 찾음"
+  },
+  "qarResultsTitle": "AI 검토 결과",
+  "@qarResultsTitle": {
+    "description": "/qar/ai-review 화면 제목 · 배정 행 버튼"
+  },
+  "qarMyAssignments": "내 QA 배정",
+  "@qarMyAssignments": {
+    "description": "절 제목 — 내 QA 배정"
+  },
+  "qarNoAssignments": "배정된 검토가 없습니다",
+  "@qarNoAssignments": {
+    "description": "배정 표 — 빈 표"
+  },
+  "qarColStep": "단계",
+  "@qarColStep": {
+    "description": "배정 표 칸 — 단계"
+  },
+  "qarColReportType": "보고서 종류",
+  "@qarColReportType": {
+    "description": "배정 표 칸 — 보고서 종류"
+  },
+  "qarColReviewStatus": "검토 상태",
+  "@qarColReviewStatus": {
+    "description": "배정 표 칸 — 검토 상태"
+  },
+  "qarColRound": "라운드",
+  "@qarColRound": {
+    "description": "배정 표 칸 — 라운드"
+  },
+  "qarColAssigned": "배정",
+  "@qarColAssigned": {
+    "description": "배정 표 칸 — 배정 시각"
+  },
+  "qarColDue": "기한",
+  "@qarColDue": {
+    "description": "배정 표 칸 — 기한"
+  },
+  "rptNewReportDialog": "새 보고서 (rpt:report:create)",
+  "@rptNewReportDialog": {
+    "description": "보고서 목록 — 새 보고서 입력 대화상자 제목"
+  },
+  "rptTitle": "제목",
+  "@rptTitle": {
+    "description": "보고서 제목(입력 칸 · 표 칸)"
+  },
+  "rptReportType": "보고서 유형",
+  "@rptReportType": {
+    "description": "새 보고서 입력 칸 — 보고서 유형"
+  },
+  "rptInspectionDate": "점검일",
+  "@rptInspectionDate": {
+    "description": "점검일(입력 칸 · 표 칸 · KPI)"
+  },
+  "rptReportLanguage": "보고서 언어",
+  "@rptReportLanguage": {
+    "description": "새 보고서 입력 칸 — 서버 보고서 언어(RPT language)"
+  },
+  "rptCreate": "생성",
+  "@rptCreate": {
+    "description": "새 보고서 대화상자 제출 버튼"
+  },
+  "rptCreated": "보고서 생성 — Rev.{rev}",
+  "@rptCreated": {
+    "description": "알림 — 보고서 생성(현재 리비전 번호)",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "rptPageTitle": "보고서 · QAR 검토",
+  "@rptPageTitle": {
+    "description": "/reports 화면 제목"
+  },
+  "rptNewReport": "새 보고서",
+  "@rptNewReport": {
+    "description": "보고서 목록 — 새 보고서 버튼"
+  },
+  "rptListTitle": "보고서 목록",
+  "@rptListTitle": {
+    "description": "보고서 목록 절 제목"
+  },
+  "rptType": "유형",
+  "@rptType": {
+    "description": "표 칸 · KPI — 보고서 유형"
+  },
+  "rptStatus": "상태",
+  "@rptStatus": {
+    "description": "표 칸 — 상태"
+  },
+  "rptTemplate": "템플릿",
+  "@rptTemplate": {
+    "description": "표 칸 · 미리보기 — 템플릿"
+  },
+  "rptRefresh": "새로 고침",
+  "@rptRefresh": {
+    "description": "보고서 상세 — 새로 고침 버튼"
+  },
+  "rptRevisionTitle": "리비전 Rev.{rev}",
+  "@rptRevisionTitle": {
+    "description": "보고서 상세 절 제목 · 리비전 상세 화면 제목",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "rptComputedGrade": "산정 등급",
+  "@rptComputedGrade": {
+    "description": "KPI — 산정 등급"
+  },
+  "rptFinalGrade": "최종 등급",
+  "@rptFinalGrade": {
+    "description": "KPI · 입력 칸 — 최종 등급"
+  },
+  "rptScore": "점수",
+  "@rptScore": {
+    "description": "KPI · 표 칸 — 점수"
+  },
+  "rptPageCount": "쪽수",
+  "@rptPageCount": {
+    "description": "KPI · 리비전 정보 — 쪽수"
+  },
+  "rptFrozen": "스냅샷 동결 — 결함 {defects} · BLOCKING {blocking}",
+  "@rptFrozen": {
+    "description": "알림 — 스냅샷 동결 결과",
+    "placeholders": {
+      "defects": {
+        "type": "String"
+      },
+      "blocking": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnFreeze": "① 스냅샷 동결(합성 결함)",
+  "@rptBtnFreeze": {
+    "description": "버튼 — 스냅샷 동결"
+  },
+  "rptComposed": "작성(compose) — 산정 등급 {grade} (점수 {score})",
+  "@rptComposed": {
+    "description": "알림 — compose 결과",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnCompose": "② 작성(compose) · 등급 산정",
+  "@rptBtnCompose": {
+    "description": "버튼 — compose · 등급 산정"
+  },
+  "rptDecideGradeDialog": "최종 등급 확정 (PUT If-Match)",
+  "@rptDecideGradeDialog": {
+    "description": "대화상자 제목 — 최종 등급 확정"
+  },
+  "rptGradeReason": "사유(산정 등급과 다르면 100자 이상)",
+  "@rptGradeReason": {
+    "description": "입력 칸 — 최종 등급 사유"
+  },
+  "rptConfirm": "확정",
+  "@rptConfirm": {
+    "description": "최종 등급 대화상자 제출 버튼"
+  },
+  "rptGradeDecided": "최종 등급 {grade} 확정",
+  "@rptGradeDecided": {
+    "description": "알림 — 최종 등급 확정",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnDecideGrade": "③ 최종 등급 확정",
+  "@rptBtnDecideGrade": {
+    "description": "버튼 — 최종 등급 확정"
+  },
+  "rptRendered": "렌더({converter}, {pages}쪽) → 검토 요청(IN_REVIEW)",
+  "@rptRendered": {
+    "description": "알림 — 렌더 · 검토 요청",
+    "placeholders": {
+      "converter": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnRender": "④ 렌더 · 검토 요청",
+  "@rptBtnRender": {
+    "description": "버튼 — 렌더 · 검토 요청"
+  },
+  "rptPublished": "발행 완료 — Rev.{rev} PUBLISHED",
+  "@rptPublished": {
+    "description": "알림 — 발행 완료",
+    "placeholders": {
+      "rev": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnPublish": "발행 (publish)",
+  "@rptBtnPublish": {
+    "description": "버튼 — 발행"
+  },
+  "rptDelivered": "납품 확인 기록",
+  "@rptDelivered": {
+    "description": "알림 — 납품 확인"
+  },
+  "rptBtnDeliver": "납품 확인",
+  "@rptBtnDeliver": {
+    "description": "버튼 — 납품 확인"
+  },
+  "rptRevisionDetailLink": "리비전 상세 · 파일 →",
+  "@rptRevisionDetailLink": {
+    "description": "링크 버튼 — 리비전 상세"
+  },
+  "rptPublishNeedsQar": "발행은 QAR 최종 승인(qar.review.approved) 이후에만 가능합니다.",
+  "@rptPublishNeedsQar": {
+    "description": "안내 띠 — IN_REVIEW 상태"
+  },
+  "rptRevisionHistory": "리비전 이력",
+  "@rptRevisionHistory": {
+    "description": "절 제목 — 리비전 이력"
+  },
+  "rptColPublished": "발행",
+  "@rptColPublished": {
+    "description": "표 칸 · 리비전 정보 — 발행 시각"
+  },
+  "rptColDelivered": "납품",
+  "@rptColDelivered": {
+    "description": "표 칸 · 리비전 정보 — 납품 시각"
+  },
+  "rptQarTitle": "QAR 검토",
+  "@rptQarTitle": {
+    "description": "QAR 절 제목(검토 없음)"
+  },
+  "rptQarNone": "아직 검토가 없습니다. ",
+  "@rptQarNone": {
+    "description": "QAR 절 — 검토 없음(뒤에 버튼이 이어짐, 끝 공백 유지)"
+  },
+  "rptQarCreated": "QAR 검토 생성 — 자체검토(SELF_CHECK)",
+  "@rptQarCreated": {
+    "description": "알림 — QAR 검토 생성"
+  },
+  "rptQarStart": "QAR 검토 시작",
+  "@rptQarStart": {
+    "description": "버튼 — QAR 검토 시작"
+  },
+  "rptQarRoundTitle": "QAR 검토 — 라운드 {round}",
+  "@rptQarRoundTitle": {
+    "description": "QAR 절 제목(라운드 번호)",
+    "placeholders": {
+      "round": {
+        "type": "String"
+      }
+    }
+  },
+  "rptQaAssignee": "QA 담당",
+  "@rptQaAssignee": {
+    "description": "QAR 정보 — QA 담당자"
+  },
+  "rptRejectSummary": "반려 요약",
+  "@rptRejectSummary": {
+    "description": "QAR 정보 · 입력 칸 — 반려 요약"
+  },
+  "rptSelfChecklistPassed": "자체검토 체크리스트 {n}개 PASS",
+  "@rptSelfChecklistPassed": {
+    "description": "알림 — 자체검토 체크리스트 PASS 수",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnSelfChecklist": "자체검토 체크리스트 PASS",
+  "@rptBtnSelfChecklist": {
+    "description": "버튼 — 자체검토 체크리스트 PASS"
+  },
+  "rptSubmitted": "제출 → {status}",
+  "@rptSubmitted": {
+    "description": "알림 — 제출 뒤 상태",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnSubmit": "제출",
+  "@rptBtnSubmit": {
+    "description": "버튼 — 제출"
+  },
+  "rptAiJobsDone": "AI 작업 처리 {processed} (skip {skipped}, timeout {timedOut})",
+  "@rptAiJobsDone": {
+    "description": "알림 — AI 작업 실행 결과",
+    "placeholders": {
+      "processed": {
+        "type": "String"
+      },
+      "skipped": {
+        "type": "String"
+      },
+      "timedOut": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnRunAiJobs": "AI 작업 실행 (ai-jobs:run)",
+  "@rptBtnRunAiJobs": {
+    "description": "버튼 — AI 작업 실행"
+  },
+  "rptQaChecklistPassed": "QA 체크리스트 {n}개 PASS",
+  "@rptQaChecklistPassed": {
+    "description": "알림 — QA 체크리스트 PASS 수",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnQaChecklist": "QA 체크리스트 PASS",
+  "@rptBtnQaChecklist": {
+    "description": "버튼 — QA 체크리스트 PASS"
+  },
+  "rptQaPassed": "QA 통과 → {status}",
+  "@rptQaPassed": {
+    "description": "알림 — QA 통과 뒤 상태",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnQaPass": "QA 통과",
+  "@rptBtnQaPass": {
+    "description": "버튼 — QA 통과"
+  },
+  "rptReject": "반려",
+  "@rptReject": {
+    "description": "반려 대화상자 제목 · 제출 · 버튼"
+  },
+  "rptRejected": "반려 → {status}",
+  "@rptRejected": {
+    "description": "알림 — 반려 뒤 상태",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "rptApproved": "최종 승인 → {status} (qar.review.approved → RPT)",
+  "@rptApproved": {
+    "description": "알림 — 최종 승인",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "rptBtnApprove": "최종 승인",
+  "@rptBtnApprove": {
+    "description": "버튼 — 최종 승인"
+  },
+  "rptChecklistTitle": "체크리스트 {template} — 자체 미답 {self} · QA 미답 {qa}",
+  "@rptChecklistTitle": {
+    "description": "체크리스트 펼침 제목(미답 수)",
+    "placeholders": {
+      "template": {
+        "type": "String"
+      },
+      "self": {
+        "type": "String"
+      },
+      "qa": {
+        "type": "String"
+      }
+    }
+  },
+  "rptColCategory": "분류",
+  "@rptColCategory": {
+    "description": "체크리스트 표 칸 — 분류"
+  },
+  "rptColQuestion": "질문",
+  "@rptColQuestion": {
+    "description": "체크리스트 표 칸 — 질문"
+  },
+  "rptColCriticality": "중요도",
+  "@rptColCriticality": {
+    "description": "체크리스트 표 칸 — 중요도"
+  },
+  "rptColSelf": "자체",
+  "@rptColSelf": {
+    "description": "체크리스트 표 칸 — 자체검토 답"
+  },
+  "rptBackToReport": "← 보고서",
+  "@rptBackToReport": {
+    "description": "리비전 상세 — 보고서로 돌아가기"
+  },
+  "rptRevInfo": "리비전 정보",
+  "@rptRevInfo": {
+    "description": "절 제목 — 리비전 정보"
+  },
+  "rptContentHash": "내용 해시",
+  "@rptContentHash": {
+    "description": "리비전 정보 — 내용 해시"
+  },
+  "rptSupersededBy": "대체",
+  "@rptSupersededBy": {
+    "description": "리비전 정보 — 대체한 리비전"
+  },
+  "rptChangeNote": "변경 메모",
+  "@rptChangeNote": {
+    "description": "리비전 정보 — 변경 메모"
+  },
+  "rptFileDownload": "파일 다운로드",
+  "@rptFileDownload": {
+    "description": "절 제목 — 파일 다운로드"
+  },
+  "rptHwpxReport": "HWPX 보고서",
+  "@rptHwpxReport": {
+    "description": "버튼 — HWPX 내려받기"
+  },
+  "rptDxfFloor": "DXF 망도 {building} {floor}",
+  "@rptDxfFloor": {
+    "description": "버튼 — 층별 DXF 망도 내려받기",
+    "placeholders": {
+      "building": {
+        "type": "String"
+      },
+      "floor": {
+        "type": "String"
+      }
+    }
+  },
+  "rptGradeTreeTitle": "등급 트리 (동 → 층 → 부재 · 근거) — 산정 {computed} · 최종 {finalGrade}",
+  "@rptGradeTreeTitle": {
+    "description": "절 제목 — 등급 트리",
+    "placeholders": {
+      "computed": {
+        "type": "String"
+      },
+      "finalGrade": {
+        "type": "String"
+      }
+    }
+  },
+  "rptColBuilding": "동",
+  "@rptColBuilding": {
+    "description": "등급 트리 표 칸 — 동"
+  },
+  "rptColFloor": "층",
+  "@rptColFloor": {
+    "description": "등급 트리 표 칸 — 층"
+  },
+  "rptColMember": "부재",
+  "@rptColMember": {
+    "description": "등급 트리 표 칸 — 부재"
+  },
+  "rptColCount": "개수",
+  "@rptColCount": {
+    "description": "등급 트리 표 칸 — 개수"
+  },
+  "rptColGrade": "등급",
+  "@rptColGrade": {
+    "description": "등급 트리 표 칸 — 등급"
+  },
+  "rptColWeight": "가중치",
+  "@rptColWeight": {
+    "description": "등급 트리 표 칸 — 가중치"
+  },
+  "rptColEvidence": "근거",
+  "@rptColEvidence": {
+    "description": "등급 트리 표 칸 — 근거"
+  },
+  "rptBodyTitle": "본문 (블록 읽기 보기)",
+  "@rptBodyTitle": {
+    "description": "절 제목 — 본문"
+  },
+  "rptTableRows": "표 {n}행",
+  "@rptTableRows": {
+    "description": "본문 블록 — 표(행 수)",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "rptData": "(데이터)",
+  "@rptData": {
+    "description": "본문 블록 — 글자가 없는 데이터 블록"
+  },
+  "rptLocked": "(잠김)",
+  "@rptLocked": {
+    "description": "본문 블록 — 잠긴 블록 표시"
+  },
+  "rptLangKo": "한국어",
+  "@rptLangKo": {
+    "description": "보고서 언어 이름 — ko"
+  },
+  "rptLangRu": "Русский (틀만)",
+  "@rptLangRu": {
+    "description": "보고서 언어 이름 — ru(용어집 틀만)"
+  },
+  "rptGlsSource": "기준 언어",
+  "@rptGlsSource": {
+    "description": "용어집 검수 상태 SOURCE"
+  },
+  "rptGlsReviewed": "검수 완료",
+  "@rptGlsReviewed": {
+    "description": "용어집 검수 상태 REVIEWED"
+  },
+  "rptGlsNeedsReview": "검수 필요",
+  "@rptGlsNeedsReview": {
+    "description": "용어집 검수 상태 NEEDS_REVIEW"
+  },
+  "rptGlsSkeleton": "틀만(영어로 대체)",
+  "@rptGlsSkeleton": {
+    "description": "용어집 검수 상태 SKELETON"
+  },
+  "rptLangPanelTitle": "보고서 언어 · 미리보기",
+  "@rptLangPanelTitle": {
+    "description": "리비전 화면 절 제목 — 보고서 언어"
+  },
+  "rptLangCurrent": "현재 {lang}",
+  "@rptLangCurrent": {
+    "description": "배지 — 리비전의 현재 보고서 언어",
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "rptGlossaryBadge": "용어집 {version} · {status}",
+  "@rptGlossaryBadge": {
+    "description": "배지 — 고른 언어 용어집 판 · 검수 상태",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "rptLanguage": "언어",
+  "@rptLanguage": {
+    "description": "보고서 언어 선택 칸 · 미리보기 · 용어집 표 칸"
+  },
+  "rptGlossaryOption": "{lang} · {name} (빈 키 {missing})",
+  "@rptGlossaryOption": {
+    "description": "언어 선택 항목 — 언어 · 이름 · 빈 키",
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "missing": {
+        "type": "String"
+      }
+    }
+  },
+  "rptPreview": "미리보기",
+  "@rptPreview": {
+    "description": "버튼 — 미리보기"
+  },
+  "rptLangEditTip": "초안 · 동결 · 작성 중(COMPOSING) 상태에서 PM · ENG · ADMIN 만",
+  "@rptLangEditTip": {
+    "description": "언어 지정 버튼 도움말(권한 없을 때)"
+  },
+  "rptLangSet": "언어 {lang} 지정 — 다시 렌더하세요",
+  "@rptLangSet": {
+    "description": "알림 — 보고서 언어 지정",
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "rptLangSetRecomposed": "언어 {lang} 지정 · 다시 compose — 다시 렌더하세요",
+  "@rptLangSetRecomposed": {
+    "description": "알림 — 보고서 언어 지정(다시 compose 됨)",
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      }
+    }
+  },
+  "rptSetLanguage": "이 언어로 지정",
+  "@rptSetLanguage": {
+    "description": "버튼 — 보고서 언어 지정"
+  },
+  "rptPreviewNeedsSnapshot": "스냅샷을 동결한 뒤에 미리보기를 볼 수 있습니다.",
+  "@rptPreviewNeedsSnapshot": {
+    "description": "안내 띠 — 스냅샷 없음"
+  },
+  "rptPreviewFailed": "미리보기 실패: {error}",
+  "@rptPreviewFailed": {
+    "description": "안내 띠 — 미리보기 오류",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "rptPreviewLang": "{lang} (리비전 {revLang})",
+  "@rptPreviewLang": {
+    "description": "미리보기 — 언어 값(리비전 언어)",
+    "placeholders": {
+      "lang": {
+        "type": "String"
+      },
+      "revLang": {
+        "type": "String"
+      }
+    }
+  },
+  "rptSource": "출처",
+  "@rptSource": {
+    "description": "미리보기 — 출처"
+  },
+  "rptSourceStored": "저장된 본문",
+  "@rptSourceStored": {
+    "description": "미리보기 출처 STORED"
+  },
+  "rptSourceComposed": "그 언어로 compose 한 미리보기(저장 안 함)",
+  "@rptSourceComposed": {
+    "description": "미리보기 출처 — 그 언어로 compose"
+  },
+  "rptGlossary": "용어집",
+  "@rptGlossary": {
+    "description": "미리보기 — 용어집"
+  },
+  "rptGlossaryFallback": "대체 {fallback}",
+  "@rptGlossaryFallback": {
+    "description": "미리보기 용어집 — 대체 언어",
+    "placeholders": {
+      "fallback": {
+        "type": "String"
+      }
+    }
+  },
+  "rptHwpxCheck": "HWPX 검증",
+  "@rptHwpxCheck": {
+    "description": "미리보기 — HWPX 검증"
+  },
+  "rptHwpxPass": "통과 (문단 {paragraphs} · 표 {tables})",
+  "@rptHwpxPass": {
+    "description": "미리보기 HWPX 검증 — 통과",
+    "placeholders": {
+      "paragraphs": {
+        "type": "String"
+      },
+      "tables": {
+        "type": "String"
+      }
+    }
+  },
+  "rptHwpxFail": "실패 {errors}",
+  "@rptHwpxFail": {
+    "description": "미리보기 HWPX 검증 — 실패",
+    "placeholders": {
+      "errors": {
+        "type": "String"
+      }
+    }
+  },
+  "rptGlossaryPageTitle": "보고서 용어집 (다국어)",
+  "@rptGlossaryPageTitle": {
+    "description": "/rpt/glossary 화면 제목"
+  },
+  "rptGlossaryBanner": "기술 용어 번역은 이 용어집 파일로만 바꾼다(기계 번역 API 없음). 검수 필요 언어는 책임기술자 확인 뒤 REVIEWED 로 올린다.",
+  "@rptGlossaryBanner": {
+    "description": "용어집 화면 안내 띠"
+  },
+  "rptColName": "이름",
+  "@rptColName": {
+    "description": "용어집 표 칸 — 이름"
+  },
+  "rptColVersion": "판",
+  "@rptColVersion": {
+    "description": "용어집 표 칸 — 용어집 판"
+  },
+  "rptColReview": "검수",
+  "@rptColReview": {
+    "description": "용어집 표 칸 — 검수 상태"
+  },
+  "rptColFallback": "대체 언어",
+  "@rptColFallback": {
+    "description": "용어집 표 칸 — 대체 언어"
+  },
+  "rptColMissingKeys": "빈 키",
+  "@rptColMissingKeys": {
+    "description": "용어집 표 칸 — 빈 키 수"
+  },
+  "rptGlossaryCompare": "용어 비교 (섹션 · 보고서 유형 · 결함 · 부재 · 등급)",
+  "@rptGlossaryCompare": {
+    "description": "절 제목 — 용어 비교 표"
+  },
+  "rptNoGlossary": "용어집 없음",
+  "@rptNoGlossary": {
+    "description": "용어 비교 표 — ko 용어집 없음"
+  },
+  "rptColKey": "키",
+  "@rptColKey": {
+    "description": "용어 비교 표 칸 — 키"
+  },
+  "errTusNoOffset": "Upload-Offset 머리가 없습니다",
+  "@errTusNoOffset": {
+    "description": "이어 올리기(tus) HEAD 응답에 Upload-Offset 머리가 없음 — 앱이 만든 오류 문구"
   }
 }

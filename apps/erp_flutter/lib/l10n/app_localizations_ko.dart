@@ -7464,4 +7464,1789 @@ class AppLocalizationsKo extends AppLocalizations {
   String fldAdmLockedWithWarnings(int count) {
     return '구역 잠금 — 승계 미지정 $count건은 설정(lock-requires-carry=false)으로 통과했고 감사 로그에 남았습니다';
   }
+
+  @override
+  String authOidcError(String error) {
+    return 'OIDC 오류: $error';
+  }
+
+  @override
+  String authSessionExpired(String error) {
+    return '로그인이 만료되었습니다. 다시 로그인하세요($error)';
+  }
+
+  @override
+  String authLoginFailed(String error) {
+    return 'OIDC 로그인 실패: $error';
+  }
+
+  @override
+  String get authOidcUnsupported => '이 플랫폼에서는 OIDC 로그인을 지원하지 않습니다(dev 모드 사용)';
+
+  @override
+  String get authStateMismatch => 'state 불일치';
+
+  @override
+  String authTokenExchangeFailed(String status) {
+    return '토큰 교환 실패 HTTP $status';
+  }
+
+  @override
+  String get authNoCode => '로그인 응답에 code 가 없습니다';
+
+  @override
+  String authRefreshRejected(String status) {
+    return 'refresh 거절 HTTP $status';
+  }
+
+  @override
+  String get authNoRefreshToken => 'refresh token 없음';
+
+  @override
+  String authRefreshFailed(String status) {
+    return '토큰 갱신 실패 HTTP $status';
+  }
+
+  @override
+  String get cstPerCloseDialog => '회계 마감 (ADMIN)';
+
+  @override
+  String get cstPerMonthField => '월(yyyy-MM)';
+
+  @override
+  String get cstPerClose => '마감';
+
+  @override
+  String cstPerClosed(String ym) {
+    return '$ym 마감';
+  }
+
+  @override
+  String cstPerCloseBlocked(String blockers) {
+    return '마감 불가 — $blockers';
+  }
+
+  @override
+  String cstPerReopenDialog(String ym) {
+    return '회계 재오픈 (SYSADMIN · 사유 필수) — $ym';
+  }
+
+  @override
+  String get cstPerReason => '사유';
+
+  @override
+  String get cstPerReopen => '재오픈';
+
+  @override
+  String get cstPerTitle => '원가 회계기간 (CST)';
+
+  @override
+  String get cstPerCloseBtn => '회계 마감';
+
+  @override
+  String get cstPerBanner =>
+      '마감 조건: HRQ 월 마감 수신 + HRQ↔CST 인·일 대사 MATCHED. 마감한 달에 들어오는 원가는 다음 열린 달로 넘어갑니다.';
+
+  @override
+  String get cstPerListTitle => '회계기간 · 대사 결과';
+
+  @override
+  String get cstPerColMonth => '월';
+
+  @override
+  String get cstPerColStatus => '상태';
+
+  @override
+  String get cstPerColHrqClosed => 'HRQ 마감 수신';
+
+  @override
+  String get cstPerColRecon => '대사';
+
+  @override
+  String get cstPerColHrqMandays => 'HRQ 인·일';
+
+  @override
+  String get cstPerColCstMandays => 'CST 인·일';
+
+  @override
+  String get cstPerColDiff => '차이';
+
+  @override
+  String get cstPerColCloseReopen => '마감 / 재오픈';
+
+  @override
+  String cstPerReconDetail(String ym) {
+    return '$ym 대사 상세';
+  }
+
+  @override
+  String get cstPerTime => '시각';
+
+  @override
+  String get cstPerNoDiff => '차이 없음';
+
+  @override
+  String get cstPerColProject => '프로젝트';
+
+  @override
+  String get cstPerColEngineer => '기술자';
+
+  @override
+  String get cstPerColGrade => '등급';
+
+  @override
+  String get cstPerColWork => '업무';
+
+  @override
+  String get cstPerNoRecon => '대사 결과 없음';
+
+  @override
+  String get cstLedTitle => '원가 원장 · EVM';
+
+  @override
+  String get cstLedQuery => '조회';
+
+  @override
+  String cstLedEvmTrend(String n) {
+    return 'EVM 추이 (일별 스냅샷 $n)';
+  }
+
+  @override
+  String get cstLedNoSnapshots => '스냅샷 없음';
+
+  @override
+  String get cstLedYWon => '원';
+
+  @override
+  String get cstLedPv => 'PV 계획가치';
+
+  @override
+  String get cstLedEv => 'EV 획득가치';
+
+  @override
+  String get cstLedAc => 'AC 실제원가';
+
+  @override
+  String get cstLedYIndex => '지수';
+
+  @override
+  String get cstLedLedgerTitle => '원가 원장 (append-only · 정정은 역분개 + 새 줄)';
+
+  @override
+  String get cstFxeSubcontract => '외주(현지)';
+
+  @override
+  String get cstFxeTravel => '여비';
+
+  @override
+  String get cstFxeLodging => '숙박';
+
+  @override
+  String get cstFxeVehicle => '차량';
+
+  @override
+  String get cstFxeEquipUse => '장비 사용';
+
+  @override
+  String get cstFxeMaterialTest => '재료 시험';
+
+  @override
+  String get cstFxeDrone => '드론';
+
+  @override
+  String get cstFxePrinting => '인쇄';
+
+  @override
+  String get cstFxeOther => '기타';
+
+  @override
+  String cstRateCurOption(String code, String name, String digits) {
+    return '$code · $name (소수 $digits자리)';
+  }
+
+  @override
+  String get cstRateDialog => '환율 입력 (수동 · 재무/경영지원)';
+
+  @override
+  String get cstRateCurrency => '통화';
+
+  @override
+  String get cstRateDate => '환율 일자';
+
+  @override
+  String get cstRateKrwPerUnit => '1 단위당 KRW (소수 6자리까지)';
+
+  @override
+  String get cstRateKrwHint => '예: 1390.25 · VND 0.054712';
+
+  @override
+  String get cstRateSource => '출처';
+
+  @override
+  String get cstRateSourceHint => '예: 수동 · 합성 고시표 2026-12-01 매매기준율';
+
+  @override
+  String get cstRateMemo => '메모';
+
+  @override
+  String get cstRateSubmit => '입력';
+
+  @override
+  String get cstRateNote => '저장한 환율은 고칠 수 없습니다. 틀리면 같은 통화 · 일자로 새 값을 넣습니다(정정).';
+
+  @override
+  String get cstRateTitle => '다통화 원가 · 환율';
+
+  @override
+  String get cstRateBanner =>
+      '해외 실적(동티모르 USD · 베트남 VND · 키르기스스탄 KGS 등)의 계약 · 원가를 KRW 환산과 원통화 두 벌로 봅니다. 환율은 수동 입력이며 외부 API 를 부르지 않습니다.';
+
+  @override
+  String get cstRateSectionTitle => '환율 (외화 1 단위당 KRW)';
+
+  @override
+  String get cstRateAll => '전체';
+
+  @override
+  String get cstRateEnterBtn => '환율 입력';
+
+  @override
+  String get cstRateEmpty => '입력한 환율이 없습니다';
+
+  @override
+  String get cstRateColDate => '일자';
+
+  @override
+  String get cstRateColKrwPerUnit => 'KRW/1단위';
+
+  @override
+  String get cstRateColCorrection => '정정';
+
+  @override
+  String get cstRateSuperseded => '정정됨';
+
+  @override
+  String get cstRateCorrectionRow => '정정 행';
+
+  @override
+  String get cstRateColEntered => '입력';
+
+  @override
+  String get cstCurPickProject => '프로젝트를 고르세요';
+
+  @override
+  String get cstRevalDialog => '외화환산손익 평가 실행 (재무/경영지원)';
+
+  @override
+  String get cstRevalDate => '평가일';
+
+  @override
+  String get cstRevalCurrency => '통화(비우면 전체)';
+
+  @override
+  String get cstRevalOnlyProject => '고른 프로젝트만';
+
+  @override
+  String get cstRevalSubmit => '평가';
+
+  @override
+  String get cstRevalNote =>
+      '계약 원통화를 평가일 이전 마지막 환율로 다시 환산한 KRW 와 계약 때 고정한 KRW 의 차이(미실현)를 원장에 남깁니다. 같은 평가일은 한 번만 기록되고, 이전 평가일보다 이른 날은 건너뜁니다. 월 마감 때는 그 달 말일로 자동 평가합니다.';
+
+  @override
+  String get cstRevalTitle => '외화환산손익 (미실현) 평가 기록';
+
+  @override
+  String get cstRevalRun => '평가 실행';
+
+  @override
+  String get cstRevalPickProject => '프로젝트를 고르면 그 프로젝트의 평가 기록을 봅니다';
+
+  @override
+  String get cstRevalEmpty => '평가 기록이 없습니다';
+
+  @override
+  String get cstRevalColContractOrig => '계약(원통화)';
+
+  @override
+  String get cstRevalColContractKrw => '계약 KRW(고정)';
+
+  @override
+  String get cstRevalColRate => '평가 환율';
+
+  @override
+  String get cstRevalColDiff => '환산 차이 누계';
+
+  @override
+  String get cstRevalColDelta => '이번 변화';
+
+  @override
+  String get cstRevalColTrigger => '실행';
+
+  @override
+  String get cstRevalPeriodClose => '월 마감';
+
+  @override
+  String get cstRevalManual => '수동';
+
+  @override
+  String cstCurContractDialog(String rev) {
+    return '계약 통화 지정 — 실행예산 Rev.$rev (초안만)';
+  }
+
+  @override
+  String get cstCurAmount => '계약 금액(원통화)';
+
+  @override
+  String get cstCurAmountHint => 'ISO 4217 소수 자릿수까지';
+
+  @override
+  String get cstCurFxDate => '환율 기준일(외화)';
+
+  @override
+  String get cstCurSet => '지정';
+
+  @override
+  String get cstCurContractNote =>
+      '외화면 기준일 이전 마지막 환율로 KRW 계약금액을 다시 계산합니다(원 단위 HALF_UP 1회).';
+
+  @override
+  String cstCurContractSet(String orig, String krw) {
+    return '계약 $orig → $krw';
+  }
+
+  @override
+  String get cstCurCostDialog => '외화 원가 전기 (재무/경영지원)';
+
+  @override
+  String get cstCurCostElement => '원가요소';
+
+  @override
+  String get cstCurPostingDate => '전기일';
+
+  @override
+  String get cstCurOrigAmount => '원통화 금액';
+
+  @override
+  String get cstCurOrigAmountHint =>
+      'VND · JPY 는 정수, USD · KGS · EUR 는 소수 2자리까지';
+
+  @override
+  String get cstCurCostFxDate => '환율 기준일(비우면 전기일)';
+
+  @override
+  String get cstCurWbs => 'WBS 코드(선택)';
+
+  @override
+  String get cstCurPost => '전기';
+
+  @override
+  String get cstCurCostNote => '원장은 고칠 수 없습니다. 틀리면 역분개합니다.';
+
+  @override
+  String cstCurPosted(String orig, String krw) {
+    return '전기 $orig → $krw';
+  }
+
+  @override
+  String get cstCurAlreadyPosted => '이미 전기된 원천(멱등)';
+
+  @override
+  String get cstCurBudgetTitle => '실행예산 계약 통화';
+
+  @override
+  String get cstCurPostBtn => '외화 원가 전기';
+
+  @override
+  String get cstCurNoBudget => '실행예산 판이 없습니다';
+
+  @override
+  String get cstCurColContractCurrency => '계약 통화';
+
+  @override
+  String get cstCurColOrigContract => '원통화 계약';
+
+  @override
+  String get cstCurColKrwContract => 'KRW 계약';
+
+  @override
+  String get cstCurColRate => '환율';
+
+  @override
+  String cstCurViewTitle(String cur) {
+    return '수익성 · EVM — KRW 와 원통화($cur)';
+  }
+
+  @override
+  String cstCurBasis(String basis) {
+    return '기준 $basis';
+  }
+
+  @override
+  String cstCurValRate(String rate, String date, String days) {
+    return '평가 환율 $rate ($date, $days일 전)';
+  }
+
+  @override
+  String get cstCurColProfit => '수익성';
+
+  @override
+  String get cstCurKrwAtContract => '계약 KRW(계약 환율)';
+
+  @override
+  String get cstCurKrwAtValuation => '계약 KRW(평가 환율)';
+
+  @override
+  String get cstCurTranslationDiff => '환산 차이';
+
+  @override
+  String get cstCurRecorded => '원장 기록 환산손익(누계)';
+
+  @override
+  String get cstCurActualByCurrency => '원통화별 실적원가';
+
+  @override
+  String get cstCurNoCost => '원가 없음';
+
+  @override
+  String get cstCurColRows => '행';
+
+  @override
+  String get cstCurNoEvm => 'EVM 없음(승인된 실행예산 필요)';
+
+  @override
+  String get cstRevalStPosted => '기록';
+
+  @override
+  String get cstRevalStUnchanged => '이미 평가(같은 날)';
+
+  @override
+  String get cstRevalStSkippedEarlier => '건너뜀(이전 평가일보다 이름)';
+
+  @override
+  String get cstRevalStSkippedNoRate => '건너뜀(환율 없음)';
+
+  @override
+  String get cstRevalStNotForeign => '외화 계약 아님';
+
+  @override
+  String cstRevalSummary(
+    String date,
+    String posted,
+    String same,
+    String skipped,
+  ) {
+    return '평가일 $date — 기록 $posted · 이미 평가 $same · 건너뜀 $skipped';
+  }
+
+  @override
+  String cstMillionKrw(String amount) {
+    return '$amount백만 원';
+  }
+
+  @override
+  String get fcdNoFilePicked =>
+      '파일을 고르지 않았습니다(Android 업로드는 다음 단계 — web 에서 올리세요)';
+
+  @override
+  String fcdUploaded(String file, String status, String rows, String errors) {
+    return '$file — $status · 행 $rows · 오류 $errors';
+  }
+
+  @override
+  String get fcdRunQueue => '검토 큐 실행';
+
+  @override
+  String get fcdPeriodField => '기간(yyyy-MM)';
+
+  @override
+  String get fcdPolicy => '정책';
+
+  @override
+  String get fcdPolicyMonthly => 'MONTHLY_BUDGET (1,000건당 20건)';
+
+  @override
+  String get fcdPolicyThreshold => 'THRESHOLD (점수 60↑)';
+
+  @override
+  String get fcdKPer1000 => '예외: 1,000건당 건수(비우면 기본)';
+
+  @override
+  String get fcdMinScore => '예외: 최소 점수';
+
+  @override
+  String get fcdOverrideReason => '예외 사유(예외 값을 넣으면 필수)';
+
+  @override
+  String get fcdRun => '실행';
+
+  @override
+  String fcdQueueResult(
+    String period,
+    String txns,
+    String selected,
+    String cases,
+  ) {
+    return '검토 큐 $period: 거래 $txns건 중 $selected건 선정, 케이스 $cases건 열림';
+  }
+
+  @override
+  String get fcdCasesTitle => '법인카드 검토 큐';
+
+  @override
+  String get fcdUploadStatement => '명세서 업로드';
+
+  @override
+  String get fcdCases => '케이스';
+
+  @override
+  String get fcdColNo => '번호';
+
+  @override
+  String get fcdColStatus => '상태';
+
+  @override
+  String get fcdColGrade => '등급';
+
+  @override
+  String get fcdColScore => '점수';
+
+  @override
+  String get fcdColSubject => '대상';
+
+  @override
+  String get fcdColDue => '기한';
+
+  @override
+  String get fcdColSample => '표본';
+
+  @override
+  String get fcdAuditSample => '감사 표본';
+
+  @override
+  String fcdCaseTitle(String no) {
+    return '케이스 $no';
+  }
+
+  @override
+  String get fcdOpenedReason => '열린 사유';
+
+  @override
+  String get fcdOpenedAt => '열림';
+
+  @override
+  String get fcdSuspension => '정지 검토';
+
+  @override
+  String get fcdYes => '예';
+
+  @override
+  String get fcdNo => '아니오';
+
+  @override
+  String get fcdLabel => '판정';
+
+  @override
+  String get fcdResolution => '판정 사유';
+
+  @override
+  String fcdExplanationRequested(String to, String due) {
+    return '소명 요청 → $to (기한 $due)';
+  }
+
+  @override
+  String get fcdRequestExplanation => '소명 요청';
+
+  @override
+  String get fcdSubmitExplanation => '소명 제출';
+
+  @override
+  String get fcdExplanationSubmitted => '소명 제출';
+
+  @override
+  String get fcdPurpose => '용도';
+
+  @override
+  String get fcdPurposeBusiness => '업무 (BUSINESS)';
+
+  @override
+  String get fcdPurposeMeal => '회식 · 식대 (MEAL)';
+
+  @override
+  String get fcdPurposeSupplies => '물품 구매 (SUPPLIES)';
+
+  @override
+  String get fcdPurposeOther => '기타 (OTHER)';
+
+  @override
+  String get fcdExplanationText => '소명 내용';
+
+  @override
+  String get fcdSubmit => '제출';
+
+  @override
+  String get fcdRequestSupplement => '보완 요청';
+
+  @override
+  String get fcdSupplementRequested => '보완 요청';
+
+  @override
+  String get fcdEscalate => '상향';
+
+  @override
+  String get fcdEscalated => '상향';
+
+  @override
+  String get fcdAuditDecisionDialog => '감사 판정';
+
+  @override
+  String get fcdReason => '사유';
+
+  @override
+  String get fcdRecoveryAmount => '환수 금액(부정 사용일 때)';
+
+  @override
+  String fcdDecided(String label, String status) {
+    return '판정: $label ($status)';
+  }
+
+  @override
+  String get fcdTxns => '거래';
+
+  @override
+  String fcdRiskRules(String merchant) {
+    return '탐지 규칙 (hits) — $merchant';
+  }
+
+  @override
+  String get fcdColApprovedAt => '승인 일시';
+
+  @override
+  String get fcdColMerchant => '가맹점';
+
+  @override
+  String get fcdColAmount => '금액';
+
+  @override
+  String get fcdColCard => '카드';
+
+  @override
+  String get fcdColRiskScore => '위험 점수';
+
+  @override
+  String get fcdHistory => '이력';
+
+  @override
+  String get fcdColTime => '시각';
+
+  @override
+  String get fcdColEvent => '이벤트';
+
+  @override
+  String get fcdColActor => '처리자';
+
+  @override
+  String get fcdColNote => '메모';
+
+  @override
+  String get fcdImportsTitle => '법인카드 가져오기 · 중복 확인';
+
+  @override
+  String get fcdTabBatches => '가져오기 배치';
+
+  @override
+  String get fcdListCsv => '목록 CSV';
+
+  @override
+  String fcdBatchTitle(String file) {
+    return '배치 $file';
+  }
+
+  @override
+  String get fcdColFile => '파일';
+
+  @override
+  String get fcdColChannel => '채널';
+
+  @override
+  String get fcdColFormat => '형식';
+
+  @override
+  String get fcdColEncoding => '인코딩';
+
+  @override
+  String get fcdColRows => '행';
+
+  @override
+  String get fcdColErrors => '오류';
+
+  @override
+  String get fcdColProfile => '프로파일';
+
+  @override
+  String get fcdColUploaded => '업로드';
+
+  @override
+  String get fcdErrorsCsv => '오류 CSV';
+
+  @override
+  String fcdCommitted(String status) {
+    return '확정 — $status';
+  }
+
+  @override
+  String get fcdCommit => '확정';
+
+  @override
+  String get fcdDiscarded => '폐기';
+
+  @override
+  String get fcdDiscard => '폐기';
+
+  @override
+  String get fcdTabDedup => '중복 확인 큐';
+
+  @override
+  String get fcdNoDedup => '확인할 중복 후보 없음';
+
+  @override
+  String get fcdColExistingTxn => '기존 거래';
+
+  @override
+  String get fcdColNewTxn => '새로 들어온 거래';
+
+  @override
+  String get fcdColFeatures => '특징 점수';
+
+  @override
+  String get fcdColDecision => '결정';
+
+  @override
+  String get fcdColCreated => '생성';
+
+  @override
+  String get fcdMerged => '같은 거래로 합침';
+
+  @override
+  String get fcdMerge => '합치기';
+
+  @override
+  String get fcdKeptSeparate => '다른 거래로 유지';
+
+  @override
+  String get fcdSeparate => '따로';
+
+  @override
+  String get fcdRulesetsTitle => '부정사용 탐지 룰셋';
+
+  @override
+  String get fcdDraftDialog => '새 버전 초안 등록 (YAML)';
+
+  @override
+  String get fcdDraftSubmit => '초안 등록';
+
+  @override
+  String fcdDraftRegistered(String version, String rules) {
+    return '초안 $version — 규칙 $rules개';
+  }
+
+  @override
+  String get fcdFourEyesBanner => '4-eyes: 작성자 본인은 승인할 수 없습니다(감사 · 임원이 승인).';
+
+  @override
+  String get fcdVersions => '버전';
+
+  @override
+  String get fcdColVersion => '버전';
+
+  @override
+  String get fcdColName => '이름';
+
+  @override
+  String get fcdColEffective => '시행';
+
+  @override
+  String get fcdColAuthor => '작성';
+
+  @override
+  String get fcdColApprover => '승인';
+
+  @override
+  String get fcdColSource => '원천';
+
+  @override
+  String fcdRulesetApproved(String version, String status) {
+    return '승인 $version → $status';
+  }
+
+  @override
+  String get fcdFourEyesApprove => '4-eyes 승인';
+
+  @override
+  String get fcdCardsTitle => '법인카드 목록';
+
+  @override
+  String get fcdCardsSection => '카드 (번호는 가린 값만 저장 · 표시)';
+
+  @override
+  String get fcdColCardCompany => '카드사';
+
+  @override
+  String get fcdColAlias => '별칭';
+
+  @override
+  String get fcdColType => '종류';
+
+  @override
+  String get fcdColHolder => '소지자';
+
+  @override
+  String get fcdColDept => '부서';
+
+  @override
+  String get fcdColLimitTxn => '건당 한도';
+
+  @override
+  String get fcdColLimitDaily => '일 한도';
+
+  @override
+  String get fcdColLimitMonthly => '월 한도';
+
+  @override
+  String fcdDeactivationYes(String reason) {
+    return '예 — $reason';
+  }
+
+  @override
+  String get inboxSrcSalDiscount => '견적 할인 승인';
+
+  @override
+  String get inboxSrcCstBudget => '실행예산 결재';
+
+  @override
+  String get inboxSrcCstRate => '표준 노임 단가 승인';
+
+  @override
+  String get inboxSrcHrqTimesheet => '타임시트 승인';
+
+  @override
+  String get inboxSrcQarAssignment => 'QAR 검토 배정';
+
+  @override
+  String get inboxSrcFcdRuleset => '탐지 룰셋 승인(4-eyes)';
+
+  @override
+  String get inboxSrcFcdCase => '법인카드 건';
+
+  @override
+  String get inboxSrcAipPromotion => 'AI 모델 승격 승인';
+
+  @override
+  String get inboxSrcDem => '감리 정정 · 리비전';
+
+  @override
+  String get inboxStepQaReview => 'QA 검토';
+
+  @override
+  String get inboxStepPeerReview => '동료 검토';
+
+  @override
+  String get inboxStepFinalApproval => '최종 승인';
+
+  @override
+  String get inboxKindDiscount => '할인 승인';
+
+  @override
+  String inboxDiscountTitle(String estimate, String version, String rate) {
+    return '$estimate v$version — 할인 $rate 승인';
+  }
+
+  @override
+  String inboxDiscountDetail(String opportunity, String limit) {
+    return '$opportunity · 한도 $limit';
+  }
+
+  @override
+  String get inboxKindBudget => '예산 결재';
+
+  @override
+  String inboxBudgetTitle(String rev, String status) {
+    return '실행예산 Rev.$rev 결재 ($status)';
+  }
+
+  @override
+  String inboxBudgetDetail(String bac, String margin) {
+    return 'BAC $bac원 · 예상 이익률 $margin%';
+  }
+
+  @override
+  String get inboxKindRate => '요율 승인';
+
+  @override
+  String inboxRateTitle(String kind, String code, String value) {
+    return '$kind $code $value 승인';
+  }
+
+  @override
+  String get inboxKindTimesheet => '타임시트 승인';
+
+  @override
+  String inboxTimesheetTitle(
+    String empNo,
+    String name,
+    String week,
+    String entries,
+    String hours,
+  ) {
+    return '$empNo $name — $week $entries건 · $hours시간';
+  }
+
+  @override
+  String inboxTimesheetDetail(String project) {
+    return '프로젝트 $project (내가 책임자)';
+  }
+
+  @override
+  String inboxQarTitle(String type, String step, String round, String rev) {
+    return '$type 보고서 $step (라운드 $round · Rev.$rev)';
+  }
+
+  @override
+  String inboxDue(String due) {
+    return '기한 $due';
+  }
+
+  @override
+  String get inboxKindRuleset => '룰셋 승인';
+
+  @override
+  String inboxRulesetTitle(String version) {
+    return '룰셋 $version 승인';
+  }
+
+  @override
+  String inboxRulesetDetail(String date) {
+    return '$date 시행';
+  }
+
+  @override
+  String get inboxKindExplain => '소명 제출';
+
+  @override
+  String get inboxKindJudge => '판정';
+
+  @override
+  String inboxCaseExplainTitle(String no) {
+    return '$no 소명 요청';
+  }
+
+  @override
+  String inboxCaseJudgeTitle(String no) {
+    return '$no 판정 대기';
+  }
+
+  @override
+  String get inboxKindPromotion => '승격 승인';
+
+  @override
+  String inboxPromotionTitle(
+    String name,
+    String version,
+    String to,
+    String approver,
+  ) {
+    return '$name $version → $to 승인($approver)';
+  }
+
+  @override
+  String get inboxKindAmend => '정정 요청';
+
+  @override
+  String inboxAmendTitle(String date, String n) {
+    return '감리일지 $date 정정 요청 $n건';
+  }
+
+  @override
+  String get inboxKindRevision => '리비전 승인';
+
+  @override
+  String inboxRevisionTitle(String doc, String rev) {
+    return '$doc Rev.$rev 내부 검토 승인';
+  }
+
+  @override
+  String get inboxTitle => '내 할 일';
+
+  @override
+  String get inboxRefresh => '새로 고침';
+
+  @override
+  String get inboxSources => '출처';
+
+  @override
+  String get inboxList => '할 일 목록';
+
+  @override
+  String get inboxEmpty => '할 일이 없습니다';
+
+  @override
+  String get inboxColModule => '모듈';
+
+  @override
+  String get inboxColKind => '종류';
+
+  @override
+  String get inboxColContent => '내용';
+
+  @override
+  String get inboxColRequestedAt => '요청 시각';
+
+  @override
+  String get qarCatNumMismatch => '수치 불일치(물량표 · 본문)';
+
+  @override
+  String get qarCatMissingEvidence => '근거 누락(등급 근거 등)';
+
+  @override
+  String get qarCatLogicGap => '논리 비약';
+
+  @override
+  String get qarCatRiskyPhrase => '위험 표현';
+
+  @override
+  String get qarCatMissingSection => '누락 항목';
+
+  @override
+  String get qarSevCritical => '치명';
+
+  @override
+  String get qarSevMajor => '중대';
+
+  @override
+  String get qarSevMinor => '경미';
+
+  @override
+  String get qarSevInfo => '참고';
+
+  @override
+  String get qarStOpen => '미결정';
+
+  @override
+  String get qarStAdopted => '수락(코멘트 생성)';
+
+  @override
+  String get qarStDismissed => '기각';
+
+  @override
+  String get qarDisFalsePositive => '오탐';
+
+  @override
+  String get qarDisNotImportant => '중요하지 않음';
+
+  @override
+  String get qarDisAlreadyFixed => '이미 고침';
+
+  @override
+  String get qarJobQueued => '대기';
+
+  @override
+  String get qarJobRunning => '실행 중';
+
+  @override
+  String get qarJobDone => '완료';
+
+  @override
+  String get qarJobTimeout => '시간 초과';
+
+  @override
+  String get qarJobFailed => '실패';
+
+  @override
+  String get qarGuardNoCitation => '인용 없음';
+
+  @override
+  String get qarGuardNoReportCitation => '보고서 인용 없음';
+
+  @override
+  String get qarGuardUnknownBlock => '없는 블록 인용';
+
+  @override
+  String get qarGuardUnknownAnchor => '앵커 없는 블록';
+
+  @override
+  String get qarGuardQuoteNotFound => '인용문이 원문에 없음';
+
+  @override
+  String get qarGuardDataMismatch => '근거 데이터 값 불일치';
+
+  @override
+  String get qarGuardInsufficientEvidence => '수치 지적에 데이터 인용 없음';
+
+  @override
+  String get qarGuardInvalidCategory => '알 수 없는 분류';
+
+  @override
+  String get qarGuardUnknownCitationKind => '알 수 없는 인용 종류';
+
+  @override
+  String get qarUnknownSection => '섹션 미상';
+
+  @override
+  String qarCiteWhere(String section, String block) {
+    return '$section · 블록 $block';
+  }
+
+  @override
+  String qarReportCitation(String where) {
+    return '보고서 인용 — $where';
+  }
+
+  @override
+  String get qarQuoteNotFound =>
+      '원문에서 같은 글자를 찾지 못했습니다(공백 · 줄바꿈 차이). 블록 전체를 확인하세요.';
+
+  @override
+  String qarEvidenceData(String ref) {
+    return '근거 데이터 $ref';
+  }
+
+  @override
+  String qarClaimedActual(String claimed, String actual) {
+    return 'AI 인용값 $claimed · 실제값 $actual';
+  }
+
+  @override
+  String get qarValueMatch => '값 일치';
+
+  @override
+  String get qarValueDiffer => '값 다름';
+
+  @override
+  String get qarAdoptDialog => 'AI 지적 수락 — QA 코멘트로 만듭니다';
+
+  @override
+  String get qarSeverity => '심각도';
+
+  @override
+  String get qarAdopt => '수락';
+
+  @override
+  String qarAdopted(String comment) {
+    return '수락 — 코멘트 $comment 생성';
+  }
+
+  @override
+  String get qarDismissDialog => 'AI 지적 기각';
+
+  @override
+  String get qarDismissReason => '기각 사유';
+
+  @override
+  String get qarDismiss => '기각';
+
+  @override
+  String get qarDismissedToast => '기각했습니다';
+
+  @override
+  String get qarNote => '조치 메모';
+
+  @override
+  String get qarNoteHint => '무엇을 고쳤나 · 왜 그대로 두나';
+
+  @override
+  String get qarNoteSaved => '조치 메모를 남겼습니다';
+
+  @override
+  String qarReasonLine(String reason) {
+    return '사유: $reason';
+  }
+
+  @override
+  String qarModel(String model) {
+    return '모델 $model';
+  }
+
+  @override
+  String qarNotesCount(String n) {
+    return '조치 메모 $n건';
+  }
+
+  @override
+  String get qarRerunDialog => 'AI 다시 검토 요청';
+
+  @override
+  String get qarRerunReason => '요청 사유(무엇을 고쳤나 · 왜 다시 보나)';
+
+  @override
+  String get qarRequest => '요청';
+
+  @override
+  String get qarRerunNote =>
+      '같은 라운드에 AI 작업을 하나 더 겁니다. 검토 상태(QA 검토 중)는 바뀌지 않습니다.';
+
+  @override
+  String qarRerunQueued(String job) {
+    return '다시 검토 요청 — 작업 $job 대기';
+  }
+
+  @override
+  String get qarAllDecisions => '결정 전체';
+
+  @override
+  String get qarNoFindings => '보이는 AI 지적이 없습니다. 인용 검증을 통과한 지적만 보입니다.';
+
+  @override
+  String get qarNoFilterMatch => '필터에 맞는 지적이 없습니다.';
+
+  @override
+  String get qarColRule => '규칙';
+
+  @override
+  String get qarColMessage => '내용';
+
+  @override
+  String get qarColExpected => '기대값';
+
+  @override
+  String get qarColActual => '실제값';
+
+  @override
+  String get qarColWaiver => '예외 승인';
+
+  @override
+  String get qarJobsTitle => 'AI 작업 이력';
+
+  @override
+  String get qarNoJobs => 'AI 작업이 없습니다';
+
+  @override
+  String get qarColRequestedAt => '요청';
+
+  @override
+  String get qarColMode => '방식';
+
+  @override
+  String get qarModeAuto => '제출 직후 자동';
+
+  @override
+  String get qarModeManual => '수동';
+
+  @override
+  String get qarColStatus => '상태';
+
+  @override
+  String get qarColFindingCount => '지적 수';
+
+  @override
+  String get qarColRerunReason => '다시 검토 사유';
+
+  @override
+  String get qarColFinished => '끝';
+
+  @override
+  String get qarColError => '오류';
+
+  @override
+  String qarBoardTitle(String round) {
+    return 'AI 검토 결과 — 라운드 $round';
+  }
+
+  @override
+  String get qarBtnRerun => '다시 검토 요청';
+
+  @override
+  String qarJobsProcessed(String processed, String skipped) {
+    return 'AI 작업 처리 $processed (skip $skipped)';
+  }
+
+  @override
+  String get qarBtnRunJobs => 'AI 작업 실행';
+
+  @override
+  String qarAiSkipped(String reason) {
+    return 'AI 검토 미수행 — $reason';
+  }
+
+  @override
+  String get qarJobActive => 'AI 작업이 대기 · 실행 중입니다. 끝나면 지적이 더해집니다.';
+
+  @override
+  String get qarPastRound => '지난 라운드입니다. 결정 · 다시 검토는 현재 라운드에서만 합니다.';
+
+  @override
+  String get qarKpiVisible => '보이는 지적';
+
+  @override
+  String get qarKpiAdopted => '수락';
+
+  @override
+  String get qarKpiHidden => '인용 검증 거부(비노출)';
+
+  @override
+  String qarHiddenReasons(String reasons) {
+    return '거부 사유: $reasons';
+  }
+
+  @override
+  String get qarTabFindings => 'AI 지적';
+
+  @override
+  String get qarRoundFound => '라운드를 찾았습니다';
+
+  @override
+  String get qarResultsTitle => 'AI 검토 결과';
+
+  @override
+  String get qarMyAssignments => '내 QA 배정';
+
+  @override
+  String get qarNoAssignments => '배정된 검토가 없습니다';
+
+  @override
+  String get qarColStep => '단계';
+
+  @override
+  String get qarColReportType => '보고서 종류';
+
+  @override
+  String get qarColReviewStatus => '검토 상태';
+
+  @override
+  String get qarColRound => '라운드';
+
+  @override
+  String get qarColAssigned => '배정';
+
+  @override
+  String get qarColDue => '기한';
+
+  @override
+  String get rptNewReportDialog => '새 보고서 (rpt:report:create)';
+
+  @override
+  String get rptTitle => '제목';
+
+  @override
+  String get rptReportType => '보고서 유형';
+
+  @override
+  String get rptInspectionDate => '점검일';
+
+  @override
+  String get rptReportLanguage => '보고서 언어';
+
+  @override
+  String get rptCreate => '생성';
+
+  @override
+  String rptCreated(String rev) {
+    return '보고서 생성 — Rev.$rev';
+  }
+
+  @override
+  String get rptPageTitle => '보고서 · QAR 검토';
+
+  @override
+  String get rptNewReport => '새 보고서';
+
+  @override
+  String get rptListTitle => '보고서 목록';
+
+  @override
+  String get rptType => '유형';
+
+  @override
+  String get rptStatus => '상태';
+
+  @override
+  String get rptTemplate => '템플릿';
+
+  @override
+  String get rptRefresh => '새로 고침';
+
+  @override
+  String rptRevisionTitle(String rev) {
+    return '리비전 Rev.$rev';
+  }
+
+  @override
+  String get rptComputedGrade => '산정 등급';
+
+  @override
+  String get rptFinalGrade => '최종 등급';
+
+  @override
+  String get rptScore => '점수';
+
+  @override
+  String get rptPageCount => '쪽수';
+
+  @override
+  String rptFrozen(String defects, String blocking) {
+    return '스냅샷 동결 — 결함 $defects · BLOCKING $blocking';
+  }
+
+  @override
+  String get rptBtnFreeze => '① 스냅샷 동결(합성 결함)';
+
+  @override
+  String rptComposed(String grade, String score) {
+    return '작성(compose) — 산정 등급 $grade (점수 $score)';
+  }
+
+  @override
+  String get rptBtnCompose => '② 작성(compose) · 등급 산정';
+
+  @override
+  String get rptDecideGradeDialog => '최종 등급 확정 (PUT If-Match)';
+
+  @override
+  String get rptGradeReason => '사유(산정 등급과 다르면 100자 이상)';
+
+  @override
+  String get rptConfirm => '확정';
+
+  @override
+  String rptGradeDecided(String grade) {
+    return '최종 등급 $grade 확정';
+  }
+
+  @override
+  String get rptBtnDecideGrade => '③ 최종 등급 확정';
+
+  @override
+  String rptRendered(String converter, String pages) {
+    return '렌더($converter, $pages쪽) → 검토 요청(IN_REVIEW)';
+  }
+
+  @override
+  String get rptBtnRender => '④ 렌더 · 검토 요청';
+
+  @override
+  String rptPublished(String rev) {
+    return '발행 완료 — Rev.$rev PUBLISHED';
+  }
+
+  @override
+  String get rptBtnPublish => '발행 (publish)';
+
+  @override
+  String get rptDelivered => '납품 확인 기록';
+
+  @override
+  String get rptBtnDeliver => '납품 확인';
+
+  @override
+  String get rptRevisionDetailLink => '리비전 상세 · 파일 →';
+
+  @override
+  String get rptPublishNeedsQar =>
+      '발행은 QAR 최종 승인(qar.review.approved) 이후에만 가능합니다.';
+
+  @override
+  String get rptRevisionHistory => '리비전 이력';
+
+  @override
+  String get rptColPublished => '발행';
+
+  @override
+  String get rptColDelivered => '납품';
+
+  @override
+  String get rptQarTitle => 'QAR 검토';
+
+  @override
+  String get rptQarNone => '아직 검토가 없습니다. ';
+
+  @override
+  String get rptQarCreated => 'QAR 검토 생성 — 자체검토(SELF_CHECK)';
+
+  @override
+  String get rptQarStart => 'QAR 검토 시작';
+
+  @override
+  String rptQarRoundTitle(String round) {
+    return 'QAR 검토 — 라운드 $round';
+  }
+
+  @override
+  String get rptQaAssignee => 'QA 담당';
+
+  @override
+  String get rptRejectSummary => '반려 요약';
+
+  @override
+  String rptSelfChecklistPassed(String n) {
+    return '자체검토 체크리스트 $n개 PASS';
+  }
+
+  @override
+  String get rptBtnSelfChecklist => '자체검토 체크리스트 PASS';
+
+  @override
+  String rptSubmitted(String status) {
+    return '제출 → $status';
+  }
+
+  @override
+  String get rptBtnSubmit => '제출';
+
+  @override
+  String rptAiJobsDone(String processed, String skipped, String timedOut) {
+    return 'AI 작업 처리 $processed (skip $skipped, timeout $timedOut)';
+  }
+
+  @override
+  String get rptBtnRunAiJobs => 'AI 작업 실행 (ai-jobs:run)';
+
+  @override
+  String rptQaChecklistPassed(String n) {
+    return 'QA 체크리스트 $n개 PASS';
+  }
+
+  @override
+  String get rptBtnQaChecklist => 'QA 체크리스트 PASS';
+
+  @override
+  String rptQaPassed(String status) {
+    return 'QA 통과 → $status';
+  }
+
+  @override
+  String get rptBtnQaPass => 'QA 통과';
+
+  @override
+  String get rptReject => '반려';
+
+  @override
+  String rptRejected(String status) {
+    return '반려 → $status';
+  }
+
+  @override
+  String rptApproved(String status) {
+    return '최종 승인 → $status (qar.review.approved → RPT)';
+  }
+
+  @override
+  String get rptBtnApprove => '최종 승인';
+
+  @override
+  String rptChecklistTitle(String template, String self, String qa) {
+    return '체크리스트 $template — 자체 미답 $self · QA 미답 $qa';
+  }
+
+  @override
+  String get rptColCategory => '분류';
+
+  @override
+  String get rptColQuestion => '질문';
+
+  @override
+  String get rptColCriticality => '중요도';
+
+  @override
+  String get rptColSelf => '자체';
+
+  @override
+  String get rptBackToReport => '← 보고서';
+
+  @override
+  String get rptRevInfo => '리비전 정보';
+
+  @override
+  String get rptContentHash => '내용 해시';
+
+  @override
+  String get rptSupersededBy => '대체';
+
+  @override
+  String get rptChangeNote => '변경 메모';
+
+  @override
+  String get rptFileDownload => '파일 다운로드';
+
+  @override
+  String get rptHwpxReport => 'HWPX 보고서';
+
+  @override
+  String rptDxfFloor(String building, String floor) {
+    return 'DXF 망도 $building $floor';
+  }
+
+  @override
+  String rptGradeTreeTitle(String computed, String finalGrade) {
+    return '등급 트리 (동 → 층 → 부재 · 근거) — 산정 $computed · 최종 $finalGrade';
+  }
+
+  @override
+  String get rptColBuilding => '동';
+
+  @override
+  String get rptColFloor => '층';
+
+  @override
+  String get rptColMember => '부재';
+
+  @override
+  String get rptColCount => '개수';
+
+  @override
+  String get rptColGrade => '등급';
+
+  @override
+  String get rptColWeight => '가중치';
+
+  @override
+  String get rptColEvidence => '근거';
+
+  @override
+  String get rptBodyTitle => '본문 (블록 읽기 보기)';
+
+  @override
+  String rptTableRows(String n) {
+    return '표 $n행';
+  }
+
+  @override
+  String get rptData => '(데이터)';
+
+  @override
+  String get rptLocked => '(잠김)';
+
+  @override
+  String get rptLangKo => '한국어';
+
+  @override
+  String get rptLangRu => 'Русский (틀만)';
+
+  @override
+  String get rptGlsSource => '기준 언어';
+
+  @override
+  String get rptGlsReviewed => '검수 완료';
+
+  @override
+  String get rptGlsNeedsReview => '검수 필요';
+
+  @override
+  String get rptGlsSkeleton => '틀만(영어로 대체)';
+
+  @override
+  String get rptLangPanelTitle => '보고서 언어 · 미리보기';
+
+  @override
+  String rptLangCurrent(String lang) {
+    return '현재 $lang';
+  }
+
+  @override
+  String rptGlossaryBadge(String version, String status) {
+    return '용어집 $version · $status';
+  }
+
+  @override
+  String get rptLanguage => '언어';
+
+  @override
+  String rptGlossaryOption(String lang, String name, String missing) {
+    return '$lang · $name (빈 키 $missing)';
+  }
+
+  @override
+  String get rptPreview => '미리보기';
+
+  @override
+  String get rptLangEditTip =>
+      '초안 · 동결 · 작성 중(COMPOSING) 상태에서 PM · ENG · ADMIN 만';
+
+  @override
+  String rptLangSet(String lang) {
+    return '언어 $lang 지정 — 다시 렌더하세요';
+  }
+
+  @override
+  String rptLangSetRecomposed(String lang) {
+    return '언어 $lang 지정 · 다시 compose — 다시 렌더하세요';
+  }
+
+  @override
+  String get rptSetLanguage => '이 언어로 지정';
+
+  @override
+  String get rptPreviewNeedsSnapshot => '스냅샷을 동결한 뒤에 미리보기를 볼 수 있습니다.';
+
+  @override
+  String rptPreviewFailed(String error) {
+    return '미리보기 실패: $error';
+  }
+
+  @override
+  String rptPreviewLang(String lang, String revLang) {
+    return '$lang (리비전 $revLang)';
+  }
+
+  @override
+  String get rptSource => '출처';
+
+  @override
+  String get rptSourceStored => '저장된 본문';
+
+  @override
+  String get rptSourceComposed => '그 언어로 compose 한 미리보기(저장 안 함)';
+
+  @override
+  String get rptGlossary => '용어집';
+
+  @override
+  String rptGlossaryFallback(String fallback) {
+    return '대체 $fallback';
+  }
+
+  @override
+  String get rptHwpxCheck => 'HWPX 검증';
+
+  @override
+  String rptHwpxPass(String paragraphs, String tables) {
+    return '통과 (문단 $paragraphs · 표 $tables)';
+  }
+
+  @override
+  String rptHwpxFail(String errors) {
+    return '실패 $errors';
+  }
+
+  @override
+  String get rptGlossaryPageTitle => '보고서 용어집 (다국어)';
+
+  @override
+  String get rptGlossaryBanner =>
+      '기술 용어 번역은 이 용어집 파일로만 바꾼다(기계 번역 API 없음). 검수 필요 언어는 책임기술자 확인 뒤 REVIEWED 로 올린다.';
+
+  @override
+  String get rptColName => '이름';
+
+  @override
+  String get rptColVersion => '판';
+
+  @override
+  String get rptColReview => '검수';
+
+  @override
+  String get rptColFallback => '대체 언어';
+
+  @override
+  String get rptColMissingKeys => '빈 키';
+
+  @override
+  String get rptGlossaryCompare => '용어 비교 (섹션 · 보고서 유형 · 결함 · 부재 · 등급)';
+
+  @override
+  String get rptNoGlossary => '용어집 없음';
+
+  @override
+  String get rptColKey => '키';
+
+  @override
+  String get errTusNoOffset => 'Upload-Offset 머리가 없습니다';
 }

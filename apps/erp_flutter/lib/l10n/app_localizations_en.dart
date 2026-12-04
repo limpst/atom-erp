@@ -7542,4 +7542,1811 @@ class AppLocalizationsEn extends AppLocalizations {
   String fldAdmLockedWithWarnings(int count) {
     return 'Zone locked — $count defects without a succession state passed because of the setting (lock-requires-carry=false) and were written to the audit log';
   }
+
+  @override
+  String authOidcError(String error) {
+    return 'OIDC error: $error';
+  }
+
+  @override
+  String authSessionExpired(String error) {
+    return 'Your login has expired. Please log in again ($error)';
+  }
+
+  @override
+  String authLoginFailed(String error) {
+    return 'OIDC login failed: $error';
+  }
+
+  @override
+  String get authOidcUnsupported =>
+      'OIDC login is not supported on this platform (use dev mode)';
+
+  @override
+  String get authStateMismatch => 'state mismatch';
+
+  @override
+  String authTokenExchangeFailed(String status) {
+    return 'Token exchange failed HTTP $status';
+  }
+
+  @override
+  String get authNoCode => 'The login response has no code';
+
+  @override
+  String authRefreshRejected(String status) {
+    return 'refresh rejected HTTP $status';
+  }
+
+  @override
+  String get authNoRefreshToken => 'no refresh token';
+
+  @override
+  String authRefreshFailed(String status) {
+    return 'Token refresh failed HTTP $status';
+  }
+
+  @override
+  String get cstPerCloseDialog => 'Close accounting period (ADMIN)';
+
+  @override
+  String get cstPerMonthField => 'Month (yyyy-MM)';
+
+  @override
+  String get cstPerClose => 'Close';
+
+  @override
+  String cstPerClosed(String ym) {
+    return '$ym closed';
+  }
+
+  @override
+  String cstPerCloseBlocked(String blockers) {
+    return 'Cannot close — $blockers';
+  }
+
+  @override
+  String cstPerReopenDialog(String ym) {
+    return 'Reopen accounting period (SYSADMIN · reason required) — $ym';
+  }
+
+  @override
+  String get cstPerReason => 'Reason';
+
+  @override
+  String get cstPerReopen => 'Reopen';
+
+  @override
+  String get cstPerTitle => 'Cost accounting periods (CST)';
+
+  @override
+  String get cstPerCloseBtn => 'Close period';
+
+  @override
+  String get cstPerBanner =>
+      'Close conditions: HRQ month close received + HRQ↔CST man-day reconciliation MATCHED. Costs that arrive in a closed month move to the next open month.';
+
+  @override
+  String get cstPerListTitle => 'Periods · reconciliation results';
+
+  @override
+  String get cstPerColMonth => 'Month';
+
+  @override
+  String get cstPerColStatus => 'Status';
+
+  @override
+  String get cstPerColHrqClosed => 'HRQ close received';
+
+  @override
+  String get cstPerColRecon => 'Reconciliation';
+
+  @override
+  String get cstPerColHrqMandays => 'HRQ man-days';
+
+  @override
+  String get cstPerColCstMandays => 'CST man-days';
+
+  @override
+  String get cstPerColDiff => 'Difference';
+
+  @override
+  String get cstPerColCloseReopen => 'Closed / reopened';
+
+  @override
+  String cstPerReconDetail(String ym) {
+    return '$ym reconciliation details';
+  }
+
+  @override
+  String get cstPerTime => 'Time';
+
+  @override
+  String get cstPerNoDiff => 'No differences';
+
+  @override
+  String get cstPerColProject => 'Project';
+
+  @override
+  String get cstPerColEngineer => 'Engineer';
+
+  @override
+  String get cstPerColGrade => 'Grade';
+
+  @override
+  String get cstPerColWork => 'Work type';
+
+  @override
+  String get cstPerNoRecon => 'No reconciliation results';
+
+  @override
+  String get cstLedTitle => 'Cost ledger · EVM';
+
+  @override
+  String get cstLedQuery => 'Search';
+
+  @override
+  String cstLedEvmTrend(String n) {
+    return 'EVM trend (daily snapshots $n)';
+  }
+
+  @override
+  String get cstLedNoSnapshots => 'No snapshots';
+
+  @override
+  String get cstLedYWon => 'KRW';
+
+  @override
+  String get cstLedPv => 'PV planned value';
+
+  @override
+  String get cstLedEv => 'EV earned value';
+
+  @override
+  String get cstLedAc => 'AC actual cost';
+
+  @override
+  String get cstLedYIndex => 'Index';
+
+  @override
+  String get cstLedLedgerTitle =>
+      'Cost ledger (append-only · corrections = reversal + new line)';
+
+  @override
+  String get cstFxeSubcontract => 'Subcontract (local)';
+
+  @override
+  String get cstFxeTravel => 'Travel';
+
+  @override
+  String get cstFxeLodging => 'Lodging';
+
+  @override
+  String get cstFxeVehicle => 'Vehicle';
+
+  @override
+  String get cstFxeEquipUse => 'Equipment use';
+
+  @override
+  String get cstFxeMaterialTest => 'Material testing';
+
+  @override
+  String get cstFxeDrone => 'Drone';
+
+  @override
+  String get cstFxePrinting => 'Printing';
+
+  @override
+  String get cstFxeOther => 'Other';
+
+  @override
+  String cstRateCurOption(String code, String name, String digits) {
+    return '$code · $name ($digits decimals)';
+  }
+
+  @override
+  String get cstRateDialog =>
+      'Enter FX rate (manual · finance/management support)';
+
+  @override
+  String get cstRateCurrency => 'Currency';
+
+  @override
+  String get cstRateDate => 'Rate date';
+
+  @override
+  String get cstRateKrwPerUnit => 'KRW per unit (up to 6 decimals)';
+
+  @override
+  String get cstRateKrwHint => 'e.g. 1390.25 · VND 0.054712';
+
+  @override
+  String get cstRateSource => 'Source';
+
+  @override
+  String get cstRateSourceHint =>
+      'e.g. manual · synthetic rate sheet 2026-12-01 base rate';
+
+  @override
+  String get cstRateMemo => 'Memo';
+
+  @override
+  String get cstRateSubmit => 'Enter';
+
+  @override
+  String get cstRateNote =>
+      'A saved rate cannot be edited. If it is wrong, enter a new value with the same currency · date (correction).';
+
+  @override
+  String get cstRateTitle => 'Multi-currency cost · FX rates';
+
+  @override
+  String get cstRateBanner =>
+      'See contracts · costs of overseas projects (Timor-Leste USD · Vietnam VND · Kyrgyzstan KGS, etc.) both converted to KRW and in the original currency. FX rates are entered manually; no external API is called.';
+
+  @override
+  String get cstRateSectionTitle =>
+      'FX rates (KRW per unit of foreign currency)';
+
+  @override
+  String get cstRateAll => 'All';
+
+  @override
+  String get cstRateEnterBtn => 'Enter FX rate';
+
+  @override
+  String get cstRateEmpty => 'No FX rates entered';
+
+  @override
+  String get cstRateColDate => 'Date';
+
+  @override
+  String get cstRateColKrwPerUnit => 'KRW/unit';
+
+  @override
+  String get cstRateColCorrection => 'Correction';
+
+  @override
+  String get cstRateSuperseded => 'Corrected';
+
+  @override
+  String get cstRateCorrectionRow => 'Correction row';
+
+  @override
+  String get cstRateColEntered => 'Entered';
+
+  @override
+  String get cstCurPickProject => 'Select a project';
+
+  @override
+  String get cstRevalDialog =>
+      'Run FX translation gain/loss valuation (finance/management support)';
+
+  @override
+  String get cstRevalDate => 'Valuation date';
+
+  @override
+  String get cstRevalCurrency => 'Currency (blank = all)';
+
+  @override
+  String get cstRevalOnlyProject => 'Selected project only';
+
+  @override
+  String get cstRevalSubmit => 'Valuate';
+
+  @override
+  String get cstRevalNote =>
+      'Records in the ledger the (unrealized) difference between the contract amount re-converted to KRW at the last rate on or before the valuation date and the KRW fixed at contract time. Each valuation date is recorded only once, and dates earlier than the previous valuation date are skipped. At month close, valuation runs automatically for the last day of that month.';
+
+  @override
+  String get cstRevalTitle =>
+      'FX translation gain/loss (unrealized) valuations';
+
+  @override
+  String get cstRevalRun => 'Run valuation';
+
+  @override
+  String get cstRevalPickProject => 'Select a project to see its valuations';
+
+  @override
+  String get cstRevalEmpty => 'No valuations';
+
+  @override
+  String get cstRevalColContractOrig => 'Contract (original currency)';
+
+  @override
+  String get cstRevalColContractKrw => 'Contract KRW (fixed)';
+
+  @override
+  String get cstRevalColRate => 'Valuation rate';
+
+  @override
+  String get cstRevalColDiff => 'Cumulative translation difference';
+
+  @override
+  String get cstRevalColDelta => 'This change';
+
+  @override
+  String get cstRevalColTrigger => 'Trigger';
+
+  @override
+  String get cstRevalPeriodClose => 'Month close';
+
+  @override
+  String get cstRevalManual => 'Manual';
+
+  @override
+  String cstCurContractDialog(String rev) {
+    return 'Set contract currency — execution budget Rev.$rev (draft only)';
+  }
+
+  @override
+  String get cstCurAmount => 'Contract amount (original currency)';
+
+  @override
+  String get cstCurAmountHint => 'Up to the ISO 4217 decimal places';
+
+  @override
+  String get cstCurFxDate => 'FX reference date (foreign currency)';
+
+  @override
+  String get cstCurSet => 'Set';
+
+  @override
+  String get cstCurContractNote =>
+      'For a foreign currency, the KRW contract amount is recalculated with the last rate on or before the reference date (rounded HALF_UP to the won once).';
+
+  @override
+  String cstCurContractSet(String orig, String krw) {
+    return 'Contract $orig → $krw';
+  }
+
+  @override
+  String get cstCurCostDialog =>
+      'Post foreign-currency cost (finance/management support)';
+
+  @override
+  String get cstCurCostElement => 'Cost element';
+
+  @override
+  String get cstCurPostingDate => 'Posting date';
+
+  @override
+  String get cstCurOrigAmount => 'Original currency amount';
+
+  @override
+  String get cstCurOrigAmountHint =>
+      'VND · JPY are integers; USD · KGS · EUR up to 2 decimals';
+
+  @override
+  String get cstCurCostFxDate => 'FX reference date (blank = posting date)';
+
+  @override
+  String get cstCurWbs => 'WBS code (optional)';
+
+  @override
+  String get cstCurPost => 'Post';
+
+  @override
+  String get cstCurCostNote =>
+      'The ledger cannot be edited. If it is wrong, post a reversal.';
+
+  @override
+  String cstCurPosted(String orig, String krw) {
+    return 'Posted $orig → $krw';
+  }
+
+  @override
+  String get cstCurAlreadyPosted => 'Source already posted (idempotent)';
+
+  @override
+  String get cstCurBudgetTitle => 'Execution budget contract currency';
+
+  @override
+  String get cstCurPostBtn => 'Post foreign-currency cost';
+
+  @override
+  String get cstCurNoBudget => 'No execution budget revisions';
+
+  @override
+  String get cstCurColContractCurrency => 'Contract currency';
+
+  @override
+  String get cstCurColOrigContract => 'Contract (original)';
+
+  @override
+  String get cstCurColKrwContract => 'Contract (KRW)';
+
+  @override
+  String get cstCurColRate => 'FX rate';
+
+  @override
+  String cstCurViewTitle(String cur) {
+    return 'Profitability · EVM — KRW and original currency ($cur)';
+  }
+
+  @override
+  String cstCurBasis(String basis) {
+    return 'Basis $basis';
+  }
+
+  @override
+  String cstCurValRate(String rate, String date, String days) {
+    return 'Valuation rate $rate ($date, $days days ago)';
+  }
+
+  @override
+  String get cstCurColProfit => 'Profitability';
+
+  @override
+  String get cstCurKrwAtContract => 'Contract KRW (contract rate)';
+
+  @override
+  String get cstCurKrwAtValuation => 'Contract KRW (valuation rate)';
+
+  @override
+  String get cstCurTranslationDiff => 'Translation difference';
+
+  @override
+  String get cstCurRecorded => 'Recorded translation gain/loss (cumulative)';
+
+  @override
+  String get cstCurActualByCurrency => 'Actual cost by original currency';
+
+  @override
+  String get cstCurNoCost => 'No costs';
+
+  @override
+  String get cstCurColRows => 'Rows';
+
+  @override
+  String get cstCurNoEvm => 'No EVM (approved execution budget required)';
+
+  @override
+  String get cstRevalStPosted => 'Recorded';
+
+  @override
+  String get cstRevalStUnchanged => 'Already valued (same day)';
+
+  @override
+  String get cstRevalStSkippedEarlier =>
+      'Skipped (earlier than the previous valuation date)';
+
+  @override
+  String get cstRevalStSkippedNoRate => 'Skipped (no FX rate)';
+
+  @override
+  String get cstRevalStNotForeign => 'Not a foreign-currency contract';
+
+  @override
+  String cstRevalSummary(
+    String date,
+    String posted,
+    String same,
+    String skipped,
+  ) {
+    return 'Valuation date $date — recorded $posted · already valued $same · skipped $skipped';
+  }
+
+  @override
+  String cstMillionKrw(String amount) {
+    return 'KRW ${amount}M';
+  }
+
+  @override
+  String get fcdNoFilePicked =>
+      'No file selected (Android upload comes in a later step — upload from the web)';
+
+  @override
+  String fcdUploaded(String file, String status, String rows, String errors) {
+    return '$file — $status · rows $rows · errors $errors';
+  }
+
+  @override
+  String get fcdRunQueue => 'Run review queue';
+
+  @override
+  String get fcdPeriodField => 'Period (yyyy-MM)';
+
+  @override
+  String get fcdPolicy => 'Policy';
+
+  @override
+  String get fcdPolicyMonthly => 'MONTHLY_BUDGET (20 per 1,000)';
+
+  @override
+  String get fcdPolicyThreshold => 'THRESHOLD (score 60+)';
+
+  @override
+  String get fcdKPer1000 => 'Override: count per 1,000 (blank = default)';
+
+  @override
+  String get fcdMinScore => 'Override: minimum score';
+
+  @override
+  String get fcdOverrideReason =>
+      'Override reason (required if an override value is given)';
+
+  @override
+  String get fcdRun => 'Run';
+
+  @override
+  String fcdQueueResult(
+    String period,
+    String txns,
+    String selected,
+    String cases,
+  ) {
+    return 'Review queue $period: $selected of $txns transactions selected, $cases cases opened';
+  }
+
+  @override
+  String get fcdCasesTitle => 'Corporate card review queue';
+
+  @override
+  String get fcdUploadStatement => 'Upload statement';
+
+  @override
+  String get fcdCases => 'Cases';
+
+  @override
+  String get fcdColNo => 'No.';
+
+  @override
+  String get fcdColStatus => 'Status';
+
+  @override
+  String get fcdColGrade => 'Grade';
+
+  @override
+  String get fcdColScore => 'Score';
+
+  @override
+  String get fcdColSubject => 'Subject';
+
+  @override
+  String get fcdColDue => 'Due';
+
+  @override
+  String get fcdColSample => 'Sample';
+
+  @override
+  String get fcdAuditSample => 'Audit sample';
+
+  @override
+  String fcdCaseTitle(String no) {
+    return 'Case $no';
+  }
+
+  @override
+  String get fcdOpenedReason => 'Opened reason';
+
+  @override
+  String get fcdOpenedAt => 'Opened';
+
+  @override
+  String get fcdSuspension => 'Suspension review';
+
+  @override
+  String get fcdYes => 'Yes';
+
+  @override
+  String get fcdNo => 'No';
+
+  @override
+  String get fcdLabel => 'Decision';
+
+  @override
+  String get fcdResolution => 'Decision reason';
+
+  @override
+  String fcdExplanationRequested(String to, String due) {
+    return 'Explanation requested → $to (due $due)';
+  }
+
+  @override
+  String get fcdRequestExplanation => 'Request explanation';
+
+  @override
+  String get fcdSubmitExplanation => 'Submit explanation';
+
+  @override
+  String get fcdExplanationSubmitted => 'Explanation submitted';
+
+  @override
+  String get fcdPurpose => 'Purpose';
+
+  @override
+  String get fcdPurposeBusiness => 'Business (BUSINESS)';
+
+  @override
+  String get fcdPurposeMeal => 'Team dinner · meals (MEAL)';
+
+  @override
+  String get fcdPurposeSupplies => 'Supplies purchase (SUPPLIES)';
+
+  @override
+  String get fcdPurposeOther => 'Other (OTHER)';
+
+  @override
+  String get fcdExplanationText => 'Explanation';
+
+  @override
+  String get fcdSubmit => 'Submit';
+
+  @override
+  String get fcdRequestSupplement => 'Request supplement';
+
+  @override
+  String get fcdSupplementRequested => 'Supplement requested';
+
+  @override
+  String get fcdEscalate => 'Escalate';
+
+  @override
+  String get fcdEscalated => 'Escalated';
+
+  @override
+  String get fcdAuditDecisionDialog => 'Audit decision';
+
+  @override
+  String get fcdReason => 'Reason';
+
+  @override
+  String get fcdRecoveryAmount => 'Recovery amount (for misuse)';
+
+  @override
+  String fcdDecided(String label, String status) {
+    return 'Decision: $label ($status)';
+  }
+
+  @override
+  String get fcdTxns => 'Transactions';
+
+  @override
+  String fcdRiskRules(String merchant) {
+    return 'Detection rules (hits) — $merchant';
+  }
+
+  @override
+  String get fcdColApprovedAt => 'Approved at';
+
+  @override
+  String get fcdColMerchant => 'Merchant';
+
+  @override
+  String get fcdColAmount => 'Amount';
+
+  @override
+  String get fcdColCard => 'Card';
+
+  @override
+  String get fcdColRiskScore => 'Risk score';
+
+  @override
+  String get fcdHistory => 'History';
+
+  @override
+  String get fcdColTime => 'Time';
+
+  @override
+  String get fcdColEvent => 'Event';
+
+  @override
+  String get fcdColActor => 'Handled by';
+
+  @override
+  String get fcdColNote => 'Note';
+
+  @override
+  String get fcdImportsTitle => 'Corporate card imports · duplicate check';
+
+  @override
+  String get fcdTabBatches => 'Import batches';
+
+  @override
+  String get fcdListCsv => 'List CSV';
+
+  @override
+  String fcdBatchTitle(String file) {
+    return 'Batch $file';
+  }
+
+  @override
+  String get fcdColFile => 'File';
+
+  @override
+  String get fcdColChannel => 'Channel';
+
+  @override
+  String get fcdColFormat => 'Format';
+
+  @override
+  String get fcdColEncoding => 'Encoding';
+
+  @override
+  String get fcdColRows => 'Rows';
+
+  @override
+  String get fcdColErrors => 'Errors';
+
+  @override
+  String get fcdColProfile => 'Profile';
+
+  @override
+  String get fcdColUploaded => 'Uploaded';
+
+  @override
+  String get fcdErrorsCsv => 'Error CSV';
+
+  @override
+  String fcdCommitted(String status) {
+    return 'Committed — $status';
+  }
+
+  @override
+  String get fcdCommit => 'Commit';
+
+  @override
+  String get fcdDiscarded => 'Discarded';
+
+  @override
+  String get fcdDiscard => 'Discard';
+
+  @override
+  String get fcdTabDedup => 'Duplicate check queue';
+
+  @override
+  String get fcdNoDedup => 'No duplicate candidates to check';
+
+  @override
+  String get fcdColExistingTxn => 'Existing transaction';
+
+  @override
+  String get fcdColNewTxn => 'Incoming transaction';
+
+  @override
+  String get fcdColFeatures => 'Feature scores';
+
+  @override
+  String get fcdColDecision => 'Decision';
+
+  @override
+  String get fcdColCreated => 'Created';
+
+  @override
+  String get fcdMerged => 'Merged as the same transaction';
+
+  @override
+  String get fcdMerge => 'Merge';
+
+  @override
+  String get fcdKeptSeparate => 'Kept as a separate transaction';
+
+  @override
+  String get fcdSeparate => 'Separate';
+
+  @override
+  String get fcdRulesetsTitle => 'Misuse detection rulesets';
+
+  @override
+  String get fcdDraftDialog => 'Register a new version draft (YAML)';
+
+  @override
+  String get fcdDraftSubmit => 'Register draft';
+
+  @override
+  String fcdDraftRegistered(String version, String rules) {
+    return 'Draft $version — $rules rules';
+  }
+
+  @override
+  String get fcdFourEyesBanner =>
+      '4-eyes: the author cannot approve their own version (audit · executives approve).';
+
+  @override
+  String get fcdVersions => 'Versions';
+
+  @override
+  String get fcdColVersion => 'Version';
+
+  @override
+  String get fcdColName => 'Name';
+
+  @override
+  String get fcdColEffective => 'Effective';
+
+  @override
+  String get fcdColAuthor => 'Author';
+
+  @override
+  String get fcdColApprover => 'Approver';
+
+  @override
+  String get fcdColSource => 'Source';
+
+  @override
+  String fcdRulesetApproved(String version, String status) {
+    return 'Approved $version → $status';
+  }
+
+  @override
+  String get fcdFourEyesApprove => '4-eyes approve';
+
+  @override
+  String get fcdCardsTitle => 'Corporate cards';
+
+  @override
+  String get fcdCardsSection =>
+      'Cards (only masked numbers are stored · shown)';
+
+  @override
+  String get fcdColCardCompany => 'Issuer';
+
+  @override
+  String get fcdColAlias => 'Alias';
+
+  @override
+  String get fcdColType => 'Type';
+
+  @override
+  String get fcdColHolder => 'Holder';
+
+  @override
+  String get fcdColDept => 'Department';
+
+  @override
+  String get fcdColLimitTxn => 'Per-transaction limit';
+
+  @override
+  String get fcdColLimitDaily => 'Daily limit';
+
+  @override
+  String get fcdColLimitMonthly => 'Monthly limit';
+
+  @override
+  String fcdDeactivationYes(String reason) {
+    return 'Yes — $reason';
+  }
+
+  @override
+  String get inboxSrcSalDiscount => 'Approve quote discount';
+
+  @override
+  String get inboxSrcCstBudget => 'Approve execution budget';
+
+  @override
+  String get inboxSrcCstRate => 'Approve standard labor rate';
+
+  @override
+  String get inboxSrcHrqTimesheet => 'Approve timesheets';
+
+  @override
+  String get inboxSrcQarAssignment => 'QAR review assignments';
+
+  @override
+  String get inboxSrcFcdRuleset => 'Approve detection ruleset (4-eyes)';
+
+  @override
+  String get inboxSrcFcdCase => 'Corporate card cases';
+
+  @override
+  String get inboxSrcAipPromotion => 'Approve AI model promotion';
+
+  @override
+  String get inboxSrcDem => 'Supervision corrections · revisions';
+
+  @override
+  String get inboxStepQaReview => 'QA review';
+
+  @override
+  String get inboxStepPeerReview => 'Peer review';
+
+  @override
+  String get inboxStepFinalApproval => 'Final approval';
+
+  @override
+  String get inboxKindDiscount => 'Discount approval';
+
+  @override
+  String inboxDiscountTitle(String estimate, String version, String rate) {
+    return '$estimate v$version — approve $rate discount';
+  }
+
+  @override
+  String inboxDiscountDetail(String opportunity, String limit) {
+    return '$opportunity · limit $limit';
+  }
+
+  @override
+  String get inboxKindBudget => 'Budget approval';
+
+  @override
+  String inboxBudgetTitle(String rev, String status) {
+    return 'Execution budget Rev.$rev approval ($status)';
+  }
+
+  @override
+  String inboxBudgetDetail(String bac, String margin) {
+    return 'BAC KRW $bac · expected margin $margin%';
+  }
+
+  @override
+  String get inboxKindRate => 'Rate approval';
+
+  @override
+  String inboxRateTitle(String kind, String code, String value) {
+    return 'Approve $kind $code $value';
+  }
+
+  @override
+  String get inboxKindTimesheet => 'Timesheet approval';
+
+  @override
+  String inboxTimesheetTitle(
+    String empNo,
+    String name,
+    String week,
+    String entries,
+    String hours,
+  ) {
+    return '$empNo $name — $week $entries entries · $hours h';
+  }
+
+  @override
+  String inboxTimesheetDetail(String project) {
+    return 'Project $project (I am the manager)';
+  }
+
+  @override
+  String inboxQarTitle(String type, String step, String round, String rev) {
+    return '$type report $step (round $round · Rev.$rev)';
+  }
+
+  @override
+  String inboxDue(String due) {
+    return 'Due $due';
+  }
+
+  @override
+  String get inboxKindRuleset => 'Ruleset approval';
+
+  @override
+  String inboxRulesetTitle(String version) {
+    return 'Approve ruleset $version';
+  }
+
+  @override
+  String inboxRulesetDetail(String date) {
+    return 'Effective $date';
+  }
+
+  @override
+  String get inboxKindExplain => 'Submit explanation';
+
+  @override
+  String get inboxKindJudge => 'Decision';
+
+  @override
+  String inboxCaseExplainTitle(String no) {
+    return '$no explanation requested';
+  }
+
+  @override
+  String inboxCaseJudgeTitle(String no) {
+    return '$no awaiting decision';
+  }
+
+  @override
+  String get inboxKindPromotion => 'Promotion approval';
+
+  @override
+  String inboxPromotionTitle(
+    String name,
+    String version,
+    String to,
+    String approver,
+  ) {
+    return '$name $version → $to approval ($approver)';
+  }
+
+  @override
+  String get inboxKindAmend => 'Correction request';
+
+  @override
+  String inboxAmendTitle(String date, String n) {
+    return 'Supervision log $date: $n correction requests';
+  }
+
+  @override
+  String get inboxKindRevision => 'Revision approval';
+
+  @override
+  String inboxRevisionTitle(String doc, String rev) {
+    return '$doc Rev.$rev internal review approval';
+  }
+
+  @override
+  String get inboxTitle => 'My tasks';
+
+  @override
+  String get inboxRefresh => 'Refresh';
+
+  @override
+  String get inboxSources => 'Sources';
+
+  @override
+  String get inboxList => 'Task list';
+
+  @override
+  String get inboxEmpty => 'No tasks';
+
+  @override
+  String get inboxColModule => 'Module';
+
+  @override
+  String get inboxColKind => 'Kind';
+
+  @override
+  String get inboxColContent => 'Details';
+
+  @override
+  String get inboxColRequestedAt => 'Requested at';
+
+  @override
+  String get qarCatNumMismatch => 'Numeric mismatch (quantity table · body)';
+
+  @override
+  String get qarCatMissingEvidence => 'Missing evidence (grade basis etc.)';
+
+  @override
+  String get qarCatLogicGap => 'Logic gap';
+
+  @override
+  String get qarCatRiskyPhrase => 'Risky phrase';
+
+  @override
+  String get qarCatMissingSection => 'Missing section';
+
+  @override
+  String get qarSevCritical => 'Critical';
+
+  @override
+  String get qarSevMajor => 'Major';
+
+  @override
+  String get qarSevMinor => 'Minor';
+
+  @override
+  String get qarSevInfo => 'Info';
+
+  @override
+  String get qarStOpen => 'Undecided';
+
+  @override
+  String get qarStAdopted => 'Adopted (comment created)';
+
+  @override
+  String get qarStDismissed => 'Dismissed';
+
+  @override
+  String get qarDisFalsePositive => 'False positive';
+
+  @override
+  String get qarDisNotImportant => 'Not important';
+
+  @override
+  String get qarDisAlreadyFixed => 'Already fixed';
+
+  @override
+  String get qarJobQueued => 'Queued';
+
+  @override
+  String get qarJobRunning => 'Running';
+
+  @override
+  String get qarJobDone => 'Done';
+
+  @override
+  String get qarJobTimeout => 'Timed out';
+
+  @override
+  String get qarJobFailed => 'Failed';
+
+  @override
+  String get qarGuardNoCitation => 'No citation';
+
+  @override
+  String get qarGuardNoReportCitation => 'No report citation';
+
+  @override
+  String get qarGuardUnknownBlock => 'Cites a missing block';
+
+  @override
+  String get qarGuardUnknownAnchor => 'Block without anchor';
+
+  @override
+  String get qarGuardQuoteNotFound => 'Quote not in the source text';
+
+  @override
+  String get qarGuardDataMismatch => 'Evidence data value mismatch';
+
+  @override
+  String get qarGuardInsufficientEvidence =>
+      'Numeric finding without a data citation';
+
+  @override
+  String get qarGuardInvalidCategory => 'Unknown category';
+
+  @override
+  String get qarGuardUnknownCitationKind => 'Unknown citation kind';
+
+  @override
+  String get qarUnknownSection => 'Unknown section';
+
+  @override
+  String qarCiteWhere(String section, String block) {
+    return '$section · block $block';
+  }
+
+  @override
+  String qarReportCitation(String where) {
+    return 'Report citation — $where';
+  }
+
+  @override
+  String get qarQuoteNotFound =>
+      'The same text was not found in the source (whitespace · line break differences). Check the whole block.';
+
+  @override
+  String qarEvidenceData(String ref) {
+    return 'Evidence data $ref';
+  }
+
+  @override
+  String qarClaimedActual(String claimed, String actual) {
+    return 'AI cited value $claimed · actual $actual';
+  }
+
+  @override
+  String get qarValueMatch => 'Values match';
+
+  @override
+  String get qarValueDiffer => 'Values differ';
+
+  @override
+  String get qarAdoptDialog => 'Adopt AI finding — creates a QA comment';
+
+  @override
+  String get qarSeverity => 'Severity';
+
+  @override
+  String get qarAdopt => 'Adopt';
+
+  @override
+  String qarAdopted(String comment) {
+    return 'Adopted — comment $comment created';
+  }
+
+  @override
+  String get qarDismissDialog => 'Dismiss AI finding';
+
+  @override
+  String get qarDismissReason => 'Dismissal reason';
+
+  @override
+  String get qarDismiss => 'Dismiss';
+
+  @override
+  String get qarDismissedToast => 'Dismissed';
+
+  @override
+  String get qarNote => 'Action note';
+
+  @override
+  String get qarNoteHint => 'What was fixed · why it stays as is';
+
+  @override
+  String get qarNoteSaved => 'Action note saved';
+
+  @override
+  String qarReasonLine(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String qarModel(String model) {
+    return 'Model $model';
+  }
+
+  @override
+  String qarNotesCount(String n) {
+    return 'Action notes: $n';
+  }
+
+  @override
+  String get qarRerunDialog => 'Request AI re-review';
+
+  @override
+  String get qarRerunReason => 'Reason (what was fixed · why review again)';
+
+  @override
+  String get qarRequest => 'Request';
+
+  @override
+  String get qarRerunNote =>
+      'Adds one more AI job to the same round. The review status (QA reviewing) does not change.';
+
+  @override
+  String qarRerunQueued(String job) {
+    return 'Re-review requested — job $job queued';
+  }
+
+  @override
+  String get qarAllDecisions => 'All decisions';
+
+  @override
+  String get qarNoFindings =>
+      'No visible AI findings. Only findings that pass the citation check are shown.';
+
+  @override
+  String get qarNoFilterMatch => 'No findings match the filter.';
+
+  @override
+  String get qarColRule => 'Rule';
+
+  @override
+  String get qarColMessage => 'Message';
+
+  @override
+  String get qarColExpected => 'Expected';
+
+  @override
+  String get qarColActual => 'Actual';
+
+  @override
+  String get qarColWaiver => 'Waiver';
+
+  @override
+  String get qarJobsTitle => 'AI job history';
+
+  @override
+  String get qarNoJobs => 'No AI jobs';
+
+  @override
+  String get qarColRequestedAt => 'Requested';
+
+  @override
+  String get qarColMode => 'Mode';
+
+  @override
+  String get qarModeAuto => 'Automatic after submission';
+
+  @override
+  String get qarModeManual => 'Manual';
+
+  @override
+  String get qarColStatus => 'Status';
+
+  @override
+  String get qarColFindingCount => 'Findings';
+
+  @override
+  String get qarColRerunReason => 'Re-review reason';
+
+  @override
+  String get qarColFinished => 'Finished';
+
+  @override
+  String get qarColError => 'Error';
+
+  @override
+  String qarBoardTitle(String round) {
+    return 'AI review results — round $round';
+  }
+
+  @override
+  String get qarBtnRerun => 'Request re-review';
+
+  @override
+  String qarJobsProcessed(String processed, String skipped) {
+    return 'AI jobs processed $processed (skip $skipped)';
+  }
+
+  @override
+  String get qarBtnRunJobs => 'Run AI jobs';
+
+  @override
+  String qarAiSkipped(String reason) {
+    return 'AI review not performed — $reason';
+  }
+
+  @override
+  String get qarJobActive =>
+      'An AI job is queued · running. Findings are added when it finishes.';
+
+  @override
+  String get qarPastRound =>
+      'This is a past round. Decisions · re-reviews happen only in the current round.';
+
+  @override
+  String get qarKpiVisible => 'Visible findings';
+
+  @override
+  String get qarKpiAdopted => 'Adopted';
+
+  @override
+  String get qarKpiHidden => 'Rejected by citation check (hidden)';
+
+  @override
+  String qarHiddenReasons(String reasons) {
+    return 'Rejection reasons: $reasons';
+  }
+
+  @override
+  String get qarTabFindings => 'AI findings';
+
+  @override
+  String get qarRoundFound => 'Round found';
+
+  @override
+  String get qarResultsTitle => 'AI review results';
+
+  @override
+  String get qarMyAssignments => 'My QA assignments';
+
+  @override
+  String get qarNoAssignments => 'No assigned reviews';
+
+  @override
+  String get qarColStep => 'Step';
+
+  @override
+  String get qarColReportType => 'Report type';
+
+  @override
+  String get qarColReviewStatus => 'Review status';
+
+  @override
+  String get qarColRound => 'Round';
+
+  @override
+  String get qarColAssigned => 'Assigned';
+
+  @override
+  String get qarColDue => 'Due';
+
+  @override
+  String get rptNewReportDialog => 'New report (rpt:report:create)';
+
+  @override
+  String get rptTitle => 'Title';
+
+  @override
+  String get rptReportType => 'Report type';
+
+  @override
+  String get rptInspectionDate => 'Inspection date';
+
+  @override
+  String get rptReportLanguage => 'Report language';
+
+  @override
+  String get rptCreate => 'Create';
+
+  @override
+  String rptCreated(String rev) {
+    return 'Report created — Rev.$rev';
+  }
+
+  @override
+  String get rptPageTitle => 'Reports · QAR review';
+
+  @override
+  String get rptNewReport => 'New report';
+
+  @override
+  String get rptListTitle => 'Reports';
+
+  @override
+  String get rptType => 'Type';
+
+  @override
+  String get rptStatus => 'Status';
+
+  @override
+  String get rptTemplate => 'Template';
+
+  @override
+  String get rptRefresh => 'Refresh';
+
+  @override
+  String rptRevisionTitle(String rev) {
+    return 'Revision Rev.$rev';
+  }
+
+  @override
+  String get rptComputedGrade => 'Computed grade';
+
+  @override
+  String get rptFinalGrade => 'Final grade';
+
+  @override
+  String get rptScore => 'Score';
+
+  @override
+  String get rptPageCount => 'Pages';
+
+  @override
+  String rptFrozen(String defects, String blocking) {
+    return 'Snapshot frozen — defects $defects · BLOCKING $blocking';
+  }
+
+  @override
+  String get rptBtnFreeze => '① Freeze snapshot (synthetic defects)';
+
+  @override
+  String rptComposed(String grade, String score) {
+    return 'Composed — computed grade $grade (score $score)';
+  }
+
+  @override
+  String get rptBtnCompose => '② Compose · compute grade';
+
+  @override
+  String get rptDecideGradeDialog => 'Confirm final grade (PUT If-Match)';
+
+  @override
+  String get rptGradeReason =>
+      'Reason (100+ characters if different from the computed grade)';
+
+  @override
+  String get rptConfirm => 'Confirm';
+
+  @override
+  String rptGradeDecided(String grade) {
+    return 'Final grade $grade confirmed';
+  }
+
+  @override
+  String get rptBtnDecideGrade => '③ Confirm final grade';
+
+  @override
+  String rptRendered(String converter, String pages) {
+    return 'Rendered ($converter, $pages pages) → review requested (IN_REVIEW)';
+  }
+
+  @override
+  String get rptBtnRender => '④ Render · request review';
+
+  @override
+  String rptPublished(String rev) {
+    return 'Published — Rev.$rev PUBLISHED';
+  }
+
+  @override
+  String get rptBtnPublish => 'Publish';
+
+  @override
+  String get rptDelivered => 'Delivery recorded';
+
+  @override
+  String get rptBtnDeliver => 'Confirm delivery';
+
+  @override
+  String get rptRevisionDetailLink => 'Revision details · files →';
+
+  @override
+  String get rptPublishNeedsQar =>
+      'Publishing is possible only after QAR final approval (qar.review.approved).';
+
+  @override
+  String get rptRevisionHistory => 'Revision history';
+
+  @override
+  String get rptColPublished => 'Published';
+
+  @override
+  String get rptColDelivered => 'Delivered';
+
+  @override
+  String get rptQarTitle => 'QAR review';
+
+  @override
+  String get rptQarNone => 'No review yet. ';
+
+  @override
+  String get rptQarCreated => 'QAR review created — self-check (SELF_CHECK)';
+
+  @override
+  String get rptQarStart => 'Start QAR review';
+
+  @override
+  String rptQarRoundTitle(String round) {
+    return 'QAR review — round $round';
+  }
+
+  @override
+  String get rptQaAssignee => 'QA assignee';
+
+  @override
+  String get rptRejectSummary => 'Rejection summary';
+
+  @override
+  String rptSelfChecklistPassed(String n) {
+    return 'Self-check checklist: $n items PASS';
+  }
+
+  @override
+  String get rptBtnSelfChecklist => 'Self-check checklist PASS';
+
+  @override
+  String rptSubmitted(String status) {
+    return 'Submitted → $status';
+  }
+
+  @override
+  String get rptBtnSubmit => 'Submit';
+
+  @override
+  String rptAiJobsDone(String processed, String skipped, String timedOut) {
+    return 'AI jobs processed $processed (skip $skipped, timeout $timedOut)';
+  }
+
+  @override
+  String get rptBtnRunAiJobs => 'Run AI jobs (ai-jobs:run)';
+
+  @override
+  String rptQaChecklistPassed(String n) {
+    return 'QA checklist: $n items PASS';
+  }
+
+  @override
+  String get rptBtnQaChecklist => 'QA checklist PASS';
+
+  @override
+  String rptQaPassed(String status) {
+    return 'QA passed → $status';
+  }
+
+  @override
+  String get rptBtnQaPass => 'QA pass';
+
+  @override
+  String get rptReject => 'Reject';
+
+  @override
+  String rptRejected(String status) {
+    return 'Rejected → $status';
+  }
+
+  @override
+  String rptApproved(String status) {
+    return 'Final approval → $status (qar.review.approved → RPT)';
+  }
+
+  @override
+  String get rptBtnApprove => 'Final approval';
+
+  @override
+  String rptChecklistTitle(String template, String self, String qa) {
+    return 'Checklist $template — unanswered: self $self · QA $qa';
+  }
+
+  @override
+  String get rptColCategory => 'Category';
+
+  @override
+  String get rptColQuestion => 'Question';
+
+  @override
+  String get rptColCriticality => 'Criticality';
+
+  @override
+  String get rptColSelf => 'Self';
+
+  @override
+  String get rptBackToReport => '← Report';
+
+  @override
+  String get rptRevInfo => 'Revision info';
+
+  @override
+  String get rptContentHash => 'Content hash';
+
+  @override
+  String get rptSupersededBy => 'Superseded by';
+
+  @override
+  String get rptChangeNote => 'Change note';
+
+  @override
+  String get rptFileDownload => 'File downloads';
+
+  @override
+  String get rptHwpxReport => 'HWPX report';
+
+  @override
+  String rptDxfFloor(String building, String floor) {
+    return 'DXF crack map $building $floor';
+  }
+
+  @override
+  String rptGradeTreeTitle(String computed, String finalGrade) {
+    return 'Grade tree (building → floor → member · evidence) — computed $computed · final $finalGrade';
+  }
+
+  @override
+  String get rptColBuilding => 'Building';
+
+  @override
+  String get rptColFloor => 'Floor';
+
+  @override
+  String get rptColMember => 'Member';
+
+  @override
+  String get rptColCount => 'Count';
+
+  @override
+  String get rptColGrade => 'Grade';
+
+  @override
+  String get rptColWeight => 'Weight';
+
+  @override
+  String get rptColEvidence => 'Evidence';
+
+  @override
+  String get rptBodyTitle => 'Body (read-only block view)';
+
+  @override
+  String rptTableRows(String n) {
+    return 'Table, $n rows';
+  }
+
+  @override
+  String get rptData => '(data)';
+
+  @override
+  String get rptLocked => '(locked)';
+
+  @override
+  String get rptLangKo => 'Korean';
+
+  @override
+  String get rptLangRu => 'Русский (skeleton only)';
+
+  @override
+  String get rptGlsSource => 'Source language';
+
+  @override
+  String get rptGlsReviewed => 'Reviewed';
+
+  @override
+  String get rptGlsNeedsReview => 'Needs review';
+
+  @override
+  String get rptGlsSkeleton => 'Skeleton only (falls back to English)';
+
+  @override
+  String get rptLangPanelTitle => 'Report language · preview';
+
+  @override
+  String rptLangCurrent(String lang) {
+    return 'Current $lang';
+  }
+
+  @override
+  String rptGlossaryBadge(String version, String status) {
+    return 'Glossary $version · $status';
+  }
+
+  @override
+  String get rptLanguage => 'Language';
+
+  @override
+  String rptGlossaryOption(String lang, String name, String missing) {
+    return '$lang · $name (missing keys $missing)';
+  }
+
+  @override
+  String get rptPreview => 'Preview';
+
+  @override
+  String get rptLangEditTip =>
+      'Only PM · ENG · ADMIN, in draft · frozen · composing (COMPOSING) state';
+
+  @override
+  String rptLangSet(String lang) {
+    return 'Language set to $lang — render again';
+  }
+
+  @override
+  String rptLangSetRecomposed(String lang) {
+    return 'Language set to $lang · composed again — render again';
+  }
+
+  @override
+  String get rptSetLanguage => 'Use this language';
+
+  @override
+  String get rptPreviewNeedsSnapshot =>
+      'Preview is available after the snapshot is frozen.';
+
+  @override
+  String rptPreviewFailed(String error) {
+    return 'Preview failed: $error';
+  }
+
+  @override
+  String rptPreviewLang(String lang, String revLang) {
+    return '$lang (revision $revLang)';
+  }
+
+  @override
+  String get rptSource => 'Source';
+
+  @override
+  String get rptSourceStored => 'Stored body';
+
+  @override
+  String get rptSourceComposed =>
+      'Preview composed in that language (not saved)';
+
+  @override
+  String get rptGlossary => 'Glossary';
+
+  @override
+  String rptGlossaryFallback(String fallback) {
+    return 'fallback $fallback';
+  }
+
+  @override
+  String get rptHwpxCheck => 'HWPX check';
+
+  @override
+  String rptHwpxPass(String paragraphs, String tables) {
+    return 'Passed (paragraphs $paragraphs · tables $tables)';
+  }
+
+  @override
+  String rptHwpxFail(String errors) {
+    return 'Failed $errors';
+  }
+
+  @override
+  String get rptGlossaryPageTitle => 'Report glossary (multilingual)';
+
+  @override
+  String get rptGlossaryBanner =>
+      'Technical term translations change only through this glossary file (no machine translation API). Languages that need review are raised to REVIEWED after the responsible engineer checks them.';
+
+  @override
+  String get rptColName => 'Name';
+
+  @override
+  String get rptColVersion => 'Version';
+
+  @override
+  String get rptColReview => 'Review';
+
+  @override
+  String get rptColFallback => 'Fallback language';
+
+  @override
+  String get rptColMissingKeys => 'Missing keys';
+
+  @override
+  String get rptGlossaryCompare =>
+      'Term comparison (sections · report types · defects · members · grades)';
+
+  @override
+  String get rptNoGlossary => 'No glossary';
+
+  @override
+  String get rptColKey => 'Key';
+
+  @override
+  String get errTusNoOffset => 'The Upload-Offset header is missing';
 }
